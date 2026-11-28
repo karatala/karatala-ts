@@ -347,7 +347,7 @@
     "sourcePath": "folder-sync/src/web/ui/ColorPicker.svelte",
     "sourceSha256": "0bfe1dea03caa94a1fcacd4b883d037d44bed44bd8e6efef7c7a7cf9aea06724",
     "unchangedBytes": false,
-    "adaptation": "one shared KoMandir state/rendering core with required host trigger/popup snippets; bounded body scrolling, fixed actions and pointer/keyboard initial focus"
+    "adaptation": "one shared KoMandir state/rendering core with required host trigger/popup snippets; bounded body scrolling, fixed actions and pointer/keyboard initial focus; optional live-preview callback with cancellation rollback, movable heading and cancellable colorSampler capability; sampling keeps the shell pending; committed onChange remains Apply-only"
   },
   {
     "package": "ui-komandir",
@@ -497,7 +497,7 @@
     "sourcePath": "folder-sync/src/web/ui/MiniPopup.svelte",
     "sourceSha256": "fbdbfbf6b802214ab4e719ba576d5760d9b0418c4c714cf99190d60fd316e43b",
     "unchangedBytes": false,
-    "adaptation": "optional class for the color layout; distinct local field surface, existing geometry and overlay behavior retained; theme-owned corner radius with the original native fallback"
+    "adaptation": "optional class for the color layout; distinct local field surface, existing geometry and overlay behavior retained; theme-owned corner radius with the original native fallback; optional pointer and keyboard heading movement with viewport bounds; fixed placement remains the default"
   },
   {
     "package": "ui-komandir",
@@ -743,7 +743,7 @@
     "sourcePath": "folder-sync/src/web/ui/ColorPicker.svelte",
     "sourceSha256": "0bfe1dea03caa94a1fcacd4b883d037d44bed44bd8e6efef7c7a7cf9aea06724",
     "unchangedBytes": false,
-    "adaptation": "private renderer/core derived from the recorded KoMandir source; no document-wide controls stylesheet; shared by public wrappers"
+    "adaptation": "private renderer/core derived from the recorded KoMandir source; no document-wide controls stylesheet; shared by public wrappers; optional valid-draft preview with an opening-value rollback and cancellable colorSampler with busy state and stale-result guards; existing Apply-only commit remains the default"
   },
   {
     "package": "ui-rachana",
@@ -753,7 +753,7 @@
     "sourcePath": "folder-sync/src/web/ui/ColorPicker.svelte",
     "sourceSha256": "0bfe1dea03caa94a1fcacd4b883d037d44bed44bd8e6efef7c7a7cf9aea06724",
     "unchangedBytes": false,
-    "adaptation": "Rachana UiButton/UiMiniPopup adapter over the shared KoMandir color core; local theme-token bridge, explicit Apply/Cancel and native Rachana overlay ownership"
+    "adaptation": "Rachana UiButton/UiMiniPopup adapter over the shared KoMandir color core; local theme-token bridge, explicit Apply/Cancel and native Rachana overlay ownership; optional onpreview callback, draggable heading and cancellable colorSampler over the common core; existing onchange remains Apply-only"
   },
   {
     "package": "ui-komandir",

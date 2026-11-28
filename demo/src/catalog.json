@@ -45,7 +45,7 @@
     "name": "UiCheckboxButton",
     "family": "checks",
     "importPath": "@karatala/ui-rachana/UiCheckboxButton.svelte",
-    "props": "type Props = { checked: boolean; mixed?: boolean; compact?: boolean; onchange: (checked: boolean, event: MouseEvent) => void } & Omit<ComponentProps<typeof UiButton>, \"active\" | \"children\" | \"onchange\" | \"onclick\">;\r\n\nlet { checked, mixed = false, label, text = label, title, path, compact = false, disabled = false, class: className = \"\", onchange, ...buttonProps }: Props = $props()",
+    "props": "type Props = { checked: boolean; mixed?: boolean; compact?: boolean; onchange: (checked: boolean, event: MouseEvent) => void } & Omit<ComponentProps<typeof UiButton>, \"active\" | \"children\" | \"onchange\" | \"onclick\">;\n\nlet { checked, mixed = false, label, text = label, title, path, compact = false, disabled = false, class: className = \"\", onchange, ...buttonProps }: Props = $props()",
     "source": "packages/ui-rachana/src/UiCheckboxButton.svelte",
     "usage": "<UiCheckboxButton label=\"Enabled option\" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label=\"Icon-only option\" text=\"\" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label=\"Mixed state\" checked={false} mixed {disabled} onchange={next=>checked=next} />"
   },
@@ -55,7 +55,7 @@
     "name": "UiColorPicker",
     "family": "colors",
     "importPath": "@karatala/ui-rachana/UiColorPicker.svelte",
-    "props": "let { value, label, class: className = \"\", onchange }: { value: string; label: string; class?: string; onchange(value: string): void } = $props()",
+    "props": "let { value, label, class: className = \"\", draggable = false, colorSampler, onchange, onpreview }: { value: string; label: string; class?: string; draggable?: boolean; colorSampler?: ColorSampler; onchange(value: string): void; onpreview?: (value: string) => void } = $props()",
     "source": "packages/ui-rachana/src/UiColorPicker.svelte",
     "usage": "<UiColorPicker label=\"Item color\" value={text.startsWith(\"#\") ? text : \"#4e7aff\"} onchange={next => { text = next; status = \"Committed color: \" + next; }} />"
   },
@@ -155,7 +155,7 @@
     "name": "UiMiniPopup",
     "family": "windows",
     "importPath": "@karatala/ui-rachana/UiMiniPopup.svelte",
-    "props": "let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onopenchange, class: className = \"\", width = 288, align = \"end\", side = \"bottom\", sideOffset = 6, viewportPadding = 12 }: {\r\n    children: Snippet;\r\n    trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; \"aria-haspopup\": \"dialog\"; \"aria-expanded\": boolean; \"aria-controls\": string | undefined }]>;\r\n    anchorElement?: HTMLElement;\r\n    anchorPoint?: { x: number; y: number };\r\n    label?: string;\r\n    initialFocus?: string;\r\n    restoreFocus?: boolean;\r\n    open?: boolean;\r\n    onopenchange?: (open: boolean, returnFocus?: boolean) => void;\r\n    class?: string;\r\n    width?: number;\r\n    align?: \"start\" | \"center\" | \"end\";\r\n    side?: \"top\" | \"bottom\" | \"left\" | \"right\";\r\n    sideOffset?: number;\r\n    viewportPadding?: number;\r\n  } = $props()",
+    "props": "let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onopenchange, class: className = \"\", width = 288, align = \"end\", side = \"bottom\", sideOffset = 6, viewportPadding = 12 }: {\n    children: Snippet;\n    trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; \"aria-haspopup\": \"dialog\"; \"aria-expanded\": boolean; \"aria-controls\": string | undefined }]>;\n    anchorElement?: HTMLElement;\n    anchorPoint?: { x: number; y: number };\n    label?: string;\n    initialFocus?: string;\n    restoreFocus?: boolean;\n    open?: boolean;\n    onopenchange?: (open: boolean, returnFocus?: boolean) => void;\n    class?: string;\n    width?: number;\n    align?: \"start\" | \"center\" | \"end\";\n    side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n    sideOffset?: number;\n    viewportPadding?: number;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiMiniPopup.svelte",
     "usage": "<UiMiniPopup bind:open label=\"Memory popup\">{#snippet trigger(attributes)}<UiButton {...attributes} label=\"Open popup\" text=\"Open popup\" {disabled} />{/snippet}<UiTextInput aria-label=\"Popup text\" bind:value={text} /><UiColorPicker label=\"Popup item color\" value={text.startsWith(\"#\") ? text : \"#4e7aff\"} onchange={next => { text = next; status = \"Committed color: \" + next; }} /><UiButton label=\"Close popup\" text=\"Close\" onclick={()=>open=false} /></UiMiniPopup>"
   },
@@ -165,7 +165,7 @@
     "name": "UiNumberStepper",
     "family": "numbers",
     "importPath": "@karatala/ui-rachana/UiNumberStepper.svelte",
-    "props": "let { value = $bindable(), min, max, label, step = 1, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field }: {\r\n    value?: number; min?: number; max?: number; label: string; step?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field;\r\n  } = $props()",
+    "props": "let { value = $bindable(), min, max, label, step = 1, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field }: {\n    value?: number; min?: number; max?: number; label: string; step?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiNumberStepper.svelte",
     "usage": "<UiNumberStepper label=\"Amount\" {value} min={0} max={100} suffix=\"%\" {disabled} onchange={number} />"
   },
@@ -365,7 +365,7 @@
     "name": "ColorPicker",
     "family": "colors",
     "importPath": "@karatala/ui-komandir/ColorPicker.svelte",
-    "props": "let { value, label, class: className = \"\", onChange }: { value: string; label: string; class?: string; onChange(value: string): void } = $props()",
+    "props": "let { value, label, class: className = \"\", draggable = false, colorSampler, onChange, onPreview }: { value: string; label: string; class?: string; draggable?: boolean; colorSampler?: ColorSampler; onChange(value: string): void; onPreview?: (value: string) => void } = $props()",
     "source": "packages/ui-komandir/src/ColorPicker.svelte",
     "usage": "<ColorPicker label=\"Item color\" value={color} onChange={next=>{color=next;status=\"Committed color: \"+next;}} />"
   },
@@ -525,7 +525,7 @@
     "name": "MiniPopup",
     "family": "windows",
     "importPath": "@karatala/ui-komandir/MiniPopup.svelte",
-    "props": "let { title, trigger, side = \"bottom\", pending = false, initialFocus, class: className = \"\", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: \"bottom\" | \"right\"; pending?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): void; onFocusReturn(): void } = $props()",
+    "props": "let { title, trigger, side = \"bottom\", pending = false, draggable = false, initialFocus, class: className = \"\", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: \"bottom\" | \"right\"; pending?: boolean; draggable?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): void; onFocusReturn(): void } = $props()",
     "source": "packages/ui-komandir/src/MiniPopup.svelte",
     "usage": "<Button {disabled} onclick={launch}>Open popup</Button>{#if open}<MiniPopup title=\"Memory popup\" {trigger} onClose={close} onFocusReturn={focusReturn}><input aria-label=\"Popup name\" value=\"Sample\" /><Button onclick={close}>Close</Button></MiniPopup>{/if}"
   },

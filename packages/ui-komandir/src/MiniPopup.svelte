@@ -6,9 +6,10 @@
   import IconButton from "./IconButton.svelte";
   import Icon from "./Icon.svelte";
   import { useKomandirUiHost } from "./host";
+  import { dragPopup } from "./internal/popup-drag.ts";
   const { message } = useKomandirUiHost();
 
-  let { title, trigger, side = "bottom", pending = false, initialFocus, class: className = "", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: "bottom" | "right"; pending?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): void; onFocusReturn(): void } = $props();
+  let { title, trigger, side = "bottom", pending = false, draggable = false, initialFocus, class: className = "", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: "bottom" | "right"; pending?: boolean; draggable?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): void; onFocusReturn(): void } = $props();
   const popupId = $props.id();
   let left = $state(0);
   let top = $state(0);
@@ -92,7 +93,7 @@
     style={`left:${left}px;top:${top}px;visibility:${placed ? "visible" : "hidden"}`}
     onClose={close}
     onFocusReturn={() => { if (restoreFocus && document.activeElement === document.body) onFocusReturn(); }}>
-    <header class="mini-popup-heading">
+    <header class="mini-popup-heading" use:dragPopup={draggable} role={draggable ? "group" : undefined} aria-label={draggable ? message("Move popup") : undefined}>
       <strong id={`${popupId}-title`}>{title}</strong>
       <IconButton class="mini-popup-close ui-close-button" label={message("Close")} disabled={pending} onclick={close}>
         <Icon name="sharedControls.remove" size={16} />

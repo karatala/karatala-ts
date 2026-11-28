@@ -23,6 +23,8 @@
 - Tooltip requires an array in bindings and defaults for every ID in commands, including an empty array when unassigned. Retain this caller contract when checking the string-keyed maps under noUncheckedIndexedAccess.
 
 - ColorPicker is the selected common color editor. Its private core owns drafts, RGB/OKLCH, canvas and Apply/Cancel. The Rachana wrapper supplies its native popup cluster through required snippets. Keep controls.css out of that helper import graph. MiniPopup and windows supply a distinct local field surface. Editable fields use a bottom focus line, without a full outline or surrounding border.
+- ColorPicker onPreview is optional and does not replace onChange. Valid draft edits notify it immediately; Cancel, Escape and closing restore the opening value through it. onChange still runs only on Apply. draggable defaults to false; opt-in MiniPopup/ColorPicker headings support pointer capture and arrow-key movement within the viewport, with root zoom applied.
+- Optional colorSampler supplies a cancellable sample(signal) capability. browserColorSampler selects the browser implementation at the host boundary; no sampling starts on import. Keep MiniPopup pending during sampling so native focus changes do not dismiss the editor. Missing support has a disabled action with recovery guidance.
 
 ## Verification
 
@@ -30,4 +32,4 @@
 
 ## Child DOX Index
 
-- `src/internal/AGENTS.md`: shared picker state and private native-control renderers without document styles.
+- `src/internal/AGENTS.md`: shared picker state, rendering adapters and optional popup movement without document-wide styles.

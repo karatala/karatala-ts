@@ -18,6 +18,26 @@ ColorPicker retains its public props, RGB/OKLCH logic and explicit Apply/Cancel.
 
 Dropdown uses the selected Rachana field and compact menu-row presentation from select-presentation.css. The same CSS and private outlined chevron are consumed by Rachana UiSelect without loading controls.css. Existing selection, keyboard, pointer and overlay code stays separate. Prepared control corners read --karatala-radius-* with native fallbacks; ../ui-theme/README.md lists the separate presets. The chevron is fixed bundled geometry, while other Icon controls keep the host icon service.
 
+## Optional color preview and movement
+
+ColorPicker accepts optional onPreview(value) and draggable. onPreview receives valid draft colors immediately. Cancel, Escape and closing report the color captured at opening; Apply still calls onChange once. Keep preview state separate from persisted application data. Without onPreview, the original explicit Apply behavior remains. draggable defaults to false. When enabled, drag the popup heading or focus it and use arrows for 10 px steps, with Shift for 1 px. Movement respects the visual viewport and root zoom; it is not persisted. MiniPopup exposes the same optional draggable setting.
+
+## Optional screen color sampling
+
+Pass colorSampler to show the Eyedropper action. Its sample(signal) callback returns a Hex color, or null for cancellation. The picker aborts it on close, keeps the popup open while sampling and reports invalid or failed results in its reserved help area. A selected color updates the draft and optional preview; Apply still owns the commit. Omit sample and supply unavailableReason to show a disabled action with guidance. Omit colorSampler to retain the existing actions.
+
+```svelte
+<script lang="ts">
+  import ColorPicker from "@karatala/ui-komandir/ColorPicker.svelte";
+  import { browserColorSampler } from "@karatala/ui-komandir/color-sampler.ts";
+  const colorSampler = browserColorSampler();
+  let color = $state("#ffcc00");
+</script>
+<ColorPicker label="Accent" value={color} {colorSampler} onChange={value => color = value} />
+```
+
+Create browserColorSampler at the browser boundary. It uses the browser's [EyeDropper API](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper/open) only from the user's action and supplies an unavailable reason when the browser has no implementation. Native hosts can supply the same small contract without browser or platform imports in the picker.
+
 ## Host boundary
 
 provideKomandirUiHost in host.ts accepts the application's existing message formatter, icon lookup/theme/file-reference functions, command-icon URL provider and window-state load/save callbacks. It stores callbacks in Svelte context per shell. The copied Icon renderer retains its mask/SVG/native-image layers, error paths, size and authored viewBox behavior. The copied WindowDialog retains its optional stateKey branch and lifecycle. Only the service imports are replaced by host callbacks.

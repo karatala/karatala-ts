@@ -21,6 +21,7 @@
 - Preserve source licenses and notices. Keep generated files, local settings and node_modules outside Git.
 - Keep APIs focused. Shared controls must follow their approved contract; do not combine incompatible behaviors with many flags.
 - Record extraction, consumer connection and verification separately. Consumers pin a commit available from upstream.
+- Color and behavior experiments on /themes stay in the demo until the user selects them for an application. Add required shared mechanisms as opt-in extensions with unchanged defaults. Do not advance application pins or apply trial styles as part of an experiment.
 
 ## Work Guidance
 
@@ -31,7 +32,7 @@
 ## Child DOX Index
 
 - `packages/dom-input/AGENTS.md`: DOM focus/hover helpers and their tests.
-- `packages/ui-theme/AGENTS.md`: CSS color aliases, root boundary and palette ownership.
+- `packages/ui-theme/AGENTS.md`: CSS color aliases, corner presets, root boundary and palette ownership.
 - `packages/ui-rachana/AGENTS.md`: preserved Rachana component variants.
 - `packages/ui-komandir/AGENTS.md`: preserved KoMandir component variants and overlay cluster.
 - `packages/ui-bootstrap/AGENTS.md`: first-paint and emergency DOM controls without a framework runtime.

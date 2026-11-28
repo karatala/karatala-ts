@@ -29,6 +29,10 @@ Other prepared layout, favorite, filter, resize and timeline controls remain lis
 
 Use the KoMandir color editor for new color fields and replacements of native/system color pickers. UiColorPicker uses the same editor with the Rachana overlay shell. Both use a local draft and Apply/Cancel; applications own the committed value and persistence. Do not add another native color input.
 
+Theme authoring can opt into ColorPicker onPreview or UiColorPicker onpreview. Keep draft rendering separate from saved values: valid edits preview immediately, while cancellation restores the opening color and Apply commits. Optional draggable headings support pointer and keyboard movement without changing default placement. The /themes experiment uses these mechanisms without updating application settings or pins. Review trial colors and behavior before adopting them in a product.
+
+Optional colorSampler adds a screen eyedropper through a cancellable host callback. Use the browserColorSampler helper at a browser boundary, or supply a native implementation through the same contract. Sampling updates the draft; cancellation keeps it and Apply still owns the commit. Unsupported hosts show a disabled action with guidance. See the [sampling contract](../packages/ui-komandir/README.md#optional-screen-color-sampling).
+
 ## Text and layout
 
 - Editable fields have no full color outline or surrounding border. Use the reserved bottom line for keyboard focus and a distinct field surface in popups. Keep existing functional focus indicators on buttons, sliders and color-wheel handles.

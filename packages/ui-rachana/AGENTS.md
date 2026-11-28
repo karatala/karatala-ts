@@ -25,6 +25,8 @@
 - UiContextMenu sizes its intrinsic content before edge placement. Bound its border box by the visual viewport, root content box and root zoom. Correct measured placement for the fixed containing-block origin, including scrollbar gutters; a trigger near an edge must not compress action labels or overflow the viewport.
 
 - UiColorPicker adapts the selected KoMandir core to UiButton/UiMiniPopup. Import no full KoMandir stylesheet. Apply publishes one value; Cancel/Escape keeps the committed color. UiMiniPopup initialFocus and restoreFocus default to existing behavior; the picker distinguishes pointer and keyboard opening. Editable fields use only a bottom focus line. Popup/window shells supply a distinct local field surface.
+- UiColorPicker exposes optional onpreview and draggable with the same preview/rollback and opt-in heading movement as the KoMandir wrapper. Existing consumers that omit them retain their Apply/Cancel behavior and fixed placement.
+- UiColorPicker forwards optional colorSampler to the common core. Sampling is a cancellable host capability with an explicit browser helper; it changes the draft, not the commit policy.
 
 ## Verification
 

@@ -5,18 +5,18 @@
 
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-button[data-tone="primary"]:not(:disabled),
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-segmented > .ui-button[aria-checked="true"]:not(:disabled) {
-  color: var(--karatala-color-on-accent);
-  background: var(--theme-workbench-accent);
+  color: var(--theme-editor-accent-text, var(--karatala-color-on-accent));
+  background: var(--theme-editor-accent-background, var(--theme-workbench-accent));
 }
 
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-check-button.ui-button {
-  color: white;
-  background: var(--theme-workbench-raised);
+  color: var(--theme-editor-button-text, white);
+  background: var(--theme-editor-button-background, var(--theme-workbench-raised));
 }
 
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-dropdown-options [data-highlighted]:not([data-disabled]) {
-  color: var(--karatala-color-on-accent);
-  background: var(--theme-workbench-accent);
+  color: var(--theme-editor-accent-text, var(--karatala-color-on-accent));
+  background: var(--theme-editor-accent-background, var(--theme-workbench-accent));
 }
 
 /* Overlay the button line so color swatches and canvases cannot cover it. */
@@ -32,7 +32,7 @@
   bottom: 0;
   z-index: 1;
   height: 2px;
-  background: var(--theme-workbench-accent);
+  background: var(--theme-editor-accent-background, var(--theme-workbench-accent));
   pointer-events: none;
 }
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] input[type="range"]:focus-visible {
@@ -47,7 +47,7 @@
 }
 
 :root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-button.is-filled:disabled {
-  background: color-mix(in srgb, var(--ui-segment-surface) 55%, black);
+  background: var(--theme-editor-disabled-background, color-mix(in srgb, var(--ui-segment-surface) 55%, black));
 }
 :root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button .checkbox-mark {
   color: inherit;
@@ -58,3 +58,62 @@
   color: var(--ui-accent-fill);
   background: white;
 }
+
+/* Editable roles exist only in these experimental documents. */
+:root[data-theme-preview-mode] {
+  --theme-editor-accent-text: var(--karatala-color-on-accent);
+  --theme-editor-accent-background: var(--karatala-color-accent);
+  --theme-editor-input-text: var(--karatala-color-text);
+  --theme-editor-input-background: var(--karatala-color-field);
+  --theme-editor-popup-text: var(--karatala-color-text);
+  --theme-editor-popup-background: var(--karatala-color-popup);
+  --theme-editor-panel-text: var(--karatala-color-text);
+  --theme-editor-panel-background: var(--karatala-color-background);
+  --theme-editor-button-text: var(--karatala-color-text);
+  --theme-editor-button-background: var(--karatala-color-control);
+  --theme-editor-disabled-text: var(--karatala-color-text);
+  --theme-editor-disabled-background: var(--karatala-color-control);
+}
+:root[data-karatala-theme="rachana"] {
+  --theme-editor-button-text: var(--ui-text-muted);
+  --theme-editor-button-background: var(--ui-segment-surface);
+  --theme-editor-disabled-text: var(--ui-text-muted);
+  --theme-editor-disabled-background: color-mix(in srgb, var(--ui-segment-surface) 55%, black);
+}
+:root[data-theme-preview-mode] .theme-case { color: var(--theme-editor-panel-text); background: var(--theme-editor-panel-background); }
+:root[data-theme-preview-mode] :is(.ui-text-input, .ui-text-area, .color-picker-input, .ui-number-stepper) {
+  color: var(--theme-editor-input-text);
+  background: var(--theme-editor-input-background);
+}
+:root[data-theme-preview-mode] .theme-case :is(input, textarea) {
+  --theme-workbench-foreground: var(--theme-editor-input-text);
+  --theme-workbench-input: var(--theme-editor-input-background);
+  --ui-text: var(--theme-editor-input-text);
+  --ui-field-surface: var(--theme-editor-input-background);
+}
+:root[data-theme-preview-mode] .ui-number-stepper input { color: var(--theme-editor-input-text); }
+:root[data-theme-preview-mode] :is(.karatala-select-trigger, .karatala-select-menu) {
+  --select-field: var(--theme-editor-input-background);
+  --select-text: var(--theme-editor-input-text);
+  --select-active: var(--theme-editor-accent-background);
+  --select-on-active: var(--theme-editor-accent-text);
+}
+:root[data-theme-preview-mode] .ui-mini-popup { color: var(--theme-editor-popup-text); background: var(--theme-editor-popup-background); }
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger, .ui-dropdown) {
+  color: var(--theme-editor-button-text);
+  background: var(--theme-editor-button-background);
+}
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:is([data-tone="primary"], .is-primary),
+:root[data-theme-preview-mode] .ui-segmented > .ui-button[aria-checked="true"],
+:root[data-theme-preview-mode] .ui-segmented-control .ui-button[aria-pressed="true"],
+:root[data-theme-preview-mode] .ui-checkbox-button[aria-pressed="true"] {
+  color: var(--theme-editor-accent-text);
+  background: var(--theme-editor-accent-background);
+}
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:disabled { color: var(--theme-editor-disabled-text); background: var(--theme-editor-disabled-background); }
+:root[data-theme-preview-mode] .ui-check-button.ui-button { color: var(--theme-editor-button-text); background: var(--theme-editor-button-background); }
+:root[data-theme-preview-mode] .ui-dropdown-options [data-highlighted]:not([data-disabled]) { color: var(--theme-editor-accent-text); background: var(--theme-editor-accent-background); }
+:root[data-theme-preview-mode] .ui-checkbox-button .checkbox-mark.is-checked { color: var(--theme-editor-accent-background); }
+:root[data-theme-preview-mode] :is(.switch-track.is-checked, .ui-switch[aria-checked="true"] .ui-switch-track) { background: var(--theme-editor-accent-background); }
+:root[data-theme-preview-mode] .ui-switch { color: var(--theme-editor-panel-text); }
+:root[data-theme-preview-mode] .ui-number-stepper .ui-button.ui-button.ui-button { background: transparent; border-radius: 0; }

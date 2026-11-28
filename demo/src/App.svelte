@@ -2,12 +2,14 @@
   import catalog from "./catalog.json";
   import Preview from "./Preview.svelte";
   import ThemePreview from "./ThemePreview.svelte";
-  import Themes from "./Themes.svelte";
+  import { onMount, type Component } from "svelte";
   import StyleGuide from "./StyleGuide.svelte";
   const pathname = window.location.pathname;
   const preview = pathname.startsWith("/preview/");
   const themePreview = pathname.startsWith("/theme-preview/");
   const themes = pathname === "/themes";
+  let Themes = $state<Component>();
+  onMount(() => { if (themes) void import("./Themes.svelte").then(module => Themes = module.default); });
   const guide = pathname === "/guide";
   const route = pathname.replace(/^\/(?:preview\/)?/, "");
   const families: Record<string, string> = { buttons: "Buttons", colors: "Colors", checks: "Checkboxes & switches", numbers: "Numbers & sliders", selection: "Selection & dropdowns", windows: "Windows & overlays", menus: "Menus", help: "Help & shortcuts", tables: "Tables & rows", icons: "Icons", layout: "Fields & layout", startup: "Startup & recovery" };
@@ -64,7 +66,7 @@
         <p>{themes ? "Live palettes and shared color names, with preserved component variants." : guide ? "Use the prepared controls for new features and keep application behavior with its owner." : family ? "Existing variants, side by side. Each example keeps its own styles and behavior." : selected ? `${variantLabels[selected.variant]} variant · preserved source component` : "Ready components from Rachana and KoMandir. Pick a component or compare a family."}</p>
       </header>
       {#if selected}<p><a href={`/compare/${selected.family}`}>Compare all {families[selected.family].toLowerCase()} →</a></p>{/if}
-      {#if themes}<Themes />
+      {#if themes}{#if Themes}<Themes />{:else}<p class="preview-loading" role="status">Loading theme experiments…</p>{/if}
       {:else if guide}<StyleGuide {families} />
       {:else if !examples.length}
         <div class="family-grid">

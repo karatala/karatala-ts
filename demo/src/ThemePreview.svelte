@@ -24,11 +24,17 @@
   :global(.theme-row .ui-text-input) { max-width: 150px; }
   :global(.theme-row .ui-select), :global(.theme-row .ui-dropdown) { max-width: 260px; }
   :global(.theme-status) { display: block; block-size: 4em; overflow: auto; margin-top: 16px; color: var(--karatala-color-muted); }
-  .compact :global(.theme-case) { padding: 8px 10px; }
+  .compact :global(.theme-case) { padding: 8px 10px; height: auto; min-height: 0; max-height: none; overflow: visible; }
   .compact :global(.theme-row) { gap: 6px; margin-block: 6px; }
   .compact :global(.theme-row:first-child) { margin-top: 0; }
   .compact :global(.theme-row .ui-select), .compact :global(.theme-row .ui-dropdown) { max-width: 180px; }
   .compact :global(.theme-row .ui-text-input) { max-width: 130px; }
   .compact :global([data-appearance] .theme-row > .ui-checkbox-button.ui-button.is-control) { width: auto; }
   .compact :global(.theme-status) { block-size: 2.7em; margin-top: 6px; }
+  :global(.theme-popup-sample.ui-mini-popup) { position: static; width: 100%; max-width: none; max-height: none; margin-block: 12px; visibility: visible; }
+  :global(.theme-popup-sample h4) { margin: 0; font: inherit; font-weight: 600; }
+  :global(.theme-popup-sample p) { margin: 0; }
+  :global(.theme-popup-sample .theme-row) { margin-block: 0; }
+  :global(.theme-specific) { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  :global(.theme-specific h4) { width: 100%; margin: 0; font: inherit; font-weight: 600; }
 </style>

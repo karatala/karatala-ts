@@ -1,15 +1,17 @@
 <script module lang="ts">
   import type { Snippet } from "svelte";
   export interface PickerTrigger { label: string; value: string; color: string; open: boolean; toggle(event: MouseEvent): void; }
-  export interface PickerPopup { label: string; trigger: HTMLElement | null; initialFocus: string; close(): void; returnFocus(): void; content: Snippet; }
+  export interface PickerPopup { label: string; trigger: HTMLElement | null; initialFocus: string; busy: boolean; close(): void; returnFocus(): void; content: Snippet; }
 </script>
 <script lang="ts">
   import "../color-picker.css";
+  import { flushSync, onDestroy } from "svelte";
+  import type { ColorSampler } from "../color-sampler.ts";
   import { oklchToRgb, parseHexColor, rgbToHex, rgbToOklch, type OklchColor, type SrgbColor } from "../color-space.ts";
   import Button from "./Button.svelte";
   import SegmentedControl from "./SegmentedControl.svelte";
 
-  let { value, label, onChange, trigger: renderTrigger, popup: renderPopup, translate: message }: { value: string; label: string; onChange(value: string): void; trigger: Snippet<[PickerTrigger]>; popup: Snippet<[PickerPopup]>; translate(text: string, values?: Record<string, string | number>): string } = $props();
+  let { value, label, onChange, onPreview, colorSampler, trigger: renderTrigger, popup: renderPopup, translate: message }: { value: string; label: string; onChange(value: string): void; onPreview?: (value: string) => void; colorSampler?: ColorSampler; trigger: Snippet<[PickerTrigger]>; popup: Snippet<[PickerPopup]>; translate(text: string, values?: Record<string, string | number>): string } = $props();
   const maxChroma = 0.4;
   let open = $state(false);
   let keyboardOpened = $state(false);
@@ -20,6 +22,11 @@
   let draft = $state<OklchColor>({ lightness: 0.7, chroma: 0.1, hue: 0 });
   let hexText = $state("");
   let model = $state<"oklch" | "rgb">("oklch");
+  let openingValue = "";
+  let previewed = false;
+  let sampling = $state(false);
+  let sampleError = $state("");
+  let sampleAbort: AbortController | undefined;
   let display = $derived(oklchToRgb(draft));
   let hex = $derived(rgbToHex(display));
   let validHex = $derived(/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(hexText));
@@ -29,23 +36,48 @@
 
   function toggle(event: MouseEvent): void {
     trigger = event.currentTarget as HTMLButtonElement;
-    if (open) { open = false; return; }
+    if (open) { close(); return; }
     keyboardOpened = event.detail === 0;
     const color = parseHexColor(value) ?? { red: 0, green: 0, blue: 0 };
     draft = rgbToOklch(color);
     hexText = rgbToHex(color);
+    openingValue = value;
+    previewed = false;
+    sampleError = "";
     open = true;
   }
+  function preview() { if (onPreview) { previewed = true; onPreview(rgbToHex(oklchToRgb(draft))); } }
+  function close() { sampleAbort?.abort(); sampleAbort = undefined; sampling = false; if (previewed) onPreview?.(openingValue); previewed = false; open = false; }
+  onDestroy(() => { sampleAbort?.abort(); if (previewed) onPreview?.(openingValue); });
+  async function sampleScreen() {
+    if (!colorSampler?.sample || sampling) return;
+    const controller = new AbortController();
+    sampleAbort = controller;
+    sampleError = "";
+    flushSync(() => sampling = true);
+    try {
+      const color = await colorSampler.sample(controller.signal);
+      if (!color || controller.signal.aborted || !open) return;
+      const parsed = parseHexColor(color);
+      if (!parsed) throw new Error("Invalid sampled color");
+      update(rgbToOklch(parsed));
+    } catch { if (!controller.signal.aborted) sampleError = message("Could not sample a screen color. Enter a color such as #ffcc00."); }
+    finally { if (sampleAbort === controller) { sampleAbort = undefined; sampling = false; } }
+  }
   function update(next: OklchColor): void {
+    sampleError = "";
     draft = { lightness: Math.max(0, Math.min(1, next.lightness)), chroma: Math.max(0, Math.min(maxChroma, next.chroma)), hue: (next.hue % 360 + 360) % 360 };
     hexText = rgbToHex(oklchToRgb(draft));
+    preview();
   }
   function readHex(event: Event): void {
+    sampleError = "";
     hexText = (event.currentTarget as HTMLInputElement).value;
     const parsed = parseHexColor(hexText);
     if (!parsed) return;
     const next = rgbToOklch(parsed);
     draft = { ...next, hue: next.chroma < 0.000001 ? draft.hue : next.hue };
+    preview();
   }
   function changeChannel(channel: keyof SrgbColor, event: Event): void {
     const input = event.currentTarget as HTMLInputElement;
@@ -56,7 +88,8 @@
     if (input.validity.valid && Number.isFinite(input.valueAsNumber)) update({ ...draft, [component]: input.valueAsNumber / (component === "lightness" ? 100 : 1) });
   }
   function apply(): void {
-    if (!validHex || !form?.reportValidity()) return;
+    if (sampling || !validHex || !form?.reportValidity()) return;
+    previewed = false;
     onChange(hex);
     open = false;
   }
@@ -209,13 +242,14 @@
             <input class="color-picker-hex color-picker-input" value={hexText} oninput={readHex} spellcheck="false" maxlength="7" required pattern={"#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?"} aria-invalid={!validHex} />
           </span>
         </label>
-        <small class="color-picker-note" role="status">{!validHex ? message("Enter a color such as #ffcc00.") : !display.inGamut ? message("Outside sRGB. Apply uses the shown color.") : ""}</small>
+        <small class="color-picker-note" role="status">{sampleError || (!validHex ? message("Enter a color such as #ffcc00.") : !display.inGamut ? message("Outside sRGB. Apply uses the shown color.") : "")}</small>
       </div>
       <div class="color-picker-actions">
-        <Button onclick={() => open = false}>{message("Cancel")}</Button>
-        <Button type="submit" tone="primary" disabled={!validHex}>{message("Apply")}</Button>
+        {#if colorSampler}<Button class="color-picker-sampler" title={colorSampler.sample ? message("Pick a color from the screen") : message(colorSampler.unavailableReason ?? "Screen eyedropper is unavailable here. Enter a color such as #ffcc00.")} disabled={!colorSampler.sample || sampling} onclick={sampleScreen}>{message("Eyedropper")}</Button>{/if}
+        <Button onclick={close}>{message("Cancel")}</Button>
+        <Button type="submit" tone="primary" disabled={!validHex || sampling}>{message("Apply")}</Button>
       </div>
     </form>
   {/snippet}
-  {@render renderPopup({ label, trigger, initialFocus: keyboardOpened ? ".color-picker-hex" : ".color-picker-form", close: () => open = false, returnFocus: () => trigger?.focus(), content })}
+  {@render renderPopup({ label, trigger, initialFocus: keyboardOpened ? ".color-picker-hex" : ".color-picker-form", busy: sampling, close, returnFocus: () => trigger?.focus(), content })}
 {/if}

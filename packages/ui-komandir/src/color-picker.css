@@ -25,6 +25,7 @@
 .color-picker-hex-field i { display: block; border-radius: var(--karatala-radius-field, 3px); }
 .color-picker-note { min-height: 2.7em; color: var(--theme-workbench-muted); font-size: var(--ui-font-small); line-height: 1.35; }
 .color-picker-actions { display: flex; flex: 0 0 auto; padding-top: 9px; justify-content: flex-end; gap: 6px; }
+.color-picker-actions .color-picker-sampler { margin-inline-end: auto; }
 
 /* Approved KoMandir controls, scoped for use without controls.css. */
 .color-picker-form .ui-button.ui-button.ui-button {

@@ -31,6 +31,10 @@ UiColorPicker accepts value, label, class and onchange. It uses the KoMandir col
 
 Editable fields have no full outline or surrounding border. A reserved bottom line shows keyboard focus. Popup/window fields use a distinct local surface. Existing number, validation and commit behavior is retained.
 
+UiColorPicker also accepts optional onpreview(value) and draggable. Preview reports valid draft edits and restores the opening value on Cancel, Escape or closing; onchange still commits only on Apply. draggable defaults to false and enables pointer or keyboard movement through the heading. Existing callers retain fixed placement and explicit Apply. See ../ui-komandir/README.md for movement details.
+
+Optional colorSampler uses the same cancellable capability as KoMandir ColorPicker. browserColorSampler from @karatala/ui-komandir/color-sampler.ts supplies the browser implementation. A sampled color changes the draft and optional preview; onchange still runs only on Apply. See the [sampling contract](../ui-komandir/README.md#optional-screen-color-sampling).
+
 ## Rachana source refresh
 
 UiSelect and KoMandir Dropdown now share Rachana's field and compact menu-row presentation, with the outlined KoMandir chevron. UiComboButton uses this only for the combobox role. Selection events, gestures, keyboard navigation and overlays keep their original owners. Prepared control corners read the separate theme radius roles documented in ../ui-theme/README.md, with native fallbacks.
