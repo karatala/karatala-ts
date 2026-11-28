@@ -41,16 +41,18 @@ export const rachanaPalettes: Record<string, Record<string, string>> = {
 export function themePalette(node: HTMLElement, value: { variant: "rachana" | "komandir"; colors: Record<string, string>; mode: "dark" | "light" }) {
   const root = node.ownerDocument.documentElement;
   const previousTheme = root.getAttribute("data-karatala-theme");
+  const previousMode = root.getAttribute("data-theme-preview-mode");
   const previous = new Map<string, { value: string; priority: string }>();
   function remember(property: string) { if (!previous.has(property)) previous.set(property, { value: root.style.getPropertyValue(property), priority: root.style.getPropertyPriority(property) }); }
   function restore() { for (const [property, original] of previous) { if (original.value) root.style.setProperty(property, original.value, original.priority); else root.style.removeProperty(property); } }
   function update(next: typeof value) {
     restore();
     root.setAttribute("data-karatala-theme", next.variant);
+    root.setAttribute("data-theme-preview-mode", next.mode);
     remember("color-scheme");
     root.style.setProperty("color-scheme", next.mode);
     for (const [property, color] of Object.entries(next.colors)) { remember(property); root.style.setProperty(property, color); }
   }
   update(value);
-  return { update, destroy() { restore(); if (previousTheme === null) root.removeAttribute("data-karatala-theme"); else root.setAttribute("data-karatala-theme", previousTheme); } };
+  return { update, destroy() { restore(); if (previousTheme === null) root.removeAttribute("data-karatala-theme"); else root.setAttribute("data-karatala-theme", previousTheme); if (previousMode === null) root.removeAttribute("data-theme-preview-mode"); else root.setAttribute("data-theme-preview-mode", previousMode); } };
 }

@@ -14,6 +14,7 @@
   import UiMiniPopup from "@karatala/ui-rachana/UiMiniPopup.svelte";
   import { rachanaPalettes, themePalette } from "./theme-preview";
   import ThemeSwatches from "./ThemeSwatches.svelte";
+  import "./theme-review.css";
   provideRachanaUiHost({ translate: (text, values) => text.replace(/\{([^}]+)\}/g, (match, key: string) => String(values?.[key] ?? match)) });
   onMount(() => installHoverInput(window));
   let palette = $state("original");
@@ -26,7 +27,8 @@
   let open = $state(false);
   let status = $state("Ready");
   const options = [{ value: "all", label: "All" }, { value: "files", label: "Files" }, { value: "folders", label: "Folders" }];
-  const colors = $derived({ ...rachanaPalettes[palette], ...(accent ? { "--ui-accent-fill": accent } : {}) });
+  const sourceColors = $derived(rachanaPalettes[palette]);
+  const colors = $derived({ ...sourceColors, "--karatala-color-popup-field": sourceColors["--ui-field-surface"], ...(accent ? { "--ui-accent-fill": accent } : {}) });
   function choosePalette() { accent = undefined; accentText = palette === "light" ? "#3d65d9" : palette === "shravanam" ? "#8461af" : "#4e7aff"; status = "Palette changed; sample values retained"; }
 </script>
 

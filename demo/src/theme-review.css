@@ -1,0 +1,60 @@
+/* Requested color trial for /themes only. Package and application styles stay with their owners. */
+:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] {
+  --theme-preview-hover-glow: 0 0 12.6px color-mix(in srgb, var(--theme-workbench-accent) 86%, transparent);
+}
+
+:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-button[data-tone="primary"]:not(:disabled),
+:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-segmented > .ui-button[aria-checked="true"]:not(:disabled) {
+  color: var(--karatala-color-on-accent);
+  background: var(--theme-workbench-accent);
+}
+
+:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-check-button.ui-button {
+  color: white;
+  background: var(--theme-workbench-raised);
+}
+
+:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-dropdown-options [data-highlighted]:not([data-disabled]) {
+  color: var(--karatala-color-on-accent);
+  background: var(--theme-workbench-accent);
+}
+
+/* Overlay the button line so color swatches and canvases cannot cover it. */
+:where(:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"]) :is(button, [role="option"]) { position: relative; }
+:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] :is(button, input, select, textarea, [role="option"]):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] :is(button:not(.ui-dropdown), [role="option"]):focus-visible::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 2px;
+  background: var(--theme-workbench-accent);
+  pointer-events: none;
+}
+:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] input[type="range"]:focus-visible {
+  box-shadow: inset 0 -2px var(--theme-workbench-accent);
+}
+
+:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] :is(button, input, select, textarea, [role="option"]):hover:where([data-ui-hover="true"] *):not(:disabled):not([aria-disabled="true"]) {
+  text-shadow: var(--theme-preview-hover-glow);
+}
+:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] :is(button, [role="option"]):hover:where([data-ui-hover="true"] *):not(:disabled):not([aria-disabled="true"]) :is(svg, canvas, .ui-raster-icon) {
+  filter: drop-shadow(var(--theme-preview-hover-glow));
+}
+
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-button.is-filled:disabled {
+  background: color-mix(in srgb, var(--ui-segment-surface) 55%, black);
+}
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button .checkbox-mark {
+  color: inherit;
+  background: currentColor;
+}
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button .checkbox-mark:not(.is-checked) svg { visibility: hidden; }
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button .checkbox-mark.is-checked {
+  color: var(--ui-accent-fill);
+  background: white;
+}
