@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { installHoverInput } from "@karatala/dom-input";
   import "@karatala/ui-theme/komandir.css";
   import UiTextInput from "@karatala/ui-rachana/UiTextInput.svelte";
@@ -14,9 +14,10 @@
   import { themePalette } from "./theme-preview";
   import ThemeSwatches from "./ThemeSwatches.svelte";
   import "./theme-review.css";
+  let { initialPalette = "commander", compact = false }: { initialPalette?: string; compact?: boolean } = $props();
   provideKomandirUiHost({});
   onMount(() => installHoverInput(window));
-  let palette = $state<keyof typeof palettes>("commander");
+  let palette = $state<keyof typeof palettes>(untrack(() => initialPalette in palettes ? initialPalette as keyof typeof palettes : "commander"));
   let accent = $state<string>();
   let checked = $state(true);
   let text = $state("Sample");
@@ -31,12 +32,10 @@
 </script>
 
 <div class="theme-case" use:themePalette={{ variant: "komandir", colors, mode: palette === "light" ? "light" : "dark" }}>
-  <div class="theme-row"><Dropdown label="Palette" value={palette} options={[{ value: "commander", label: "Commander" }, { value: "dark", label: "Dark" }, { value: "light", label: "Light" }]} onChange={next => { palette = next; accent = undefined; status = "Palette changed; sample values retained"; }} /></div>
-  <div class="theme-row"><span>Accent and focus</span><ColorPicker label="Accent and focus" value={colors["--theme-workbench-accent"]} onChange={next => { accent = next; status = "Accent applied: " + next; }} /></div>
+  <div class="theme-row"><Dropdown label="Palette" value={palette} options={[{ value: "commander", label: "Commander" }, { value: "dark", label: "Dark" }, { value: "light", label: "Light" }]} onChange={next => { palette = next; accent = undefined; status = "Palette changed; sample values retained"; }} /><span>Accent</span><ColorPicker label="Accent and focus" value={colors["--theme-workbench-accent"]} onChange={next => { accent = next; status = "Accent applied: " + next; }} /></div>
   <div class="theme-row"><Button tone="primary" onclick={() => status = "Saved: " + text}>Save</Button><Button disabled>Unavailable</Button><CheckButton label="Include folders" {checked} onChange={next => checked = next} /></div>
-  <SegmentedControl label="Scope" value={choice} {options} onChange={next => choice = next} />
   <div class="theme-row"><Dropdown label="File scope" value={choice} {options} onChange={next => choice = next} /><UiTextInput aria-label="Sample name" bind:value={text} style={fieldStyle} /></div>
-  <div class="theme-row"><Button onclick={event => { trigger = event.currentTarget; open = true; }}>Open popup</Button>{#if open}<MiniPopup title="Palette popup" {trigger} onClose={() => open = false} onFocusReturn={() => trigger?.focus()}><p>Popup uses this document's palette.</p><UiTextInput aria-label="Popup sample name" bind:value={text} style={fieldStyle} /><Button onclick={() => open = false}>Close</Button></MiniPopup>{/if}</div>
+  <div class="theme-row"><SegmentedControl label="Scope" value={choice} {options} onChange={next => choice = next} /><Button onclick={event => { trigger = event.currentTarget; open = true; }}>Open popup</Button>{#if open}<MiniPopup title="Palette popup" {trigger} onClose={() => open = false} onFocusReturn={() => trigger?.focus()}><p>Popup uses this document's palette.</p><UiTextInput aria-label="Popup sample name" bind:value={text} style={fieldStyle} /><Button onclick={() => open = false}>Close</Button></MiniPopup>{/if}</div>
   <output class="theme-status" aria-label="Theme example result">{status}</output>
-  <ThemeSwatches />
+  {#if !compact}<ThemeSwatches />{/if}
 </div>

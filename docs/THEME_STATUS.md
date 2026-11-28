@@ -47,3 +47,14 @@ Owner: karatala-ts owns the CSS alias contract and memory examples. Application 
 - ✅ Rachana previews use darker disabled filled buttons. Checked boxes have a white surface and an accent mark. Unchecked boxes follow the caption color and hide the mark.
 - ✅ Demo type checks passed with zero errors and warnings. Browser checks covered Commander, Dark, Light, Rachana default/light and Shravanam colors; matching primary/segment and field/Dropdown colors; checked/unchecked marks; menu highlight; keyboard focus; mouse hover; and popup fields. Color editor wheel controls keep absolute positioning, and Cancel retains the original accent.
 - [ ] Review the live trial before moving selected colors or state rules into package styles or application palettes. Native, touch and application acceptance remain separate.
+
+## Corner roles and select presentation, 2026-11-28
+
+- ✅ Added six separate --karatala-radius-* settings with Rachana and KoMandir presets. Prepared buttons, joined segments, text/multiline/number fields, selects, checkbox marks, MiniPopup shells and the common color editor use the settings. Source fallbacks remain available without an adapter; circles and joined internal edges retain their shape.
+- ✅ Selected Rachana's field and compact menu-row presentation for both Dropdown implementations. One select-presentation.css owns the shared geometry. Both use the bundled KoMandir outlined chevron. Selection, gestures, keyboard handling, focus return and overlay stacks remain in their existing code.
+- ✅ /themes now shows Rachana dark, Rachana light and Shravanam in one column, and Commander, Dark and Light in the other. Each compact frame has a direct ?palette= page. Compact layout keeps native control sizes, a reserved status area and memory state.
+- ✅ Shared demo type checks passed with zero errors and warnings after refreshing the local file dependency without install scripts.
+- ✅ Browser checks loaded all six initial palettes with matching field/Dropdown colors and no horizontal overflow. Rachana fields and selects resolve to 4 px corners; KoMandir resolves to 6 px. Both triggers are 26 px high and use the same outlined SVG. Both menus use 26 px rows, 3 px by 7 px padding and 2 px row corners. Keyboard selection, Escape and a standalone Rachana popup field were checked. Direct comment pages have no nested frames.
+- ✅ Both ordinary component pages also open, publish a selected value and disable the trigger without the optional theme adapter. Their native 4 px and 6 px field fallbacks remain distinct.
+- [ ] The user reports that Annotate starts but cannot select a control in the embedded examples. Direct Open for comments pages remove the iframe boundary for that action. Confirm annotation there; the page change does not prove that the browser annotation tool is fixed.
+- [ ] Review the six examples, then publish the shared commit and update consumers as a separate delivery step. Application pins remain unchanged.

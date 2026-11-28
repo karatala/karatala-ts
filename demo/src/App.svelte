@@ -39,7 +39,7 @@
 {:else if preview}
   <Preview id={route} />
 {:else}
-  <div class="docs">
+  <div class="docs" class:is-theme-page={themes}>
     <aside class="sidebar">
       <a class="brand" href="/">karatala<span>Component library</span></a>
       <nav aria-label="Library guides"><a href="/guide" aria-current={guide ? "page" : undefined}>Component guide</a><a href="/themes" aria-current={themes ? "page" : undefined}>Themes & color roles</a></nav>
@@ -91,6 +91,14 @@
           {/each}
         </div>
       {/if}
+
+<style>
+  .is-theme-page .content { padding: 16px 20px; max-width: none; }
+  .is-theme-page .page-title h1 { margin-block: 4px; font-size: 24px; }
+  .is-theme-page .page-title > p:first-child { margin-block: 0 4px; }
+  .is-theme-page .page-title > p:last-child { display: none; }
+  .is-theme-page :global(.docs-footer) { margin-top: 16px; }
+</style>
       <footer class="docs-footer">{catalog.length} components · separate variants · memory-only examples</footer>
     </main>
   </div>

@@ -1,0 +1,78 @@
+/* Rachana select presentation shared by the two selection implementations. */
+:root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger[role="combobox"] {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  height: var(--ui-tab-button-height, 26px);
+  min-height: var(--ui-tab-button-height, 26px);
+  padding: 3px 7px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--karatala-radius-field, var(--select-radius-field, 4px));
+  outline: none;
+  color: var(--select-text, var(--ui-text));
+  background: var(--select-field, var(--ui-field-surface, var(--ui-control-surface)));
+  box-shadow: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+:root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger[role="combobox"]:focus-visible { border-bottom-color: var(--select-focus, var(--ui-accent)); }
+:root .karatala-select-trigger > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root .karatala-select-trigger:disabled { opacity: .42; cursor: default; }
+:root .karatala-select-menu.karatala-select-menu.karatala-select-menu {
+  box-sizing: border-box;
+  padding: 3px;
+  border: none;
+  border-radius: var(--karatala-radius-menu, var(--select-radius-menu, 4px));
+  color: var(--select-text, var(--ui-text));
+  background: var(--select-field, var(--ui-field-surface, var(--ui-control-surface)));
+  box-shadow: var(--ui-popup-shadow, 0 6px 20px rgb(0 0 0 / 45%));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+:root .karatala-select-menu .ui-combo-items { gap: 0; }
+:root .karatala-select-menu.is-toolbar { --select-field: var(--ui-segment-surface); }
+:root .karatala-select-menu .karatala-select-option.karatala-select-option.karatala-select-option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ui-tab-button-height, 26px);
+  height: auto;
+  padding: 3px 7px;
+  border: none;
+  border-radius: var(--karatala-radius-option, 2px);
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  line-height: 1.35;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+:root .karatala-select-menu .karatala-select-option:is(.is-current, [data-highlighted]):not(:disabled, [data-disabled]) {
+  color: var(--select-on-active, var(--ui-on-accent));
+  background: var(--select-active, var(--ui-segment-active));
+}
+:root .karatala-select-menu .karatala-select-option:not(.is-current, [data-highlighted]):is(.is-selected, :focus-visible):not(:disabled, [data-disabled]) {
+  color: var(--select-hover-text, var(--ui-control-hover-text));
+  background: var(--select-hover, var(--ui-segment-hover));
+}
+:root .karatala-select-menu .karatala-select-option:is(:disabled, [data-disabled]) { opacity: .42; cursor: default; }
+:root .karatala-select-menu .karatala-select-option > span:first-child { flex: 1; }
+@media (hover: hover) and (pointer: fine) {
+  :root .karatala-select-menu .karatala-select-option:not(.is-current, [data-highlighted]):hover:where([data-ui-hover="true"] *):not(:disabled, [data-disabled]) {
+    color: var(--select-hover-text, var(--ui-control-hover-text));
+    background: var(--select-hover, var(--ui-segment-hover));
+  }
+}

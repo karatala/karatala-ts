@@ -56,7 +56,9 @@ Use [semantic color roles](../packages/ui-theme/README.md) for new shared presen
 
 Install the adapter on the document root so portals receive the same theme. Use a separate document or restate aliases for a subtree with local source overrides. Never feed an alias back into its own source token.
 
-Accent, focus and selection are separate roles. KoMandir couples accent/focus; its MiniPopup uses the panel surface, while default controls and Dropdown lists use the raised surface. /themes shows these differences. Notation, playback, track, file-status and syntax colors stay with their applications. Dimensions, opacity and focus policy are not color roles.
+Accent, focus and selection are separate roles. KoMandir couples accent/focus; its MiniPopup uses the panel surface, while default controls use the raised surface. Both Dropdown variants use their native field surface and the shared Rachana presentation, with KoMandir's outlined chevron. Their behavior remains separate. /themes shows all three palettes for each variant. Notation, playback, track, file-status and syntax colors stay with their applications. Dimensions, opacity and focus policy are not color roles.
+
+Corner radii are separate theme settings. Use the documented --karatala-radius-control, -field, -popup, -menu, -option and -mark roles; keep Rachana and KoMandir presets distinct. Do not add a new feature radius when a prepared control reads the theme setting. Joined edges and functional circles keep their shape. See the [corner settings](../packages/ui-theme/README.md#corner-settings).
 
 ## Extend a control
 

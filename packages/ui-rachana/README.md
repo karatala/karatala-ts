@@ -33,6 +33,8 @@ Editable fields have no full outline or surrounding border. A reserved bottom li
 
 ## Rachana source refresh
 
+UiSelect and KoMandir Dropdown now share Rachana's field and compact menu-row presentation, with the outlined KoMandir chevron. UiComboButton uses this only for the combobox role. Selection events, gestures, keyboard navigation and overlays keep their original owners. Prepared control corners read the separate theme radius roles documented in ../ui-theme/README.md, with native fallbacks.
+
 UiStepControl includes the existing horizontal/child composition, with vertical arrows unchanged by default. UiWheelButton passes mouse and keyboard context actions on its action-enabled trigger to the application command card. Touch-generated context actions and the open value popup keep their existing handling. Both component pages contain live examples. Exact refreshed source revisions are in ui-provenance.json.
 
 UiContextMenu measures intrinsic content width before clamping its position, with visual-viewport, root-content and zoom bounds. Placement accounts for the fixed containing-block origin, including reserved scrollbar gutters. Opening at the right edge keeps action labels readable and inside the viewport.

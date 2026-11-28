@@ -157,7 +157,7 @@
 </div>
 
 <style>
-  .ui-number-stepper { display: inline-flex; align-items: center; min-width: 108px; max-width: 100%; height: 26px; background: var(--ui-segment-surface); border-radius: 4px; overflow: hidden; }
+  .ui-number-stepper { display: inline-flex; align-items: center; min-width: 108px; max-width: 100%; height: 26px; background: var(--ui-segment-surface); border-radius: var(--karatala-radius-field, 4px); overflow: hidden; }
   .ui-number-stepper.is-form-field { min-width: min(100%, 84px); }
   .ui-number-stepper input { box-sizing: border-box; border: 0; border-bottom: 2px solid transparent; outline: none; }
   .ui-number-stepper input:focus-visible { outline: none; border-bottom-color: var(--ui-accent); }

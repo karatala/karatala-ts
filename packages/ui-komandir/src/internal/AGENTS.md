@@ -8,6 +8,7 @@
 
 - Button and SegmentedControl supply the native element and keyboard behavior used by their public wrappers and ColorPickerCore.
 - ColorPickerCore owns the original KoMandir color draft, canvas, RGB/OKLCH controls and Apply/Cancel. Its required trigger/popup snippets adapt the host shell; it is not a standalone catalog control.
+- DropdownChevron supplies the bundled KoMandir outlined chevron to both select implementations. It has no host, document stylesheet or standalone catalog page.
 
 ## Local Contracts
 

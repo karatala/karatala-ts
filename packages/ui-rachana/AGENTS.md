@@ -11,13 +11,14 @@
 
 ## Local Contracts
 
-- Keep these variants separate from KoMandir controls except the selected common ColorPicker core. A shared repository does not require equal behavior or appearance.
+- Keep these variants separate from KoMandir controls except the selected common ColorPicker core and select presentation. A shared repository does not require equal behavior or appearance for other controls.
 - Accept data and callbacks; do not import application source, translation providers or the editor.
 - Preserve the existing theme-role names for now. Consumers supply their theme values and compile Svelte with one peer runtime.
 - Copy the complete local dependency closure when adding a component. Isolate a host dependency only when required for that transfer.
 - UiCheckboxButton text defaults to its accessible label; an explicit empty text keeps table selection cells compact without losing their label.
 - UiButton accepts optional bounded square size (20 to 64) and iconSize (12 to 48). Defaults preserve existing controls. UiSegmentedButton inherits these props; the shared segment icon rule follows the supplied icon size. UiHelp can use an explicit MDI path and the same sizing instead of its default question mark. Applications choose responsive geometry without restyling control internals.
 - UiSegmentedGroup appearance="plain" removes group and segment backgrounds, including active and hover fills. Keep selected, pointer-hover and keyboard-focus feedback through accent text/icons and the existing focus rules. The default appearance is unchanged; applications opt in without feature CSS overrides.
+- UiSelect uses the shared select-presentation.css and outlined DropdownChevron from ui-komandir. UiComboButton applies these only for its combobox role; other grid, list and wheel variants keep their styles. Selection events, pointer gestures, keyboard handling and overlays stay in their existing implementation. Prepared control, field, popup and checkbox corners read --karatala-radius-* with original fallbacks.
 - UiTextArea derives the bound native field from Rachana BeatTextEditor and dialogs.css; use native rows and forward attributes/events instead of importing editor state. UiTextInput accepts native time fields. UiPositionSlider retains immediate oninput by default; optional oncommit owns a cancellable local draft and emits the native change once. Keep step and reset explicit and preserve existing consumers.
 - UiStepControl preserves vertical arrow actions and the Rachana horizontal/child composition. UiWheelButton lets mouse and keyboard context actions on an action-enabled trigger reach its application command card; touch context and the open value popup retain their own behavior.
 - Compare two variants only when choosing a common replacement or changing a contract. Exhaustive cross-project comparison is not a prerequisite for extraction.

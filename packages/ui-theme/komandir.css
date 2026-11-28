@@ -1,5 +1,11 @@
 /* Read existing theme values. MiniPopup uses surface; Dropdown uses raised. */
 :root[data-karatala-theme="komandir"] {
+  --karatala-radius-control: 6px;
+  --karatala-radius-field: 6px;
+  --karatala-radius-popup: 6px;
+  --karatala-radius-menu: 6px;
+  --karatala-radius-option: 2px;
+  --karatala-radius-mark: 3px;
   --karatala-color-background: var(--theme-workbench-background);
   --karatala-color-control: var(--theme-workbench-raised);
   --karatala-color-control-hover: var(--theme-workbench-hover);

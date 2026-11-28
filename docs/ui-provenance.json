@@ -47,7 +47,7 @@
     "sourcePath": "src/frontend/ui/UiCheckboxButton.svelte",
     "sourceSha256": "93112713e1ecf541b16fc829f128e6ca196c2755299a0cc44b448d4bc04edce1",
     "unchangedBytes": false,
-    "adaptation": "optional visible text defaults to the accessible label; empty text supports existing labelled table selection cells without duplicating captions"
+    "adaptation": "optional visible text defaults to the accessible label; empty text supports existing labelled table selection cells without duplicating captions; theme-owned corner radius with the original native fallback"
   },
   {
     "package": "ui-rachana",
@@ -56,8 +56,8 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiComboButton.svelte",
     "sourceSha256": "4bb2237dcb6dad921f3f3755f953c39a63d83f6c1b6b7fac82d7ee697f9a09c0",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "shared presentation and outlined chevron only for the combobox role; other variants and interaction handlers retained"
   },
   {
     "package": "ui-rachana",
@@ -147,7 +147,7 @@
     "sourcePath": "src/frontend/ui/UiMiniPopup.svelte",
     "sourceSha256": "e67f62897c6084bc8174bfcfa544fc5513b7136cd2a9d4b30ddaa6dde71fc5bd",
     "unchangedBytes": false,
-    "adaptation": "host translation boundary, optional initialFocus/restoreFocus with unchanged defaults, and distinct local popup field surface"
+    "adaptation": "host translation boundary, optional initialFocus/restoreFocus with unchanged defaults, and distinct local popup field surface; theme-owned corner radius with the original native fallback"
   },
   {
     "package": "ui-rachana",
@@ -157,7 +157,7 @@
     "sourcePath": "src/frontend/ui/UiNumberStepper.svelte",
     "sourceSha256": "822b83ad1975e6f658c024f59374fc40dfa63d5d09ce9d422aa49e3edb057b45",
     "unchangedBytes": false,
-    "adaptation": "host translation boundary and reserved bottom focus line; existing value/drag/commit behavior retained"
+    "adaptation": "host translation boundary and reserved bottom focus line; existing value/drag/commit behavior retained; theme-owned corner radius with the original native fallback"
   },
   {
     "package": "ui-rachana",
@@ -227,7 +227,7 @@
     "sourcePath": "src/frontend/ui/UiSelect.svelte",
     "sourceSha256": "dd3115fc53a9bda3c0e65d8228c2763636dd8cd09db30cfd3f0e4af74d91e1db",
     "unchangedBytes": false,
-    "adaptation": "native dropdown adapter with the existing application menu and a reserved bottom focus line without a surrounding border or full outline"
+    "adaptation": "native dropdown adapter with the existing application menu and a reserved bottom focus line without a surrounding border or full outline; shared Rachana select presentation and KoMandir outlined chevron; original selection events, gestures and keyboard handling retained"
   },
   {
     "package": "ui-rachana",
@@ -267,7 +267,7 @@
     "sourcePath": "src/frontend/ui/UiTextInput.svelte",
     "sourceSha256": "95a5d90cd710b375440ad9e2eeb17932f885dabac4a71f441f736390359c1339",
     "unchangedBytes": false,
-    "adaptation": "native time type and a reserved bottom focus line without a surrounding border or full outline"
+    "adaptation": "native time type and a reserved bottom focus line without a surrounding border or full outline; theme-owned corner radius with the original native fallback"
   },
   {
     "package": "ui-rachana",
@@ -336,8 +336,8 @@
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/CheckMark.svelte",
     "sourceSha256": "6ddf698e1f46023612b255b9f335d986c6ccef48e70812b0ed8f5570fcde7fad",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "theme-owned corner radius with the original native fallback"
   },
   {
     "package": "ui-komandir",
@@ -426,8 +426,8 @@
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/Dropdown.svelte",
     "sourceSha256": "78f867c44aa664b6c90c94aa14d00f92bc38ce6139d3744d6bdf1925e9187733",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "shared Rachana select presentation and fixed bundled outlined chevron; original keyboard, pointer and overlay handlers retained"
   },
   {
     "package": "ui-komandir",
@@ -497,7 +497,7 @@
     "sourcePath": "folder-sync/src/web/ui/MiniPopup.svelte",
     "sourceSha256": "fbdbfbf6b802214ab4e719ba576d5760d9b0418c4c714cf99190d60fd316e43b",
     "unchangedBytes": false,
-    "adaptation": "optional class for the color layout; distinct local field surface, existing geometry and overlay behavior retained"
+    "adaptation": "optional class for the color layout; distinct local field surface, existing geometry and overlay behavior retained; theme-owned corner radius with the original native fallback"
   },
   {
     "package": "ui-komandir",
@@ -667,7 +667,7 @@
     "sourcePath": "src/frontend/editor/BeatTextEditor.svelte",
     "sourceSha256": "9efe7a069d1ead86aa0267f0807c57ec690cbdc053361f940b47179cabc61fce",
     "unchangedBytes": false,
-    "adaptation": "native multiline field derived from BeatTextEditor/dialogs.css; forwarded props/events and a reserved bottom focus line",
+    "adaptation": "native multiline field derived from BeatTextEditor/dialogs.css; forwarded props/events and a reserved bottom focus line; theme-owned corner radius with the original native fallback",
     "additionalSources": [
       {
         "sourcePath": "src/themes/dialogs.css",
@@ -764,5 +764,25 @@
     "sourceSha256": "a66432a6e1845073f754683075a71eb3116fc003c2ef7dc979687183da422f27",
     "unchangedBytes": false,
     "adaptation": "Standalone lazy Monaco model/editor lifecycle extracted from ContentViewer; caller-owned engine/theme/worker, controlled plain text editing, bounded input and visibility/disposal guards. Synchronous selection edit/focus ports support caller formatting without HTML execution; empty decoration gutters and scrollbar shadows are disabled. No file/session/application imports."
+  },
+  {
+    "package": "ui-komandir",
+    "file": "select-presentation.css",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
+    "sourcePath": "src/frontend/ui/UiSelect.svelte",
+    "sourceSha256": "dd3115fc53a9bda3c0e65d8228c2763636dd8cd09db30cfd3f0e4af74d91e1db",
+    "unchangedBytes": false,
+    "adaptation": "Rachana UiSelect field and menu-list.css compact-row presentation with native color inputs and theme corner roles; no interaction handlers"
+  },
+  {
+    "package": "ui-komandir",
+    "file": "internal/DropdownChevron.svelte",
+    "sourceRepository": "karatala/karatala-ts",
+    "sourceRevision": "6b8342df32d0372e0551faa59f29968b8c698d09",
+    "sourcePath": "packages/ui-komandir/src/builtin-icons.json",
+    "sourceSha256": "32f28ba1db5e68a894d9bc595b45f1ea71100b766f1337f0eb838654adb69b7e",
+    "unchangedBytes": false,
+    "adaptation": "private SVG renderer for bundled sharedControls.dropdown geometry; source license remains in ui-komandir/ICON-LICENSES.md"
   }
 ]

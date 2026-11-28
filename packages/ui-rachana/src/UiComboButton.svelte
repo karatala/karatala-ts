@@ -3,6 +3,7 @@
   import UiButton from "./UiButton.svelte";
   import { portal as mountPortal } from "./portal";
   import UiIcon from "./UiIcon.svelte";
+  import DropdownChevron from "@karatala/ui-komandir/dropdown-chevron.svelte";
   import { chooseComboMenuLayout, measureComboMenuItems } from "./combo-menu-layout";
   import { focusMenuItem, hasEscapePriorityOwner, isMenuArrowKey } from "./menu-keyboard";
 
@@ -240,6 +241,7 @@
       use:portal
       class={`ui-combo-options is-${direction}`}
       class:is-list={menuStyle === "list"}
+      class:karatala-select-menu={triggerRole === "combobox"}
       class:is-toolbar={toolbar}
       data-ui-tooltip-detail={tooltipDetail}
       data-ui-shortcut={shortcut}
@@ -254,6 +256,7 @@
           <button
             type="button"
             class="ui-combo-option"
+            class:karatala-select-option={triggerRole === "combobox"}
             class:is-selected={selected === option.value}
             class:is-current={value === option.value}
             data-combo-value={option.value}
@@ -280,7 +283,7 @@
     <span class="ui-combo-caption">{caption}</span>
   {/if}
   <UiButton
-    class="ui-combo-trigger"
+    class={`ui-combo-trigger ${triggerRole === "combobox" ? "karatala-select-trigger" : ""}`}
     role={triggerRole}
     {toolbar}
     variant={!wheel && !caption && (currentOption?.iconUrl || currentOption?.path) ? "icon" : "text"}
@@ -326,6 +329,8 @@
         <span class="ui-combo-value">{centerText ?? currentOption?.label ?? value}</span>
       {/if}
       <span aria-hidden="true">▾</span>
+    {:else if triggerRole === "combobox"}
+      <DropdownChevron />
     {:else if !wheel}
       <span class="ui-combo-chevron" aria-hidden="true">▾</span>
     {:else if wheel}

@@ -1,5 +1,11 @@
 /* Read existing theme values. Do not assign application or control tokens here. */
 :root[data-karatala-theme="rachana"] {
+  --karatala-radius-control: 5px;
+  --karatala-radius-field: 4px;
+  --karatala-radius-popup: 6px;
+  --karatala-radius-menu: 4px;
+  --karatala-radius-option: 2px;
+  --karatala-radius-mark: 4px;
   --karatala-color-background: var(--ui-surface);
   --karatala-color-control: var(--ui-control-surface);
   --karatala-color-control-hover: var(--ui-control-hover);

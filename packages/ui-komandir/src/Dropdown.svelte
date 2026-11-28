@@ -1,11 +1,12 @@
 <script lang="ts" generics="Value extends string">
   import { onMount, tick } from "svelte";
   import Button from "./Button.svelte";
-  import Icon from "./Icon.svelte";
+  import DropdownChevron from "./internal/DropdownChevron.svelte";
   import Portal from "./Portal.svelte";
   import { registerOverlay } from "./overlay-focus.ts";
   import { popupContains } from "./portal.ts";
   import "./controls.css";
+  import "./select-presentation.css";
 
   let { label, value, options, disabled = false, placeholder = "", onChange }: {
     label: string;
@@ -176,7 +177,7 @@
 
 <Button
   plain
-  class="ui-dropdown"
+  class="ui-dropdown karatala-select-trigger"
   role="combobox"
   aria-label={label}
   aria-haspopup="listbox"
@@ -191,7 +192,7 @@
   onblur={event => { if (!(event.relatedTarget instanceof Node) || !popupContains(listbox, event.relatedTarget)) close(); }}
   onkeydown={navigate}>
   <span>{selected?.label ?? placeholder}</span>
-  <Icon name="sharedControls.dropdown" size={12} />
+  <DropdownChevron />
 </Button>
 
 {#if expanded}
@@ -199,7 +200,7 @@
     <div
       id={`${dropdownId}-options`}
       bind:this={listbox}
-      class="ui-dropdown-options"
+      class="ui-dropdown-options karatala-select-menu"
       role="listbox"
       aria-label={label}
       tabindex="-1"
@@ -210,6 +211,7 @@
         <div
           id={`${dropdownId}-option-${idx}`}
           role="option"
+          class="karatala-select-option"
           tabindex="-1"
           aria-selected={option.value === value}
           aria-disabled={option.disabled || undefined}

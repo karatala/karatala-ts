@@ -1,4 +1,4 @@
-# UI color roles
+# UI color and corner roles
 
 An optional CSS-only layer for shared presentation. Existing Rachana and KoMandir controls keep their native tokens, sizes, styles and behavior. The aliases read the application's current palette. They do not install a new palette or select light/dark mode.
 
@@ -29,7 +29,24 @@ New shared presentation can use background: var(--karatala-color-background) and
 
 Popup shells use popup-field locally to separate editable fields from their background. They restate the field alias at that boundary. This derived color never reads field, so the local mapping has no variable cycle. Windows with a different shell background derive the same 24% mix from that background.
 
-The popup role describes the MiniPopup shell. KoMandir uses workbench-surface for that shell and workbench-raised for default controls and Dropdown lists. Focus and accent share a source; primary button text uses the workbench background. Rachana can use different focus/accent/on-accent values. Selection and accent remain distinct roles. The /themes demo shows these contracts, with explicit preview adjustments that keep buttons visible against popup surfaces.
+The popup role describes the MiniPopup shell. KoMandir uses workbench-surface for that shell and workbench-raised for default controls. Both Dropdown variants now use the native field surface through the shared Rachana presentation. Focus and accent share a source; primary button text uses the workbench background. Rachana can use different focus/accent/on-accent values. Selection and accent remain distinct roles. The /themes demo shows these contracts, with explicit preview adjustments that keep buttons visible against popup surfaces.
+
+## Corner settings
+
+Corners are style settings, separate from color roles. The adapters supply the following defaults. Set these custom properties after the adapter rule or in the application's theme update. Portaled menus and popups read the same document settings. Controls also have native fallbacks when the adapter is not used.
+
+| Property | Rachana | KoMandir |
+| --- | --- | --- |
+| --karatala-radius-control | 5px | 6px |
+| --karatala-radius-field | 4px | 6px |
+| --karatala-radius-popup | 6px | 6px |
+| --karatala-radius-menu | 4px | 6px |
+| --karatala-radius-option | 2px | 2px |
+| --karatala-radius-mark | 4px | 3px |
+
+Prepared buttons, segments, text/multiline/number fields, selects, checkbox marks, MiniPopup shells and the common color editor consume these roles. Set 0px for square corners. Functional circles and joined internal segment edges keep their geometry. Other specialized source shapes are not a reason to add feature-specific radius overrides.
+
+UiSelect and Dropdown share select-presentation.css from ui-komandir, derived from Rachana UiSelect and menu-list.css. The outlined chevron comes from the bundled KoMandir sharedControls.dropdown geometry. This style choice does not combine their value, keyboard, pointer or overlay implementations.
 
 Disabled opacity, active/hover derivation, danger/notice colors, keycaps, icon artwork and popup shadows remain with their existing style owners. Notation, playback, track colors, file comparison status and syntax colors remain application roles. Do not use a generic accent to replace those meanings.
 

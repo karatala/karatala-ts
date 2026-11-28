@@ -21,6 +21,8 @@
     "./ContextMenu.svelte": "./src/ContextMenu.svelte",
     "./ContextSubmenu.svelte": "./src/ContextSubmenu.svelte",
     "./controls.css": "./src/controls.css",
+    "./select-presentation.css": "./src/select-presentation.css",
+    "./dropdown-chevron.svelte": "./src/internal/DropdownChevron.svelte",
     "./data-table.css": "./src/data-table.css",
     "./DataTable.svelte": "./src/DataTable.svelte",
     "./Dialog.svelte": "./src/Dialog.svelte",

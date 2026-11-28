@@ -26,7 +26,7 @@
     padding: 0;
     margin: 0;
     line-height: 0;
-    border-radius: min(3px, var(--ui-corner-radius, 6px));
+    border-radius: var(--karatala-radius-mark, min(3px, var(--ui-corner-radius, 6px)));
     color: var(--theme-workbench-background);
     background: color-mix(in srgb, var(--theme-workbench-foreground) 55%, var(--theme-workbench-input));
   }

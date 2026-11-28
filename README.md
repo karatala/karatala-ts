@@ -5,7 +5,7 @@ Shared TypeScript packages for Rachana, KoMandir, Shravanam and future applicati
 | Package | Scope | Status |
 | --- | --- | --- |
 | [@karatala/ui-bootstrap](packages/ui-bootstrap/README.md) | Static loading, emergency and window controls without Svelte | Derived from Rachana DOM startup UI; caller owns language, failures and actions |
-| [@karatala/ui-theme](packages/ui-theme/README.md) | Optional semantic color aliases over existing palettes | CSS only; demo connection, application roots remain separate |
+| [@karatala/ui-theme](packages/ui-theme/README.md) | Optional semantic color aliases and separate corner presets | CSS only; demo connection, application roots remain separate |
 | [@karatala/web-updater](packages/web-updater/README.md) | Release/core plus explicit Bun/Capacitor/ZIP entries | Connected to Rachana; other consumer hosts and native acceptance remain separate |
 | [@karatala/offline-shell](packages/offline-shell/README.md) | Standalone worker generators with three preserved cache policies | Connected to Rachana and Shravanam; no worker registration on import |
 | [@karatala/browser-files](packages/browser-files/README.md) | Read-only browser picker and drop capture | Connected to Shravanam with caller-owned media filters |
