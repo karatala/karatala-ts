@@ -45,6 +45,8 @@
   let bindings=$state({"sample.save":[{ctrl:true,key:"s"}]});
   let iconValue=$state<string>();
   let editorText=$state("A local, editable document.\nNo files or network are used by this example.");
+  let editorReadOnly=$state(false);
+  let textEditor: ReturnType<typeof TextEditor> | undefined = $state();
   const loadEditor = () => import("./text-editor-runtime").then(module => module.engine);
   const defaults={"sample.save":[{ctrl:true,key:"s"}]};
   const options=[{value:"all",label:"All"},{value:"files",label:"Files"},{value:"folders",label:"Folders"},{value:"unavailable",label:"Unavailable",disabled:true}];
@@ -61,7 +63,7 @@
 <div class="preview-host">
   {#if ["Button","IconButton","IconPicker","CheckButton","Switch","Dropdown","SegmentedControl","TabSurface","SplitButton","Tooltip","Notification","WindowDialog","MiniPopup","ConfirmPopover","ContextMenu","ContextSubmenu","ContextAction","Portal","Dialog","Popover"].includes(name)}<div class="preview-tools"><CheckButton label="Disabled" checked={disabled} onChange={next=>disabled=next} /></div>{/if}
   <div class="sample">
-  {#if name==="TextEditor"}<div style="width:100%;height:320px"><TextEditor label="Example document" bind:value={editorText} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status="Cannot start the local editor"} /></div>
+  {#if name==="TextEditor"}<div class="preview-tools"><Button disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||"text";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</Button><CheckButton label="Read only" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style="width:100%;height:320px"><TextEditor bind:this={textEditor} label="Example document" language="markdown" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status="Cannot start the local editor"} /></div>
   {:else if name==="Button"}<Button {disabled} onclick={()=>status="Default clicked"}>Default</Button><Button tone="primary" {disabled} onclick={()=>status="Saved"}>Save</Button><Button tone="danger" {disabled}>Remove</Button>
   {:else if name==="IconButton"}<IconButton label="Close example" {disabled} onclick={()=>status="Close requested"}><Icon name="sharedControls.remove" /></IconButton>
   {:else if name==="CheckButton"}<CheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} />

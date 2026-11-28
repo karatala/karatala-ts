@@ -763,6 +763,6 @@
     "sourcePath": "folder-sync/src/web/ContentViewer.svelte",
     "sourceSha256": "a66432a6e1845073f754683075a71eb3116fc003c2ef7dc979687183da422f27",
     "unchangedBytes": false,
-    "adaptation": "Standalone lazy Monaco model/editor lifecycle extracted from ContentViewer; caller-owned engine/theme/worker, controlled plain text editing, bounded input and visibility/disposal guards. No file/session/application imports."
+    "adaptation": "Standalone lazy Monaco model/editor lifecycle extracted from ContentViewer; caller-owned engine/theme/worker, controlled plain text editing, bounded input and visibility/disposal guards. Synchronous selection edit/focus ports support caller formatting without HTML execution; empty decoration gutters and scrollbar shadows are disabled. No file/session/application imports."
   }
 ]

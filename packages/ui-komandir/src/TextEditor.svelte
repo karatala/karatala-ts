@@ -14,6 +14,28 @@
   let measuredHeight = $state(0);
   const height = $derived(fill ? undefined : `${Math.max(rows * 20 + 16, measuredHeight)}px`);
 
+  export function focus() { if (!disabled) editor?.focus(); }
+
+  export function applyEdit(transform: (value: string, selection: { start: number; end: number }) => { start: number; end: number; text: string; selectionStart: number; selectionEnd: number }): boolean {
+    const currentEditor = editor, currentModel = model, monaco = engine;
+    if (!currentEditor || !currentModel || !monaco || readOnly || disabled) return false;
+    const selection = currentEditor.getSelection();
+    if (!selection) return false;
+    const source = currentModel.getValue(monaco.editor.EndOfLinePreference.TextDefined);
+    const change = transform(source, { start: currentModel.getOffsetAt(selection.getStartPosition()), end: currentModel.getOffsetAt(selection.getEndPosition()) });
+    const length = source.length - (change.end - change.start) + change.text.length;
+    if (![change.start, change.end, change.selectionStart, change.selectionEnd].every(Number.isInteger) || change.start < 0 || change.start > change.end || change.end > source.length || change.selectionStart < 0 || change.selectionStart > change.selectionEnd || change.selectionEnd > length) return false;
+    if (maxLength !== undefined && length + (currentModel.getValue(undefined, true).startsWith("\uFEFF") ? 1 : 0) > maxLength) { onerror?.(new RangeError("maxlength")); return false; }
+    const start = currentModel.getPositionAt(change.start), end = currentModel.getPositionAt(change.end);
+    currentEditor.pushUndoStop();
+    currentEditor.executeEdits("format-selection", [{ range: new monaco.Range(start.lineNumber, start.column, end.lineNumber, end.column), text: change.text, forceMoveMarkers: true }]);
+    currentEditor.pushUndoStop();
+    const selectionStart = currentModel.getPositionAt(change.selectionStart), selectionEnd = currentModel.getPositionAt(change.selectionEnd);
+    currentEditor.setSelection(new monaco.Selection(selectionStart.lineNumber, selectionStart.column, selectionEnd.lineNumber, selectionEnd.column));
+    currentEditor.focus();
+    return true;
+  }
+
   onMount(() => {
     let disposed = false, starting = false, attempted = false;
     const disposables: Monaco.IDisposable[] = [];
@@ -32,9 +54,9 @@
           automaticLayout: true, model: currentModel, readOnly: untrack(() => readOnly || disabled), theme: untrack(() => theme),
           fontFamily: style.fontFamily, fontSize, fontWeight: style.fontWeight, ariaLabel: untrack(() => label), placeholder: untrack(() => placeholder),
           minimap: { enabled: false }, wordWrap: "on", scrollBeyondLastLine: false, lineNumbers: untrack(() => ["plaintext", "markdown"].includes(language) ? "off" : "on"),
-          glyphMargin: false, folding: false, lineDecorationsWidth: 4, lineNumbersMinChars: 3,
-          padding: { top: 6, bottom: 6 }, scrollbar: { verticalScrollbarSize: 6, horizontalScrollbarSize: 6 },
-          overviewRulerLanes: 0, hideCursorInOverviewRuler: true, renderLineHighlight: "none", roundedSelection: false, fixedOverflowWidgets: true,
+          glyphMargin: false, folding: false, lineDecorationsWidth: 0, lineNumbersMinChars: 3,
+          padding: { top: 6, bottom: 6 }, scrollbar: { verticalScrollbarSize: 6, horizontalScrollbarSize: 6, useShadows: false },
+          overviewRulerLanes: 0, overviewRulerBorder: false, hideCursorInOverviewRuler: true, renderLineHighlight: "none", roundedSelection: false, fixedOverflowWidgets: true,
         });
         editor = currentEditor;
         disposables.push(currentEditor.onDidFocusEditorText(() => onfocus?.()));

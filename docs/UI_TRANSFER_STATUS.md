@@ -4,6 +4,7 @@
 
 - ✅ Extracted the standalone Monaco model/editor lifecycle from KoMandir ContentViewer into ui-komandir/TextEditor. The host supplies a local lazy engine, worker, languages and theme. Text remains plain strings; hidden panels defer initialization and failed or disposed editors release their models.
 - ✅ UiButton and UiSegmentedButton accept bounded optional control/icon sizes. UiHelp can use an MDI path. Existing sizes remain the defaults.
+- ✅ TextEditor exposes selection-preserving applyEdit and explicit focus for host formatting commands. Its visible Markdown toolbar, application undo boundaries and persistence stay in the consumer. Shravanam uses the same editor in readOnly mode and keeps canvas-colored gutters.
 - ✅ The catalog has 70 component pages and the shared demo check has zero errors and warnings. Shravanam browser checks cover input, autosave, reload persistence, Undo/Redo shortcuts, document fill and the toolbar at 320/375px. Consumer source and native-device checks remain recorded in its feature plan.
 - [ ] Deliver this shared commit before publishing the consuming Shravanam pin. Native WebView keyboard and touch checks remain consumer work.
 
