@@ -117,3 +117,7 @@
 :root[data-theme-preview-mode] :is(.switch-track.is-checked, .ui-switch[aria-checked="true"] .ui-switch-track) { background: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] .ui-switch { color: var(--theme-editor-panel-text); }
 :root[data-theme-preview-mode] .ui-number-stepper .ui-button.ui-button.ui-button { background: transparent; border-radius: 0; }
+
+/* Opaque macOS 15 samples keep white marks and switch thumbs in both appearances. */
+.theme-case.macos15 .ui-check-mark.checked { color: var(--theme-editor-accent-text); }
+.theme-case.macos15 .ui-switch .ui-switch-track > span { background: var(--theme-editor-accent-text); }

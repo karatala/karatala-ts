@@ -38,6 +38,32 @@ export const rachanaPalettes: Record<string, Record<string, string>> = {
   },
 };
 
+// Opaque sRGB approximations of macOS 15 with the blue accent, for theme experiments only.
+// Native semantic colors also depend on materials, wallpaper and accessibility settings.
+// Role reference: https://developer.apple.com/design/human-interface-guidelines/color#macOS
+export const komandirMacos15Palettes: Record<"dark" | "light", Record<string, string>> = {
+  dark: {
+    "--theme-workbench-background": "#323232", "--theme-workbench-surface": "#3b3b3b",
+    "--theme-workbench-raised": "#535353", "--theme-workbench-hover": "#636363",
+    "--theme-workbench-foreground": "#e5e5e5", "--theme-workbench-muted": "#a3a3a3",
+    "--theme-workbench-input": "#1e1e1e", "--theme-workbench-border": "#555555",
+    "--theme-workbench-accent": "#0a84ff", "--karatala-color-on-accent": "#ffffff",
+    "--karatala-color-popup-field": "#1e1e1e",
+    "--theme-list-selectionBackground": "#0058d0", "--theme-list-selectionForeground": "#ffffff",
+    "--delete": "#ff453a",
+  },
+  light: {
+    "--theme-workbench-background": "#ececec", "--theme-workbench-surface": "#f6f6f6",
+    "--theme-workbench-raised": "#ffffff", "--theme-workbench-hover": "#f0f0f0",
+    "--theme-workbench-foreground": "#262626", "--theme-workbench-muted": "#737373",
+    "--theme-workbench-input": "#ffffff", "--theme-workbench-border": "#c7c7c7",
+    "--theme-workbench-accent": "#007aff", "--karatala-color-on-accent": "#ffffff",
+    "--karatala-color-popup-field": "#ffffff",
+    "--theme-list-selectionBackground": "#0063e1", "--theme-list-selectionForeground": "#ffffff",
+    "--delete": "#ff3b30",
+  },
+};
+
 export function themePalette(node: HTMLElement, value: { variant: "rachana" | "komandir"; colors: Record<string, string>; mode: "dark" | "light" }) {
   const root = node.ownerDocument.documentElement;
   const previousTheme = root.getAttribute("data-karatala-theme");

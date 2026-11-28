@@ -73,3 +73,11 @@ Owner: karatala-ts owns the CSS alias contract and memory examples. Application 
 - ✅ Audited existing Rachana focus lines. Shared f0e3996 introduced the reserved transparent bottom border and colored focus line. Rachana 6a4f7b63 pinned that version and updated dialogs.css/interface-theme.css on 2026-11-27. These changes predate the later theme experiments. This iteration does not change application pins or revert that earlier integration.
 - ✅ Final demo type checks passed with zero errors and warnings. The generated catalog retains 69 public component pages and includes the new optional props. Browser logs reported no page errors during the checked actions.
 - [ ] Review experimental colors, corners and behavior before application adoption. Browser examples do not prove native, touch or full accessibility acceptance.
+
+## KoMandir macOS 15 palette trial, 2026-11-28
+
+- ✅ KoMandir Dark and Light on /themes and their direct theme-preview pages use opaque macOS 15-style sRGB samples with blue accents: #0a84ff in dark and #007aff in light. Neutral window, popup, button and field surfaces replace the earlier tinted samples. Checked marks and switch thumbs use the white on-accent role. Existing control sizes and behavior remain.
+- ✅ The values are an approximation for review, not captured AppKit values. Apple defines [semantic macOS color roles](https://developer.apple.com/design/human-interface-guidelines/color#macOS); native colors can depend on materials, desktop tinting and accessibility settings. No native material rendering is added here.
+- ✅ The overrides stay in demo/src/theme-preview.ts and theme-review.css. palettes.json remains the source snapshot for ordinary component pages. Commander, Rachana and application pins are unchanged. No shared component style or application palette is changed.
+- ✅ Demo type checks passed with zero errors and warnings. Browser checks verified both palettes, fields inside and outside popups, white text on blue primary actions and highlighted menu items, and white checked marks and switch thumbs. Swatch editors show the new resolved colors.
+- [ ] Review the two live samples before selecting colors for an application.

@@ -18,7 +18,7 @@
   import { browserColorSampler } from "@karatala/ui-komandir/color-sampler.ts";
   import { themeEditing } from "./theme-editing";
   import palettes from "./palettes.json";
-  import { themePalette } from "./theme-preview";
+  import { komandirMacos15Palettes, themePalette } from "./theme-preview";
   import ThemeSwatches from "./ThemeSwatches.svelte";
   import "./theme-review.css";
   let { initialPalette = "commander", compact = false }: { initialPalette?: string; compact?: boolean } = $props();
@@ -37,12 +37,12 @@
   let trigger = $state<HTMLElement | null>(null);
   const options = [{ value: "all", label: "All" }, { value: "files", label: "Files" }, { value: "folders", label: "Folders" }];
   const sourceColors = $derived({ ...palettes.commander, ...palettes[palette] });
-  const colors = $derived({ ...sourceColors, "--theme-workbench-raised": `color-mix(in srgb, ${sourceColors["--theme-workbench-surface"]}, ${sourceColors["--theme-workbench-foreground"]} ${palette === "light" ? 16 : 12}%)`, "--theme-workbench-hover": `color-mix(in srgb, ${sourceColors["--theme-workbench-surface"]}, ${sourceColors["--theme-workbench-foreground"]} ${palette === "light" ? 24 : 18}%)`, ...(palette !== "light" ? { "--karatala-color-popup-field": sourceColors["--theme-workbench-input"], "--karatala-color-on-accent": "#ffffff" } : {}) });
+  const colors = $derived({ ...sourceColors, "--theme-workbench-raised": `color-mix(in srgb, ${sourceColors["--theme-workbench-surface"]}, ${sourceColors["--theme-workbench-foreground"]} ${palette === "light" ? 16 : 12}%)`, "--theme-workbench-hover": `color-mix(in srgb, ${sourceColors["--theme-workbench-surface"]}, ${sourceColors["--theme-workbench-foreground"]} ${palette === "light" ? 24 : 18}%)`, ...(palette !== "light" ? { "--karatala-color-popup-field": sourceColors["--theme-workbench-input"], "--karatala-color-on-accent": "#ffffff" } : {}), ...(palette === "commander" ? {} : komandirMacos15Palettes[palette]) });
   const fieldStyle = "--ui-text:var(--karatala-color-text);--ui-field-surface:var(--karatala-color-field);--ui-accent:var(--karatala-color-focus)";
 </script>
 
-<div class="theme-case" use:themePalette={{ variant: "komandir", colors, mode: palette === "light" ? "light" : "dark" }} use:themeEditing={palette} style="--ui-text:var(--theme-workbench-foreground);--ui-text-muted:var(--theme-workbench-muted);--ui-segment-surface:var(--theme-workbench-raised);--ui-accent-fill:var(--theme-workbench-accent);--ui-accent:var(--theme-workbench-accent);--ui-field-surface:var(--theme-workbench-input)">
-  <div class="theme-row"><Dropdown label="Palette" value={palette} options={[{ value: "commander", label: "Commander" }, { value: "dark", label: "Dark" }, { value: "light", label: "Light" }]} onChange={next => { palette = next; status = "Palette changed; sample values retained"; }} /><span>Item</span><ColorPicker label="Item color" value={itemColor} draggable {colorSampler} onChange={next => itemColor = next} /></div>
+<div class="theme-case" class:macos15={palette !== "commander"} use:themePalette={{ variant: "komandir", colors, mode: palette === "light" ? "light" : "dark" }} use:themeEditing={palette} style="--ui-text:var(--theme-workbench-foreground);--ui-text-muted:var(--theme-workbench-muted);--ui-segment-surface:var(--theme-workbench-raised);--ui-accent-fill:var(--theme-workbench-accent);--ui-accent:var(--theme-workbench-accent);--ui-field-surface:var(--theme-workbench-input)">
+  <div class="theme-row"><Dropdown label="Palette" value={palette} options={[{ value: "commander", label: "Commander" }, { value: "dark", label: "Dark · macOS 15" }, { value: "light", label: "Light · macOS 15" }]} onChange={next => { palette = next; status = "Palette changed; sample values retained"; }} /><span>Item</span><ColorPicker label="Item color" value={itemColor} draggable {colorSampler} onChange={next => itemColor = next} /></div>
   <div class="theme-row"><Button tone="primary" onclick={() => status = "Saved: " + text}>Save</Button><Button onclick={() => status = "Action requested"}>Action</Button><Button disabled>Unavailable</Button><Button tone="danger" onclick={() => status = "Remove requested"}>Remove</Button><IconButton label="Close example" class="ui-close-button" onclick={() => status = "Close requested"}><Icon name="sharedControls.remove" size={16} /></IconButton></div>
   <div class="theme-row"><CheckButton label="Include folders" {checked} onChange={next => checked = next} /><Switch label="Automatic mode" checked={automatic} onChange={next => automatic = next} /></div>
   <div class="theme-row"><Dropdown label="File scope" value={choice} {options} onChange={next => choice = next} /></div>
