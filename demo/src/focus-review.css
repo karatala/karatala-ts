@@ -1,0 +1,27 @@
+/* Keyboard-focus experiment for the theme documents and their palette editor only. */
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) {
+  --theme-demo-focus: var(--theme-editor-accent-background, var(--theme-workbench-accent, var(--ui-accent)));
+}
+
+:where(:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"])) :where(button:not(.color-picker-hue, .color-picker-plane), [role="option"], .ui-number-stepper) { position: relative; }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(button.ui-button.ui-button, button:not(.color-picker-hue, .color-picker-plane), [role="option"]):focus-visible { outline: none; box-shadow: none; }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(button:not(.color-picker-hue, .color-picker-plane, [role="combobox"]), [role="option"]):focus-visible::after,
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper:has(:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 2px;
+  background: var(--theme-demo-focus-line, var(--theme-demo-focus));
+  pointer-events: none;
+}
+
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(.ui-button.is-primary, .ui-button[data-tone="primary"], .ui-segmented > .ui-button[aria-checked="true"], .ui-segmented-control .ui-button[aria-pressed="true"], .ui-checkbox-button[aria-pressed="true"], .karatala-select-option.is-current, .karatala-select-option[data-highlighted]) { --theme-demo-focus-line: var(--theme-editor-accent-text, white); }
+
+/* The stepper is one surface even when its minus button, field or plus button has focus. */
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper.ui-number-stepper :is(input, button):focus-visible { outline: none; box-shadow: none; }
+/* Native global input selectors must not add another line inside the composite control. */
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper input:focus-visible { border-bottom-color: transparent !important; }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper.ui-number-stepper button:focus-visible::after { content: none; }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper:has(:focus-visible) .ui-button.ui-button.ui-button { background: transparent; }

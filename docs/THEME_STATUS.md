@@ -81,3 +81,10 @@ Owner: karatala-ts owns the CSS alias contract and memory examples. Application 
 - ✅ The overrides stay in demo/src/theme-preview.ts and theme-review.css. palettes.json remains the source snapshot for ordinary component pages. Commander, Rachana and application pins are unchanged. No shared component style or application palette is changed.
 - ✅ Demo type checks passed with zero errors and warnings. Browser checks verified both palettes, fields inside and outside popups, white text on blue primary actions and highlighted menu items, and white checked marks and switch thumbs. Swatch editors show the new resolved colors.
 - [ ] Review the two live samples before selecting colors for an application.
+
+## Keyboard focus trial, 2026-11-28
+
+- ✅ Found missing visible focus on Rachana primary actions and clipped inner button outlines in UiNumberStepper. Added demo/src/focus-review.css for theme documents and the parent palette editor only. Buttons use a bottom line over their content; accent-filled buttons use the on-accent color so the line stays visible against the fill. Existing Dropdown and native range indicators remain; color-wheel handles keep their 3 px outline.
+- ✅ UiNumberStepper uses one full-width bottom line while its minus button, field or plus button has focus-visible. Inner button and input indicators are suppressed, including stronger native input rules. The line disappears when focus leaves the control. Control dimensions, keyboard actions and Tab stops stay unchanged; no shared component or application style is changed.
+- ✅ Demo type checks passed with zero errors and warnings. Browser checks covered primary actions and the composite line in all six palettes, transitions through all three number-field segments, close buttons, switches, selected segments, popup actions, parent swatches/radius fields and the native color-wheel outline. The extra inner field line in KoMandir is absent.
+- [ ] Review the keyboard-focus trial with Tab and Shift+Tab before application adoption.

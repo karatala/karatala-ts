@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, type Component } from "svelte";
   import { themeExamples } from "./theme-examples";
+  import "./focus-review.css";
   let { variant }: { variant: string } = $props();
   const parameters = new URLSearchParams(window.location.search);
   const palettes = themeExamples.find(example => example.variant === variant)?.palettes;
