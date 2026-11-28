@@ -754,5 +754,15 @@
     "sourceSha256": "0bfe1dea03caa94a1fcacd4b883d037d44bed44bd8e6efef7c7a7cf9aea06724",
     "unchangedBytes": false,
     "adaptation": "Rachana UiButton/UiMiniPopup adapter over the shared KoMandir color core; local theme-token bridge, explicit Apply/Cancel and native Rachana overlay ownership"
+  },
+  {
+    "package": "ui-komandir",
+    "file": "TextEditor.svelte",
+    "sourceRepository": "KoMandir Bun utilities repository",
+    "sourceRevision": "78b276fbd2f50014bf917b52ed7542e3a5e76f84",
+    "sourcePath": "folder-sync/src/web/ContentViewer.svelte",
+    "sourceSha256": "a66432a6e1845073f754683075a71eb3116fc003c2ef7dc979687183da422f27",
+    "unchangedBytes": false,
+    "adaptation": "Standalone lazy Monaco model/editor lifecycle extracted from ContentViewer; caller-owned engine/theme/worker, controlled plain text editing, bounded input and visibility/disposal guards. No file/session/application imports."
   }
 ]

@@ -7,6 +7,7 @@
 ## Ownership
 
 - package.json lists explicit component, CSS and helper exports. README.md records provenance and integration limits.
+- `TextEditor.svelte` extracts the standalone Monaco model/editor lifecycle from KoMandir ContentViewer. The host supplies a lazy engine loader, bundled worker, language registrations and theme; importing this component starts no service or I/O. The component owns visibility-gated creation, controlled plain text, bounded edits, read-only/disabled state, layout and disposal. Keep input text as text, never render it as HTML. Fill mode takes the caller's work-area height and has no manual resize handle. Retain model/selection while hidden; do not focus the editor after a delayed import. Creation is attempted once per mount; a failed editor constructor must dispose its already-created model and preserve the caller's text, without retrying on resize.
 - host.ts owns translation, icon-service and window-state callback contracts. The original Icon renderer and WindowDialog call these ports; the application supplies file/theme requests and persistence. shortcut-codec.ts retains key functions with caller-owned command IDs and validation. icon-picker-host.ts owns IconPicker metadata, validation, search translation, revision-cache and cancellable loading callbacks; icon-theme-search.ts retains its existing grouping and search behavior.
 
 ## Local Contracts

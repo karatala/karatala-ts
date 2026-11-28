@@ -14,6 +14,7 @@ New features use a listed control and its existing props, size, spacing, icon sc
 | Boolean or mixed choice | UiCheckboxButton, UiSwitch; CheckButton/CheckMark, Switch | Mixed state, caption and application value |
 | Bounded number | UiNumberStepper | Min/max/step, commit timing and suffix after the number inside the control |
 | Text, search, time or multiline value | UiTextInput, UiTextArea, UiField | Form label, native attributes, draft and validation owner |
+| Document, subtitle or script editor | KoMandir TextEditor | Plain strings, lazy local Monaco engine/worker/theme, draft history, validation and persistence owned by the host |
 | Step, wheel or slider value | UiStepControl, UiValueControl, UiWheelButton, UiPositionSlider | Immediate/committed updates, reset and cancellation |
 | Segment or page choice | UiSegmentedButton/Control/Group; SegmentedControl/TabSurface | Both variants are allowed. Preserve keyboard and repeat-selection contracts. |
 | Dropdown or grid | UiSelect, UiComboButton, UiZoomSelect; Dropdown | Value type, disabled options, pointer focus and unchanged-value behavior |

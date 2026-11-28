@@ -28,6 +28,10 @@ IconPicker requires provideIconPickerHost from icon-picker-host.ts in addition t
 
 ## Integration and status
 
+### Text editor
+
+`TextEditor.svelte` is the focused standalone editor derived from KoMandir `ContentViewer.svelte` and its lazy Monaco runtime. The host passes `loadEngine(): Promise<typeof Monaco>`, a bundled editor worker, language registrations and a theme. The shared component creates/disposes its model and editor together, loads only after it has visible geometry, and emits plain text through `oninput`. It never loads files, parses HTML, fetches language schemas or starts native tools. `fill` uses the host work area; `rows` sizes a short field and a one-row field can grow with wrapped text. Optional `maxLength` rejects an oversized edit through the editor's Undo and `onerror`. The KoMandir read-only viewer behavior is extended with controlled editing and caller-owned validation/history. Monaco 0.56 is a peer dependency; applications bundle its worker, styles, font and notices offline.
+
 Adopt Portal, Dialog, Popover, portal.ts and overlay-focus.ts together with their callers so one document has one stack. Table selection/commands, path authorization and persisted window policy stay with callers. See ../../docs/ui-provenance.json for every source path/hash and ../../docs/UI_TRANSFER_STATUS.md for checks. Source revision: ffb699e5b5d31007932ebe912dc5e20d3d77cad4 in the KoMandir Bun utilities repository.
 
 - ✅ Extracted all 35 components and local CSS/helpers with host boundaries for translations, icons, window storage and picker loading.

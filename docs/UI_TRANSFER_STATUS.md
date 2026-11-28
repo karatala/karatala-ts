@@ -1,5 +1,12 @@
 # UI transfer status
 
+## KoMandir text editor and responsive buttons, 2026-11-28
+
+- ✅ Extracted the standalone Monaco model/editor lifecycle from KoMandir ContentViewer into ui-komandir/TextEditor. The host supplies a local lazy engine, worker, languages and theme. Text remains plain strings; hidden panels defer initialization and failed or disposed editors release their models.
+- ✅ UiButton and UiSegmentedButton accept bounded optional control/icon sizes. UiHelp can use an MDI path. Existing sizes remain the defaults.
+- ✅ The catalog has 70 component pages and the shared demo check has zero errors and warnings. Shravanam browser checks cover input, autosave, reload persistence, Undo/Redo shortcuts, document fill and the toolbar at 320/375px. Consumer source and native-device checks remain recorded in its feature plan.
+- [ ] Deliver this shared commit before publishing the consuming Shravanam pin. Native WebView keyboard and touch checks remain consumer work.
+
 ## Current consumer connections, 2026-11-27
 
 - ✅ KoMandir uses all 35 prepared ui-komandir controls and their helpers/styles. Application hosts retain translations, icon catalogs, settings and persisted window state. Its SHARED-REPOSITORY-REVIEW.md owns acceptance.
@@ -43,7 +50,7 @@ Owner: karatala-ts. This is a source transfer and demo record. Existing Rachana 
 
 ## Demo
 
-- ✅ 69 component pages, each with a real shared-package example, import/usage markup, props/defaults and source information.
+- ✅ 70 component pages, each with a real shared-package example, import/usage markup, props/defaults and source information.
 - ✅ Shared family pages put existing variants beside each other for later comparison. No behavior is normalized for the demo.
 - ✅ Preview documents isolate legacy CSS and overlay stacks. Examples use memory-only values, bundled icons and no persisted window keys.
 - ✅ Catalog update script rejects a public component without a live example branch.

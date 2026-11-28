@@ -9,6 +9,8 @@
     title?: string;
     path?: string;
     iconUrl?: string;
+    size?: number;
+    iconSize?: number;
     text?: string;
     active?: boolean | "mixed";
     disabled?: boolean;
@@ -28,6 +30,8 @@
     title,
     path,
     iconUrl,
+    size,
+    iconSize,
     text,
     active,
     disabled = false,
@@ -41,12 +45,16 @@
     onclick,
     onpointerup,
     children,
+    style,
     ...buttonProps
   }: Props = $props();
   const tooltip = $derived((title ?? label).trim() === text?.trim() ? undefined : title ?? label);
   const hasCaption = $derived(variant !== "icon" && !!(text || children && !path && !iconUrl));
   const hasFill = $derived(filled ?? (hasCaption || tone !== "default"));
   const classes = $derived(`ui-button is-${variant} is-${tone} is-${shape} ${hasFill ? "is-filled" : ""} ${className}`);
+  const controlSize = $derived(typeof size === "number" && Number.isFinite(size) ? Math.max(20, Math.min(64, size)) : undefined);
+  const glyphSize = $derived(typeof iconSize === "number" && Number.isFinite(iconSize) ? Math.max(12, Math.min(48, iconSize)) : undefined);
+  const dimensions = $derived(`${style ?? ""};${controlSize ? `width:${controlSize}px;min-width:${controlSize}px;height:${controlSize}px;min-height:${controlSize}px;--ui-tab-button-height:${controlSize}px;` : ""}${glyphSize ? `--ui-button-icon-size:${glyphSize}px;` : ""}`);
   function pointerUp(event: PointerEvent & { currentTarget: HTMLButtonElement }) {
     onpointerup?.(event);
     releasePointerFocus(event);
@@ -55,12 +63,12 @@
 
 {#snippet content()}
   {#if iconUrl || path}
-    <UiIcon {path} src={iconUrl} size={iconUrl ? 26 : variant === "icon" ? 16 : 18} />
+    <UiIcon {path} src={iconUrl} size={glyphSize ?? (iconUrl ? 26 : variant === "icon" ? 16 : 18)} />
   {/if}
   {#if text}<span>{text}</span>{/if}
   {#if children}{@render children()}{/if}
 {/snippet}
 
-<button {...buttonProps} {type} class={classes} {disabled} aria-label={label} aria-pressed={active} data-toolbar-item={toolbar || undefined} data-ui-tooltip={tooltip} {onclick} onpointerup={pointerUp}>
+<button {...buttonProps} style={dimensions} {type} class={classes} {disabled} aria-label={label} aria-pressed={active} data-toolbar-item={toolbar || undefined} data-ui-tooltip={tooltip} {onclick} onpointerup={pointerUp}>
   {@render content()}
 </button>

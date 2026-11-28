@@ -36,6 +36,7 @@
   import Switch from "@karatala/ui-komandir/Switch.svelte";
   import TableRow from "@karatala/ui-komandir/TableRow.svelte";
   import TabSurface from "@karatala/ui-komandir/TabSurface.svelte";
+  import TextEditor from "@karatala/ui-komandir/TextEditor.svelte";
   import Tooltip from "@karatala/ui-komandir/Tooltip.svelte";
   import WindowDialog from "@karatala/ui-komandir/WindowDialog.svelte";
   import WindowTitleBar from "@karatala/ui-komandir/WindowTitleBar.svelte";
@@ -43,6 +44,8 @@
   let value=$state("all"); let color=$state("#4e7aff"); let checked=$state(false); let disabled=$state(false); let open=$state(false); let status=$state("Ready"); let width=$state(180); let ascending=$state(true); let trigger=$state<HTMLElement|null>(null);
   let bindings=$state({"sample.save":[{ctrl:true,key:"s"}]});
   let iconValue=$state<string>();
+  let editorText=$state("A local, editable document.\nNo files or network are used by this example.");
+  const loadEditor = () => import("./text-editor-runtime").then(module => module.engine);
   const defaults={"sample.save":[{ctrl:true,key:"s"}]};
   const options=[{value:"all",label:"All"},{value:"files",label:"Files"},{value:"folders",label:"Folders"},{value:"unavailable",label:"Unavailable",disabled:true}];
   const date={parts:[{text:"2026-11-26",muted:false},{text:" 12:30",muted:true}],visible:"2026-11-26 12:30",full:"2026-11-26 12:30:00"};
@@ -58,7 +61,8 @@
 <div class="preview-host">
   {#if ["Button","IconButton","IconPicker","CheckButton","Switch","Dropdown","SegmentedControl","TabSurface","SplitButton","Tooltip","Notification","WindowDialog","MiniPopup","ConfirmPopover","ContextMenu","ContextSubmenu","ContextAction","Portal","Dialog","Popover"].includes(name)}<div class="preview-tools"><CheckButton label="Disabled" checked={disabled} onChange={next=>disabled=next} /></div>{/if}
   <div class="sample">
-  {#if name==="Button"}<Button {disabled} onclick={()=>status="Default clicked"}>Default</Button><Button tone="primary" {disabled} onclick={()=>status="Saved"}>Save</Button><Button tone="danger" {disabled}>Remove</Button>
+  {#if name==="TextEditor"}<div style="width:100%;height:320px"><TextEditor label="Example document" bind:value={editorText} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status="Cannot start the local editor"} /></div>
+  {:else if name==="Button"}<Button {disabled} onclick={()=>status="Default clicked"}>Default</Button><Button tone="primary" {disabled} onclick={()=>status="Saved"}>Save</Button><Button tone="danger" {disabled}>Remove</Button>
   {:else if name==="IconButton"}<IconButton label="Close example" {disabled} onclick={()=>status="Close requested"}><Icon name="sharedControls.remove" /></IconButton>
   {:else if name==="CheckButton"}<CheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} />
   {:else if name==="CheckMark"}<CheckMark checked={false} /><CheckMark checked /><CheckMark checked size={12} />
