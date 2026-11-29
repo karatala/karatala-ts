@@ -26,7 +26,7 @@ function fixture(props: Partial<Parameters<typeof Fixture>[1]> = {}) {
   window.document.body.append(root);
   const component = mount(Fixture, { target: root, props: { ...props, report: (phase: string, value?: number) => { events.push(value === undefined ? [phase] : [phase, value]); } } });
   flushSync();
-  const control = root.querySelector<HTMLElement>("input, button")!;
+  const control = root.querySelector<HTMLElement>("input, button, [role='slider']")!;
   function pointer(type: string, clientX = 0) { control.dispatchEvent(new window.PointerEvent(type, { pointerId: 1, button: 0, clientX, bubbles: true })); flushSync(); }
   function input(value: number) { const field = control as HTMLInputElement; field.value = String(value); field.dispatchEvent(new window.Event("input", { bubbles: true })); flushSync(); }
   function key(value: string) { control.dispatchEvent(new window.KeyboardEvent("keydown", { key: value, bubbles: true, cancelable: true })); flushSync(); }
@@ -65,14 +65,14 @@ test("cancelled slider input cannot restart the old pointer gesture", async () =
   } finally { await state.close(); }
 });
 
-for (const kind of ["position", "dial"] as const) {
+for (const kind of ["position", "dial", "tile"] as const) {
   test(`${kind} keyboard and reset are atomic gestures with exact fractional steps`, async () => {
     const state = fixture({ kind });
     try {
       state.key("ArrowRight");
       expect(state.events).toEqual([["start", 0.5], ["change", 0.6], ["commit", 0.6]]);
       state.control.dispatchEvent(new window.MouseEvent("dblclick", { bubbles: true })); flushSync();
-      expect(state.events.slice(-3)).toEqual([["start", 0.5], ["change", kind === "dial" ? 0.3 : 0.25], ["commit", kind === "dial" ? 0.3 : 0.25]]);
+      expect(state.events.slice(-3)).toEqual([["start", 0.5], ["change", kind === "position" ? 0.25 : 0.3], ["commit", kind === "position" ? 0.25 : 0.3]]);
     } finally { await state.close(); }
   });
 
@@ -111,4 +111,27 @@ test("dial fractional steps use the minimum as their origin", async () => {
   const state = fixture({ kind: "dial", minimum: 0.05, initial: 0.15, step: 0.1 });
   try { state.key("ArrowRight"); expect(state.events).toEqual([["start", 0.15], ["change", 0.25], ["commit", 0.25]]); }
   finally { await state.close(); }
+});
+
+test("parameter tile presents one slider and forwards exact fractional gestures", async () => {
+  const state = fixture({ kind: "tile", minimum: 0.05, initial: 0.15, step: 0.1 });
+  try {
+    expect(state.root.querySelectorAll("[role='slider']")).toHaveLength(1); expect(state.root.querySelectorAll("button, input")).toHaveLength(0);
+    expect(state.control.getAttribute("aria-label")).toBe("Value"); expect(state.control.getAttribute("aria-valuetext")).toBe("440 Hz");
+    expect(state.control.textContent).toContain("Pitch"); expect(state.control.textContent).toContain("440 Hz");
+    state.pointer("pointerdown"); state.pointer("pointerup"); expect(state.events).toEqual([]);
+    state.key("ArrowRight"); expect(state.events).toEqual([["start", 0.15], ["change", 0.25], ["commit", 0.25]]);
+    state.pointer("pointerdown"); state.pointer("pointermove", 34.8); state.pointer("pointerup");
+    expect(state.events.slice(-3)).toEqual([["start", 0.15], ["change", 0.45], ["commit", 0.45]]);
+  } finally { await state.close(); }
+});
+
+test("disabled parameter tile retains its display and rejects pointer and keyboard changes", async () => {
+  const state = fixture({ kind: "tile" });
+  try {
+    state.component.disable(); flushSync();
+    state.pointer("pointerdown"); state.pointer("pointermove", 34.8); state.pointer("pointerup"); state.key("ArrowRight");
+    state.control.dispatchEvent(new window.MouseEvent("dblclick", { bubbles: true })); flushSync();
+    expect(state.events).toEqual([]); expect(state.control.tabIndex).toBe(-1); expect(state.control.textContent).toContain("440 Hz"); expect(captures.has(state.control)).toBe(false);
+  } finally { await state.close(); }
 });

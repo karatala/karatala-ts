@@ -2,9 +2,10 @@
   import { untrack } from "svelte";
   import UiPositionSlider from "../src/UiPositionSlider.svelte";
   import UiValueControl from "../src/UiValueControl.svelte";
+  import UiParameterTile from "../src/UiParameterTile.svelte";
 
   let { kind = "position", initial = 0.5, minimum = 0, maximum = 1, step = 0.1, lifecycle = true, follow = false, report }: {
-    kind?: "position" | "dial"; initial?: number; minimum?: number; maximum?: number; step?: number; lifecycle?: boolean; follow?: boolean; report: (phase: string, value?: number) => void;
+    kind?: "position" | "dial" | "tile"; initial?: number; minimum?: number; maximum?: number; step?: number; lifecycle?: boolean; follow?: boolean; report: (phase: string, value?: number) => void;
   } = $props();
   let value = $state(untrack(() => initial)), disabled = $state(false);
   export function disable() { disabled = true; }
@@ -16,6 +17,8 @@
 
 {#if kind === "position"}
   <UiPositionSlider label="Value" min={minimum} max={maximum} {step} {value} {disabled} resetValue={0.25} onchange={change} oncommit={commit} ongesturestart={lifecycle ? start : undefined} ongesturecancel={lifecycle ? cancel : undefined} />
-{:else}
+{:else if kind === "dial"}
   <UiValueControl label="Value" min={minimum} max={maximum} {step} {value} {disabled} dial resetValue={0.25} onchange={change} oncommit={lifecycle ? commit : undefined} ongesturestart={lifecycle ? start : undefined} ongesturecancel={lifecycle ? cancel : undefined} />
+{:else}
+  <UiParameterTile label="Value" caption="Pitch" valueText="440 Hz" min={minimum} max={maximum} {step} {value} {disabled} resetValue={0.25} onchange={change} oncommit={lifecycle ? commit : undefined} ongesturestart={lifecycle ? start : undefined} ongesturecancel={lifecycle ? cancel : undefined} />
 {/if}

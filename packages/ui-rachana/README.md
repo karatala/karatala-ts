@@ -1,6 +1,6 @@
 # Rachana UI variants
 
-33 components from Rachana UI, ModalDialog, its native multiline form fields and the selected KoMandir color editor in a Rachana shell. Existing names, props, interaction code and component styles are retained. The package catalog is the explicit exports list in package.json; the runnable catalog is in ../../demo.
+34 components from Rachana UI, ModalDialog, its native multiline form fields, the selected KoMandir color editor in a Rachana shell and a compact parameter tile. Existing names, props, interaction code and component styles are retained. The package catalog is the explicit exports list in package.json; the runnable catalog is in ../../demo.
 
 ```ts
 import UiButton from "@karatala/ui-rachana/UiButton.svelte";
@@ -26,6 +26,10 @@ UiIcon still accepts path/src and preserves authored geometry supplied by the re
 UiCheckboxButton accepts optional visible text, which defaults to its accessible label; empty text keeps labelled selection cells compact. UiTextArea extracts the native bound textarea and field styling from Rachana BeatTextEditor/dialogs.css. It forwards native attributes/events, supports a typed element reference and uses native rows (four by default). UiTextInput also accepts the native time type.
 
 UiPositionSlider and UiValueControl accept optional ongesturestart(initialValue), oncommit(finalValue) and ongesturecancel callbacks beside live onchange(value). A moving pointer emits one start, live values and one commit, including a return to the initial value with lifecycle callbacks. Untouched clicks do not start a gesture. Keyboard changes and double-click reset are atomic. Escape, pointer cancellation/capture loss, disabling, window blur and unmount cancel without a commit and release capture. The caller owns rollback of values already sent by onchange. UiPositionSlider keeps a local draft when oncommit is supplied; consumers without lifecycle callbacks retain the unchanged-commit guard. Omit resetValue to disable its reset. UiValueControl supports fractional step values anchored at min; step defaults to 1 in both controls. Recording, history and persistence remain application-owned.
+
+UiValueControl accepts optional valueText for aria-valuetext and a noninteractive children snippet before the track in its non-dial presentation. Do not place buttons, fields or other interactive children inside its slider.
+
+UiParameterTile composes that same UiValueControl gesture owner with a small caption, formatted value and rounded 2 px accent bar. Its three rows fill the parent cell. Pass label, optional caption (defaults to label), valueText, min (defaults to 0), max, value, step (defaults to 1), resetValue, disabled and the same live/gesture callbacks. Label and value spans are noninteractive; native-unit entry, context actions and menus stay outside the tile. Colors use shared theme aliases with Rachana-role fallbacks. The visual reference is Karatala's CompactParameterControl; no JUCE code or engine behavior is copied.
 
 ## Common color editor and fields
 

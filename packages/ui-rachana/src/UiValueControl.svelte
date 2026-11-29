@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy } from "svelte";
+  import { onDestroy, type Snippet } from "svelte";
   import type { ControlColorSection } from "./control-types";
   import { hasEscapePriorityOwner } from "./menu-keyboard";
   import { releasePointerFocus } from "@karatala/dom-input";
@@ -16,6 +16,8 @@
   let {
     label,
     title = label,
+    valueText,
+    children,
     min = 0,
     max,
     step = 1,
@@ -34,6 +36,8 @@
   }: {
     label: string;
     title?: string;
+    valueText?: string;
+    children?: Snippet;
     min?: number;
     max: number;
     step?: number;
@@ -183,6 +187,7 @@
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={value}
+      aria-valuetext={valueText}
       {title}
       style={controlStyle}
       onpointerdown={pointerDown}
@@ -213,6 +218,7 @@
     aria-valuemin={min}
     aria-valuemax={max}
     aria-valuenow={value}
+    aria-valuetext={valueText}
     {title}
     style={controlStyle}
     onpointerdown={pointerDown}
@@ -224,6 +230,7 @@
     ondblclick={reset}
     oncontextmenu={(event) => event.preventDefault()}
   >
+    {@render children?.()}
     <span class="ui-slider-track mixer-slider-track"><span class="ui-slider-fill mixer-slider-fill"></span></span>
   </div>
 {/if}

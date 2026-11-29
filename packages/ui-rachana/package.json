@@ -39,6 +39,7 @@
     "./UiLoading.svelte": "./src/UiLoading.svelte",
     "./UiMiniPopup.svelte": "./src/UiMiniPopup.svelte",
     "./UiNumberStepper.svelte": "./src/UiNumberStepper.svelte",
+    "./UiParameterTile.svelte": "./src/UiParameterTile.svelte",
     "./UiPickerFilter.svelte": "./src/UiPickerFilter.svelte",
     "./UiPositionSlider.svelte": "./src/UiPositionSlider.svelte",
     "./UiResizeHandle.svelte": "./src/UiResizeHandle.svelte",
