@@ -2,9 +2,7 @@
   import ColorPickerCore from "@karatala/ui-komandir/color-picker-core.svelte";
   import UiButton from "./UiButton.svelte";
   import UiMiniPopup from "./UiMiniPopup.svelte";
-  import { uiIcons } from "./icons";
   import { useLanguage } from "./host";
-  import { dragPopup } from "@karatala/ui-komandir/popup-drag.ts";
   import type { ColorSampler } from "@karatala/ui-komandir/color-sampler.ts";
   let { value, label, class: className = "", draggable = false, colorSampler, onchange, onpreview }: { value: string; label: string; class?: string; draggable?: boolean; colorSampler?: ColorSampler; onchange(value: string): void; onpreview?: (value: string) => void } = $props();
   const language = useLanguage();
@@ -18,7 +16,7 @@
   }
 </script>
 
-<ColorPickerCore {value} {label} {colorSampler} onChange={onchange} onPreview={onpreview} translate={(text, values) => language.translate(text, values)}>
+<ColorPickerCore {value} {label} {colorSampler} {draggable} onChange={onchange} onPreview={onpreview} translate={(text, values) => language.translate(text, values)}>
   {#snippet trigger(control)}
     <UiButton
       variant="icon"
@@ -41,19 +39,14 @@
       restoreFocus={keyboardOpened}
       width={320}
       class="color-picker-popup rachana-color-picker"
-      onopenchange={next => { if (!next) surface.close(); }}>
-      <header class="picker-heading" use:retainFocus use:dragPopup={draggable} role={draggable ? "group" : undefined} aria-label={draggable ? language.translate("Move popup") : undefined}>
-        <strong>{surface.label}</strong>
-        <UiButton variant="icon" filled={false} label={language.translate("Close")} path={uiIcons.close} onclick={surface.close} />
-      </header>
-      {@render surface.content()}
+      onbeforeclose={surface.close}>
+      <div class="picker-content" use:retainFocus>{@render surface.content()}</div>
     </UiMiniPopup>
   {/snippet}
 </ColorPickerCore>
 
 <style>
-  .picker-heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .picker-heading strong { flex: 1; overflow-wrap: anywhere; }
+  .picker-content { display: flex; flex-direction: column; min-height: 0; }
   :global(.rachana-color-picker) {
     --theme-workbench-background: var(--ui-surface);
     --theme-workbench-surface: var(--ui-menu-surface);

@@ -12,7 +12,7 @@ Svelte 5 is the required peer runtime. TextEditor also uses the optional Monaco 
 
 ## Common color editor
 
-ColorPicker retains its public props, RGB/OKLCH logic and explicit Apply/Cancel. Its private state/rendering core is also used by Rachana UiColorPicker through the explicit color-picker-core.svelte helper export. That helper requires trigger/popup snippets and is not a standalone approved control. Button and SegmentedControl public wrappers keep their existing APIs and global style entry; private renderers let the picker use them without loading controls.css into Rachana. The color popup has one bounded body scroller, with the heading and actions outside it. Editable fields use a bottom focus line and popup/window fields use a distinct local surface.
+ColorPicker retains its public props, RGB/OKLCH logic and explicit Apply/Cancel. Its private state/rendering core is also used by Rachana UiColorPicker through the explicit color-picker-core.svelte helper export. That helper requires trigger/popup snippets and is not a standalone approved control. Button and SegmentedControl public wrappers keep their existing APIs and global style entry; private renderers let the picker use them without loading controls.css into Rachana. The color popup has one bounded body scroller, with the compact tool row and actions outside it. The row contains eyedropper, swatch, Hex, standard RGB/OKLCH segments and a red close icon with hover glow. Its accessible name stays on the popup without a visible title. A changed or invalid draft asks Apply / Discard / Keep editing on implicit dismissal. Cancel and Discard restore the opening color; Apply commits once. Escape in the question keeps editing. MiniPopup showHeader=false supports this focused header replacement; its title still supplies the accessible name. Returning false from MiniPopup onClose vetoes dismissal. Editable fields use a bottom focus line and popup/window fields use a distinct local surface.
 
 ## Shared select presentation
 
@@ -20,11 +20,11 @@ Dropdown uses the selected Rachana field and compact menu-row presentation from 
 
 ## Optional color preview and movement
 
-ColorPicker accepts optional onPreview(value) and draggable. onPreview receives valid draft colors immediately. Cancel, Escape and closing report the color captured at opening; Apply still calls onChange once. Keep preview state separate from persisted application data. Without onPreview, the original explicit Apply behavior remains. draggable defaults to false. When enabled, drag the popup heading or focus it and use arrows for 10 px steps, with Shift for 1 px. Movement respects the visual viewport and root zoom; it is not persisted. MiniPopup exposes the same optional draggable setting.
+ColorPicker accepts optional onPreview(value) and draggable. onPreview receives valid draft colors immediately. Cancel and Discard report the color captured at opening; Apply still calls onChange once. Keep preview state separate from persisted application data. Without onPreview, the original explicit Apply behavior remains. draggable defaults to false. When enabled, drag the popup tool row or focus it and use arrows for 10 px steps, with Shift for 1 px. Movement respects the visual viewport and root zoom; it is not persisted. MiniPopup exposes the same optional draggable setting.
 
 ## Optional screen color sampling
 
-Pass colorSampler to show the Eyedropper action. Its sample(signal) callback returns a Hex color, or null for cancellation. The picker aborts it on close, keeps the popup open while sampling and reports invalid or failed results in its reserved help area. A selected color updates the draft and optional preview; Apply still owns the commit. Omit sample and supply unavailableReason to show a disabled action with guidance. Omit colorSampler to retain the existing actions.
+Pass colorSampler to enable the Eyedropper icon. Its sample(signal) callback returns a Hex color, or null for cancellation. The picker aborts it on close, keeps the popup open while sampling and reports invalid or failed results in its reserved help area. A selected color updates the draft and optional preview; Apply still owns the commit. Omit sample and supply unavailableReason to show a disabled action with guidance. Without colorSampler the icon stays disabled with guidance.
 
 ```svelte
 <script lang="ts">

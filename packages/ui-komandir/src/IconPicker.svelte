@@ -174,7 +174,7 @@
 
 {#if anchor}
   {@const trigger = anchor}
-  <MiniPopup title={message("Choose icon")} {trigger} onClose={() => anchor = null} onFocusReturn={() => trigger.focus({ preventScroll: true })}>
+  <MiniPopup title={message("Choose icon")} {trigger} onClose={() => { anchor = null; }} onFocusReturn={() => trigger.focus({ preventScroll: true })}>
     <input type="search" value={query} aria-label={message("Search icons")} placeholder={message("Search themes, built-in and cached icons…")} spellcheck="false" maxlength="256"
       oninput={event => { query = event.currentTarget.value; cacheLimit = 128; shown = 160; }}
       onkeydown={event => {

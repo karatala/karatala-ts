@@ -9,14 +9,14 @@
   import { dragPopup } from "./internal/popup-drag.ts";
   const { message } = useKomandirUiHost();
 
-  let { title, trigger, side = "bottom", pending = false, draggable = false, initialFocus, class: className = "", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: "bottom" | "right"; pending?: boolean; draggable?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): void; onFocusReturn(): void } = $props();
+  let { title, trigger, side = "bottom", pending = false, draggable = false, showHeader = true, initialFocus, class: className = "", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: "bottom" | "right"; pending?: boolean; draggable?: boolean; showHeader?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): boolean | void; onFocusReturn(): void } = $props();
   const popupId = $props.id();
   let left = $state(0);
   let top = $state(0);
   let placed = $state(false);
   let restoreFocus = true;
 
-  function close(): void { if (!pending) onClose(); }
+  function close(): boolean { return !pending && onClose() !== false; }
   onMount(() => {
     let removed = false;
     let dispose: (() => void) | undefined;
@@ -58,10 +58,10 @@
     });
     const outside = (event: PointerEvent) => {
       if (pending || !(event.target instanceof Node) || popupContains(root, event.target) || trigger?.contains(event.target)) return;
-      restoreFocus = false;
-      close();
+      if (close()) restoreFocus = false;
+      else { event.preventDefault(); event.stopPropagation(); }
     };
-    const blur = () => { if (!pending) { restoreFocus = false; close(); } };
+    const blur = () => { if (!pending && close()) restoreFocus = false; };
     const viewport = window.visualViewport;
     document.addEventListener("pointerdown", outside, true);
     window.addEventListener("scroll", place, true);
@@ -86,19 +86,20 @@
   <Popover
     id={popupId}
     class={`ui-mini-popup ${className}`}
-    aria-labelledby={`${popupId}-title`}
+    aria-labelledby={showHeader ? `${popupId}-title` : undefined}
+    aria-label={showHeader ? undefined : title}
     aria-busy={pending}
     tabindex={-1}
     autoFocus={false}
     style={`left:${left}px;top:${top}px;visibility:${placed ? "visible" : "hidden"}`}
-    onClose={close}
+    onClose={() => { close(); }}
     onFocusReturn={() => { if (restoreFocus && document.activeElement === document.body) onFocusReturn(); }}>
-    <header class="mini-popup-heading" use:dragPopup={draggable} role={draggable ? "group" : undefined} aria-label={draggable ? message("Move popup") : undefined}>
+    {#if showHeader}<header class="mini-popup-heading" use:dragPopup={draggable} role={draggable ? "group" : undefined} aria-label={draggable ? message("Move popup") : undefined}>
       <strong id={`${popupId}-title`}>{title}</strong>
       <IconButton class="mini-popup-close ui-close-button" label={message("Close")} disabled={pending} onclick={close}>
         <Icon name="sharedControls.remove" size={16} />
       </IconButton>
-    </header>
+    </header>{/if}
     {@render children()}
   </Popover>
 </Portal>

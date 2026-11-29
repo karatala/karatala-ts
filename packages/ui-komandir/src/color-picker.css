@@ -1,12 +1,22 @@
 .ui-color-picker.ui-button.ui-button.ui-button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; box-sizing: border-box; width: 24px; min-width: 24px; height: 24px; min-height: 24px; padding: 0; border-radius: var(--karatala-radius-field, 4px); }
 .ui-color-picker.ui-button.ui-button.ui-button[aria-haspopup="dialog"] { background: var(--color-picker-value); }
 .color-picker-swatch { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--color-picker-value); }
-/* One bounded body scroller; title and actions stay visible. */
+/* One bounded body scroller; tools and actions stay visible. */
 :root .ui-mini-popup.color-picker-popup[class] { display: flex; flex-direction: column; overflow: hidden; }
-.color-picker-popup > header { flex: 0 0 auto; }
-.color-picker-form { --theme-workbench-input: var(--karatala-color-popup-field, color-mix(in srgb, var(--theme-workbench-surface), var(--theme-workbench-foreground) 24%)); display: flex; flex: 0 1 auto; flex-direction: column; min-width: 0; min-height: 0; margin: 0; outline: none; }
+.color-picker-form { --theme-workbench-input: var(--karatala-color-popup-field, color-mix(in srgb, var(--theme-workbench-surface), var(--theme-workbench-foreground) 24%)); position: relative; display: flex; flex: 0 1 auto; flex-direction: column; min-width: 0; min-height: 0; margin: 0; outline: none; }
+.color-picker-editor { display: flex; flex-direction: column; min-height: 0; }
+.color-picker-toolbar { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; min-width: 0; padding-bottom: 8px; }
+.color-picker-spacer { flex: 1 1 6px; min-width: 3px; align-self: stretch; }
+.color-picker-header-swatch { flex: 0 0 18px; height: 24px; border-radius: var(--karatala-radius-field, 4px); }
+.color-picker-toolbar input.color-picker-hex { flex: 0 1 68px; width: 68px; padding-inline: 4px; font-variant-numeric: tabular-nums; }
+.color-picker-toolbar .color-picker-icon.ui-button.ui-button.ui-button { flex: 0 0 24px; width: 24px; min-width: 24px; padding: 0; background: transparent; }
+.color-picker-icon svg { display: block; width: 16px; height: 16px; fill: currentColor; }
+.color-picker-toolbar .ui-choice > .ui-button.ui-button.ui-button { min-width: 0; padding-inline: 5px; }
+.color-picker-confirmation { position: absolute; inset: 0; display: grid; align-content: center; gap: 12px; padding: 8px; color: var(--theme-workbench-foreground); background: var(--theme-workbench-surface); }
+.color-picker-confirmation p { margin: 0; }
+.color-picker-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .color-picker-scroll { display: grid; grid-auto-rows: max-content; align-content: start; gap: 9px; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--theme-workbench-muted) transparent; }
-.color-picker-wheel { position: relative; width: clamp(96px, calc(100dvh - 350px), 216px); aspect-ratio: 1; max-width: 100%; margin: 0 auto; }
+.color-picker-wheel { position: relative; width: clamp(96px, calc(100dvh - 250px), 184px); aspect-ratio: 1; max-width: 100%; margin: 0 auto; }
 .color-picker-wheel button { position: absolute; display: block; box-sizing: border-box; padding: 0; border: 0; color: inherit; background: transparent; touch-action: none; user-select: none; cursor: crosshair; }
 .color-picker-hue { inset: 0; border-radius: 50%; }
 .color-picker-plane { top: 21%; left: 21%; width: 58%; height: 58%; }
@@ -21,11 +31,8 @@
 .color-picker-lightness input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: white; }
 .color-picker-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .color-picker-form input { min-width: 0; width: 100%; font: inherit; }
-.color-picker-hex-field > span:last-child { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: stretch; gap: 6px; }
-.color-picker-hex-field i { display: block; border-radius: var(--karatala-radius-field, 3px); }
 .color-picker-note { min-height: 2.7em; color: var(--theme-workbench-muted); font-size: var(--ui-font-small); line-height: 1.35; }
 .color-picker-actions { display: flex; flex: 0 0 auto; padding-top: 9px; justify-content: flex-end; gap: 6px; }
-.color-picker-actions .color-picker-sampler { margin-inline-end: auto; }
 
 /* Approved KoMandir controls, scoped for use without controls.css. */
 .color-picker-form .ui-button.ui-button.ui-button {
@@ -77,10 +84,13 @@
   outline-offset: 1px;
 }
 
-.color-picker-form .ui-close-button.ui-button.ui-button:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :focus):not(:disabled) {
-  color: var(--delete);
-  outline-color: var(--delete);
+.color-picker-form .ui-close-button.ui-button.ui-button { color: #ff3b36; background: transparent; }
+.color-picker-form .ui-close-button.ui-button.ui-button:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :focus-visible):not(:disabled) {
+  color: #ff3b36;
+  background: transparent;
+  outline-color: #ff3b36;
 }
+.color-picker-form .ui-close-button.ui-button.ui-button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) svg { filter: drop-shadow(0 0 6px #ff3b36); }
 
 .color-picker-form .ui-button.ui-button.ui-button:disabled {
   opacity: .4;

@@ -1,4 +1,4 @@
-/* Requested color trial for /themes only. Package and application styles stay with their owners. */
+/* Reviewed demo colors for theme trials and component previews. Application palettes stay with their owners. */
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] {
   --theme-preview-hover-glow: 0 0 12.6px color-mix(in srgb, var(--theme-workbench-accent) 86%, transparent);
 }
@@ -79,7 +79,7 @@
   --select-on-active: var(--theme-editor-accent-text);
 }
 :root[data-theme-preview-mode] .ui-mini-popup { color: var(--theme-editor-popup-text); background: var(--theme-editor-popup-background); }
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger, .ui-dropdown):not(.is-plain *) {
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger, .ui-dropdown):not(.is-plain *, .ui-number-stepper *) {
   color: var(--theme-editor-button-text);
   background: var(--theme-editor-button-background);
 }
@@ -98,6 +98,7 @@
 :root[data-theme-preview-mode] :is(.switch-track.is-checked, .ui-switch[aria-checked="true"] .ui-switch-track) { background: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] .ui-switch { color: var(--theme-editor-panel-text); }
 :root[data-theme-preview-mode] .ui-number-stepper .ui-button.ui-button.ui-button { background: transparent; border-radius: 0; }
+:root[data-theme-preview-mode] .color-picker-form .color-picker-input { --theme-workbench-input: var(--theme-editor-input-background); --theme-workbench-foreground: var(--theme-editor-input-text); --ui-field-surface: var(--theme-editor-input-background); --ui-text: var(--theme-editor-input-text); color: var(--theme-editor-input-text); background: var(--theme-editor-input-background); }
 :root[data-theme-preview-mode] .ui-segmented-group.is-plain { --ui-accent: var(--theme-editor-accent-background); }
 
 /* Opaque macOS 15 samples keep white marks and switch thumbs in both appearances. */

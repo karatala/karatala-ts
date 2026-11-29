@@ -8,6 +8,7 @@
   import CheckButton from "@karatala/ui-komandir/CheckButton.svelte";
   import CheckMark from "@karatala/ui-komandir/CheckMark.svelte";
   import ColorPicker from "@karatala/ui-komandir/ColorPicker.svelte";
+  import { browserColorSampler } from "@karatala/ui-komandir/color-sampler.ts";
   import ColumnHeader from "@karatala/ui-komandir/ColumnHeader.svelte";
   import ConfirmPopover from "@karatala/ui-komandir/ConfirmPopover.svelte";
   import ContextAction from "@karatala/ui-komandir/ContextAction.svelte";
@@ -69,11 +70,11 @@
   {:else if name==="CheckButton"}<CheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} />
   {:else if name==="CheckMark"}<CheckMark checked={false} /><CheckMark checked /><CheckMark checked size={12} />
   {:else if name==="Switch"}<Switch label="Automatic mode" {checked} {disabled} onChange={next=>checked=next} />
-  {:else if name==="ColorPicker"}<ColorPicker label="Item color" value={color} onChange={next=>{color=next;status="Committed color: "+next;}} />
+  {:else if name==="ColorPicker"}<ColorPicker label="Item color" value={color} colorSampler={browserColorSampler()} draggable onChange={next=>{color=next;status="Committed color: "+next;}} />
   {:else if name==="Dropdown"}<div style="width:240px;max-width:100%"><Dropdown label="File scope" {value} {options} {disabled} onChange={select} /></div>
   {:else if name==="SegmentedControl"}<SegmentedControl label="File scope" {value} {options} {disabled} onChange={select} />
   {:else if name==="TabSurface"}<TabSurface selected={checked} role="tab" aria-selected={checked}><Button {disabled} onclick={()=>checked=!checked}>Workspace tab</Button></TabSurface>
-  {:else if name==="SplitButton"}<SplitButton label="Save" menuLabel="More save actions" expanded={open} {disabled} onAction={()=>status="Saved"} onMenu={element=>{trigger=element;open=!open;}}>Save</SplitButton>{#if open}<ContextMenu label="Save actions" {trigger} onClose={close} onFocusReturn={focusReturn}><Button role="menuitem" onclick={()=>{status="Save as requested";close();}}>Save as</Button></ContextMenu>{/if}
+  {:else if name==="SplitButton"}<SplitButton label="Save" menuLabel="More save actions" expanded={open} {disabled} onAction={()=>status="Saved"} onMenu={element=>{trigger=element;open=!open;}}>Save</SplitButton>{#if open}<ContextMenu label="Save actions" {trigger} anchor={trigger} onClose={close} onFocusReturn={focusReturn}><Button role="menuitem" onclick={()=>{status="Save as requested";close();}}>Save as</Button></ContextMenu>{/if}
   {:else if name==="HelpButton"}<HelpButton message="A real pinned help tooltip. First Escape closes help." />
   {:else if name==="Tooltip"}<Button title="Save the memory sample" data-shortcut-command="sample.save" {disabled} onclick={()=>status="Save clicked"}>Hover or focus to assign shortcut</Button>
   {:else if name==="Keycap"}<Keycap text="Ctrl" /><Keycap text="Enter" tone="gray" /><Keycap text="Esc" tone="red" />

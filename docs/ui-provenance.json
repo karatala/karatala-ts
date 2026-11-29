@@ -147,7 +147,7 @@
     "sourcePath": "src/frontend/ui/UiMiniPopup.svelte",
     "sourceSha256": "e67f62897c6084bc8174bfcfa544fc5513b7136cd2a9d4b30ddaa6dde71fc5bd",
     "unchangedBytes": false,
-    "adaptation": "host translation boundary, optional initialFocus/restoreFocus with unchanged defaults, and distinct local popup field surface; theme-owned corner radius with the original native fallback"
+    "adaptation": "host translation boundary, optional initialFocus/restoreFocus with unchanged defaults, and distinct local popup field surface; theme-owned corner radius with the original native fallback; optional onbeforeclose veto before changing open state"
   },
   {
     "package": "ui-rachana",
@@ -157,7 +157,7 @@
     "sourcePath": "src/frontend/ui/UiNumberStepper.svelte",
     "sourceSha256": "822b83ad1975e6f658c024f59374fc40dfa63d5d09ce9d422aa49e3edb057b45",
     "unchangedBytes": false,
-    "adaptation": "host translation boundary and reserved bottom focus line; existing value/drag/commit behavior retained; theme-owned corner radius with the original native fallback"
+    "adaptation": "host translation boundary and reserved bottom focus line; existing value/drag/commit behavior retained; theme-owned corner radius with the original native fallback; selected one-value Tab stop; Left/Right step and configurable Up/Down largeStep (default step * 10); unified field surface and composite focus line"
   },
   {
     "package": "ui-rachana",
@@ -256,8 +256,8 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiSwitch.svelte",
     "sourceSha256": "ec7606d5a939ba4f22b94ecaa4043fa5bb0343e40c37da58900f5986c7660e6c",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "selected KoMandir 32 by 19 px track and 15 px thumb, with the original Rachana row hit area and callback"
   },
   {
     "package": "ui-rachana",
@@ -347,7 +347,7 @@
     "sourcePath": "folder-sync/src/web/ui/ColorPicker.svelte",
     "sourceSha256": "0bfe1dea03caa94a1fcacd4b883d037d44bed44bd8e6efef7c7a7cf9aea06724",
     "unchangedBytes": false,
-    "adaptation": "one shared KoMandir state/rendering core with required host trigger/popup snippets; bounded body scrolling, fixed actions and pointer/keyboard initial focus; optional live-preview callback with cancellation rollback, movable heading and cancellable colorSampler capability; sampling keeps the shell pending; committed onChange remains Apply-only"
+    "adaptation": "one shared KoMandir state/rendering core with required host trigger/popup snippets; bounded body scrolling, fixed actions and pointer/keyboard initial focus; optional live-preview callback with cancellation rollback, movable heading and cancellable colorSampler capability; sampling keeps the shell pending; committed onChange remains Apply-only; compact common tool row and changed-draft dismissal confirmation"
   },
   {
     "package": "ui-komandir",
@@ -497,7 +497,7 @@
     "sourcePath": "folder-sync/src/web/ui/MiniPopup.svelte",
     "sourceSha256": "fbdbfbf6b802214ab4e719ba576d5760d9b0418c4c714cf99190d60fd316e43b",
     "unchangedBytes": false,
-    "adaptation": "optional class for the color layout; distinct local field surface, existing geometry and overlay behavior retained; theme-owned corner radius with the original native fallback; optional pointer and keyboard heading movement with viewport bounds; fixed placement remains the default"
+    "adaptation": "optional class for the color layout; distinct local field surface, existing geometry and overlay behavior retained; theme-owned corner radius with the original native fallback; optional pointer and keyboard heading movement with viewport bounds; fixed placement remains the default; optional showHeader=false with retained accessible name; false onClose return vetoes dismissal and consumes the outside pointerdown event"
   },
   {
     "package": "ui-komandir",
@@ -743,7 +743,7 @@
     "sourcePath": "folder-sync/src/web/ui/ColorPicker.svelte",
     "sourceSha256": "0bfe1dea03caa94a1fcacd4b883d037d44bed44bd8e6efef7c7a7cf9aea06724",
     "unchangedBytes": false,
-    "adaptation": "private renderer/core derived from the recorded KoMandir source; no document-wide controls stylesheet; shared by public wrappers; optional valid-draft preview with an opening-value rollback and cancellable colorSampler with busy state and stale-result guards; existing Apply-only commit remains the default"
+    "adaptation": "private renderer/core derived from the recorded KoMandir source; no document-wide controls stylesheet; shared by public wrappers; optional valid-draft preview with an opening-value rollback and cancellable colorSampler with busy state and stale-result guards; existing Apply-only commit remains the default; compact eyedropper/swatch/Hex/model/close tool row, red close with hover glow, and Apply/Discard/Keep editing confirmation for changed or invalid drafts"
   },
   {
     "package": "ui-rachana",
@@ -753,7 +753,7 @@
     "sourcePath": "folder-sync/src/web/ui/ColorPicker.svelte",
     "sourceSha256": "0bfe1dea03caa94a1fcacd4b883d037d44bed44bd8e6efef7c7a7cf9aea06724",
     "unchangedBytes": false,
-    "adaptation": "Rachana UiButton/UiMiniPopup adapter over the shared KoMandir color core; local theme-token bridge, explicit Apply/Cancel and native Rachana overlay ownership; optional onpreview callback, draggable heading and cancellable colorSampler over the common core; existing onchange remains Apply-only"
+    "adaptation": "Rachana UiButton/UiMiniPopup adapter over the shared KoMandir color core; local theme-token bridge, explicit Apply/Cancel and native Rachana overlay ownership; optional onpreview callback, draggable heading and cancellable colorSampler over the common core; existing onchange remains Apply-only; common compact tool row, with native shell close veto for changed-draft confirmation"
   },
   {
     "package": "ui-komandir",

@@ -3,6 +3,7 @@
   import { installHoverInput } from "@karatala/dom-input";
   import { provideRachanaUiHost } from "@karatala/ui-rachana/host.ts";
   import { uiIcons } from "@karatala/ui-rachana/icons.ts";
+  import { browserColorSampler } from "@karatala/ui-komandir/color-sampler.ts";
   import "@karatala/ui-rachana/styles.css";
   import ModalDialog from "@karatala/ui-rachana/ModalDialog.svelte";
   import TimelineFlag from "@karatala/ui-rachana/TimelineFlag.svelte";
@@ -39,6 +40,7 @@
   import UiZoomSelect from "@karatala/ui-rachana/UiZoomSelect.svelte";
   let { name }: { name: string } = $props();
   let value = $state(75); let choice = $state("all"); let checked = $state(false); let disabled = $state(false); let text = $state("Sample"); let open = $state(false); let status = $state("Ready");
+  let customStepValue = $state(7.5); let dragValue = $state(75);
   const options = [{value:"all",label:"All"},{value:"files",label:"Files"},{value:"folders",label:"Folders"}];
   provideRachanaUiHost({translate:(label,values)=>label.replace(/\{([^}]+)\}/g,(match,key:string)=>String(values?.[key]??match))});
   onMount(()=>installHoverInput(window));
@@ -49,9 +51,9 @@
   {#if ["UiButton","UiTextInput","UiTextArea","UiField","UiCheckboxButton","UiSwitch","UiNumberStepper","UiStepControl","UiValueControl","UiPositionSlider","UiSelect","UiComboButton","UiWheelButton","UiZoomSelect","UiSegmentedControl","UiSegmentedButton","UiSegmentedGroup","UiContextMenu","UiMiniPopup","ModalDialog"].includes(name)}<div class="preview-tools"><UiCheckboxButton compact label="Disabled" checked={disabled} onchange={next=>disabled=next} /></div>{/if}
   <div class="sample">
   {#if name === "UiButton"}
-    <UiButton label="Default action" text="Default" {disabled} onclick={()=>status="Default clicked"} /><UiButton label="Save" text="Save" tone="primary" {disabled} onclick={()=>status="Saved"} /><UiButton label="Remove" text="Remove" tone="danger" {disabled} onclick={()=>status="Removed"} /><UiButton label="Close" variant="icon" tone="close" path={uiIcons.close} {disabled} /><UiButton label="32 px close action" variant="icon" path={uiIcons.close} size={32} iconSize={20} {disabled} />
+    <UiButton label="Default action" text="Default" {disabled} onclick={()=>status="Default clicked"} /><UiButton label="Save" text="Save" tone="primary" {disabled} onclick={()=>status="Saved"} /><UiButton label="Remove" text="Remove" tone="danger" {disabled} onclick={()=>status="Removed"} /><UiButton label="Close" variant="icon" tone="close" path={uiIcons.close} {disabled} /><UiButton label="32 px close action" variant="icon" tone="close" path={uiIcons.close} size={32} iconSize={20} {disabled} />
   {:else if name === "UiTextInput"}<UiTextInput aria-label="Sample text" bind:value={text} {disabled} /><UiTextInput aria-label="Schedule time" type="time" value="22:30" {disabled} />
-  {:else if name === "UiColorPicker"}<UiColorPicker label="Item color" value={text.startsWith("#") ? text : "#4e7aff"} onchange={next => { text = next; status = "Committed color: " + next; }} />
+  {:else if name === "UiColorPicker"}<UiColorPicker label="Item color" value={text.startsWith("#") ? text : "#4e7aff"} colorSampler={browserColorSampler()} draggable onchange={next => { text = next; status = "Committed color: " + next; }} />
   {:else if name === "UiTextArea"}<UiTextArea aria-label="Sample multiline text" bind:value={text} rows={4} maxlength={1000} {disabled} />
   {:else if name === "UiField"}<UiField label="Name"><UiTextInput aria-label="Name" bind:value={text} {disabled} /></UiField>
   {:else if name === "UiLoading"}<UiLoading label="Loading sample" />
@@ -60,7 +62,7 @@
   {:else if name === "UiCheckboxButton"}<UiCheckboxButton label="Enabled option" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label="Icon-only option" text="" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label="Mixed state" checked={false} mixed {disabled} onchange={next=>checked=next} />
   {:else if name === "UiSwitch"}<UiSwitch label="Automatic mode" {checked} {disabled} onchange={next=>checked=next} />
   {:else if name === "UiFavoriteButton"}<div data-favorite-item class="favorite-stage"><UiFavoriteButton label="Saved favorite" active={true} onclick={()=>status="Favorite selected"} /><span>Hover to reveal another favorite:</span><UiFavoriteButton label="Toggle favorite" active={checked} onclick={()=>checked=!checked} /></div>
-  {:else if name === "UiNumberStepper"}<UiNumberStepper label="Amount" {value} min={0} max={100} suffix="%" {disabled} onchange={number} />
+  {:else if name === "UiNumberStepper"}<div class="sample"><UiNumberStepper label="Amount" {value} min={0} max={100} suffix="%" {disabled} onchange={number} /><UiNumberStepper label="Custom steps" value={customStepValue} min={0} max={100} step={0.5} largeStep={5} decimalPlaces={1} {disabled} onchange={next => { customStepValue = next; status = "Custom value: " + next; }} /><UiNumberStepper label="Drag value" value={dragValue} min={0} max={100} editable={false} {disabled} onchange={next => { dragValue = next; status = "Drag value: " + next; }} /></div>
   {:else if name === "UiStepControl"}<UiStepControl label="Step value" caption={String(value)} upLabel="Increase" downLabel="Decrease" {disabled} onup={()=>number(value+1)} ondown={()=>number(value-1)} /><UiStepControl label="Horizontal actions" orientation="horizontal" caption="Actions"><UiButton label="First action" text="First" {disabled} onclick={()=>status="First action"} /><UiButton label="Second action" text="Second" {disabled} onclick={()=>status="Second action"} /></UiStepControl>
   {:else if name === "UiValueControl"}<UiValueControl label="Volume" {value} max={100} resetValue={75} {disabled} onchange={number} /><UiValueControl label="Dial" {value} max={100} resetValue={75} dial {disabled} onchange={number} />
   {:else if name === "UiPositionSlider"}<UiPositionSlider label="Position" {value} max={100} resetValue={75} {disabled} onchange={number} /><UiPositionSlider label="Commit position on release" {value} max={100} step={0.1} {disabled} oncommit={next=>{number(next);status="Committed position: "+next;}} />

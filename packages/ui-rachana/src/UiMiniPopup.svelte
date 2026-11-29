@@ -3,7 +3,7 @@
   import { portal, popupContains } from "./portal";
   import { focusMenuItem, hasEscapePriorityOwner } from "./menu-keyboard";
 
-  let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onopenchange, class: className = "", width = 288, align = "end", side = "bottom", sideOffset = 6, viewportPadding = 12 }: {
+  let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onbeforeclose, onopenchange, class: className = "", width = 288, align = "end", side = "bottom", sideOffset = 6, viewportPadding = 12 }: {
     children: Snippet;
     trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; "aria-haspopup": "dialog"; "aria-expanded": boolean; "aria-controls": string | undefined }]>;
     anchorElement?: HTMLElement;
@@ -12,6 +12,7 @@
     initialFocus?: string;
     restoreFocus?: boolean;
     open?: boolean;
+    onbeforeclose?: () => boolean;
     onopenchange?: (open: boolean, returnFocus?: boolean) => void;
     class?: string;
     width?: number;
@@ -33,10 +34,12 @@
   const actionSelector = 'button:not(:disabled, [tabindex="-1"], [role="slider"], [role="combobox"], [aria-haspopup="listbox"])';
 
   function close(restoreToAnchor = false) {
-    if (!open) return;
+    if (!open) return true;
+    if (onbeforeclose?.() === false) return false;
     open = false;
     onopenchange?.(false, restoreToAnchor && restoreFocus && !openedWithPointer);
     if (restoreToAnchor && restoreFocus && !openedWithPointer) anchor?.focus({ preventScroll: true });
+    return true;
   }
 
   async function toggle(event: MouseEvent) {
@@ -103,7 +106,7 @@
   });
 
   function outside(event: PointerEvent) {
-    if (open && event.target instanceof Node && !popupContains(panel, event.target) && (anchorPoint !== undefined || !anchor?.contains(event.target))) close();
+    if (open && event.target instanceof Node && !popupContains(panel, event.target) && (anchorPoint !== undefined || !anchor?.contains(event.target)) && !close()) { event.preventDefault(); event.stopPropagation(); }
   }
 
   function keyDown(event: KeyboardEvent) {

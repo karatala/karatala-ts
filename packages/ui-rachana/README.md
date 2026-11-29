@@ -27,13 +27,15 @@ UiCheckboxButton accepts optional visible text, which defaults to its accessible
 
 ## Common color editor and fields
 
-UiColorPicker accepts value, label, class and onchange. It uses the KoMandir color core from the sibling ui-komandir package, with Rachana UiButton/UiMiniPopup and its existing overlay stack. No KoMandir document stylesheet is loaded. RGB/OKLCH edits stay in a draft; Apply publishes once, Cancel/Escape discards it. UiMiniPopup adds optional initialFocus and restoreFocus with unchanged defaults. Pointer opening focuses the form; keyboard opening focuses Hex and returns to the trigger after closing.
+UiColorPicker accepts value, label, class and onchange. It uses the KoMandir color core from the sibling ui-komandir package, with Rachana UiButton/UiMiniPopup and its existing overlay stack. No KoMandir document stylesheet is loaded. RGB/OKLCH edits stay in a draft; Apply publishes once and Cancel discards it. Closing a changed or invalid draft asks Apply / Discard / Keep editing. UiMiniPopup adds optional initialFocus, restoreFocus and onbeforeclose; returning false from onbeforeclose keeps it open. Pointer opening focuses the form; keyboard opening focuses Hex and returns to the trigger after closing.
 
 Editable fields have no full outline or surrounding border. A reserved bottom line shows keyboard focus. Popup/window fields use a distinct local surface. Existing number, validation and commit behavior is retained.
 
-UiColorPicker also accepts optional onpreview(value) and draggable. Preview reports valid draft edits and restores the opening value on Cancel, Escape or closing; onchange still commits only on Apply. draggable defaults to false and enables pointer or keyboard movement through the heading. Existing callers retain fixed placement and explicit Apply. See ../ui-komandir/README.md for movement details.
+UiColorPicker also accepts optional onpreview(value) and draggable. Preview reports valid draft edits and restores the opening value on Cancel or Discard; onchange still commits only on Apply. draggable defaults to false and enables pointer or keyboard movement through the tool row. Existing callers retain fixed placement and explicit Apply. See ../ui-komandir/README.md for movement details.
 
 Optional colorSampler uses the same cancellable capability as KoMandir ColorPicker. browserColorSampler from @karatala/ui-komandir/color-sampler.ts supplies the browser implementation. A sampled color changes the draft and optional preview; onchange still runs only on Apply. See the [sampling contract](../ui-komandir/README.md#optional-screen-color-sampling).
+
+UiNumberStepper has one Tab stop at the value. Left/Right use step (default 1); Up/Down use largeStep (default step * 10). Both pointer buttons share the field surface. One bottom focus line covers the control. Existing bounds, normalization, delayed commit, form callbacks, drag and Escape handling remain. UiSwitch uses the standard 32 by 19 px track with a 15 px thumb and keeps its existing row hit area. Disabled UiButton states use reduced opacity in addition to the native disabled attribute.
 
 ## Rachana source refresh
 

@@ -6,8 +6,8 @@
   import { controlNumber, stepDecimalPlaces } from "./control-number";
   import { useTranslation } from "./host";
   type Field = Pick<HTMLInputAttributes, "required" | "readonly" | "oninput" | "onchange"> & { "data-dialog-autofocus"?: boolean };
-  let { value = $bindable(), min, max, label, step = 1, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field }: {
-    value?: number; min?: number; max?: number; label: string; step?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field;
+  let { value = $bindable(), min, max, label, step = 1, largeStep, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field }: {
+    value?: number; min?: number; max?: number; label: string; step?: number; largeStep?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field;
   } = $props();
   const language = useTranslation();
   let mobile = $state(false);
@@ -58,6 +58,18 @@
   }
   function keyDown(event: KeyboardEvent) {
     if (event.defaultPrevented) return;
+    const target = event.target;
+    if (!locked && target instanceof HTMLElement && control?.contains(target) && (target === input || target.classList.contains("stepper-value")) && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
+      event.preventDefault();
+      event.stopPropagation();
+      const direction = event.key === "ArrowLeft" || event.key === "ArrowDown" ? -1 : 1;
+      const amount = event.key === "ArrowLeft" || event.key === "ArrowRight" ? step : largeStep ?? step * 10;
+      const current = target instanceof HTMLInputElement && Number.isFinite(target.valueAsNumber) ? target.valueAsNumber : displayed;
+      const next = Math.max(lower, Math.min(upper, Number(((Number.isFinite(current) ? current : 0) + direction * amount).toFixed(6))));
+      propose(next, !field);
+      if (field) publish();
+      return;
+    }
     if (event.key === "Escape" && (drag || pending !== undefined)) {
       if (hasEscapePriorityOwner(control?.ownerDocument ?? document)) return;
       event.preventDefault(); cancelInteraction(); return;
@@ -141,35 +153,37 @@
 {/snippet}
 
 <div bind:this={control} class="ui-number-stepper" class:is-form-field={!!field} role="group" aria-label={label}>
-  <UiButton variant="text" filled={false} text="−" label={language.translate("Decrease {value1}", { value1: label })} disabled={locked || displayed <= lower} onclick={() => stepValue(-1)} />
+  <UiButton tabindex={-1} variant="text" filled={false} text="−" label={language.translate("Decrease {value1}", { value1: label })} disabled={locked || displayed <= lower} onclick={() => stepValue(-1)} />
   {#if field || editable && !mobile}
     <div class="stepper-center">
       <input bind:this={input} {...field} data-hold-action type="number" value={draft !== null || placeholder === undefined ? displayedText : ""} {placeholder} {disabled} {min} {max} step={allowFractionalInput ? "any" : step} aria-label={label} onpointerdown={dragStart} onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={cancelDrag} onlostpointercapture={cancelDrag} oninput={edit} onchange={change} />
     </div>
     {@render unit()}
   {:else}
-    <output data-hold-action class="stepper-value" aria-label={label} onpointerdown={dragStart} onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={cancelDrag} onlostpointercapture={cancelDrag}>
+    <div data-hold-action class="stepper-value" tabindex={disabled ? -1 : 0} role="spinbutton" aria-label={label} aria-valuenow={Number.isFinite(displayed) ? displayed : undefined} aria-valuemin={min} aria-valuemax={max} aria-disabled={disabled} aria-readonly={locked} onpointerdown={dragStart} onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={cancelDrag} onlostpointercapture={cancelDrag}>
       <span class="stepper-value-text">{draft !== null || placeholder === undefined ? displayedText : placeholder}</span>
       {@render unit()}
-    </output>
+    </div>
   {/if}
-  <UiButton variant="text" filled={false} text="+" label={language.translate("Increase {value1}", { value1: label })} disabled={locked || displayed >= upper} onclick={() => stepValue(1)} />
+  <UiButton tabindex={-1} variant="text" filled={false} text="+" label={language.translate("Increase {value1}", { value1: label })} disabled={locked || displayed >= upper} onclick={() => stepValue(1)} />
 </div>
 
 <style>
-  .ui-number-stepper { display: inline-flex; align-items: center; min-width: 108px; max-width: 100%; height: 26px; background: var(--ui-segment-surface); border-radius: var(--karatala-radius-field, 4px); overflow: hidden; }
+  .ui-number-stepper { position: relative; display: inline-flex; align-items: center; min-width: 108px; max-width: 100%; height: 26px; background: var(--ui-field-surface, var(--ui-control-surface)); border-radius: var(--karatala-radius-field, 4px); overflow: hidden; }
+  .ui-number-stepper:has(:focus-visible)::after { position: absolute; inset: auto 0 0; height: 2px; background: var(--ui-accent); content: ""; pointer-events: none; }
   .ui-number-stepper.is-form-field { min-width: min(100%, 84px); }
   .ui-number-stepper input { box-sizing: border-box; border: 0; border-bottom: 2px solid transparent; outline: none; }
-  .ui-number-stepper input:focus-visible { outline: none; border-bottom-color: var(--ui-accent); }
-  :global([data-appearance] .ui-number-stepper .ui-button.is-text) { flex: 0 0 26px; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 2px; border-radius: 0; }
+  .ui-number-stepper input:focus-visible { outline: none; }
+  :global([data-appearance] .ui-number-stepper .ui-button.is-text) { flex: 0 0 26px; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 2px; border-radius: 0; background: transparent; }
   :global(:root[data-ui-theme] .ui-number-stepper input) { box-sizing: border-box; flex: 1 1 36px; width: 36px; min-width: 0; height: 26px; min-height: 0; margin: 0; padding: 2px; text-align: center; font-variant-numeric: tabular-nums; color: var(--ui-text); appearance: textfield; background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
-  :global(:root[data-ui-theme] .ui-number-stepper input:focus-visible) { outline: none; border-bottom-color: var(--ui-accent); }
+  :global(:root[data-ui-theme] .ui-number-stepper input:focus-visible) { outline: none; border-bottom-color: transparent; }
   .stepper-center { position: relative; display: flex; flex: 1 1 56px; min-width: 0; height: 26px; }
   .stepper-arrow { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ui-text-muted); font-size: 8px; line-height: 1; }
   .is-left { left: 3px; }
   .is-right { right: 3px; }
   input, .stepper-value { touch-action: none; cursor: ew-resize; user-select: none; }
   .stepper-value { display: flex; box-sizing: border-box; align-items: center; flex: 1 1 56px; min-width: 0; height: 26px; padding: 0 0 0 2px; color: var(--ui-text); font-variant-numeric: tabular-nums; }
+  .stepper-value:focus-visible { outline: none; }
   .stepper-value-text { flex: 1; min-width: 0; text-align: center; }
   .stepper-suffix { display: flex; flex: 0 0 auto; align-items: center; padding-right: 5px; }
   input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

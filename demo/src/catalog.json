@@ -37,7 +37,7 @@
     "importPath": "@karatala/ui-rachana/UiButton.svelte",
     "props": "type Props = {\r\n    label: string;\r\n    title?: string;\r\n    path?: string;\r\n    iconUrl?: string;\r\n    size?: number;\r\n    iconSize?: number;\r\n    text?: string;\r\n    active?: boolean | \"mixed\";\r\n    disabled?: boolean;\r\n    toolbar?: boolean;\r\n    filled?: boolean;\r\n    variant?: \"control\" | \"icon\" | \"text\";\r\n    tone?: \"default\" | \"primary\" | \"danger\" | \"close\";\r\n    shape?: \"circle\" | \"rounded\";\r\n    class?: string;\r\n    type?: \"button\" | \"reset\" | \"submit\";\r\n    onclick?: (event: MouseEvent) => void;\r\n    onpointerup?: (event: PointerEvent & { currentTarget: HTMLButtonElement }) => void;\r\n    children?: Snippet;\r\n  }\n\nlet {\r\n    label,\r\n    title,\r\n    path,\r\n    iconUrl,\r\n    size,\r\n    iconSize,\r\n    text,\r\n    active,\r\n    disabled = false,\r\n    toolbar = false,\r\n    filled,\r\n    variant = \"control\",\r\n    tone = \"default\",\r\n    shape = \"rounded\",\r\n    class: className = \"\",\r\n    type = \"button\",\r\n    onclick,\r\n    onpointerup,\r\n    children,\r\n    style,\r\n    ...buttonProps\r\n  }: Props = $props()",
     "source": "packages/ui-rachana/src/UiButton.svelte",
-    "usage": "<UiButton label=\"Default action\" text=\"Default\" {disabled} onclick={()=>status=\"Default clicked\"} /><UiButton label=\"Save\" text=\"Save\" tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"} /><UiButton label=\"Remove\" text=\"Remove\" tone=\"danger\" {disabled} onclick={()=>status=\"Removed\"} /><UiButton label=\"Close\" variant=\"icon\" tone=\"close\" path={uiIcons.close} {disabled} /><UiButton label=\"32 px close action\" variant=\"icon\" path={uiIcons.close} size={32} iconSize={20} {disabled} />"
+    "usage": "<UiButton label=\"Default action\" text=\"Default\" {disabled} onclick={()=>status=\"Default clicked\"} /><UiButton label=\"Save\" text=\"Save\" tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"} /><UiButton label=\"Remove\" text=\"Remove\" tone=\"danger\" {disabled} onclick={()=>status=\"Removed\"} /><UiButton label=\"Close\" variant=\"icon\" tone=\"close\" path={uiIcons.close} {disabled} /><UiButton label=\"32 px close action\" variant=\"icon\" tone=\"close\" path={uiIcons.close} size={32} iconSize={20} {disabled} />"
   },
   {
     "id": "rachana/UiCheckboxButton",
@@ -57,7 +57,7 @@
     "importPath": "@karatala/ui-rachana/UiColorPicker.svelte",
     "props": "let { value, label, class: className = \"\", draggable = false, colorSampler, onchange, onpreview }: { value: string; label: string; class?: string; draggable?: boolean; colorSampler?: ColorSampler; onchange(value: string): void; onpreview?: (value: string) => void } = $props()",
     "source": "packages/ui-rachana/src/UiColorPicker.svelte",
-    "usage": "<UiColorPicker label=\"Item color\" value={text.startsWith(\"#\") ? text : \"#4e7aff\"} onchange={next => { text = next; status = \"Committed color: \" + next; }} />"
+    "usage": "<UiColorPicker label=\"Item color\" value={text.startsWith(\"#\") ? text : \"#4e7aff\"} colorSampler={browserColorSampler()} draggable onchange={next => { text = next; status = \"Committed color: \" + next; }} />"
   },
   {
     "id": "rachana/UiComboButton",
@@ -155,7 +155,7 @@
     "name": "UiMiniPopup",
     "family": "windows",
     "importPath": "@karatala/ui-rachana/UiMiniPopup.svelte",
-    "props": "let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onopenchange, class: className = \"\", width = 288, align = \"end\", side = \"bottom\", sideOffset = 6, viewportPadding = 12 }: {\r\n    children: Snippet;\r\n    trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; \"aria-haspopup\": \"dialog\"; \"aria-expanded\": boolean; \"aria-controls\": string | undefined }]>;\r\n    anchorElement?: HTMLElement;\r\n    anchorPoint?: { x: number; y: number };\r\n    label?: string;\r\n    initialFocus?: string;\r\n    restoreFocus?: boolean;\r\n    open?: boolean;\r\n    onopenchange?: (open: boolean, returnFocus?: boolean) => void;\r\n    class?: string;\r\n    width?: number;\r\n    align?: \"start\" | \"center\" | \"end\";\r\n    side?: \"top\" | \"bottom\" | \"left\" | \"right\";\r\n    sideOffset?: number;\r\n    viewportPadding?: number;\r\n  } = $props()",
+    "props": "let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onbeforeclose, onopenchange, class: className = \"\", width = 288, align = \"end\", side = \"bottom\", sideOffset = 6, viewportPadding = 12 }: {\r\n    children: Snippet;\r\n    trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; \"aria-haspopup\": \"dialog\"; \"aria-expanded\": boolean; \"aria-controls\": string | undefined }]>;\r\n    anchorElement?: HTMLElement;\r\n    anchorPoint?: { x: number; y: number };\r\n    label?: string;\r\n    initialFocus?: string;\r\n    restoreFocus?: boolean;\r\n    open?: boolean;\r\n    onbeforeclose?: () => boolean;\r\n    onopenchange?: (open: boolean, returnFocus?: boolean) => void;\r\n    class?: string;\r\n    width?: number;\r\n    align?: \"start\" | \"center\" | \"end\";\r\n    side?: \"top\" | \"bottom\" | \"left\" | \"right\";\r\n    sideOffset?: number;\r\n    viewportPadding?: number;\r\n  } = $props()",
     "source": "packages/ui-rachana/src/UiMiniPopup.svelte",
     "usage": "<UiMiniPopup bind:open label=\"Memory popup\">{#snippet trigger(attributes)}<UiButton {...attributes} label=\"Open popup\" text=\"Open popup\" {disabled} />{/snippet}<UiTextInput aria-label=\"Popup text\" bind:value={text} /><UiColorPicker label=\"Popup item color\" value={text.startsWith(\"#\") ? text : \"#4e7aff\"} onchange={next => { text = next; status = \"Committed color: \" + next; }} /><UiButton label=\"Close popup\" text=\"Close\" onclick={()=>open=false} /></UiMiniPopup>"
   },
@@ -165,9 +165,9 @@
     "name": "UiNumberStepper",
     "family": "numbers",
     "importPath": "@karatala/ui-rachana/UiNumberStepper.svelte",
-    "props": "let { value = $bindable(), min, max, label, step = 1, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field }: {\r\n    value?: number; min?: number; max?: number; label: string; step?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field;\r\n  } = $props()",
+    "props": "let { value = $bindable(), min, max, label, step = 1, largeStep, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field }: {\r\n    value?: number; min?: number; max?: number; label: string; step?: number; largeStep?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field;\r\n  } = $props()",
     "source": "packages/ui-rachana/src/UiNumberStepper.svelte",
-    "usage": "<UiNumberStepper label=\"Amount\" {value} min={0} max={100} suffix=\"%\" {disabled} onchange={number} />"
+    "usage": "<div class=\"sample\"><UiNumberStepper label=\"Amount\" {value} min={0} max={100} suffix=\"%\" {disabled} onchange={number} /><UiNumberStepper label=\"Custom steps\" value={customStepValue} min={0} max={100} step={0.5} largeStep={5} decimalPlaces={1} {disabled} onchange={next => { customStepValue = next; status = \"Custom value: \" + next; }} /><UiNumberStepper label=\"Drag value\" value={dragValue} min={0} max={100} editable={false} {disabled} onchange={next => { dragValue = next; status = \"Drag value: \" + next; }} /></div>"
   },
   {
     "id": "rachana/UiPickerFilter",
@@ -367,7 +367,7 @@
     "importPath": "@karatala/ui-komandir/ColorPicker.svelte",
     "props": "let { value, label, class: className = \"\", draggable = false, colorSampler, onChange, onPreview }: { value: string; label: string; class?: string; draggable?: boolean; colorSampler?: ColorSampler; onChange(value: string): void; onPreview?: (value: string) => void } = $props()",
     "source": "packages/ui-komandir/src/ColorPicker.svelte",
-    "usage": "<ColorPicker label=\"Item color\" value={color} onChange={next=>{color=next;status=\"Committed color: \"+next;}} />"
+    "usage": "<ColorPicker label=\"Item color\" value={color} colorSampler={browserColorSampler()} draggable onChange={next=>{color=next;status=\"Committed color: \"+next;}} />"
   },
   {
     "id": "komandir/ColumnHeader",
@@ -525,7 +525,7 @@
     "name": "MiniPopup",
     "family": "windows",
     "importPath": "@karatala/ui-komandir/MiniPopup.svelte",
-    "props": "let { title, trigger, side = \"bottom\", pending = false, draggable = false, initialFocus, class: className = \"\", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: \"bottom\" | \"right\"; pending?: boolean; draggable?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): void; onFocusReturn(): void } = $props()",
+    "props": "let { title, trigger, side = \"bottom\", pending = false, draggable = false, showHeader = true, initialFocus, class: className = \"\", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: \"bottom\" | \"right\"; pending?: boolean; draggable?: boolean; showHeader?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): boolean | void; onFocusReturn(): void } = $props()",
     "source": "packages/ui-komandir/src/MiniPopup.svelte",
     "usage": "<Button {disabled} onclick={launch}>Open popup</Button>{#if open}<MiniPopup title=\"Memory popup\" {trigger} onClose={close} onFocusReturn={focusReturn}><input aria-label=\"Popup name\" value=\"Sample\" /><Button onclick={close}>Close</Button></MiniPopup>{/if}"
   },
@@ -607,7 +607,7 @@
     "importPath": "@karatala/ui-komandir/SplitButton.svelte",
     "props": "interface Props {\r\n    label: string;\r\n    menuLabel: string;\r\n    tooltip?: string;\r\n    shortcutCommand?: string;\r\n    children: Snippet;\r\n    class?: string;\r\n    pressed?: boolean;\r\n    expanded: boolean;\r\n    disabled?: boolean;\r\n    menuDisabled?: boolean;\r\n    onAction(trigger: HTMLButtonElement): void;\r\n    onMenu(trigger: HTMLButtonElement): void;\r\n  }\n\nlet { label, menuLabel, tooltip, shortcutCommand, children, class: className = \"\", pressed, expanded, disabled = false, menuDisabled = false, onAction, onMenu }: Props = $props()",
     "source": "packages/ui-komandir/src/SplitButton.svelte",
-    "usage": "<SplitButton label=\"Save\" menuLabel=\"More save actions\" expanded={open} {disabled} onAction={()=>status=\"Saved\"} onMenu={element=>{trigger=element;open=!open;}}>Save</SplitButton>{#if open}<ContextMenu label=\"Save actions\" {trigger} onClose={close} onFocusReturn={focusReturn}><Button role=\"menuitem\" onclick={()=>{status=\"Save as requested\";close();}}>Save as</Button></ContextMenu>{/if}"
+    "usage": "<SplitButton label=\"Save\" menuLabel=\"More save actions\" expanded={open} {disabled} onAction={()=>status=\"Saved\"} onMenu={element=>{trigger=element;open=!open;}}>Save</SplitButton>{#if open}<ContextMenu label=\"Save actions\" {trigger} anchor={trigger} onClose={close} onFocusReturn={focusReturn}><Button role=\"menuitem\" onclick={()=>{status=\"Save as requested\";close();}}>Save as</Button></ContextMenu>{/if}"
   },
   {
     "id": "komandir/SvgIcon",

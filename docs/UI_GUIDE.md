@@ -29,7 +29,17 @@ Other prepared layout, favorite, filter, resize and timeline controls remain lis
 
 Use the KoMandir color editor for new color fields and replacements of native/system color pickers. UiColorPicker uses the same editor with the Rachana overlay shell. Both use a local draft and Apply/Cancel; applications own the committed value and persistence. Do not add another native color input.
 
-Theme authoring can opt into ColorPicker onPreview or UiColorPicker onpreview. Keep draft rendering separate from saved values: valid edits preview immediately, while cancellation restores the opening color and Apply commits. Optional draggable headings support pointer and keyboard movement without changing default placement. The /themes experiment uses these mechanisms without updating application settings or pins. Review trial colors and behavior before adopting them in a product.
+## Selected control rules, 2026-11-29
+
+- ✅ UiNumberStepper has one Tab stop at its value. Left/Right use step, which defaults to 1. Up/Down use largeStep, which defaults to step * 10. For example, step={0.5} and largeStep={5} give two explicit keyboard increments. Modifiers retain text navigation. Minus/plus remain pointer actions and use the field surface. One bottom focus line covers the whole control. Bounds, normalization, form events and commit timing retain their existing owners.
+- ✅ Switch uses the smaller KoMandir track as the standard: 32 by 19 px with a 15 px thumb. UiSwitch keeps its label, row hit area, callback and focus behavior.
+- ✅ Both color editors have one compact tool row: eyedropper icon, swatch, short Hex input, spacer, standard RGB/OKLCH segments, spacer and close icon. The accessible popup name remains; there is no visible title. Close stays red and has the requested hover glow. The body has one bounded scroller; actions stay at the bottom.
+- ✅ Apply commits once. Cancel discards without a question. Closing, Escape, outside click or closing through the trigger asks Apply / Discard / Keep editing when the draft changed or contains invalid input. Keep editing retains the draft; Discard restores the opening preview. Escape in that question means Keep editing. Invalid input cannot be applied. With no edits, dismissal needs no question.
+- ✅ Disabled controls keep native disabled behavior and a clear muted state. Component previews use the saved reviewed palette instead of the Rachana fallback gold accent. Palette trials remain in the demo; applications still own adoption.
+- [ ] Review a full redesign of the close and checkbox buttons separately. The current fix does not approve a new shape or layout for them.
+- [ ] Check the selected behavior in the native WebView and on touch devices after consumer connection.
+
+Theme authoring can opt into ColorPicker onPreview or UiColorPicker onpreview. Keep draft rendering separate from saved values: valid edits preview immediately, while explicit Cancel or Discard restores the opening color and Apply commits. Optional draggable tool rows support pointer and keyboard movement without changing default placement. The /themes experiment uses these mechanisms without updating application settings or pins. Review trial colors and behavior before adopting them in a product.
 
 Optional colorSampler adds a screen eyedropper through a cancellable host callback. Use the browserColorSampler helper at a browser boundary, or supply a native implementation through the same contract. Sampling updates the draft; cancellation keeps it and Apply still owns the commit. Unsupported hosts show a disabled action with guidance. See the [sampling contract](../packages/ui-komandir/README.md#optional-screen-color-sampling).
 
