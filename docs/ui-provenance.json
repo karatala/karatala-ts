@@ -216,8 +216,8 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiSegmentedGroup.svelte",
     "sourceSha256": "b8f1dc0d640ec5e67f449fe29c9e9ed97840e030b6f88079dacae885c7a557a0",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "opt-in plain appearance removes group/segment fills and uses accent for selected, hover and focus; default appearance and geometry retained"
   },
   {
     "package": "ui-rachana",

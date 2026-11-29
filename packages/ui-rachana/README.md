@@ -15,6 +15,8 @@ Svelte 5 is a peer. @karatala/dom-input supplies the shared pointer helper. Ther
 
 Icon toolbars can pass `size` (20 to 64 pixels) and `iconSize` (12 to 48 pixels) to UiButton and UiSegmentedButton. Omit both for the original sizes. UiHelp also accepts an explicit icon path and the same optional sizes; its default question mark is unchanged.
 
+UiSegmentedGroup accepts `appearance="plain"` for a toolbar without button or group backgrounds. Selected segments, hover and keyboard focus use the accent color. Omit the prop for the original filled segment appearance. Geometry, labels, disabled state and callbacks do not change.
+
 Call provideRachanaUiHost from host.ts in the application shell before mounting children. It accepts translate(text, values), an optional iconPathOptions(path) resolver and optional windowLayouts.read/save. Pass the application's existing translation function, icon geometry lookup and geometry owner. The default is plain English with parameter interpolation, ordinary 24x24 SVG geometry and no persisted window layout.
 
 UiIcon still accepts path/src and preserves authored geometry supplied by the resolver. Only the eight MDI paths used internally by these controls are bundled in icons.ts; musical and feature icon catalogs stay with the application. MDI attribution and Apache-2.0 text are retained in MDI-LICENSE.txt. All original source comments/notices and GPL v3 text are retained.

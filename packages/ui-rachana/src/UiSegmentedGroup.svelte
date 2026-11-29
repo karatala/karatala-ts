@@ -1,14 +1,15 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  let { label, children, class: className = "" }: { label: string; children: Snippet; class?: string } = $props();
+  let { label, children, appearance = "default", class: className = "" }: { label: string; children: Snippet; appearance?: "default" | "plain"; class?: string } = $props();
 </script>
 
-<div class={`ui-segmented-control ui-segmented-group ${className}`} role="group" aria-label={label}>
+<div class={`ui-segmented-control ui-segmented-group ${appearance === "plain" ? "is-plain" : ""} ${className}`} role="group" aria-label={label}>
   {@render children()}
 </div>
 
 <style>
   .ui-segmented-group { flex: 0 0 auto; align-items: center; }
+  .ui-segmented-group.is-plain { --ui-segment-group-surface: transparent; --ui-segment-surface: transparent; --ui-segment-hover: transparent; --ui-segment-active: transparent; --ui-segment-active-hover: transparent; --ui-segment-text: var(--ui-text-muted); --ui-on-accent: var(--ui-accent); --ui-control-hover-text: var(--ui-accent); }
   .ui-segmented-group > :global(*) { flex: 0 0 auto; }
   .ui-segmented-group > :global(.ui-button:not(.is-fill-width)) { flex: 0 0 auto !important; }
   .ui-segmented-group > :global(.ui-segmented-control) { flex: 1 1 auto; border-radius: 0; background: transparent; }

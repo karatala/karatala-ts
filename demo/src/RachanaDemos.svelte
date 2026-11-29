@@ -71,7 +71,7 @@
   {:else if name === "UiZoomSelect"}<UiZoomSelect label="Zoom" {value} {disabled} onchange={number} />
   {:else if name === "UiSegmentedControl"}<UiSegmentedControl label="Scope" value={choice} {options} {disabled} labelMode="all" onchange={select} />
   {:else if name === "UiSegmentedButton"}<UiSegmentedGroup label="Pages">{#each options as option}<UiSegmentedButton label={option.label} text={option.label} active={choice===option.value} {disabled} onclick={()=>select(option.value)} />{/each}</UiSegmentedGroup>
-  {:else if name === "UiSegmentedGroup"}<UiSegmentedGroup label="Actions"><UiButton label="Add" text="Add" {disabled} /><UiButton label="Remove" text="Remove" {disabled} /></UiSegmentedGroup>
+  {:else if name === "UiSegmentedGroup"}<UiSegmentedGroup label="Actions"><UiButton label="Add" text="Add" {disabled} /><UiButton label="Remove" text="Remove" {disabled} /></UiSegmentedGroup><UiSegmentedGroup label="Plain pages" appearance="plain">{#each options as option}<UiSegmentedButton label={option.label} text={option.label} active={choice===option.value} {disabled} onclick={()=>select(option.value)} />{/each}</UiSegmentedGroup>
   {:else if name === "UiPickerFilter"}<UiPickerFilter searchLabel="Search samples" bind:query={text} bind:favoritesOnly={checked}><UiSegmentedButton label="All" text="All" active /></UiPickerFilter>
   {:else if name === "UiHelp"}<UiHelp label="Example help" sections={[{title:"Help",text:"This example changes memory only. Escape closes pinned help."}]} />
   {:else if name === "UiTooltip"}<UiButton label="Tooltip example" text="Hover or focus" title="A real delayed tooltip" />

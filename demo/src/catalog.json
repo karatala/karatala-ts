@@ -225,9 +225,9 @@
     "name": "UiSegmentedGroup",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiSegmentedGroup.svelte",
-    "props": "let { label, children, class: className = \"\" }: { label: string; children: Snippet; class?: string } = $props()",
+    "props": "let { label, children, appearance = \"default\", class: className = \"\" }: { label: string; children: Snippet; appearance?: \"default\" | \"plain\"; class?: string } = $props()",
     "source": "packages/ui-rachana/src/UiSegmentedGroup.svelte",
-    "usage": "<UiSegmentedGroup label=\"Actions\"><UiButton label=\"Add\" text=\"Add\" {disabled} /><UiButton label=\"Remove\" text=\"Remove\" {disabled} /></UiSegmentedGroup>"
+    "usage": "<UiSegmentedGroup label=\"Actions\"><UiButton label=\"Add\" text=\"Add\" {disabled} /><UiButton label=\"Remove\" text=\"Remove\" {disabled} /></UiSegmentedGroup><UiSegmentedGroup label=\"Plain pages\" appearance=\"plain\">{#each options as option}<UiSegmentedButton label={option.label} text={option.label} active={choice===option.value} {disabled} onclick={()=>select(option.value)} />{/each}</UiSegmentedGroup>"
   },
   {
     "id": "rachana/UiSelect",
