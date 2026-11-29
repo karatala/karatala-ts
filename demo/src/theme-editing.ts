@@ -1,10 +1,13 @@
+import savedPresets from "./theme-presets.json";
+
 export const colorRoles = [{ key: "accent", label: "Accent" }, { key: "disabled", label: "Disabled" }, { key: "input", label: "Input" }, { key: "popup", label: "Popup" }, { key: "panel", label: "Panel" }, { key: "button", label: "Button" }] as const;
 export const colorParts = ["text", "background"] as const;
 export const radiusRoles = ["control", "field", "popup", "menu", "option", "mark"] as const;
 export type ThemeSettings = { colors: Record<string, string>; radii: Record<string, number> };
+const presets: Record<string, ThemeSettings> = savedPresets;
 
 // Only the same-origin catalog parent can edit a preview. No application settings or storage are used.
-export function themeEditing(node: HTMLElement, palette: string) {
+export function themeEditing(node: HTMLElement, value: { variant: "rachana" | "komandir"; palette: string }) {
   const window = node.ownerDocument.defaultView!;
   const root = node.ownerDocument.documentElement;
   const previousUiTheme = root.getAttribute("data-ui-theme");
@@ -35,7 +38,16 @@ export function themeEditing(node: HTMLElement, palette: string) {
   window.addEventListener("message", receive);
   const observer = new ResizeObserver(size);
   observer.observe(node);
-  function update(next: string) { palette = next; restore(); window.cancelAnimationFrame(frame); frame = window.requestAnimationFrame(() => { report(); size(); }); }
-  update(palette);
+  function update(next: typeof value) {
+    restore();
+    const preset = presets[`${next.variant}/${next.palette}`];
+    if (preset) {
+      for (const [key, color] of Object.entries(preset.colors)) root.style.setProperty(`--theme-editor-${key}`, color);
+      for (const [key, radius] of Object.entries(preset.radii)) root.style.setProperty(`--karatala-radius-${key}`, `${radius}px`);
+    }
+    window.cancelAnimationFrame(frame);
+    frame = window.requestAnimationFrame(() => { report(); size(); });
+  }
+  update(value);
   return { update, destroy() { observer.disconnect(); window.cancelAnimationFrame(frame); window.removeEventListener("message", receive); restore(); if (previousUiTheme === null) root.removeAttribute("data-ui-theme"); else root.setAttribute("data-ui-theme", previousUiTheme); } };
 }

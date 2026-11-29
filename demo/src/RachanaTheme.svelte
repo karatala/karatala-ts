@@ -42,7 +42,7 @@
   function choosePalette() { status = "Palette changed; sample values retained"; }
 </script>
 
-<div class="app-shell theme-case" data-appearance="rachana-dark" style:display="block" use:themePalette={{ variant: "rachana", colors, mode: palette === "light" ? "light" : "dark" }} use:themeEditing={palette}>
+<div class="app-shell theme-case" data-appearance="rachana-dark" style:display="block" use:themePalette={{ variant: "rachana", colors, mode: palette === "light" ? "light" : "dark" }} use:themeEditing={{ variant: "rachana", palette }}>
   <div class="theme-row"><UiSelect label="Palette" bind:value={palette} onchange={choosePalette}><option value="original">Rachana default</option><option value="light">Rachana light colors</option><option value="shravanam">Shravanam colors</option></UiSelect><span>Item</span><UiColorPicker label="Item color" value={itemColor} draggable {colorSampler} onchange={next => itemColor = next} /></div>
   <div class="theme-row"><UiButton label="Save sample" text="Save" tone="primary" onclick={() => status = "Saved: " + text} /><UiButton label="Action" text="Action" onclick={() => status = "Action requested"} /><UiButton label="Unavailable action" text="Unavailable" disabled /><UiButton label="Remove" text="Remove" tone="danger" onclick={() => status = "Remove requested"} /><UiButton label="Close example" variant="icon" tone="close" path={uiIcons.close} onclick={() => status = "Close requested"} /></div>
   <div class="theme-row"><UiCheckboxButton label="Include folders" {checked} onchange={next => checked = next} /><UiSwitch label="Automatic mode" checked={automatic} onchange={next => automatic = next} /></div>

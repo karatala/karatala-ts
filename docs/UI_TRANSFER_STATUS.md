@@ -7,7 +7,7 @@
 - ✅ Kept plain segmented groups transparent in theme trials and used the editable accent for their focus line. Added the real plain group to Rachana-specific theme samples and a 32 px control / 20 px icon example beside default UiButton geometry. Registered Markdown in the local editor example.
 - ✅ Refreshed the 70-page catalog after merging props. Corrected adaptation records for UiButton, UiHelp and UiSegmentedButton, and documented the optional Monaco boundary without changing shared component behavior.
 - ✅ Demo type checks passed with zero errors and warnings. Browser checks covered text entry, selection formatting, one-step native Undo, read-only rejection, default and explicit button geometry, and transparent plain groups with accent focus in all three Rachana palettes.
-- [ ] Publish the combined dev branch before updating consumer pins. Native editor keyboard/touch and application adoption of theme/focus experiments remain separate consumer checks.
+- ✅ Published the combined dev branch through 81d02ae before this preset capture. Consumer pins, native editor keyboard/touch and application adoption of theme/focus experiments remain separate consumer steps.
 
 ## KoMandir text editor and responsive buttons, 2026-11-28
 

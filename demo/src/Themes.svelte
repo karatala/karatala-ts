@@ -8,7 +8,7 @@
   onMount(() => { const root = document.documentElement; const previous = root.getAttribute("data-ui-theme"); root.setAttribute("data-ui-theme", "theme-editor"); return () => { if (previous === null) root.removeAttribute("data-ui-theme"); else root.setAttribute("data-ui-theme", previous); }; });
 </script>
 
-<p class="note">Edit Text and Fill colors to preview one theme immediately. Corners use px. Settings stay in this page's memory. Each theme has the same basic controls, a visible popup surface and its specific controls.</p>
+<p class="note">Edit Text and Fill colors to preview one theme immediately. Corners use px. The page starts with the saved review colors. Further edits stay in this page's memory. Each theme has the same basic controls, a visible popup surface and its specific controls.</p>
 <div class="theme-grid">
   {#each themeExamples as example, column}
     <section aria-label={`${example.title} themes`}>

@@ -1,0 +1,146 @@
+{
+  "rachana/original": {
+    "colors": {
+      "accent-text": "#ffffff",
+      "disabled-text": "#45474f",
+      "input-text": "#d8dbe3",
+      "popup-text": "#d8dbe3",
+      "panel-text": "#d8dbe3",
+      "button-text": "#aaadb5",
+      "accent-background": "#4e7aff",
+      "disabled-background": "#26272b",
+      "input-background": "#12141a",
+      "popup-background": "#292b33",
+      "panel-background": "#20222a",
+      "button-background": "#45474f"
+    },
+    "radii": {
+      "control": 5,
+      "field": 4,
+      "popup": 6,
+      "menu": 4,
+      "option": 2,
+      "mark": 4
+    }
+  },
+  "rachana/light": {
+    "colors": {
+      "accent-text": "#ffffff",
+      "disabled-text": "#adadad",
+      "input-text": "#242936",
+      "popup-text": "#242936",
+      "panel-text": "#242936",
+      "button-text": "#585c66",
+      "accent-background": "#3d65d9",
+      "disabled-background": "#dedede",
+      "input-background": "#ffffff",
+      "popup-background": "#dfe1e6",
+      "panel-background": "#ebecf0",
+      "button-background": "#d6d6d6"
+    },
+    "radii": {
+      "control": 5,
+      "field": 4,
+      "popup": 6,
+      "menu": 4,
+      "option": 2,
+      "mark": 4
+    }
+  },
+  "rachana/shravanam": {
+    "colors": {
+      "accent-text": "#160f20",
+      "disabled-text": "#686868",
+      "input-text": "#e6e1d8",
+      "popup-text": "#e6e1d8",
+      "panel-text": "#e6e1d8",
+      "button-text": "#e6e1d8",
+      "accent-background": "#8461af",
+      "disabled-background": "#121212",
+      "input-background": "#29272a",
+      "popup-background": "#121212",
+      "panel-background": "#000000",
+      "button-background": "#29272a"
+    },
+    "radii": {
+      "control": 5,
+      "field": 4,
+      "popup": 6,
+      "menu": 4,
+      "option": 2,
+      "mark": 4
+    }
+  },
+  "komandir/commander": {
+    "colors": {
+      "accent-text": "#ffffff",
+      "disabled-text": "#ffffff",
+      "input-text": "#ffffff",
+      "popup-text": "#ffffff",
+      "panel-text": "#ffffff",
+      "button-text": "#ffffff",
+      "accent-background": "#f74a2b",
+      "disabled-background": "#3d3d3d",
+      "input-background": "#080808",
+      "popup-background": "#222222",
+      "panel-background": "#181818",
+      "button-background": "#3d3d3d"
+    },
+    "radii": {
+      "control": 6,
+      "field": 6,
+      "popup": 6,
+      "menu": 6,
+      "option": 2,
+      "mark": 3
+    }
+  },
+  "komandir/dark": {
+    "colors": {
+      "accent-text": "#ffffff",
+      "disabled-text": "#e5e5e5",
+      "input-text": "#e5e5e5",
+      "popup-text": "#e5e5e5",
+      "panel-text": "#e5e5e5",
+      "button-text": "#e5e5e5",
+      "accent-background": "#0a84ff",
+      "disabled-background": "#535353",
+      "input-background": "#1e1e1e",
+      "popup-background": "#3b3b3b",
+      "panel-background": "#323232",
+      "button-background": "#535353"
+    },
+    "radii": {
+      "control": 6,
+      "field": 6,
+      "popup": 6,
+      "menu": 6,
+      "option": 2,
+      "mark": 3
+    }
+  },
+  "komandir/light": {
+    "colors": {
+      "accent-text": "#ffffff",
+      "disabled-text": "#262626",
+      "input-text": "#262626",
+      "popup-text": "#262626",
+      "panel-text": "#262626",
+      "button-text": "#262626",
+      "accent-background": "#007aff",
+      "disabled-background": "#ffffff",
+      "input-background": "#ffffff",
+      "popup-background": "#ececec",
+      "panel-background": "#ececec",
+      "button-background": "#ffffff"
+    },
+    "radii": {
+      "control": 6,
+      "field": 6,
+      "popup": 6,
+      "menu": 6,
+      "option": 2,
+      "mark": 3
+    }
+  }
+}

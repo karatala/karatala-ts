@@ -19,7 +19,7 @@ Owner: karatala-ts owns the CSS alias contract and memory examples. Application 
 
 - [ ] KoMandir couples accent/focus and uses workbench background for primary text. Decide whether independent focus/on-accent values are needed only after viewing /themes.
 - ✅ Corrected the initial popup/control mapping after checking real shells: KoMandir MiniPopup uses workbench-surface; controls and Dropdown lists use workbench-raised. The popup alias now describes the MiniPopup shell. This corrects the role map without changing those controls.
-- [ ] A common palette generator and saved schema are not selected. This layer reads existing palettes without migrating saved themes.
+- [ ] A common application palette generator and saved schema are not selected. Demo review presets do not define application theme storage or migrate saved themes.
 - [ ] Native WebView, touch/pen, custom high-contrast palettes, screen-reader and multiwindow acceptance remain application work.
 
 ## Popup and menu corrections, 2026-11-27
@@ -88,3 +88,10 @@ Owner: karatala-ts owns the CSS alias contract and memory examples. Application 
 - ✅ UiNumberStepper uses one full-width bottom line while its minus button, field or plus button has focus-visible. Inner button and input indicators are suppressed, including stronger native input rules. The line disappears when focus leaves the control. Control dimensions, keyboard actions and Tab stops stay unchanged; no shared component or application style is changed.
 - ✅ Demo type checks passed with zero errors and warnings. Browser checks covered primary actions and the composite line in all six palettes, transitions through all three number-field segments, close buttons, switches, selected segments, popup actions, parent swatches/radius fields and the native color-wheel outline. The extra inner field line in KoMandir is absent.
 - [ ] Review the keyboard-focus trial with Tab and Shift+Tab before application adoption.
+
+## Selected review colors, 2026-11-29
+
+- ✅ Captured all six live theme editors before source edits or page reload: 72 Text/Fill colors and 36 corner values. A separate raw backup was saved outside the watched demo folder. demo/src/theme-presets.json now owns the exact reviewed values, including separate disabled text/fill and popup colors.
+- ✅ theme-editing.ts applies the preset for an explicit variant/palette on mount and palette changes. Both /themes frames and direct comment pages start from the same values. Further live edits remain local drafts with the existing Apply/Cancel behavior; application palettes and shared control styles are unchanged.
+- ✅ Demo type checks passed with zero errors and warnings. After reloading /themes, all 72 colors and 36 radii matched the live snapshot with no differences. Direct preview palette changes restored the selected values; Cancel after a temporary popup-color preview returned to the saved opening color.
+- [ ] Application adoption of the selected roles, focus states and corner settings remains a separate connection step. Native WebView/touch and actual eyedropper pixel selection still need acceptance.
