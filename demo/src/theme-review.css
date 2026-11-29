@@ -26,7 +26,7 @@
   filter: drop-shadow(var(--theme-preview-hover-glow));
 }
 
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-button.is-filled:disabled {
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-button.is-filled:disabled:not(.is-plain *) {
   background: var(--theme-editor-disabled-background, color-mix(in srgb, var(--ui-segment-surface) 55%, black));
 }
 :root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button .checkbox-mark {
@@ -79,24 +79,26 @@
   --select-on-active: var(--theme-editor-accent-text);
 }
 :root[data-theme-preview-mode] .ui-mini-popup { color: var(--theme-editor-popup-text); background: var(--theme-editor-popup-background); }
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger, .ui-dropdown) {
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger, .ui-dropdown):not(.is-plain *) {
   color: var(--theme-editor-button-text);
   background: var(--theme-editor-button-background);
 }
 :root[data-theme-preview-mode] .ui-button.ui-button.ui-button:is([data-tone="primary"], .is-primary),
 :root[data-theme-preview-mode] .ui-segmented > .ui-button[aria-checked="true"],
-:root[data-theme-preview-mode] .ui-segmented-control .ui-button[aria-pressed="true"],
+:root[data-theme-preview-mode] .ui-segmented-control .ui-button[aria-pressed="true"]:not(.is-plain *),
 :root[data-theme-preview-mode] .ui-checkbox-button[aria-pressed="true"] {
   color: var(--theme-editor-accent-text);
   background: var(--theme-editor-accent-background);
 }
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:disabled { color: var(--theme-editor-disabled-text); background: var(--theme-editor-disabled-background); }
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:disabled { color: var(--theme-editor-disabled-text); }
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:disabled:not(.is-plain *) { background: var(--theme-editor-disabled-background); }
 :root[data-theme-preview-mode] .ui-check-button.ui-button { color: var(--theme-editor-button-text); background: var(--theme-editor-button-background); }
 :root[data-theme-preview-mode] .ui-dropdown-options [data-highlighted]:not([data-disabled]) { color: var(--theme-editor-accent-text); background: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] .ui-checkbox-button .checkbox-mark.is-checked { color: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] :is(.switch-track.is-checked, .ui-switch[aria-checked="true"] .ui-switch-track) { background: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] .ui-switch { color: var(--theme-editor-panel-text); }
 :root[data-theme-preview-mode] .ui-number-stepper .ui-button.ui-button.ui-button { background: transparent; border-radius: 0; }
+:root[data-theme-preview-mode] .ui-segmented-group.is-plain { --ui-accent: var(--theme-editor-accent-background); }
 
 /* Opaque macOS 15 samples keep white marks and switch thumbs in both appearances. */
 .theme-case.macos15 .ui-check-mark.checked { color: var(--theme-editor-accent-text); }

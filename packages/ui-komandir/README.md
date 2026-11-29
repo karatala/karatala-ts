@@ -1,6 +1,6 @@
 # KoMandir UI variants
 
-All 35 existing controls from KoMandir's src/web/ui with their props, interaction code, styles and local helper closure. IconPicker takes its catalog and loading operations from icon-picker-host.ts.
+All 35 existing controls from KoMandir's src/web/ui with their props, interaction code, styles and local helper closure, plus the standalone TextEditor derived from ContentViewer. IconPicker takes its catalog and loading operations from icon-picker-host.ts.
 
 ```ts
 import CheckButton from "@karatala/ui-komandir/CheckButton.svelte";
@@ -8,7 +8,7 @@ import ColorPicker from "@karatala/ui-komandir/ColorPicker.svelte";
 import WindowDialog from "@karatala/ui-komandir/WindowDialog.svelte";
 ```
 
-Svelte 5 is the only peer runtime. CSS keeps existing --theme-workbench-*, --theme-list-* and --ui-* roles. Imported controls.css retains its original global field selectors; use the source application's theme adapter when reconnecting it. There are no install/build hooks, requests on import or native dependencies.
+Svelte 5 is the required peer runtime. TextEditor also uses the optional Monaco peer supplied by its host; other controls do not import Monaco. CSS keeps existing --theme-workbench-*, --theme-list-* and --ui-* roles. Imported controls.css retains its original global field selectors; use the source application's theme adapter when reconnecting it. There are no install/build hooks, requests on import or native dependencies.
 
 ## Common color editor
 

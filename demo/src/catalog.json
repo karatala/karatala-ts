@@ -37,7 +37,7 @@
     "importPath": "@karatala/ui-rachana/UiButton.svelte",
     "props": "type Props = {\r\n    label: string;\r\n    title?: string;\r\n    path?: string;\r\n    iconUrl?: string;\r\n    size?: number;\r\n    iconSize?: number;\r\n    text?: string;\r\n    active?: boolean | \"mixed\";\r\n    disabled?: boolean;\r\n    toolbar?: boolean;\r\n    filled?: boolean;\r\n    variant?: \"control\" | \"icon\" | \"text\";\r\n    tone?: \"default\" | \"primary\" | \"danger\" | \"close\";\r\n    shape?: \"circle\" | \"rounded\";\r\n    class?: string;\r\n    type?: \"button\" | \"reset\" | \"submit\";\r\n    onclick?: (event: MouseEvent) => void;\r\n    onpointerup?: (event: PointerEvent & { currentTarget: HTMLButtonElement }) => void;\r\n    children?: Snippet;\r\n  }\n\nlet {\r\n    label,\r\n    title,\r\n    path,\r\n    iconUrl,\r\n    size,\r\n    iconSize,\r\n    text,\r\n    active,\r\n    disabled = false,\r\n    toolbar = false,\r\n    filled,\r\n    variant = \"control\",\r\n    tone = \"default\",\r\n    shape = \"rounded\",\r\n    class: className = \"\",\r\n    type = \"button\",\r\n    onclick,\r\n    onpointerup,\r\n    children,\r\n    style,\r\n    ...buttonProps\r\n  }: Props = $props()",
     "source": "packages/ui-rachana/src/UiButton.svelte",
-    "usage": "<UiButton label=\"Default action\" text=\"Default\" {disabled} onclick={()=>status=\"Default clicked\"} /><UiButton label=\"Save\" text=\"Save\" tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"} /><UiButton label=\"Remove\" text=\"Remove\" tone=\"danger\" {disabled} onclick={()=>status=\"Removed\"} /><UiButton label=\"Close\" variant=\"icon\" tone=\"close\" path={uiIcons.close} {disabled} />"
+    "usage": "<UiButton label=\"Default action\" text=\"Default\" {disabled} onclick={()=>status=\"Default clicked\"} /><UiButton label=\"Save\" text=\"Save\" tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"} /><UiButton label=\"Remove\" text=\"Remove\" tone=\"danger\" {disabled} onclick={()=>status=\"Removed\"} /><UiButton label=\"Close\" variant=\"icon\" tone=\"close\" path={uiIcons.close} {disabled} /><UiButton label=\"32 px close action\" variant=\"icon\" path={uiIcons.close} size={32} iconSize={20} {disabled} />"
   },
   {
     "id": "rachana/UiCheckboxButton",
@@ -45,7 +45,7 @@
     "name": "UiCheckboxButton",
     "family": "checks",
     "importPath": "@karatala/ui-rachana/UiCheckboxButton.svelte",
-    "props": "type Props = { checked: boolean; mixed?: boolean; compact?: boolean; onchange: (checked: boolean, event: MouseEvent) => void } & Omit<ComponentProps<typeof UiButton>, \"active\" | \"children\" | \"onchange\" | \"onclick\">;\n\nlet { checked, mixed = false, label, text = label, title, path, compact = false, disabled = false, class: className = \"\", onchange, ...buttonProps }: Props = $props()",
+    "props": "type Props = { checked: boolean; mixed?: boolean; compact?: boolean; onchange: (checked: boolean, event: MouseEvent) => void } & Omit<ComponentProps<typeof UiButton>, \"active\" | \"children\" | \"onchange\" | \"onclick\">;\r\n\nlet { checked, mixed = false, label, text = label, title, path, compact = false, disabled = false, class: className = \"\", onchange, ...buttonProps }: Props = $props()",
     "source": "packages/ui-rachana/src/UiCheckboxButton.svelte",
     "usage": "<UiCheckboxButton label=\"Enabled option\" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label=\"Icon-only option\" text=\"\" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label=\"Mixed state\" checked={false} mixed {disabled} onchange={next=>checked=next} />"
   },
@@ -155,7 +155,7 @@
     "name": "UiMiniPopup",
     "family": "windows",
     "importPath": "@karatala/ui-rachana/UiMiniPopup.svelte",
-    "props": "let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onopenchange, class: className = \"\", width = 288, align = \"end\", side = \"bottom\", sideOffset = 6, viewportPadding = 12 }: {\n    children: Snippet;\n    trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; \"aria-haspopup\": \"dialog\"; \"aria-expanded\": boolean; \"aria-controls\": string | undefined }]>;\n    anchorElement?: HTMLElement;\n    anchorPoint?: { x: number; y: number };\n    label?: string;\n    initialFocus?: string;\n    restoreFocus?: boolean;\n    open?: boolean;\n    onopenchange?: (open: boolean, returnFocus?: boolean) => void;\n    class?: string;\n    width?: number;\n    align?: \"start\" | \"center\" | \"end\";\n    side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n    sideOffset?: number;\n    viewportPadding?: number;\n  } = $props()",
+    "props": "let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onopenchange, class: className = \"\", width = 288, align = \"end\", side = \"bottom\", sideOffset = 6, viewportPadding = 12 }: {\r\n    children: Snippet;\r\n    trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; \"aria-haspopup\": \"dialog\"; \"aria-expanded\": boolean; \"aria-controls\": string | undefined }]>;\r\n    anchorElement?: HTMLElement;\r\n    anchorPoint?: { x: number; y: number };\r\n    label?: string;\r\n    initialFocus?: string;\r\n    restoreFocus?: boolean;\r\n    open?: boolean;\r\n    onopenchange?: (open: boolean, returnFocus?: boolean) => void;\r\n    class?: string;\r\n    width?: number;\r\n    align?: \"start\" | \"center\" | \"end\";\r\n    side?: \"top\" | \"bottom\" | \"left\" | \"right\";\r\n    sideOffset?: number;\r\n    viewportPadding?: number;\r\n  } = $props()",
     "source": "packages/ui-rachana/src/UiMiniPopup.svelte",
     "usage": "<UiMiniPopup bind:open label=\"Memory popup\">{#snippet trigger(attributes)}<UiButton {...attributes} label=\"Open popup\" text=\"Open popup\" {disabled} />{/snippet}<UiTextInput aria-label=\"Popup text\" bind:value={text} /><UiColorPicker label=\"Popup item color\" value={text.startsWith(\"#\") ? text : \"#4e7aff\"} onchange={next => { text = next; status = \"Committed color: \" + next; }} /><UiButton label=\"Close popup\" text=\"Close\" onclick={()=>open=false} /></UiMiniPopup>"
   },
@@ -165,7 +165,7 @@
     "name": "UiNumberStepper",
     "family": "numbers",
     "importPath": "@karatala/ui-rachana/UiNumberStepper.svelte",
-    "props": "let { value = $bindable(), min, max, label, step = 1, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field }: {\n    value?: number; min?: number; max?: number; label: string; step?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field;\n  } = $props()",
+    "props": "let { value = $bindable(), min, max, label, step = 1, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field }: {\r\n    value?: number; min?: number; max?: number; label: string; step?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field;\r\n  } = $props()",
     "source": "packages/ui-rachana/src/UiNumberStepper.svelte",
     "usage": "<UiNumberStepper label=\"Amount\" {value} min={0} max={100} suffix=\"%\" {disabled} onchange={number} />"
   },
@@ -395,7 +395,7 @@
     "name": "ContextAction",
     "family": "menus",
     "importPath": "@karatala/ui-komandir/ContextAction.svelte",
-    "props": "let { label, caption = label, disabled = false, tone, children, onclick }: {\r\n    label: string; caption?: string; disabled?: boolean; tone?: \"danger\"; children: Snippet; onclick(event: MouseEvent & { currentTarget: HTMLButtonElement }): void;\r\n  } = $props()",
+    "props": "let { label, caption = label, disabled = false, tone, children, onclick }: {\n    label: string; caption?: string; disabled?: boolean; tone?: \"danger\"; children: Snippet; onclick(event: MouseEvent & { currentTarget: HTMLButtonElement }): void;\n  } = $props()",
     "source": "packages/ui-komandir/src/ContextAction.svelte",
     "usage": "<Button {disabled} onclick={launch}>Open actions</Button>{#if open}<ContextMenu label=\"Sample actions\" {trigger} onClose={close} onFocusReturn={focusReturn}><Button role=\"menuitem\" onclick={()=>{status=\"Open requested\";close();}}>Open</Button><ContextAction label=\"Copy sample\" onclick={()=>{status=\"Copy requested\";close();}}><Icon name=\"sharedControls.check\" /></ContextAction><ContextSubmenu label=\"More\"><Button role=\"menuitem\" onclick={()=>{status=\"Details requested\";close();}}>Details</Button></ContextSubmenu></ContextMenu>{/if}"
   },
@@ -425,7 +425,7 @@
     "name": "DataTable",
     "family": "tables",
     "importPath": "@karatala/ui-komandir/DataTable.svelte",
-    "props": "interface Props extends HTMLAttributes<HTMLDivElement> {\r\n    element?: HTMLDivElement | null;\r\n  }\n\nlet { element = $bindable(null), children, class: className = \"\", role = \"presentation\", ...attributes }: Props = $props()",
+    "props": "interface Props extends HTMLAttributes<HTMLDivElement> {\n    element?: HTMLDivElement | null;\n  }\n\nlet { element = $bindable(null), children, class: className = \"\", role = \"presentation\", ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/DataTable.svelte",
     "usage": "<DataTable role=\"table\" aria-label=\"Sample records\" style={\"--table-columns:\"+width+\"px 70px;--table-min-width:220px\"}><div class=\"ui-table-header\" role=\"row\"><ColumnHeader label=\"Name\" sorted={ascending?\"ascending\":\"descending\"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><span role=\"columnheader\">Size</span></div>{#each [{name:\"Alpha.txt\",size:10},{name:\"Beta.txt\",size:20}] as row,idx}<TableRow active={idx===1} selected={idx===0}><span role=\"cell\">{row.name}</span><span role=\"cell\">{row.size}</span></TableRow>{/each}</DataTable>"
   },
@@ -635,7 +635,7 @@
     "name": "TabSurface",
     "family": "selection",
     "importPath": "@karatala/ui-komandir/TabSurface.svelte",
-    "props": "interface Props extends HTMLAttributes<HTMLDivElement> {\r\n    selected: boolean;\r\n    accented?: boolean;\r\n  }\n\nlet { selected, accented = true, children, class: className = \"\", role = \"presentation\", ...attributes }: Props = $props()",
+    "props": "interface Props extends HTMLAttributes<HTMLDivElement> {\n    selected: boolean;\n    accented?: boolean;\n  }\n\nlet { selected, accented = true, children, class: className = \"\", role = \"presentation\", ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/TabSurface.svelte",
     "usage": "<TabSurface selected={checked} role=\"tab\" aria-selected={checked}><Button {disabled} onclick={()=>checked=!checked}>Workspace tab</Button></TabSurface>"
   },
@@ -645,7 +645,7 @@
     "name": "TableRow",
     "family": "tables",
     "importPath": "@karatala/ui-komandir/TableRow.svelte",
-    "props": "interface Props extends HTMLAttributes<HTMLDivElement> {\r\n    active?: boolean;\r\n    selected?: boolean;\r\n  }\n\nlet { active = false, selected = false, children, class: className = \"\", role = \"row\", ...attributes }: Props = $props()",
+    "props": "interface Props extends HTMLAttributes<HTMLDivElement> {\n    active?: boolean;\n    selected?: boolean;\n  }\n\nlet { active = false, selected = false, children, class: className = \"\", role = \"row\", ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/TableRow.svelte",
     "usage": "<DataTable role=\"table\" aria-label=\"Sample records\" style={\"--table-columns:\"+width+\"px 70px;--table-min-width:220px\"}><div class=\"ui-table-header\" role=\"row\"><ColumnHeader label=\"Name\" sorted={ascending?\"ascending\":\"descending\"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><span role=\"columnheader\">Size</span></div>{#each [{name:\"Alpha.txt\",size:10},{name:\"Beta.txt\",size:20}] as row,idx}<TableRow active={idx===1} selected={idx===0}><span role=\"cell\">{row.name}</span><span role=\"cell\">{row.size}</span></TableRow>{/each}</DataTable>"
   },
@@ -655,7 +655,7 @@
     "name": "TextEditor",
     "family": "layout",
     "importPath": "@karatala/ui-komandir/TextEditor.svelte",
-    "props": "let { value = $bindable(\"\"), label, loadEngine, language = \"plaintext\", theme = \"vs-dark\", readOnly = false, disabled = false, rows = 4, fill = false, maxLength, placeholder = \"\", class: className = \"\", oninput, onfocus, onerror }: {\n    value?: string; label: string; loadEngine: () => Promise<typeof Monaco>; language?: string; theme?: string; readOnly?: boolean; disabled?: boolean; rows?: number; fill?: boolean; maxLength?: number; placeholder?: string; class?: string;\n    oninput?: (value: string) => void; onfocus?: () => void; onerror?: (error: unknown) => void;\n  } = $props()",
+    "props": "let { value = $bindable(\"\"), label, loadEngine, language = \"plaintext\", theme = \"vs-dark\", readOnly = false, disabled = false, rows = 4, fill = false, maxLength, placeholder = \"\", class: className = \"\", oninput, onfocus, onerror }: {\r\n    value?: string; label: string; loadEngine: () => Promise<typeof Monaco>; language?: string; theme?: string; readOnly?: boolean; disabled?: boolean; rows?: number; fill?: boolean; maxLength?: number; placeholder?: string; class?: string;\r\n    oninput?: (value: string) => void; onfocus?: () => void; onerror?: (error: unknown) => void;\r\n  } = $props()",
     "source": "packages/ui-komandir/src/TextEditor.svelte",
     "usage": "<div class=\"preview-tools\"><Button disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||\"text\";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</Button><CheckButton label=\"Read only\" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style=\"width:100%;height:320px\"><TextEditor bind:this={textEditor} label=\"Example document\" language=\"markdown\" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status=\"Cannot start the local editor\"} /></div>"
   },

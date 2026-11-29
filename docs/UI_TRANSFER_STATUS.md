@@ -1,12 +1,22 @@
 # UI transfer status
 
+## Shared integration review, 2026-11-29
+
+- ✅ Reviewed published commits 002ddd3, 3063db1 and 3013fcc from the Shravanam checkout. TextEditor derives from KoMandir ContentViewer; caller-owned loading, formatting, history and persistence retain the shared boundary. Monaco is an optional peer and is not imported by ordinary controls. The recorded ContentViewer revision matches its CRLF source snapshot hash.
+- ✅ Rebased the five local theme/focus commits onto 3013fcc. Preserved both sides of the provenance and Rachana contract conflicts. The previous branch is retained at codex/shared-before-shravanam-rebase-20261129. Application pins are unchanged by this review.
+- ✅ Kept plain segmented groups transparent in theme trials and used the editable accent for their focus line. Added the real plain group to Rachana-specific theme samples and a 32 px control / 20 px icon example beside default UiButton geometry. Registered Markdown in the local editor example.
+- ✅ Refreshed the 70-page catalog after merging props. Corrected adaptation records for UiButton, UiHelp and UiSegmentedButton, and documented the optional Monaco boundary without changing shared component behavior.
+- ✅ Demo type checks passed with zero errors and warnings. Browser checks covered text entry, selection formatting, one-step native Undo, read-only rejection, default and explicit button geometry, and transparent plain groups with accent focus in all three Rachana palettes.
+- [ ] Publish the combined dev branch before updating consumer pins. Native editor keyboard/touch and application adoption of theme/focus experiments remain separate consumer checks.
+
 ## KoMandir text editor and responsive buttons, 2026-11-28
 
 - ✅ Extracted the standalone Monaco model/editor lifecycle from KoMandir ContentViewer into ui-komandir/TextEditor. The host supplies a local lazy engine, worker, languages and theme. Text remains plain strings; hidden panels defer initialization and failed or disposed editors release their models.
 - ✅ UiButton and UiSegmentedButton accept bounded optional control/icon sizes. UiHelp can use an MDI path. Existing sizes remain the defaults.
 - ✅ TextEditor exposes selection-preserving applyEdit and explicit focus for host formatting commands. Its visible Markdown toolbar, application undo boundaries and persistence stay in the consumer. Shravanam uses the same editor in readOnly mode and keeps canvas-colored gutters.
 - ✅ The catalog has 70 component pages and the shared demo check has zero errors and warnings. Shravanam browser checks cover input, autosave, reload persistence, Undo/Redo shortcuts, document fill and the toolbar at 320/375px. Consumer source and native-device checks remain recorded in its feature plan.
-- [ ] Deliver this shared commit before publishing the consuming Shravanam pin. Native WebView keyboard and touch checks remain consumer work.
+- ✅ Published through 3013fcc; Shravanam pins that published version. Consumer source and application checks remain in its feature plan.
+- [ ] Native WebView keyboard and touch checks remain consumer work.
 
 ## Current consumer connections, 2026-11-27
 
@@ -14,7 +24,7 @@
 - ✅ Rachana connected ui-rachana in 3acb95e7. Its consumers use the package exports; local generic implementations are archived. Live translation/icon providers, the existing window-layout adapter and application theme cascade retain their owners. [Rachana's connection record](https://github.com/karatala/Komprohit/blob/dev/SHARED_REPOSITORY_PLAN.md#rachana-ui-connection) owns browser, type and interaction results.
 - ✅ Shravanam uses the prepared Rachana/KoMandir controls, form extensions and independent bootstrap screen. Its own controls were drafts, not approved library sources. [Shravanam's feature plan](https://github.com/karatala/shravanam/blob/dev/FEATURE_PLAN.md) owns connection and generated-HTML failure checks.
 - ✅ Context-menu fixes f16dd7d and 56f54d6 retain intrinsic label width and account for viewport, root zoom and scrollbar gutters. Provenance records this adaptation separately from the original source revision. Consumer repositories own their pins and local dependency refresh.
-- [ ] Native WebView, touch/pen and platform icon acceptance remain consumer work. Common semantic theme roles and a cross-project style guide remain a later stage; preserved variants are not a merged design.
+- [ ] Native WebView, touch/pen and platform icon acceptance remain consumer work. Shared semantic aliases and UI_GUIDE.md are available; application adoption of theme/focus experiments remains separate. Preserved variants are not a merged design.
 
 ## Rachana source refresh, 2026-11-27
 

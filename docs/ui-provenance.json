@@ -36,8 +36,8 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiButton.svelte",
     "sourceSha256": "deff274c227951724cde047ec3e317fa2fb5dd57ec7705802c3d30cfa82e3202",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "optional bounded square size and iconSize with original geometry defaults; native style attributes are retained and pointer-focus release is unchanged"
   },
   {
     "package": "ui-rachana",
@@ -106,8 +106,8 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiHelp.svelte",
     "sourceSha256": "6b5327cdb62f6aecdda362b887712b0c6d2e142d1f847d5cccd34006ff79bef5",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "optional icon path, size and iconSize forwarded to UiButton; the default question mark and help sections are unchanged"
   },
   {
     "package": "ui-rachana",
@@ -196,8 +196,8 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiSegmentedButton.svelte",
     "sourceSha256": "5b20fd3201a5d41b7cd348dc2f85f0fa213b85de249d9850f298f033f23f721a",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "optional UiButton size and iconSize forwarded through the existing composition; segment SVG and raster icons use the explicit icon-size token with their original 16 px fallback"
   },
   {
     "package": "ui-rachana",
