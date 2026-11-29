@@ -18,6 +18,7 @@
     title = label,
     min = 0,
     max,
+    step = 1,
     value,
     resetValue,
     disabled = false,
@@ -27,11 +28,15 @@
     sections,
     onchange,
     oninteraction,
+    oncommit,
+    ongesturestart,
+    ongesturecancel,
   }: {
     label: string;
     title?: string;
     min?: number;
     max: number;
+    step?: number;
     value: number;
     resetValue: number;
     disabled?: boolean;
@@ -41,9 +46,13 @@
     sections?: readonly ControlColorSection[];
     onchange: (value: number) => void;
     oninteraction?: () => void;
+    oncommit?: (value: number) => void;
+    ongesturestart?: (value: number) => void;
+    ongesturecancel?: () => void;
   } = $props();
   let dragging = $state(false);
   let session: { pointerId: number; target: HTMLElement; startX: number; startY: number; startValue: number; moved: boolean; threshold: number } | null = null;
+  let gesture: { current: number } | null = null;
   let lastTap = 0;
   onDestroy(cancelInteraction);
   $effect(() => { if (disabled) cancelInteraction(); });
@@ -75,8 +84,24 @@
     });
     return `linear-gradient(to right, ${stops.join(", ")})`;
   }
-  function change(nextValue: number) {
-    if (!disabled) onchange(clamp(Math.round(nextValue), min, max));
+  function change(nextValue: number, force = false) {
+    if (disabled) return;
+    const next = clamp(Number((min + Math.round((nextValue - min) / step) * step).toPrecision(15)), min, max);
+    if (!gesture) {
+      if (!force && (oncommit || ongesturestart || ongesturecancel) && next === value) return;
+      gesture = { current: next };
+      ongesturestart?.(session?.startValue ?? value);
+    } else gesture.current = next;
+    onchange(next);
+  }
+  function finishGesture() {
+    const active = gesture;
+    gesture = null;
+    if (active) oncommit?.(active.current);
+  }
+  function reset() {
+    if (disabled) return;
+    change(resetValue, true); finishGesture();
   }
   function pointerDown(event: PointerEvent) {
     if (disabled || event.button !== 0 || session) return;
@@ -105,12 +130,14 @@
     if (target.hasPointerCapture(event.pointerId)) target.releasePointerCapture(event.pointerId);
   }
   function cancelInteraction() {
-    const gesture = session;
+    const pointer = session, active = gesture;
     session = null;
+    gesture = null;
     dragging = false;
     lastTap = 0;
-    if (gesture?.target.hasPointerCapture(gesture.pointerId)) gesture.target.releasePointerCapture(gesture.pointerId);
-    gesture?.target.blur();
+    if (pointer?.target.hasPointerCapture(pointer.pointerId)) pointer.target.releasePointerCapture(pointer.pointerId);
+    pointer?.target.blur();
+    if (active) ongesturecancel?.();
   }
   function pointerCancel(event: PointerEvent) { if (session?.pointerId === event.pointerId) cancelInteraction(); }
   function cancelKey(event: KeyboardEvent) {
@@ -127,15 +154,18 @@
       } else lastTap = now;
     } else lastTap = 0;
     release(event);
+    finishGesture();
     releasePointerFocus(event);
   }
   function keyDown(event: KeyboardEvent) {
     const direction = event.key === "ArrowLeft" || event.key === "ArrowDown" ? -1 : event.key === "ArrowRight" || event.key === "ArrowUp" ? 1 : 0;
-    if (!direction && event.key !== "Home" && event.key !== "End") return;
+    if (disabled || !direction && event.key !== "Home" && event.key !== "End") return;
     event.preventDefault();
     event.stopPropagation();
     oninteraction?.();
-    change(event.key === "Home" ? min : event.key === "End" ? max : value + direction);
+    if (session) return;
+    change(event.key === "Home" ? min : event.key === "End" ? max : value + direction * step);
+    finishGesture();
   }
 </script>
 
@@ -161,7 +191,7 @@
       onpointercancel={pointerCancel}
       onlostpointercapture={pointerCancel}
       onkeydown={keyDown}
-      ondblclick={() => change(resetValue)}
+      ondblclick={reset}
       oncontextmenu={(event) => event.preventDefault()}>
       <span class="ui-dial-ring track-dial-ring" aria-hidden="true"></span>
     </button>
@@ -191,7 +221,7 @@
     onpointercancel={pointerCancel}
     onlostpointercapture={pointerCancel}
     onkeydown={keyDown}
-    ondblclick={() => change(resetValue)}
+    ondblclick={reset}
     oncontextmenu={(event) => event.preventDefault()}
   >
     <span class="ui-slider-track mixer-slider-track"><span class="ui-slider-fill mixer-slider-fill"></span></span>
