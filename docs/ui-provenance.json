@@ -161,6 +161,16 @@
   },
   {
     "package": "ui-rachana",
+    "file": "UiParameterTile.svelte",
+    "sourceRepository": "karatala/karatala-ts",
+    "sourceRevision": "ec0964fc15d45c638bdfda38fa5663bc2b8189ed",
+    "sourcePath": "packages/ui-rachana/src/UiParameterTile.svelte",
+    "sourceSha256": "523ee9e5f472457b0cf5c617bccf8b9e1ff7730cd0cab555a9236306d1fd6e6c",
+    "unchangedBytes": true,
+    "adaptation": "new shared composition of UiValueControl with a caption, formatted value and thin bar; reuses its complete gesture owner and theme aliases; Karatala CompactParameterControl is a visual reference, with no JUCE code or engine behavior copied"
+  },
+  {
+    "package": "ui-rachana",
     "file": "UiPickerFilter.svelte",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
@@ -177,7 +187,7 @@
     "sourcePath": "src/frontend/ui/UiPositionSlider.svelte",
     "sourceSha256": "fed773a85a281cd78993f5f5899070ffa0ffedf6e072da87cef5b87e1963adb6",
     "unchangedBytes": false,
-    "adaptation": "optional fractional step and change-event commit with cancellable local draft; omitted reset disables double-click reset; original oninput callback mode retained"
+    "adaptation": "optional fractional step and cancellable local draft; start/live/commit/cancel gesture callbacks; atomic keyboard and reset; pointer capture, Escape, blur, disable and unmount cleanup; omitted reset disables double-click reset; original live callback mode and unchanged-commit guard retained"
   },
   {
     "package": "ui-rachana",
@@ -286,8 +296,8 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiValueControl.svelte",
     "sourceSha256": "47b01b40be9259770b02a31f53ac1ed3504717f82095df31987d4378188d3f18",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "start/live/commit/cancel gesture callbacks with pointer capture and cancellation cleanup; fractional steps anchored at min; accessible valueText and a noninteractive children snippet for the non-dial track; existing relative drag and dial presentations retained"
   },
   {
     "package": "ui-rachana",

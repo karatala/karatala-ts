@@ -22,6 +22,7 @@
   import UiLoading from "@karatala/ui-rachana/UiLoading.svelte";
   import UiMiniPopup from "@karatala/ui-rachana/UiMiniPopup.svelte";
   import UiNumberStepper from "@karatala/ui-rachana/UiNumberStepper.svelte";
+  import UiParameterTile from "@karatala/ui-rachana/UiParameterTile.svelte";
   import UiPickerFilter from "@karatala/ui-rachana/UiPickerFilter.svelte";
   import UiPositionSlider from "@karatala/ui-rachana/UiPositionSlider.svelte";
   import UiResizeHandle from "@karatala/ui-rachana/UiResizeHandle.svelte";
@@ -41,14 +42,18 @@
   let { name }: { name: string } = $props();
   let value = $state(75); let choice = $state("all"); let checked = $state(false); let disabled = $state(false); let text = $state("Sample"); let open = $state(false); let status = $state("Ready");
   let customStepValue = $state(7.5); let dragValue = $state(75);
+  let gestureInitial = 75;
   const options = [{value:"all",label:"All"},{value:"files",label:"Files"},{value:"folders",label:"Folders"}];
   provideRachanaUiHost({translate:(label,values)=>label.replace(/\{([^}]+)\}/g,(match,key:string)=>String(values?.[key]??match))});
   onMount(()=>installHoverInput(window));
   function number(next:number){value=next;status="Value: "+next;}
+  function startGesture(initial:number){gestureInitial=initial;status="Started at: "+initial;}
+  function commitGesture(next:number){value=next;status="Committed: "+next;}
+  function cancelGesture(){value=gestureInitial;status="Cancelled: "+gestureInitial;}
   function select(next:string){choice=next;status="Selected: "+next;}
 </script>
 <div class="app-shell preview-host" data-appearance="rachana-dark">
-  {#if ["UiButton","UiTextInput","UiTextArea","UiField","UiCheckboxButton","UiSwitch","UiNumberStepper","UiStepControl","UiValueControl","UiPositionSlider","UiSelect","UiComboButton","UiWheelButton","UiZoomSelect","UiSegmentedControl","UiSegmentedButton","UiSegmentedGroup","UiContextMenu","UiMiniPopup","ModalDialog"].includes(name)}<div class="preview-tools"><UiCheckboxButton compact label="Disabled" checked={disabled} onchange={next=>disabled=next} /></div>{/if}
+  {#if ["UiButton","UiTextInput","UiTextArea","UiField","UiCheckboxButton","UiSwitch","UiNumberStepper","UiParameterTile","UiStepControl","UiValueControl","UiPositionSlider","UiSelect","UiComboButton","UiWheelButton","UiZoomSelect","UiSegmentedControl","UiSegmentedButton","UiSegmentedGroup","UiContextMenu","UiMiniPopup","ModalDialog"].includes(name)}<div class="preview-tools"><UiCheckboxButton compact label="Disabled" checked={disabled} onchange={next=>disabled=next} /></div>{/if}
   <div class="sample">
   {#if name === "UiButton"}
     <UiButton label="Default action" text="Default" {disabled} onclick={()=>status="Default clicked"} /><UiButton label="Save" text="Save" tone="primary" {disabled} onclick={()=>status="Saved"} /><UiButton label="Remove" text="Remove" tone="danger" {disabled} onclick={()=>status="Removed"} /><UiButton label="Close" variant="icon" tone="close" path={uiIcons.close} {disabled} /><UiButton label="32 px close action" variant="icon" tone="close" path={uiIcons.close} size={32} iconSize={20} {disabled} />
@@ -65,6 +70,9 @@
   {:else if name === "UiNumberStepper"}<div class="sample"><UiNumberStepper label="Amount" {value} min={0} max={100} suffix="%" {disabled} onchange={number} /><UiNumberStepper label="Custom steps" value={customStepValue} min={0} max={100} step={0.5} largeStep={5} decimalPlaces={1} {disabled} onchange={next => { customStepValue = next; status = "Custom value: " + next; }} /><UiNumberStepper label="Drag value" value={dragValue} min={0} max={100} editable={false} {disabled} onchange={next => { dragValue = next; status = "Drag value: " + next; }} /></div>
   {:else if name === "UiStepControl"}<UiStepControl label="Step value" caption={String(value)} upLabel="Increase" downLabel="Decrease" {disabled} onup={()=>number(value+1)} ondown={()=>number(value-1)} /><UiStepControl label="Horizontal actions" orientation="horizontal" caption="Actions"><UiButton label="First action" text="First" {disabled} onclick={()=>status="First action"} /><UiButton label="Second action" text="Second" {disabled} onclick={()=>status="Second action"} /></UiStepControl>
   {:else if name === "UiValueControl"}<UiValueControl label="Volume" {value} max={100} resetValue={75} {disabled} onchange={number} /><UiValueControl label="Dial" {value} max={100} resetValue={75} dial {disabled} onchange={number} />
+  {:else if name === "UiParameterTile"}
+    <div class="parameter-tile-stage"><UiParameterTile label="Level" valueText={`${value.toFixed(1)} %`} {value} max={100} step={0.1} resetValue={75} {disabled} onchange={number} ongesturestart={startGesture} oncommit={commitGesture} ongesturecancel={cancelGesture} /></div>
+    <div class="parameter-tile-stage is-wide"><UiParameterTile label="Wide level" caption="Output level" valueText={`${value.toFixed(1)} %`} {value} max={100} step={0.1} resetValue={75} {disabled} onchange={number} ongesturestart={startGesture} oncommit={commitGesture} ongesturecancel={cancelGesture} /></div>
   {:else if name === "UiPositionSlider"}<UiPositionSlider label="Position" {value} max={100} resetValue={75} {disabled} onchange={number} /><UiPositionSlider label="Commit position on release" {value} max={100} step={0.1} {disabled} oncommit={next=>{number(next);status="Committed position: "+next;}} />
   {:else if name === "UiResizeHandle"}<div class="resize-stage" style:width={value+80+"px"}><span>Resizable panel</span><UiResizeHandle label="Resize panel" {value} minimum={0} maximum={150} onchange={number} onreset={()=>number(75)} /></div>
   {:else if name === "UiSelect"}<UiSelect label="File scope" bind:value={choice} {disabled} onchange={()=>status="Selected: "+choice}>{#each options as option}<option value={option.value}>{option.label}</option>{/each}<option disabled>Unavailable</option></UiSelect>
@@ -98,4 +106,6 @@
   .favorite-stage { display:flex; align-items:center; gap:10px; }
   .toolbar-stage { position:relative; width:100%; min-height:100px; }
   .resize-stage { display:flex; min-height:50px; justify-content:space-between; background:var(--ui-control-surface); padding:8px; }
+  .parameter-tile-stage { width:56px; height:56px; }
+  .parameter-tile-stage.is-wide { width:118px; }
 </style>

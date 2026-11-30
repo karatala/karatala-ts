@@ -5,7 +5,7 @@
     "name": "ModalDialog",
     "family": "windows",
     "importPath": "@karatala/ui-rachana/ModalDialog.svelte",
-    "props": "let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, modal = true, stretchContent = false, translate: translateLabel, class: className = \"\" }: {\r\n    title: string;\r\n    layoutKey: string;\r\n    onclose?: () => void;\r\n    translate?: (text: string) => string;\r\n    children: Snippet;\r\n    actions?: Snippet;\r\n    titleStart?: Snippet;\r\n    titleEnd?: Snippet;\r\n    showTitle?: boolean;\r\n    modal?: boolean;\r\n    stretchContent?: boolean;\r\n    class?: string;\r\n  } = $props()",
+    "props": "let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, modal = true, stretchContent = false, translate: translateLabel, class: className = \"\" }: {\n    title: string;\n    layoutKey: string;\n    onclose?: () => void;\n    translate?: (text: string) => string;\n    children: Snippet;\n    actions?: Snippet;\n    titleStart?: Snippet;\n    titleEnd?: Snippet;\n    showTitle?: boolean;\n    modal?: boolean;\n    stretchContent?: boolean;\n    class?: string;\n  } = $props()",
     "source": "packages/ui-rachana/src/ModalDialog.svelte",
     "usage": "<UiButton label=\"Open window\" text=\"Open window\" {disabled} onclick={()=>open=true} />{#if open}<ModalDialog title=\"Memory window\" layoutKey=\"demo\" onclose={()=>open=false}><UiTextInput aria-label=\"Window text\" bind:value={text} /><UiHelp label=\"Window help\" sections={[{title:\"Help\",text:\"First Escape closes help, second closes this window.\"}]} />{#snippet actions()}<UiButton label=\"Save window\" text=\"Save\" onclick={()=>{status=\"Saved: \"+text;open=false;}} /><UiButton label=\"Cancel window\" text=\"Cancel\" onclick={()=>open=false} />{/snippet}</ModalDialog>{/if}"
   },
@@ -15,7 +15,7 @@
     "name": "TimelineFlag",
     "family": "layout",
     "importPath": "@karatala/ui-rachana/TimelineFlag.svelte",
-    "props": "let { label, text = label, color, title, data, onclick, ondblclick, oncontextmenu }: {\r\n    label: string; text?: string; color: string; title?: string; data?: Record<`data-${string}`, string>;\r\n    onclick?: (event: MouseEvent) => void; ondblclick?: (event: MouseEvent) => void; oncontextmenu?: (event: MouseEvent) => void;\r\n  } = $props()",
+    "props": "let { label, text = label, color, title, data, onclick, ondblclick, oncontextmenu }: {\n    label: string; text?: string; color: string; title?: string; data?: Record<`data-${string}`, string>;\n    onclick?: (event: MouseEvent) => void; ondblclick?: (event: MouseEvent) => void; oncontextmenu?: (event: MouseEvent) => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/TimelineFlag.svelte",
     "usage": "<TimelineFlag label=\"Section marker\" text=\"Verse\" color=\"#e08040\" onclick={()=>status=\"Marker selected\"} />"
   },
@@ -35,7 +35,7 @@
     "name": "UiButton",
     "family": "buttons",
     "importPath": "@karatala/ui-rachana/UiButton.svelte",
-    "props": "type Props = {\r\n    label: string;\r\n    title?: string;\r\n    path?: string;\r\n    iconUrl?: string;\r\n    size?: number;\r\n    iconSize?: number;\r\n    text?: string;\r\n    active?: boolean | \"mixed\";\r\n    disabled?: boolean;\r\n    toolbar?: boolean;\r\n    filled?: boolean;\r\n    variant?: \"control\" | \"icon\" | \"text\";\r\n    tone?: \"default\" | \"primary\" | \"danger\" | \"close\";\r\n    shape?: \"circle\" | \"rounded\";\r\n    class?: string;\r\n    type?: \"button\" | \"reset\" | \"submit\";\r\n    onclick?: (event: MouseEvent) => void;\r\n    onpointerup?: (event: PointerEvent & { currentTarget: HTMLButtonElement }) => void;\r\n    children?: Snippet;\r\n  }\n\nlet {\r\n    label,\r\n    title,\r\n    path,\r\n    iconUrl,\r\n    size,\r\n    iconSize,\r\n    text,\r\n    active,\r\n    disabled = false,\r\n    toolbar = false,\r\n    filled,\r\n    variant = \"control\",\r\n    tone = \"default\",\r\n    shape = \"rounded\",\r\n    class: className = \"\",\r\n    type = \"button\",\r\n    onclick,\r\n    onpointerup,\r\n    children,\r\n    style,\r\n    ...buttonProps\r\n  }: Props = $props()",
+    "props": "type Props = {\n    label: string;\n    title?: string;\n    path?: string;\n    iconUrl?: string;\n    size?: number;\n    iconSize?: number;\n    text?: string;\n    active?: boolean | \"mixed\";\n    disabled?: boolean;\n    toolbar?: boolean;\n    filled?: boolean;\n    variant?: \"control\" | \"icon\" | \"text\";\n    tone?: \"default\" | \"primary\" | \"danger\" | \"close\";\n    shape?: \"circle\" | \"rounded\";\n    class?: string;\n    type?: \"button\" | \"reset\" | \"submit\";\n    onclick?: (event: MouseEvent) => void;\n    onpointerup?: (event: PointerEvent & { currentTarget: HTMLButtonElement }) => void;\n    children?: Snippet;\n  }\n\nlet {\n    label,\n    title,\n    path,\n    iconUrl,\n    size,\n    iconSize,\n    text,\n    active,\n    disabled = false,\n    toolbar = false,\n    filled,\n    variant = \"control\",\n    tone = \"default\",\n    shape = \"rounded\",\n    class: className = \"\",\n    type = \"button\",\n    onclick,\n    onpointerup,\n    children,\n    style,\n    ...buttonProps\n  }: Props = $props()",
     "source": "packages/ui-rachana/src/UiButton.svelte",
     "usage": "<UiButton label=\"Default action\" text=\"Default\" {disabled} onclick={()=>status=\"Default clicked\"} /><UiButton label=\"Save\" text=\"Save\" tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"} /><UiButton label=\"Remove\" text=\"Remove\" tone=\"danger\" {disabled} onclick={()=>status=\"Removed\"} /><UiButton label=\"Close\" variant=\"icon\" tone=\"close\" path={uiIcons.close} {disabled} /><UiButton label=\"32 px close action\" variant=\"icon\" tone=\"close\" path={uiIcons.close} size={32} iconSize={20} {disabled} />"
   },
@@ -45,7 +45,7 @@
     "name": "UiCheckboxButton",
     "family": "checks",
     "importPath": "@karatala/ui-rachana/UiCheckboxButton.svelte",
-    "props": "type Props = { checked: boolean; mixed?: boolean; compact?: boolean; onchange: (checked: boolean, event: MouseEvent) => void } & Omit<ComponentProps<typeof UiButton>, \"active\" | \"children\" | \"onchange\" | \"onclick\">;\r\n\nlet { checked, mixed = false, label, text = label, title, path, compact = false, disabled = false, class: className = \"\", onchange, ...buttonProps }: Props = $props()",
+    "props": "type Props = { checked: boolean; mixed?: boolean; compact?: boolean; onchange: (checked: boolean, event: MouseEvent) => void } & Omit<ComponentProps<typeof UiButton>, \"active\" | \"children\" | \"onchange\" | \"onclick\">;\n\nlet { checked, mixed = false, label, text = label, title, path, compact = false, disabled = false, class: className = \"\", onchange, ...buttonProps }: Props = $props()",
     "source": "packages/ui-rachana/src/UiCheckboxButton.svelte",
     "usage": "<UiCheckboxButton label=\"Enabled option\" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label=\"Icon-only option\" text=\"\" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label=\"Mixed state\" checked={false} mixed {disabled} onchange={next=>checked=next} />"
   },
@@ -65,7 +65,7 @@
     "name": "UiComboButton",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiComboButton.svelte",
-    "props": "let {\r\n    label,\r\n    value,\r\n    options,\r\n    direction = \"vertical\",\r\n    wheel = false,\r\n    centerText,\r\n    caption,\r\n    compactCaption = false,\r\n    menuStyle = \"grid\",\r\n    iconUrl,\r\n    path,\r\n    loop = false,\r\n    toolbar = false,\r\n    triggerRole,\r\n    disabled = false,\r\n    class: className = \"\",\r\n    onchange,\r\n  }: {\r\n    label: string;\r\n    value: string;\r\n    options: readonly ComboButtonOption[];\r\n    direction?: \"horizontal\" | \"vertical\";\r\n    wheel?: boolean;\r\n    centerText?: string;\r\n    caption?: string;\r\n    compactCaption?: boolean;\r\n    menuStyle?: \"grid\" | \"list\";\r\n    iconUrl?: string;\r\n    path?: string;\r\n    loop?: boolean;\r\n    toolbar?: boolean;\r\n    triggerRole?: \"combobox\";\r\n    disabled?: boolean;\r\n    class?: string;\r\n    onchange: (value: string) => void;\r\n  } = $props()",
+    "props": "let {\n    label,\n    value,\n    options,\n    direction = \"vertical\",\n    wheel = false,\n    centerText,\n    caption,\n    compactCaption = false,\n    menuStyle = \"grid\",\n    iconUrl,\n    path,\n    loop = false,\n    toolbar = false,\n    triggerRole,\n    disabled = false,\n    class: className = \"\",\n    onchange,\n  }: {\n    label: string;\n    value: string;\n    options: readonly ComboButtonOption[];\n    direction?: \"horizontal\" | \"vertical\";\n    wheel?: boolean;\n    centerText?: string;\n    caption?: string;\n    compactCaption?: boolean;\n    menuStyle?: \"grid\" | \"list\";\n    iconUrl?: string;\n    path?: string;\n    loop?: boolean;\n    toolbar?: boolean;\n    triggerRole?: \"combobox\";\n    disabled?: boolean;\n    class?: string;\n    onchange: (value: string) => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiComboButton.svelte",
     "usage": "<UiComboButton label=\"Scope grid\" value={choice} {options} {disabled} onchange={select} />"
   },
@@ -155,7 +155,7 @@
     "name": "UiMiniPopup",
     "family": "windows",
     "importPath": "@karatala/ui-rachana/UiMiniPopup.svelte",
-    "props": "let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onbeforeclose, onopenchange, class: className = \"\", width = 288, align = \"end\", side = \"bottom\", sideOffset = 6, viewportPadding = 12 }: {\r\n    children: Snippet;\r\n    trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; \"aria-haspopup\": \"dialog\"; \"aria-expanded\": boolean; \"aria-controls\": string | undefined }]>;\r\n    anchorElement?: HTMLElement;\r\n    anchorPoint?: { x: number; y: number };\r\n    label?: string;\r\n    initialFocus?: string;\r\n    restoreFocus?: boolean;\r\n    open?: boolean;\r\n    onbeforeclose?: () => boolean;\r\n    onopenchange?: (open: boolean, returnFocus?: boolean) => void;\r\n    class?: string;\r\n    width?: number;\r\n    align?: \"start\" | \"center\" | \"end\";\r\n    side?: \"top\" | \"bottom\" | \"left\" | \"right\";\r\n    sideOffset?: number;\r\n    viewportPadding?: number;\r\n  } = $props()",
+    "props": "let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onbeforeclose, onopenchange, class: className = \"\", width = 288, align = \"end\", side = \"bottom\", sideOffset = 6, viewportPadding = 12 }: {\n    children: Snippet;\n    trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; \"aria-haspopup\": \"dialog\"; \"aria-expanded\": boolean; \"aria-controls\": string | undefined }]>;\n    anchorElement?: HTMLElement;\n    anchorPoint?: { x: number; y: number };\n    label?: string;\n    initialFocus?: string;\n    restoreFocus?: boolean;\n    open?: boolean;\n    onbeforeclose?: () => boolean;\n    onopenchange?: (open: boolean, returnFocus?: boolean) => void;\n    class?: string;\n    width?: number;\n    align?: \"start\" | \"center\" | \"end\";\n    side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n    sideOffset?: number;\n    viewportPadding?: number;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiMiniPopup.svelte",
     "usage": "<UiMiniPopup bind:open label=\"Memory popup\">{#snippet trigger(attributes)}<UiButton {...attributes} label=\"Open popup\" text=\"Open popup\" {disabled} />{/snippet}<UiTextInput aria-label=\"Popup text\" bind:value={text} /><UiColorPicker label=\"Popup item color\" value={text.startsWith(\"#\") ? text : \"#4e7aff\"} onchange={next => { text = next; status = \"Committed color: \" + next; }} /><UiButton label=\"Close popup\" text=\"Close\" onclick={()=>open=false} /></UiMiniPopup>"
   },
@@ -165,9 +165,19 @@
     "name": "UiNumberStepper",
     "family": "numbers",
     "importPath": "@karatala/ui-rachana/UiNumberStepper.svelte",
-    "props": "let { value = $bindable(), min, max, label, step = 1, largeStep, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field }: {\r\n    value?: number; min?: number; max?: number; label: string; step?: number; largeStep?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field;\r\n  } = $props()",
+    "props": "let { value = $bindable(), min, max, label, step = 1, largeStep, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field }: {\n    value?: number; min?: number; max?: number; label: string; step?: number; largeStep?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiNumberStepper.svelte",
     "usage": "<div class=\"sample\"><UiNumberStepper label=\"Amount\" {value} min={0} max={100} suffix=\"%\" {disabled} onchange={number} /><UiNumberStepper label=\"Custom steps\" value={customStepValue} min={0} max={100} step={0.5} largeStep={5} decimalPlaces={1} {disabled} onchange={next => { customStepValue = next; status = \"Custom value: \" + next; }} /><UiNumberStepper label=\"Drag value\" value={dragValue} min={0} max={100} editable={false} {disabled} onchange={next => { dragValue = next; status = \"Drag value: \" + next; }} /></div>"
+  },
+  {
+    "id": "rachana/UiParameterTile",
+    "variant": "rachana",
+    "name": "UiParameterTile",
+    "family": "numbers",
+    "importPath": "@karatala/ui-rachana/UiParameterTile.svelte",
+    "props": "let { label, caption = label, valueText, min = 0, max, value, step = 1, resetValue, disabled = false, onchange, oncommit, ongesturestart, ongesturecancel }: {\n    label: string;\n    caption?: string;\n    valueText: string;\n    min?: number;\n    max: number;\n    value: number;\n    step?: number;\n    resetValue: number;\n    disabled?: boolean;\n    onchange: (value: number) => void;\n    oncommit?: (value: number) => void;\n    ongesturestart?: (value: number) => void;\n    ongesturecancel?: () => void;\n  } = $props()",
+    "source": "packages/ui-rachana/src/UiParameterTile.svelte",
+    "usage": "<div class=\"parameter-tile-stage\"><UiParameterTile label=\"Level\" valueText={`${value.toFixed(1)} %`} {value} max={100} step={0.1} resetValue={75} {disabled} onchange={number} ongesturestart={startGesture} oncommit={commitGesture} ongesturecancel={cancelGesture} /></div>\n    <div class=\"parameter-tile-stage is-wide\"><UiParameterTile label=\"Wide level\" caption=\"Output level\" valueText={`${value.toFixed(1)} %`} {value} max={100} step={0.1} resetValue={75} {disabled} onchange={number} ongesturestart={startGesture} oncommit={commitGesture} ongesturecancel={cancelGesture} /></div>"
   },
   {
     "id": "rachana/UiPickerFilter",
@@ -175,7 +185,7 @@
     "name": "UiPickerFilter",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiPickerFilter.svelte",
-    "props": "let { query = $bindable(\"\"), favoritesOnly = $bindable(false), searchLabel, showSearch = true, searchInput = $bindable(), children, onchange }: {\r\n    query?: string;\r\n    favoritesOnly?: boolean;\r\n    searchLabel: string;\r\n    showSearch?: boolean;\r\n    searchInput?: HTMLInputElement;\r\n    children: Snippet;\r\n    onchange?: () => void;\r\n  } = $props()",
+    "props": "let { query = $bindable(\"\"), favoritesOnly = $bindable(false), searchLabel, showSearch = true, searchInput = $bindable(), children, onchange }: {\n    query?: string;\n    favoritesOnly?: boolean;\n    searchLabel: string;\n    showSearch?: boolean;\n    searchInput?: HTMLInputElement;\n    children: Snippet;\n    onchange?: () => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiPickerFilter.svelte",
     "usage": "<UiPickerFilter searchLabel=\"Search samples\" bind:query={text} bind:favoritesOnly={checked}><UiSegmentedButton label=\"All\" text=\"All\" active /></UiPickerFilter>"
   },
@@ -185,7 +195,7 @@
     "name": "UiPositionSlider",
     "family": "numbers",
     "importPath": "@karatala/ui-rachana/UiPositionSlider.svelte",
-    "props": "let { label, min = 0, max, value, valueText, step = 1, resetValue, disabled = false, onchange, oncommit }: {\r\n    label: string;\r\n    min?: number;\r\n    max: number;\r\n    value: number;\r\n    valueText?: string;\r\n    step?: number;\r\n    resetValue?: number;\r\n    disabled?: boolean;\r\n    onchange?: (value: number) => void;\r\n    oncommit?: (value: number) => void;\r\n  } = $props()",
+    "props": "let { label, min = 0, max, value, valueText, step = 1, resetValue, disabled = false, onchange, oncommit, ongesturestart, ongesturecancel }: {\n    label: string;\n    min?: number;\n    max: number;\n    value: number;\n    valueText?: string;\n    step?: number;\n    resetValue?: number;\n    disabled?: boolean;\n    onchange?: (value: number) => void;\n    oncommit?: (value: number) => void;\n    ongesturestart?: (value: number) => void;\n    ongesturecancel?: () => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiPositionSlider.svelte",
     "usage": "<UiPositionSlider label=\"Position\" {value} max={100} resetValue={75} {disabled} onchange={number} /><UiPositionSlider label=\"Commit position on release\" {value} max={100} step={0.1} {disabled} oncommit={next=>{number(next);status=\"Committed position: \"+next;}} />"
   },
@@ -195,7 +205,7 @@
     "name": "UiResizeHandle",
     "family": "layout",
     "importPath": "@karatala/ui-rachana/UiResizeHandle.svelte",
-    "props": "let {\r\n    label,\r\n    value,\r\n    minimum,\r\n    maximum,\r\n    increaseDirection = 1,\r\n    orientation = \"horizontal\",\r\n    shadow = false,\r\n    fromParentEdge = false,\r\n    unitsPerPixel = 1,\r\n    keyboardStep = 8,\r\n    cancelBehavior = \"restore\",\r\n    class: className = \"\",\r\n    onstart,\r\n    onchange,\r\n    oncommit,\r\n    onreset,\r\n  }: {\r\n    label: string;\r\n    value: number;\r\n    minimum: number;\r\n    maximum: number;\r\n    increaseDirection?: 1 | -1;\r\n    orientation?: \"horizontal\" | \"vertical\";\r\n    shadow?: boolean;\r\n    fromParentEdge?: boolean;\r\n    unitsPerPixel?: number;\r\n    keyboardStep?: number;\r\n    cancelBehavior?: \"restore\" | \"keep\";\r\n    class?: string;\r\n    onstart?: () => void;\r\n    onchange: (value: number) => void;\r\n    oncommit?: (value: number) => void;\r\n    onreset?: (event: MouseEvent) => void;\r\n  } = $props()",
+    "props": "let {\n    label,\n    value,\n    minimum,\n    maximum,\n    increaseDirection = 1,\n    orientation = \"horizontal\",\n    shadow = false,\n    fromParentEdge = false,\n    unitsPerPixel = 1,\n    keyboardStep = 8,\n    cancelBehavior = \"restore\",\n    class: className = \"\",\n    onstart,\n    onchange,\n    oncommit,\n    onreset,\n  }: {\n    label: string;\n    value: number;\n    minimum: number;\n    maximum: number;\n    increaseDirection?: 1 | -1;\n    orientation?: \"horizontal\" | \"vertical\";\n    shadow?: boolean;\n    fromParentEdge?: boolean;\n    unitsPerPixel?: number;\n    keyboardStep?: number;\n    cancelBehavior?: \"restore\" | \"keep\";\n    class?: string;\n    onstart?: () => void;\n    onchange: (value: number) => void;\n    oncommit?: (value: number) => void;\n    onreset?: (event: MouseEvent) => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiResizeHandle.svelte",
     "usage": "<div class=\"resize-stage\" style:width={value+80+\"px\"}><span>Resizable panel</span><UiResizeHandle label=\"Resize panel\" {value} minimum={0} maximum={150} onchange={number} onreset={()=>number(75)} /></div>"
   },
@@ -215,7 +225,7 @@
     "name": "UiSegmentedControl",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiSegmentedControl.svelte",
-    "props": "let { label, options, value, clearValue, disabled = false, toolbar = false, compact = false, vertical = false, columns, fillWidth = false, showLabels = false, labelMode, current, swipe = false, returnOnReselect = false, icons = {}, iconUrls = {}, texts = {}, onchange }: {\r\n    label: string;\r\n    options: readonly { label: string; value: string }[];\r\n    value: string | null;\r\n    clearValue?: string;\r\n    disabled?: boolean;\r\n    toolbar?: boolean;\r\n    compact?: boolean;\r\n    vertical?: boolean;\r\n    columns?: number;\r\n    fillWidth?: boolean;\r\n    showLabels?: boolean;\r\n    labelMode?: \"all\" | \"icons\" | \"active\";\r\n    current?: \"page\";\r\n    swipe?: boolean;\r\n    returnOnReselect?: boolean;\r\n    icons?: Readonly<Record<string, string>>;\r\n    iconUrls?: Readonly<Record<string, string>>;\r\n    texts?: Readonly<Record<string, string>>;\r\n    onchange: (value: string) => void;\r\n  } = $props()",
+    "props": "let { label, options, value, clearValue, disabled = false, toolbar = false, compact = false, vertical = false, columns, fillWidth = false, showLabels = false, labelMode, current, swipe = false, returnOnReselect = false, icons = {}, iconUrls = {}, texts = {}, onchange }: {\n    label: string;\n    options: readonly { label: string; value: string }[];\n    value: string | null;\n    clearValue?: string;\n    disabled?: boolean;\n    toolbar?: boolean;\n    compact?: boolean;\n    vertical?: boolean;\n    columns?: number;\n    fillWidth?: boolean;\n    showLabels?: boolean;\n    labelMode?: \"all\" | \"icons\" | \"active\";\n    current?: \"page\";\n    swipe?: boolean;\n    returnOnReselect?: boolean;\n    icons?: Readonly<Record<string, string>>;\n    iconUrls?: Readonly<Record<string, string>>;\n    texts?: Readonly<Record<string, string>>;\n    onchange: (value: string) => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiSegmentedControl.svelte",
     "usage": "<UiSegmentedControl label=\"Scope\" value={choice} {options} {disabled} labelMode=\"all\" onchange={select} />"
   },
@@ -235,7 +245,7 @@
     "name": "UiSelect",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiSelect.svelte",
-    "props": "let { label, value = $bindable(), disabled = false, toolbar = false, class: className = \"\", onchange, children }: {\r\n    label: string;\r\n    value: string | number | boolean;\r\n    disabled?: boolean;\r\n    toolbar?: boolean;\r\n    class?: string;\r\n    onchange?: (event: Event & { currentTarget: HTMLSelectElement }) => void;\r\n    children: Snippet;\r\n  } = $props()",
+    "props": "let { label, value = $bindable(), disabled = false, toolbar = false, class: className = \"\", onchange, children }: {\n    label: string;\n    value: string | number | boolean;\n    disabled?: boolean;\n    toolbar?: boolean;\n    class?: string;\n    onchange?: (event: Event & { currentTarget: HTMLSelectElement }) => void;\n    children: Snippet;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiSelect.svelte",
     "usage": "<UiSelect label=\"File scope\" bind:value={choice} {disabled} onchange={()=>status=\"Selected: \"+choice}>{#each options as option}<option value={option.value}>{option.label}</option>{/each}<option disabled>Unavailable</option></UiSelect>"
   },
@@ -305,7 +315,7 @@
     "name": "UiValueControl",
     "family": "numbers",
     "importPath": "@karatala/ui-rachana/UiValueControl.svelte",
-    "props": "let {\r\n    label,\r\n    title = label,\r\n    min = 0,\r\n    max,\r\n    value,\r\n    resetValue,\r\n    disabled = false,\r\n    dial = false,\r\n    center,\r\n    class: className = \"\",\r\n    sections,\r\n    onchange,\r\n    oninteraction,\r\n  }: {\r\n    label: string;\r\n    title?: string;\r\n    min?: number;\r\n    max: number;\r\n    value: number;\r\n    resetValue: number;\r\n    disabled?: boolean;\r\n    dial?: boolean;\r\n    center?: number;\r\n    class?: string;\r\n    sections?: readonly ControlColorSection[];\r\n    onchange: (value: number) => void;\r\n    oninteraction?: () => void;\r\n  } = $props()",
+    "props": "let {\n    label,\n    title = label,\n    valueText,\n    children,\n    min = 0,\n    max,\n    step = 1,\n    value,\n    resetValue,\n    disabled = false,\n    dial = false,\n    center,\n    class: className = \"\",\n    sections,\n    onchange,\n    oninteraction,\n    oncommit,\n    ongesturestart,\n    ongesturecancel,\n  }: {\n    label: string;\n    title?: string;\n    valueText?: string;\n    children?: Snippet;\n    min?: number;\n    max: number;\n    step?: number;\n    value: number;\n    resetValue: number;\n    disabled?: boolean;\n    dial?: boolean;\n    center?: number;\n    class?: string;\n    sections?: readonly ControlColorSection[];\n    onchange: (value: number) => void;\n    oninteraction?: () => void;\n    oncommit?: (value: number) => void;\n    ongesturestart?: (value: number) => void;\n    ongesturecancel?: () => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiValueControl.svelte",
     "usage": "<UiValueControl label=\"Volume\" {value} max={100} resetValue={75} {disabled} onchange={number} /><UiValueControl label=\"Dial\" {value} max={100} resetValue={75} dial {disabled} onchange={number} />"
   },
@@ -315,7 +325,7 @@
     "name": "UiWheelButton",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiWheelButton.svelte",
-    "props": "let {\r\n    label,\r\n    value,\r\n    options,\r\n    direction = \"vertical\",\r\n    wheel = false,\r\n    centerText,\r\n    caption,\r\n    loop = false,\r\n    stepMultiplier = 1,\r\n    dragMultiplier = 1,\r\n    toolbar = false,\r\n    disabled = false,\r\n    actions,\r\n    class: className = \"\",\r\n    onchange,\r\n  }: {\r\n    label: string;\r\n    value: string;\r\n    options: readonly ComboButtonOption[];\r\n    direction?: \"horizontal\" | \"vertical\";\r\n    wheel?: boolean;\r\n    centerText?: string;\r\n    caption?: string;\r\n    loop?: boolean;\r\n    stepMultiplier?: number;\r\n    dragMultiplier?: number;\r\n    toolbar?: boolean;\r\n    disabled?: boolean;\r\n    actions?: WheelCommandActions;\r\n    class?: string;\r\n    onchange: (value: string) => void;\r\n  } = $props()",
+    "props": "let {\n    label,\n    value,\n    options,\n    direction = \"vertical\",\n    wheel = false,\n    centerText,\n    caption,\n    loop = false,\n    stepMultiplier = 1,\n    dragMultiplier = 1,\n    toolbar = false,\n    disabled = false,\n    actions,\n    class: className = \"\",\n    onchange,\n  }: {\n    label: string;\n    value: string;\n    options: readonly ComboButtonOption[];\n    direction?: \"horizontal\" | \"vertical\";\n    wheel?: boolean;\n    centerText?: string;\n    caption?: string;\n    loop?: boolean;\n    stepMultiplier?: number;\n    dragMultiplier?: number;\n    toolbar?: boolean;\n    disabled?: boolean;\n    actions?: WheelCommandActions;\n    class?: string;\n    onchange: (value: string) => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiWheelButton.svelte",
     "usage": "<UiWheelButton label=\"Scope wheel\" value={choice} {options} wheel {disabled} onchange={select} /><UiContextMenu label=\"Wheel command card\" actionsFor={()=>[{label:\"Command details\",run:()=>status=\"Command details\"}]}><UiWheelButton label=\"Wheel with command actions\" value={choice} {options} wheel {disabled} actions={{closeLabel:\"Close\",helpLabel:\"Help\",favoriteLabel:\"Favorite\",favorite:checked,toggleFavorite:()=>{checked=!checked;},closeHelp:()=>{status=\"Help requested\";}}} onchange={select} /></UiContextMenu>"
   },
@@ -335,7 +345,7 @@
     "name": "Button",
     "family": "buttons",
     "importPath": "@karatala/ui-komandir/Button.svelte",
-    "props": "interface Props extends HTMLButtonAttributes {\r\n    plain?: boolean;\r\n    tone?: \"default\" | \"primary\" | \"danger\";\r\n  }\n\nlet { type = \"button\", children, class: className = \"\", plain = false, tone = \"default\", ...attributes }: Props = $props()",
+    "props": "interface Props extends HTMLButtonAttributes {\n    plain?: boolean;\n    tone?: \"default\" | \"primary\" | \"danger\";\n  }\n\nlet { type = \"button\", children, class: className = \"\", plain = false, tone = \"default\", ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/Button.svelte",
     "usage": "<Button {disabled} onclick={()=>status=\"Default clicked\"}>Default</Button><Button tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"}>Save</Button><Button tone=\"danger\" {disabled}>Remove</Button>"
   },
@@ -405,7 +415,7 @@
     "name": "ContextMenu",
     "family": "menus",
     "importPath": "@karatala/ui-komandir/ContextMenu.svelte",
-    "props": "interface Props {\r\n    label: string;\r\n    left?: number;\r\n    top?: number;\r\n    trigger?: HTMLElement | null;\r\n    anchor?: HTMLElement | null;\r\n    align?: \"start\" | \"end\";\r\n    ignoreOutside?: (target: Element) => boolean;\r\n    class?: string;\r\n    initialShift?: boolean;\r\n    initialItem?: string;\r\n    leading?: Snippet<[boolean]>;\r\n    actions?: Snippet<[boolean]>;\r\n    children: Snippet<[boolean]>;\r\n    onClose(): void;\r\n    onFocusReturn(): void;\r\n  }\n\nlet { label, left = 0, top = 0, trigger, anchor, align = \"start\", ignoreOutside, leading, actions, children, initialShift = false, initialItem, class: className = \"\", onClose, onFocusReturn }: Props = $props()",
+    "props": "interface Props {\n    label: string;\n    left?: number;\n    top?: number;\n    trigger?: HTMLElement | null;\n    anchor?: HTMLElement | null;\n    align?: \"start\" | \"end\";\n    ignoreOutside?: (target: Element) => boolean;\n    class?: string;\n    initialShift?: boolean;\n    initialItem?: string;\n    leading?: Snippet<[boolean]>;\n    actions?: Snippet<[boolean]>;\n    children: Snippet<[boolean]>;\n    onClose(): void;\n    onFocusReturn(): void;\n  }\n\nlet { label, left = 0, top = 0, trigger, anchor, align = \"start\", ignoreOutside, leading, actions, children, initialShift = false, initialItem, class: className = \"\", onClose, onFocusReturn }: Props = $props()",
     "source": "packages/ui-komandir/src/ContextMenu.svelte",
     "usage": "<Button {disabled} onclick={launch}>Open actions</Button>{#if open}<ContextMenu label=\"Sample actions\" {trigger} onClose={close} onFocusReturn={focusReturn}><Button role=\"menuitem\" onclick={()=>{status=\"Open requested\";close();}}>Open</Button><ContextAction label=\"Copy sample\" onclick={()=>{status=\"Copy requested\";close();}}><Icon name=\"sharedControls.check\" /></ContextAction><ContextSubmenu label=\"More\"><Button role=\"menuitem\" onclick={()=>{status=\"Details requested\";close();}}>Details</Button></ContextSubmenu></ContextMenu>{/if}"
   },
@@ -435,7 +445,7 @@
     "name": "Dialog",
     "family": "windows",
     "importPath": "@karatala/ui-komandir/Dialog.svelte",
-    "props": "interface Props extends Pick<HTMLAttributes<HTMLDivElement>, \"class\" | \"style\" | \"aria-label\" | \"aria-labelledby\" | \"onmousedown\"> {\r\n    children: Snippet;\r\n    onClose(): void;\r\n    initialFocus?: string;\r\n    interactiveBackground?: boolean;\r\n    onFocusReturn(): void;\r\n  }\n\nlet { children, onClose, initialFocus, interactiveBackground = false, onFocusReturn, ...attributes }: Props = $props()",
+    "props": "interface Props extends Pick<HTMLAttributes<HTMLDivElement>, \"class\" | \"style\" | \"aria-label\" | \"aria-labelledby\" | \"onmousedown\"> {\n    children: Snippet;\n    onClose(): void;\n    initialFocus?: string;\n    interactiveBackground?: boolean;\n    onFocusReturn(): void;\n  }\n\nlet { children, onClose, initialFocus, interactiveBackground = false, onFocusReturn, ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/Dialog.svelte",
     "usage": "<Button {disabled} onclick={launch}>Open {name}</Button>{#if open}<Portal>{#if name===\"Dialog\"}<Dialog class=\"demo-overlay\" aria-label=\"Memory dialog\" onClose={close} onFocusReturn={focusReturn}><p>Modal focus and Escape owner</p><input aria-label=\"Dialog text\" value=\"Sample\" /><Button onclick={close}>Close dialog</Button></Dialog>{:else}<Popover class=\"demo-overlay\" aria-label=\"Memory popover\" onClose={close} onFocusReturn={focusReturn}><p>Nonmodal popover</p><Button onclick={close}>Close popover</Button></Popover>{/if}</Portal>{/if}"
   },
@@ -445,7 +455,7 @@
     "name": "Dropdown",
     "family": "selection",
     "importPath": "@karatala/ui-komandir/Dropdown.svelte",
-    "props": "let { label, value, options, disabled = false, placeholder = \"\", onChange }: {\r\n    label: string;\r\n    value: Value | \"\";\r\n    options: readonly { value: Value; label: string; disabled?: boolean }[];\r\n    disabled?: boolean;\r\n    placeholder?: string;\r\n    onChange(value: Value): void;\r\n  } = $props()",
+    "props": "let { label, value, options, disabled = false, placeholder = \"\", onChange }: {\n    label: string;\n    value: Value | \"\";\n    options: readonly { value: Value; label: string; disabled?: boolean }[];\n    disabled?: boolean;\n    placeholder?: string;\n    onChange(value: Value): void;\n  } = $props()",
     "source": "packages/ui-komandir/src/Dropdown.svelte",
     "usage": "<div style=\"width:240px;max-width:100%\"><Dropdown label=\"File scope\" {value} {options} {disabled} onChange={select} /></div>"
   },
@@ -455,7 +465,7 @@
     "name": "FileDate",
     "family": "tables",
     "importPath": "@karatala/ui-komandir/FileDate.svelte",
-    "props": "let { date, comparison, changedClass, commonClass, title = date.full }: {\r\n    date: FormattedFileDate;\r\n    comparison?: FormattedFileDate | null;\r\n    changedClass?: string;\r\n    commonClass?: string;\r\n    title?: string;\r\n  } = $props()",
+    "props": "let { date, comparison, changedClass, commonClass, title = date.full }: {\n    date: FormattedFileDate;\n    comparison?: FormattedFileDate | null;\n    changedClass?: string;\n    commonClass?: string;\n    title?: string;\n  } = $props()",
     "source": "packages/ui-komandir/src/FileDate.svelte",
     "usage": "<FileDate {date} />"
   },
@@ -485,7 +495,7 @@
     "name": "IconButton",
     "family": "buttons",
     "importPath": "@karatala/ui-komandir/IconButton.svelte",
-    "props": "interface Props extends Omit<HTMLButtonAttributes, \"aria-label\"> {\r\n    label: string;\r\n    plain?: boolean;\r\n    tone?: \"default\" | \"primary\" | \"danger\";\r\n    ghost?: boolean;\r\n  }\n\nlet { label, children, ghost = false, class: className = \"\", ...attributes }: Props = $props()",
+    "props": "interface Props extends Omit<HTMLButtonAttributes, \"aria-label\"> {\n    label: string;\n    plain?: boolean;\n    tone?: \"default\" | \"primary\" | \"danger\";\n    ghost?: boolean;\n  }\n\nlet { label, children, ghost = false, class: className = \"\", ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/IconButton.svelte",
     "usage": "<IconButton label=\"Close example\" {disabled} onclick={()=>status=\"Close requested\"}><Icon name=\"sharedControls.remove\" /></IconButton>"
   },
@@ -495,7 +505,7 @@
     "name": "IconPicker",
     "family": "icons",
     "importPath": "@karatala/ui-komandir/IconPicker.svelte",
-    "props": "let { value, fallback, fallbackName, fallbackReference, disabled = false, onChange }: {\r\n    value?: string; fallback?: string; fallbackName?: IconName; fallbackReference?: CommandIconReference; disabled?: boolean; onChange(value?: string): void;\r\n  } = $props()",
+    "props": "let { value, fallback, fallbackName, fallbackReference, disabled = false, onChange }: {\n    value?: string; fallback?: string; fallbackName?: IconName; fallbackReference?: CommandIconReference; disabled?: boolean; onChange(value?: string): void;\n  } = $props()",
     "source": "packages/ui-komandir/src/IconPicker.svelte",
     "usage": "<IconPicker value={iconValue} fallbackName=\"fileEntries.file\" {disabled} onChange={next=>{iconValue=next;status=\"Assigned icon: \"+(next??\"Inherit\");}} />"
   },
@@ -515,7 +525,7 @@
     "name": "MessageBar",
     "family": "layout",
     "importPath": "@karatala/ui-komandir/MessageBar.svelte",
-    "props": "interface Props extends Omit<HTMLAttributes<HTMLDivElement>, \"children\" | \"role\"> {\r\n    message: string;\r\n    role: \"alert\" | \"status\";\r\n  }\n\nlet { message, ...attributes }: Props = $props()",
+    "props": "interface Props extends Omit<HTMLAttributes<HTMLDivElement>, \"children\" | \"role\"> {\n    message: string;\n    role: \"alert\" | \"status\";\n  }\n\nlet { message, ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/MessageBar.svelte",
     "usage": "<MessageBar role=\"status\" message=\"The memory sample is ready.\" />"
   },
@@ -555,7 +565,7 @@
     "name": "Popover",
     "family": "windows",
     "importPath": "@karatala/ui-komandir/Popover.svelte",
-    "props": "interface Props extends Pick<HTMLAttributes<HTMLDivElement>, \"class\" | \"style\" | \"tabindex\" | \"aria-label\" | \"aria-labelledby\" | \"aria-busy\" | \"onpointerdown\" | \"oncontextmenu\"> {\r\n    id?: string;\r\n    children: Snippet;\r\n    onClose(): void;\r\n    onFocusReturn(): void;\r\n    autoFocus?: boolean;\r\n  }\n\nlet { children, onClose, onFocusReturn, autoFocus = true, ...attributes }: Props = $props()",
+    "props": "interface Props extends Pick<HTMLAttributes<HTMLDivElement>, \"class\" | \"style\" | \"tabindex\" | \"aria-label\" | \"aria-labelledby\" | \"aria-busy\" | \"onpointerdown\" | \"oncontextmenu\"> {\n    id?: string;\n    children: Snippet;\n    onClose(): void;\n    onFocusReturn(): void;\n    autoFocus?: boolean;\n  }\n\nlet { children, onClose, onFocusReturn, autoFocus = true, ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/Popover.svelte",
     "usage": "<Button {disabled} onclick={launch}>Open {name}</Button>{#if open}<Portal>{#if name===\"Dialog\"}<Dialog class=\"demo-overlay\" aria-label=\"Memory dialog\" onClose={close} onFocusReturn={focusReturn}><p>Modal focus and Escape owner</p><input aria-label=\"Dialog text\" value=\"Sample\" /><Button onclick={close}>Close dialog</Button></Dialog>{:else}<Popover class=\"demo-overlay\" aria-label=\"Memory popover\" onClose={close} onFocusReturn={focusReturn}><p>Nonmodal popover</p><Button onclick={close}>Close popover</Button></Popover>{/if}</Portal>{/if}"
   },
@@ -605,7 +615,7 @@
     "name": "SplitButton",
     "family": "buttons",
     "importPath": "@karatala/ui-komandir/SplitButton.svelte",
-    "props": "interface Props {\r\n    label: string;\r\n    menuLabel: string;\r\n    tooltip?: string;\r\n    shortcutCommand?: string;\r\n    children: Snippet;\r\n    class?: string;\r\n    pressed?: boolean;\r\n    expanded: boolean;\r\n    disabled?: boolean;\r\n    menuDisabled?: boolean;\r\n    onAction(trigger: HTMLButtonElement): void;\r\n    onMenu(trigger: HTMLButtonElement): void;\r\n  }\n\nlet { label, menuLabel, tooltip, shortcutCommand, children, class: className = \"\", pressed, expanded, disabled = false, menuDisabled = false, onAction, onMenu }: Props = $props()",
+    "props": "interface Props {\n    label: string;\n    menuLabel: string;\n    tooltip?: string;\n    shortcutCommand?: string;\n    children: Snippet;\n    class?: string;\n    pressed?: boolean;\n    expanded: boolean;\n    disabled?: boolean;\n    menuDisabled?: boolean;\n    onAction(trigger: HTMLButtonElement): void;\n    onMenu(trigger: HTMLButtonElement): void;\n  }\n\nlet { label, menuLabel, tooltip, shortcutCommand, children, class: className = \"\", pressed, expanded, disabled = false, menuDisabled = false, onAction, onMenu }: Props = $props()",
     "source": "packages/ui-komandir/src/SplitButton.svelte",
     "usage": "<SplitButton label=\"Save\" menuLabel=\"More save actions\" expanded={open} {disabled} onAction={()=>status=\"Saved\"} onMenu={element=>{trigger=element;open=!open;}}>Save</SplitButton>{#if open}<ContextMenu label=\"Save actions\" {trigger} anchor={trigger} onClose={close} onFocusReturn={focusReturn}><Button role=\"menuitem\" onclick={()=>{status=\"Save as requested\";close();}}>Save as</Button></ContextMenu>{/if}"
   },
@@ -625,7 +635,7 @@
     "name": "Switch",
     "family": "checks",
     "importPath": "@karatala/ui-komandir/Switch.svelte",
-    "props": "type Props = Omit<HTMLButtonAttributes, \"type\" | \"role\" | \"aria-checked\" | \"onclick\" | \"children\"> & { checked: boolean; label: string; description?: string; compact?: boolean; onChange(checked: boolean): void };\r\n\nlet { checked, label, description, compact = false, class: className = \"\", title, onChange, ...attributes }: Props = $props()",
+    "props": "type Props = Omit<HTMLButtonAttributes, \"type\" | \"role\" | \"aria-checked\" | \"onclick\" | \"children\"> & { checked: boolean; label: string; description?: string; compact?: boolean; onChange(checked: boolean): void };\n\nlet { checked, label, description, compact = false, class: className = \"\", title, onChange, ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/Switch.svelte",
     "usage": "<Switch label=\"Automatic mode\" {checked} {disabled} onChange={next=>checked=next} />"
   },
@@ -655,7 +665,7 @@
     "name": "TextEditor",
     "family": "layout",
     "importPath": "@karatala/ui-komandir/TextEditor.svelte",
-    "props": "let { value = $bindable(\"\"), label, loadEngine, language = \"plaintext\", theme = \"vs-dark\", readOnly = false, disabled = false, rows = 4, fill = false, maxLength, placeholder = \"\", class: className = \"\", oninput, onfocus, onerror }: {\r\n    value?: string; label: string; loadEngine: () => Promise<typeof Monaco>; language?: string; theme?: string; readOnly?: boolean; disabled?: boolean; rows?: number; fill?: boolean; maxLength?: number; placeholder?: string; class?: string;\r\n    oninput?: (value: string) => void; onfocus?: () => void; onerror?: (error: unknown) => void;\r\n  } = $props()",
+    "props": "let { value = $bindable(\"\"), label, loadEngine, language = \"plaintext\", theme = \"vs-dark\", readOnly = false, disabled = false, rows = 4, fill = false, maxLength, placeholder = \"\", class: className = \"\", oninput, onfocus, onerror }: {\n    value?: string; label: string; loadEngine: () => Promise<typeof Monaco>; language?: string; theme?: string; readOnly?: boolean; disabled?: boolean; rows?: number; fill?: boolean; maxLength?: number; placeholder?: string; class?: string;\n    oninput?: (value: string) => void; onfocus?: () => void; onerror?: (error: unknown) => void;\n  } = $props()",
     "source": "packages/ui-komandir/src/TextEditor.svelte",
     "usage": "<div class=\"preview-tools\"><Button disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||\"text\";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</Button><CheckButton label=\"Read only\" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style=\"width:100%;height:320px\"><TextEditor bind:this={textEditor} label=\"Example document\" language=\"markdown\" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status=\"Cannot start the local editor\"} /></div>"
   },

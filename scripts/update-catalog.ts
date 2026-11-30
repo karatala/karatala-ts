@@ -5,7 +5,7 @@ const root = resolve(import.meta.dirname, "..");
 function family(name: string): string {
   if (/Check|Switch/.test(name)) return "checks";
   if (/ColorPicker/.test(name)) return "colors";
-  if (/Number|StepControl|ValueControl|PositionSlider|Zoom/.test(name)) return "numbers";
+  if (/Number|StepControl|ValueControl|PositionSlider|ParameterTile|Zoom/.test(name)) return "numbers";
   if (/Select|Dropdown|Combo|Wheel|PickerFilter|Segmented|TabSurface/.test(name)) return "selection";
   if (/Window|Dialog|Popup|Popover|Portal/.test(name)) return "windows";
   if (/Menu|Context/.test(name)) return "menus";

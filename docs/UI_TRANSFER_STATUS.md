@@ -1,5 +1,12 @@
 # UI transfer status
 
+## Regulator gestures and parameter tile, 2026-11-30
+
+- ✅ Rebased the regulator gesture and parameter tile extensions onto bbea164 without changing their source behavior. Package contracts retain the upstream button, segment, select and corner rules beside the complete gesture lifecycle.
+- ✅ Added a real UiParameterTile page with square and wide memory examples, fractional values, disabled state and start/commit/cancel callbacks. Refreshed all 71 catalog pages, including the complete UiValueControl and UiPositionSlider props. Corrected their adaptation records and recorded the shared-authored tile source separately from its visual reference.
+- ✅ The focused control suite passes 28 tests with 100 assertions. The updated demo source compiles with no warnings, and its catalog entries include all three regulator lifecycle callbacks.
+- [ ] The full demo type check requires the unresolved workspace packages ui-komandir and ui-bootstrap, and Monaco, in this checkout. The attempted check reports those missing modules and cascading type errors; no dependencies were installed. Browser, native and touch acceptance remain separate consumer checks.
+
 ## Shared integration review, 2026-11-29
 
 - ✅ Reviewed published commits 002ddd3, 3063db1 and 3013fcc from the Shravanam checkout. TextEditor derives from KoMandir ContentViewer; caller-owned loading, formatting, history and persistence retain the shared boundary. Monaco is an optional peer and is not imported by ordinary controls. The recorded ContentViewer revision matches its CRLF source snapshot hash.
