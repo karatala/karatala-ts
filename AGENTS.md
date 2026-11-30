@@ -13,6 +13,7 @@
 - `packages/ui-bootstrap/AGENTS.md` owns the independent static/DOM loading and emergency UI. Applications load its inline connection before their framework graph and own fatal-error policy and platform callbacks.
 - `packages/web-updater/AGENTS.md` owns release discovery, the separate Bun/Capacitor update entries and ZIP checks. `packages/offline-shell/AGENTS.md` owns explicit worker generation and the three preserved cache policies. `packages/browser-files/AGENTS.md` owns read-only picker/drop mechanisms with caller-owned filters.
 - `demo/AGENTS.md` owns individual component pages, shared family pages and isolated live previews. scripts/update-catalog.ts generates its runtime component/props/usage index.
+- `tools/AGENTS.md` owns optional repository synchronization. docs/REPOSITORY_SYNC.md owns its setup and operating limits. It is not a runtime package dependency.
 
 ## Local Contracts
 
@@ -26,11 +27,13 @@
 ## Work Guidance
 
 - Read the nearest contract before editing. Update ownership and source records when behavior changes.
+- Before editing, fetch this repository and initialized karatala submodules. Inspect branches, upstreams, incoming/outgoing commits and local changes. Fast-forward only clean task branches. Preserve application pins unless dependency adoption is in scope. Do not automatically stash, rebase, reset or switch branches. Before handoff, report local changes and unpublished dependency commits. Never push unless explicitly requested.
 - Use simple English. Do not hard-wrap prose or use em dashes.
 - Commit completed requested changes locally. Never push. Run installation, tests, builds and deployment only when requested.
 
 ## Child DOX Index
 
+- `tools/AGENTS.md`: cross-platform Git synchronization, local registry and isolated checks.
 - `packages/dom-input/AGENTS.md`: DOM focus/hover helpers and their tests.
 - `packages/ui-theme/AGENTS.md`: CSS color aliases, corner presets, root boundary and palette ownership.
 - `packages/ui-rachana/AGENTS.md`: preserved Rachana component variants.
