@@ -47,7 +47,7 @@
     "sourcePath": "src/frontend/ui/UiCheckboxButton.svelte",
     "sourceSha256": "93112713e1ecf541b16fc829f128e6ca196c2755299a0cc44b448d4bc04edce1",
     "unchangedBytes": false,
-    "adaptation": "optional visible text defaults to the accessible label; empty text supports existing labelled table selection cells without duplicating captions; theme-owned corner radius with the original native fallback"
+    "adaptation": "optional visible text defaults to the accessible label; empty text supports existing labelled table selection cells without duplicating captions; theme-owned corner radius with the original native fallback; table appearance adapts KoMandir CheckMark/RowSweepHandle geometry with Rachana tokens, conditional glyphs and UiButton focus ownership"
   },
   {
     "package": "ui-rachana",

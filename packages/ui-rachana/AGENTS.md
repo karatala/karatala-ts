@@ -16,6 +16,7 @@
 - Preserve the existing theme-role names for now. Consumers supply their theme values and compile Svelte with one peer runtime.
 - Copy the complete local dependency closure when adding a component. Isolate a host dependency only when required for that transfer.
 - UiCheckboxButton text defaults to its accessible label; an explicit empty text keeps table selection cells compact without losing their label.
+- UiCheckboxButton appearance="table" uses the KoMandir comparison-table mark:12px neutral square when unchecked, accent square with a conditional check or mixed dash when selected. It retains UiButton focus/disabled behavior and exposes role=checkbox/aria-checked, without a pressed state or filled action surface. Existing button/compact appearances stay unchanged.
 - UiButton accepts optional bounded square size (20 to 64) and iconSize (12 to 48). Defaults preserve existing controls. UiSegmentedButton inherits these props; the shared segment icon rule follows the supplied icon size. UiHelp can use an explicit MDI path and the same sizing instead of its default question mark. Applications choose responsive geometry without restyling control internals.
 - UiSegmentedGroup appearance="plain" removes group and segment backgrounds, including active and hover fills. Keep selected, pointer-hover and keyboard-focus feedback through accent text/icons and the existing focus rules. The default appearance is unchanged; applications opt in without feature CSS overrides.
 - UiSelect uses the shared select-presentation.css and outlined DropdownChevron from ui-komandir. UiComboButton applies these only for its combobox role; other grid, list and wheel variants keep their styles. Selection events, pointer gestures, keyboard handling and overlays stay in their existing implementation. Prepared control, field, popup and checkbox corners read --karatala-radius-* with original fallbacks.
@@ -34,6 +35,7 @@
 ## Verification
 
 - Record copied source, consumer connection and runtime checks separately. Run installation/build/device checks only when requested.
+- `bun --conditions=browser test packages/ui-rachana/tests/table-checkbox.test.ts` checks table checkbox semantics, conditional check/mixed glyphs, disabled actions, keyboard focus and the unchanged default button appearance.
 - `bun --conditions=browser test packages/ui-rachana/tests/control-gestures.test.ts` from the shared root mounts UiPositionSlider, UiValueControl and UiParameterTile with in-memory callbacks. It checks atomic keyboard/reset, fractional values, unchanged legacy commits, return-to-start release, all cancellation paths, stale input after cancellation and the tile's single slider, formatted display and disabled state. It does not check native browser pointer behavior or devices.
 
 ## Child DOX Index

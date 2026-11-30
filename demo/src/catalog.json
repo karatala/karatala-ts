@@ -45,9 +45,9 @@
     "name": "UiCheckboxButton",
     "family": "checks",
     "importPath": "@karatala/ui-rachana/UiCheckboxButton.svelte",
-    "props": "type Props = { checked: boolean; mixed?: boolean; compact?: boolean; onchange: (checked: boolean, event: MouseEvent) => void } & Omit<ComponentProps<typeof UiButton>, \"active\" | \"children\" | \"onchange\" | \"onclick\">;\n\nlet { checked, mixed = false, label, text = label, title, path, compact = false, disabled = false, class: className = \"\", onchange, ...buttonProps }: Props = $props()",
+    "props": "type Props = { checked: boolean; mixed?: boolean; compact?: boolean; appearance?: \"button\" | \"table\"; onchange: (checked: boolean, event: MouseEvent) => void } & Omit<ComponentProps<typeof UiButton>, \"active\" | \"children\" | \"onchange\" | \"onclick\">;\n\nlet { checked, mixed = false, label, text = label, title, path, compact = false, appearance = \"button\", disabled = false, class: className = \"\", onchange, ...buttonProps }: Props = $props()",
     "source": "packages/ui-rachana/src/UiCheckboxButton.svelte",
-    "usage": "<UiCheckboxButton label=\"Enabled option\" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label=\"Icon-only option\" text=\"\" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label=\"Mixed state\" checked={false} mixed {disabled} onchange={next=>checked=next} />"
+    "usage": "<UiCheckboxButton label=\"Enabled option\" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label=\"Icon-only option\" text=\"\" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label=\"Mixed state\" checked={false} mixed {disabled} onchange={next=>checked=next} /><UiCheckboxButton appearance=\"table\" label=\"Table selection\" text=\"\" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton appearance=\"table\" label=\"Mixed table selection\" text=\"\" checked={false} mixed {disabled} onchange={next=>checked=next} />"
   },
   {
     "id": "rachana/UiColorPicker",
