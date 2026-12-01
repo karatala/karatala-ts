@@ -187,7 +187,7 @@
     "sourcePath": "src/frontend/ui/UiPositionSlider.svelte",
     "sourceSha256": "fed773a85a281cd78993f5f5899070ffa0ffedf6e072da87cef5b87e1963adb6",
     "unchangedBytes": false,
-    "adaptation": "optional fractional step and cancellable local draft; start/live/commit/cancel gesture callbacks; atomic keyboard and reset; pointer capture, Escape, blur, disable and unmount cleanup; opt-in held precision with caller units/formatting, shared portal and pure bounded coarse/fine/viewport geometry; stationary holds do not commit; precision scroll/resize cancellation; original native path and unchanged-commit guard retained when precision is omitted"
+    "adaptation": "optional fractional step and cancellable local draft; start/live/commit/cancel gesture callbacks; atomic keyboard and reset; pointer capture, Escape, blur, disable and unmount cleanup; opt-in idle-held precision with caller units/formatting/cancel caption, common portal and pure bounded coarse/fine/viewport/cancel-hit geometry; visible prepared cancel button also forms a captured-pointer region; stationary holds do not commit; touch/contextmenu ownership, scroll/resize cancellation and late-native-event guard; original native path and unchanged-commit guard retained when precision is omitted"
   },
   {
     "package": "ui-rachana",
@@ -268,6 +268,17 @@
     "sourceSha256": "ec7606d5a939ba4f22b94ecaa4043fa5bb0343e40c37da58900f5986c7660e6c",
     "unchangedBytes": false,
     "adaptation": "selected KoMandir 32 by 19 px track and 15 px thumb, with the original Rachana row hit area and callback"
+  },
+  {
+    "package": "ui-rachana",
+    "file": "UiSwipeAction.svelte",
+    "sourceRepository": "karatala/karatala-ts",
+    "sourceRevision": "1019a8248be400154ea8d0926cbdc21c1d070c6d",
+    "sourceOrigin": "Shared-authored after this base revision for the 2026-12-01 browser UX task",
+    "sourcePath": "packages/ui-rachana/src/UiSwipeAction.svelte",
+    "sourceSha256": "3d87133d742f4b02798f30712f943111da36c0456b822474c4ff6b70a9fa5172",
+    "unchangedBytes": true,
+    "adaptation": "shared-authored left-swipe wrapper over caller card content and UiButton; proportional release threshold, vertical-pan/child-action preservation, cancellation and keyboard-revealed removal alternative; caller owns confirmation, asynchronous errors, pending state, persistence and physical deletion"
   },
   {
     "package": "ui-rachana",

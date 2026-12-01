@@ -9,10 +9,17 @@
 
 ## Held position precision, 2026-12-01
 
-- ✅ Added opt-in UiPositionSlider precision with caller labels, formatting and units. A stationary 450ms hold previews a narrow range without committing, horizontal motion uses that range, and release commits once. Shared portal placement escapes fixed-dock stacking, prefers below with an above fallback, and preserves viewport bounds/finger space without layout changes. Omitted precision keeps the native path.
-- ✅ The focused geometry and mounted control suites pass 37 tests with 148 assertions, including coarse/fine boundaries, zoomed widths, bottom-dock placement, portal ownership, hold-only release, vertical cancellation, native events during a custom hold, stale input and existing regulator lifecycles. The live slider example includes the optional mode.
+- ✅ Added opt-in UiPositionSlider precision with caller labels, formatting and units. A stationary 450ms hold previews a narrow range without committing, including after coarse movement. Horizontal motion uses that range and release commits once. A visible Cancel button also accepts a captured-pointer drag/release; moving away resumes the same gesture. Shared portal placement escapes fixed-dock stacking, prefers below with an above fallback, and preserves viewport bounds/finger space without layout changes. Precision owns touch movement/context menus; omitted precision keeps the native path.
+- ✅ The focused geometry and mounted control suites pass 44 tests with 175 assertions, including coarse/fine boundaries, zoomed widths, bottom-dock placement, portal ownership, idle-hold rearming with mouse/touch event payloads, hold-only release, vertical cancellation, cancel-region resumption, button/Escape cancellation, held native context menus, late events after release/cancel and existing regulator lifecycles. The live slider example includes the optional mode and cancel caption.
 - ✅ An isolated browser fixture with the real control and a synthetic pointer checked bottom-dock flipping at 375 pixels, below placement at 320 pixels, BODY portal/z-index 120, one release commit and no additional commit on cancellation. It does not establish physical touch behavior.
 - [ ] Actual browser touch and native WebView acceptance remain consumer checks.
+
+## Card swipe action, 2026-12-01
+
+- ✅ Added UiSwipeAction as a shared-authored wrapper over caller-owned card content and the prepared removal button. A 75 percent left swipe requests removal once on release; partial drags return, vertical gestures preserve panning and child actions keep their own behavior. Keyboard focus reveals the removal button; Enter/Space or Delete requests removal and Escape closes the reveal. Domain deletion, confirmation, errors and pending state remain caller-owned.
+- ✅ Ten focused policy/mounted tests pass with 39 assertions. They cover proportional thresholds, follow-up click suppression, partial/right/vertical movement, cancellation/capture loss/disable/disposal, child actions and the keyboard alternative. The real component has its own memory-only example and package export.
+- ✅ The precision, control-gesture and swipe suites also pass together: 54 tests and 214 assertions. Their shared test DOM keeps Svelte's cached window owner consistent across files while each mounted fixture retains its own cleanup.
+- [ ] Physical touch scrolling and native WebView acceptance remain consumer checks.
 
 ## Regulator gestures and parameter tile, 2026-11-30
 

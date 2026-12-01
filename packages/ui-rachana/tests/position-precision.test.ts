@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { positionAtPointer, precisePositionAtPointer, precisionWindow, snapPosition, placePrecisionOverlay } from "../src/position-precision";
+import { positionAtPointer, precisePositionAtPointer, precisionWindow, snapPosition, placePrecisionOverlay, insidePrecisionCancel } from "../src/position-precision";
 
 test("coarse positions use physical bounds, clamp at both ends and retain fractional step origins", () => {
   expect(positionAtPointer(110, 10, 200, 0, 100, 0.1)).toBe(50);
@@ -33,4 +33,14 @@ test("fine overlays flip above a bottom dock and stay inside a narrow visual vie
   expect(placePrecisionOverlay({ left: 12, right: 363, top: 200, bottom: 236 }, size, viewport, 24, true)).toEqual({ left: 12, top: 260, side: "bottom" });
   expect(placePrecisionOverlay({ left: 0, right: 351, top: 200, bottom: 236 }, size, viewport, 24, false)).toEqual({ left: 8, top: 62, side: "top" });
   expect(placePrecisionOverlay({ left: 12, right: 363, top: 10, bottom: 46 }, size, viewport, 24, false).side).toBe("bottom");
+});
+
+test("cancel hit testing uses physical viewport coordinates and excludes empty bounds", () => {
+  const region = { left: 30, right: 300, top: 400, bottom: 448 };
+  expect(insidePrecisionCancel(30, 400, region)).toBe(true);
+  expect(insidePrecisionCancel(300, 448, region)).toBe(true);
+  expect(insidePrecisionCancel(150, 425, region)).toBe(true);
+  expect(insidePrecisionCancel(29, 425, region)).toBe(false);
+  expect(insidePrecisionCancel(150, 449, region)).toBe(false);
+  expect(insidePrecisionCancel(0, 0, { left: 0, right: 0, top: 0, bottom: 0 })).toBe(false);
 });

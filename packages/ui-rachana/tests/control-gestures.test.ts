@@ -1,25 +1,17 @@
 import { afterAll, expect, test } from "bun:test";
 import { plugin } from "bun";
 import { compile } from "svelte/compiler";
-import { Window } from "happy-dom";
 import { precisionHoldDelay } from "../src/position-precision";
+import { installGestureTestDom } from "./gesture-test-dom";
 
-const window = new Window();
-const names = ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "HTMLButtonElement", "HTMLMediaElement", "Element", "Node", "Text", "Comment", "Event", "MouseEvent", "PointerEvent", "KeyboardEvent", "ResizeObserver", "getComputedStyle"];
-const previous = new Map(names.map(name => [name, Object.getOwnPropertyDescriptor(globalThis, name)]));
-for (const name of names) Object.defineProperty(globalThis, name, { configurable: true, writable: true, value: Reflect.get(window, name) });
-const captures = new WeakMap<HTMLElement, number>();
-window.HTMLElement.prototype.setPointerCapture = function(pointerId: number) { captures.set(this, pointerId); };
-window.HTMLElement.prototype.hasPointerCapture = function(pointerId: number) { return captures.get(this) === pointerId; };
-window.HTMLElement.prototype.releasePointerCapture = function(pointerId: number) { if (captures.get(this) === pointerId) captures.delete(this); };
+const { window, captures, restore } = installGestureTestDom();
 plugin({ name: "shared-control-gestures", setup(build) {
   build.onLoad({ filter: /\.svelte$/ }, async ({ path }) => ({ contents: compile(await Bun.file(path).text(), { filename: path, generate: "client" }).js.code, loader: "js" }));
 } });
 const { mount, unmount, flushSync } = await import("svelte");
 const Fixture = (await import("./control-gesture-fixture.svelte")).default;
 afterAll(async () => {
-  plugin.clearAll(); await window.happyDOM.abort();
-  for (const [name, descriptor] of previous) { if (descriptor) Object.defineProperty(globalThis, name, descriptor); else Reflect.deleteProperty(globalThis, name); }
+  plugin.clearAll(); await restore();
 });
 
 function fixture(props: Partial<Parameters<typeof Fixture>[1]> = {}) {
@@ -29,7 +21,7 @@ function fixture(props: Partial<Parameters<typeof Fixture>[1]> = {}) {
   flushSync();
   const control = root.querySelector<HTMLElement>("input, button, [role='slider']")!;
   if (props.precise) control.getBoundingClientRect = () => ({ left: 10, right: 210, top: 10, bottom: 34, width: 200, height: 24, x: 10, y: 10, toJSON: () => ({}) });
-  function pointer(type: string, clientX = 0, clientY = 0) { control.dispatchEvent(new window.PointerEvent(type, { pointerId: 1, button: 0, clientX, clientY, bubbles: true, cancelable: true })); flushSync(); }
+  function pointer(type: string, clientX = 0, clientY = 0, pointerType = "mouse") { control.dispatchEvent(new window.PointerEvent(type, { pointerId: 1, pointerType, button: 0, clientX, clientY, bubbles: true, cancelable: true })); flushSync(); }
   function input(value: number) { const field = control as HTMLInputElement; field.value = String(value); field.dispatchEvent(new window.Event("input", { bubbles: true })); flushSync(); }
   function key(value: string) { control.dispatchEvent(new window.KeyboardEvent("keydown", { key: value, bubbles: true, cancelable: true })); flushSync(); }
   async function close() { await unmount(component); root.remove(); }
@@ -131,6 +123,76 @@ test("disabling a pending precision hold clears the timer without opening or see
     expect(state.events).toEqual([]);
     expect(window.document.querySelector(".precision-panel")).toBeNull();
     expect(captures.has(state.control)).toBe(false);
+  } finally { await state.close(); }
+});
+
+for (const pointerType of ["mouse", "touch"]) {
+  test(`${pointerType} coarse movement can settle into a fine hold at its latest position`, async () => {
+    const state = fixture({ precise: true, initial: 20, maximum: 100 });
+    try {
+      state.pointer("pointerdown", 110, 10, pointerType); state.pointer("pointermove", 130, 10, pointerType);
+      expect(state.events).toEqual([["start", 20], ["change", 60]]);
+      await Bun.sleep(precisionHoldDelay + 15); flushSync();
+      expect(window.document.querySelector(".precision-scale")?.textContent).toBe("45.075.0");
+      state.pointer("pointermove", 140, 10, pointerType); state.pointer("pointerup", 140, 10, pointerType);
+      expect(state.events.slice(-2)).toEqual([["change", 61.5], ["commit", 61.5]]);
+      state.input(90); state.control.dispatchEvent(new window.Event("change", { bubbles: true }));
+      expect(state.events.filter(event => event[0] === "commit")).toHaveLength(1);
+    } finally { await state.close(); }
+  });
+}
+
+function cancelBounds() {
+  const region = window.document.querySelector<HTMLElement>(".precision-cancel")!;
+  region.getBoundingClientRect = () => ({ left: 20, right: 180, top: 100, bottom: 130, width: 160, height: 30, x: 20, y: 100, toJSON: () => ({}) });
+  return region;
+}
+
+test("dragging into the visible cancel region discards the fine gesture and late native events", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110, 10, "touch"); await Bun.sleep(precisionHoldDelay + 15); flushSync();
+    cancelBounds(); state.pointer("pointermove", 120, 10, "touch");
+    state.pointer("pointermove", 100, 110, "touch");
+    expect(window.document.querySelector(".position-preview")?.classList.contains("cancel-armed")).toBe(true);
+    expect(window.document.querySelector(".preview-value")?.textContent).toBe("Cancel seek");
+    state.pointer("pointerup", 100, 110, "touch"); state.input(90); state.control.dispatchEvent(new window.Event("change", { bubbles: true }));
+    expect(state.events).toEqual([["start", 20], ["change", 51.5], ["cancel"]]);
+    expect((state.control as HTMLInputElement).value).toBe("20");
+    expect(window.document.querySelector(".position-preview")).toBeNull();
+    expect(captures.has(state.control)).toBe(false);
+  } finally { await state.close(); }
+});
+
+test("leaving the cancel region resumes the same fine gesture", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110, 10); await Bun.sleep(precisionHoldDelay + 15); flushSync();
+    cancelBounds(); state.pointer("pointermove", 100, 110); state.pointer("pointermove", 130, 10); state.pointer("pointerup", 130, 10);
+    expect(state.events).toEqual([["start", 20], ["change", 53], ["commit", 53]]);
+  } finally { await state.close(); }
+});
+
+test("the prepared cancel button and Escape both reject the remaining pointer sequence", async () => {
+  for (const cancellation of ["button", "escape"]) {
+    const state = fixture({ precise: true, initial: 20, maximum: 100 });
+    try {
+      state.pointer("pointerdown", 110, 10); await Bun.sleep(precisionHoldDelay + 15); flushSync(); state.pointer("pointermove", 120, 10);
+      if (cancellation === "button") window.document.querySelector<HTMLButtonElement>('.precision-cancel button[aria-label="Cancel seek"]')!.click(); else state.key("Escape");
+      flushSync(); state.pointer("pointerup", 120, 10); state.input(90); state.control.dispatchEvent(new window.Event("change", { bubbles: true }));
+      expect(state.events).toEqual([["start", 20], ["change", 51.5], ["cancel"]]);
+    } finally { await state.close(); }
+  }
+});
+
+test("native context menus cannot interrupt an owned precision hold", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    const idle = new window.MouseEvent("contextmenu", { bubbles: true, cancelable: true }); state.control.dispatchEvent(idle); expect(idle.defaultPrevented).toBe(false);
+    state.pointer("pointerdown", 110, 10);
+    const held = new window.MouseEvent("contextmenu", { bubbles: true, cancelable: true }); state.control.dispatchEvent(held); expect(held.defaultPrevented).toBe(true);
+    await Bun.sleep(precisionHoldDelay + 15); flushSync(); expect(window.document.querySelector(".precision-panel")).not.toBeNull();
+    state.pointer("pointerup", 110, 10); expect(state.events).toEqual([]);
   } finally { await state.close(); }
 });
 

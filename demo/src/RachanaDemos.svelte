@@ -33,6 +33,7 @@
   import UiShortcutHint from "@karatala/ui-rachana/UiShortcutHint.svelte";
   import UiStepControl from "@karatala/ui-rachana/UiStepControl.svelte";
   import UiSwitch from "@karatala/ui-rachana/UiSwitch.svelte";
+  import UiSwipeAction from "@karatala/ui-rachana/UiSwipeAction.svelte";
   import UiTextArea from "@karatala/ui-rachana/UiTextArea.svelte";
   import UiTextInput from "@karatala/ui-rachana/UiTextInput.svelte";
   import UiTooltip from "@karatala/ui-rachana/UiTooltip.svelte";
@@ -53,7 +54,7 @@
   function select(next:string){choice=next;status="Selected: "+next;}
 </script>
 <div class="app-shell preview-host" data-appearance="rachana-dark">
-  {#if ["UiButton","UiTextInput","UiTextArea","UiField","UiCheckboxButton","UiSwitch","UiNumberStepper","UiParameterTile","UiStepControl","UiValueControl","UiPositionSlider","UiSelect","UiComboButton","UiWheelButton","UiZoomSelect","UiSegmentedControl","UiSegmentedButton","UiSegmentedGroup","UiContextMenu","UiMiniPopup","ModalDialog"].includes(name)}<div class="preview-tools"><UiCheckboxButton compact label="Disabled" checked={disabled} onchange={next=>disabled=next} /></div>{/if}
+  {#if ["UiButton","UiTextInput","UiTextArea","UiField","UiCheckboxButton","UiSwitch","UiSwipeAction","UiNumberStepper","UiParameterTile","UiStepControl","UiValueControl","UiPositionSlider","UiSelect","UiComboButton","UiWheelButton","UiZoomSelect","UiSegmentedControl","UiSegmentedButton","UiSegmentedGroup","UiContextMenu","UiMiniPopup","ModalDialog"].includes(name)}<div class="preview-tools"><UiCheckboxButton compact label="Disabled" checked={disabled} onchange={next=>disabled=next} /></div>{/if}
   <div class="sample">
   {#if name === "UiButton"}
     <UiButton label="Default action" text="Default" {disabled} onclick={()=>status="Default clicked"} /><UiButton label="Save" text="Save" tone="primary" {disabled} onclick={()=>status="Saved"} /><UiButton label="Remove" text="Remove" tone="danger" {disabled} onclick={()=>status="Removed"} /><UiButton label="Close" variant="icon" tone="close" path={uiIcons.close} {disabled} /><UiButton label="32 px close action" variant="icon" tone="close" path={uiIcons.close} size={32} iconSize={20} {disabled} /><UiButton label="Rectangular primary action" text="Action" path={uiIcons.star} tone="primary" size={40} width={112} iconSize={24} {disabled} onclick={()=>status="Rectangular action"} />
@@ -66,6 +67,7 @@
   {:else if name === "UiIcon"}<UiIcon path={uiIcons.star} label="Star" /><UiIcon path={uiIcons.close} label="Close" />
   {:else if name === "UiCheckboxButton"}<UiCheckboxButton label="Enabled option" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label="Icon-only option" text="" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label="Mixed state" checked={false} mixed {disabled} onchange={next=>checked=next} /><UiCheckboxButton appearance="table" label="Table selection" text="" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton appearance="table" label="Mixed table selection" text="" checked={false} mixed {disabled} onchange={next=>checked=next} />
   {:else if name === "UiSwitch"}<UiSwitch label="Automatic mode" {checked} {disabled} onchange={next=>checked=next} />
+  {:else if name === "UiSwipeAction"}<div class="swipe-stage"><UiSwipeAction label="Sample card" removeLabel="Remove sample" path={uiIcons.close} {disabled} onremove={()=>{status="Removal requested";}}><article class="swipe-card"><span>A complete sample title that wraps to the available card width</span><UiButton label="Open sample" text="Open" {disabled} onclick={()=>status="Open requested"} /></article></UiSwipeAction></div>
   {:else if name === "UiFavoriteButton"}<div data-favorite-item class="favorite-stage"><UiFavoriteButton label="Saved favorite" active={true} onclick={()=>status="Favorite selected"} /><span>Hover to reveal another favorite:</span><UiFavoriteButton label="Toggle favorite" active={checked} onclick={()=>checked=!checked} /></div>
   {:else if name === "UiNumberStepper"}<div class="sample"><UiNumberStepper label="Amount" {value} min={0} max={100} suffix="%" {disabled} onchange={number} /><UiNumberStepper label="Custom steps" value={customStepValue} min={0} max={100} step={0.5} largeStep={5} decimalPlaces={1} {disabled} onchange={next => { customStepValue = next; status = "Custom value: " + next; }} /><UiNumberStepper label="Drag value" value={dragValue} min={0} max={100} editable={false} {disabled} onchange={next => { dragValue = next; status = "Drag value: " + next; }} /></div>
   {:else if name === "UiStepControl"}<UiStepControl label="Step value" caption={String(value)} upLabel="Increase" downLabel="Decrease" {disabled} onup={()=>number(value+1)} ondown={()=>number(value-1)} /><UiStepControl label="Horizontal actions" orientation="horizontal" caption="Actions"><UiButton label="First action" text="First" {disabled} onclick={()=>status="First action"} /><UiButton label="Second action" text="Second" {disabled} onclick={()=>status="Second action"} /></UiStepControl>
@@ -73,7 +75,7 @@
   {:else if name === "UiParameterTile"}
     <div class="parameter-tile-stage"><UiParameterTile label="Level" valueText={`${value.toFixed(1)} %`} {value} max={100} step={0.1} resetValue={75} {disabled} onchange={number} ongesturestart={startGesture} oncommit={commitGesture} ongesturecancel={cancelGesture} /></div>
     <div class="parameter-tile-stage is-wide"><UiParameterTile label="Wide level" caption="Output level" valueText={`${value.toFixed(1)} %`} {value} max={100} step={0.1} resetValue={75} {disabled} onchange={number} ongesturestart={startGesture} oncommit={commitGesture} ongesturecancel={cancelGesture} /></div>
-  {:else if name === "UiPositionSlider"}<UiPositionSlider label="Position" {value} max={100} resetValue={75} {disabled} onchange={number} /><UiPositionSlider label="Commit position on release" {value} max={100} step={0.1} {disabled} precision={{label:"Fine position",formatValue:next=>next.toFixed(1),span:10}} oncommit={next=>{number(next);status="Committed position: "+next;}} />
+  {:else if name === "UiPositionSlider"}<UiPositionSlider label="Position" {value} max={100} resetValue={75} {disabled} onchange={number} /><UiPositionSlider label="Commit position on release" {value} max={100} step={0.1} {disabled} precision={{label:"Fine position",cancelLabel:"Cancel seek",formatValue:next=>next.toFixed(1),span:10}} oncommit={next=>{number(next);status="Committed position: "+next;}} />
   {:else if name === "UiResizeHandle"}<div class="resize-stage" style:width={value+80+"px"}><span>Resizable panel</span><UiResizeHandle label="Resize panel" {value} minimum={0} maximum={150} onchange={number} onreset={()=>number(75)} /></div>
   {:else if name === "UiSelect"}<UiSelect label="File scope" bind:value={choice} {disabled} onchange={()=>status="Selected: "+choice}>{#each options as option}<option value={option.value}>{option.label}</option>{/each}<option disabled>Unavailable</option></UiSelect>
   {:else if name === "UiComboButton"}<UiComboButton label="Scope grid" value={choice} {options} {disabled} onchange={select} />
@@ -108,4 +110,7 @@
   .resize-stage { display:flex; min-height:50px; justify-content:space-between; background:var(--ui-control-surface); padding:8px; }
   .parameter-tile-stage { width:56px; height:56px; }
   .parameter-tile-stage.is-wide { width:118px; }
+  .swipe-stage { width: min(100%, 320px); }
+  .swipe-card { display: flex; align-items: center; gap: 8px; padding: 12px; background: var(--ui-control-surface); }
+  .swipe-card span { min-width: 0; }
 </style>

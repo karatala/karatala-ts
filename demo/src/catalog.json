@@ -197,7 +197,7 @@
     "importPath": "@karatala/ui-rachana/UiPositionSlider.svelte",
     "props": "let { label, min = 0, max, value, valueText, step = 1, resetValue, disabled = false, precision, onchange, oncommit, ongesturestart, ongesturecancel }: {\n    label: string;\n    min?: number;\n    max: number;\n    value: number;\n    valueText?: string;\n    step?: number;\n    resetValue?: number;\n    disabled?: boolean;\n    precision?: PositionPrecision;\n    onchange?: (value: number) => void;\n    oncommit?: (value: number) => void;\n    ongesturestart?: (value: number) => void;\n    ongesturecancel?: () => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiPositionSlider.svelte",
-    "usage": "<UiPositionSlider label=\"Position\" {value} max={100} resetValue={75} {disabled} onchange={number} /><UiPositionSlider label=\"Commit position on release\" {value} max={100} step={0.1} {disabled} precision={{label:\"Fine position\",formatValue:next=>next.toFixed(1),span:10}} oncommit={next=>{number(next);status=\"Committed position: \"+next;}} />"
+    "usage": "<UiPositionSlider label=\"Position\" {value} max={100} resetValue={75} {disabled} onchange={number} /><UiPositionSlider label=\"Commit position on release\" {value} max={100} step={0.1} {disabled} precision={{label:\"Fine position\",cancelLabel:\"Cancel seek\",formatValue:next=>next.toFixed(1),span:10}} oncommit={next=>{number(next);status=\"Committed position: \"+next;}} />"
   },
   {
     "id": "rachana/UiResizeHandle",
@@ -268,6 +268,16 @@
     "props": "let { label, caption, orientation = \"vertical\", ...actions }: { label: string; caption?: string; orientation?: \"vertical\" | \"horizontal\" } & (ArrowPair | { children: Snippet }) = $props()",
     "source": "packages/ui-rachana/src/UiStepControl.svelte",
     "usage": "<UiStepControl label=\"Step value\" caption={String(value)} upLabel=\"Increase\" downLabel=\"Decrease\" {disabled} onup={()=>number(value+1)} ondown={()=>number(value-1)} /><UiStepControl label=\"Horizontal actions\" orientation=\"horizontal\" caption=\"Actions\"><UiButton label=\"First action\" text=\"First\" {disabled} onclick={()=>status=\"First action\"} /><UiButton label=\"Second action\" text=\"Second\" {disabled} onclick={()=>status=\"Second action\"} /></UiStepControl>"
+  },
+  {
+    "id": "rachana/UiSwipeAction",
+    "variant": "rachana",
+    "name": "UiSwipeAction",
+    "family": "buttons",
+    "importPath": "@karatala/ui-rachana/UiSwipeAction.svelte",
+    "props": "let { label, removeLabel, path, disabled = false, onremove, children }: { label: string; removeLabel: string; path: string; disabled?: boolean; onremove: () => void | Promise<void>; children: Snippet } = $props()",
+    "source": "packages/ui-rachana/src/UiSwipeAction.svelte",
+    "usage": "<div class=\"swipe-stage\"><UiSwipeAction label=\"Sample card\" removeLabel=\"Remove sample\" path={uiIcons.close} {disabled} onremove={()=>{status=\"Removal requested\";}}><article class=\"swipe-card\"><span>A complete sample title that wraps to the available card width</span><UiButton label=\"Open sample\" text=\"Open\" {disabled} onclick={()=>status=\"Open requested\"} /></article></UiSwipeAction></div>"
   },
   {
     "id": "rachana/UiSwitch",

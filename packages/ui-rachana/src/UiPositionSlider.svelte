@@ -2,8 +2,10 @@
   import { onDestroy, untrack } from "svelte";
   import { releasePointerFocus } from "@karatala/dom-input";
   import { hasEscapePriorityOwner } from "./menu-keyboard";
-  import { positionAtPointer, precisePositionAtPointer, precisionHoldDelay, precisionMoveThreshold, precisionWindow, placePrecisionOverlay, type PositionPrecision, type PositionWindow } from "./position-precision";
+  import { positionAtPointer, precisePositionAtPointer, precisionHoldDelay, precisionMoveThreshold, precisionWindow, placePrecisionOverlay, insidePrecisionCancel, type PositionPrecision, type PositionWindow } from "./position-precision";
   import { portal } from "./portal";
+  import UiButton from "./UiButton.svelte";
+  import { useLanguage } from "./host";
 
   let { label, min = 0, max, value, valueText, step = 1, resetValue, disabled = false, precision, onchange, oncommit, ongesturestart, ongesturecancel }: {
     label: string;
@@ -24,8 +26,9 @@
   let precisionOpen = $state(false);
   let fineWindow = $state<PositionWindow | null>(null);
   let previewPanel = $state<HTMLElement | null>(null);
+  let cancelRegion = $state<HTMLElement | null>(null), cancelArmed = $state(false);
   let previewLeft = $state(0), previewTop = $state(0), previewPlaced = $state(false);
-  let precisionPointer: { pointerId: number; clientX: number; clientY: number; left: number; width: number; initial: number; mode: "pending" | "coarse" | "fine" } | null = null;
+  let precisionPointer: { pointerId: number; clientX: number; clientY: number; lastX: number; lastY: number; left: number; width: number; initial: number; mode: "pending" | "coarse" | "fine" } | null = null;
   let holdTimer: ReturnType<typeof setTimeout> | null = null;
   let input = $state<HTMLInputElement>();
   let gesture: { initial: number; current: number; started: boolean; pointerId: number | null } | null = null;
@@ -33,8 +36,22 @@
   onDestroy(cancel);
   $effect(() => { if (disabled) cancel(); });
   const displayedValue = $derived(draft ?? value);
+  const language = useLanguage();
+  const cancelCaption = $derived(precision?.cancelLabel ?? language.translate("Cancel"));
   function clearHold() { if (holdTimer !== null) clearTimeout(holdTimer); holdTimer = null; }
-  function clearPrecision() { clearHold(); precisionPointer = null; precisionOpen = false; fineWindow = null; previewPlaced = false; }
+  function clearPrecision() { clearHold(); precisionPointer = null; precisionOpen = false; fineWindow = null; previewPlaced = false; cancelArmed = false; }
+  function schedulePrecisionHold() {
+    clearHold();
+    holdTimer = setTimeout(() => {
+      holdTimer = null;
+      const active = precisionPointer;
+      if (!active || active.mode === "fine" || disabled || !precision || cancelArmed) return;
+      active.initial = displayedValue; active.clientX = active.lastX; active.clientY = active.lastY; active.mode = "fine";
+      fineWindow = precisionWindow(active.initial, min, max, precision.span);
+      precisionOpen = true;
+    }, precisionHoldDelay);
+  }
+  function inCancelRegion(event: PointerEvent) { return !!cancelRegion && insidePrecisionCancel(event.clientX, event.clientY, cancelRegion.getBoundingClientRect()); }
   function placePreview() {
     if (!input || !previewPanel || !precision || draft === null) return;
     const root = input.ownerDocument.documentElement, viewport = window.visualViewport;
@@ -114,22 +131,21 @@
       event.preventDefault();
       const bounds = input.getBoundingClientRect();
       const initial = positionAtPointer(event.clientX, bounds.left, bounds.width, min, max, step);
-      precisionPointer = { pointerId: event.pointerId, clientX: event.clientX, clientY: event.clientY, left: bounds.left, width: bounds.width, initial, mode: "pending" };
+      precisionPointer = { pointerId: event.pointerId, clientX: event.clientX, clientY: event.clientY, lastX: event.clientX, lastY: event.clientY, left: bounds.left, width: bounds.width, initial, mode: "pending" };
       draft = initial;
       previewPlaced = false;
-      holdTimer = setTimeout(() => {
-        holdTimer = null;
-        if (!precisionPointer || precisionPointer.mode !== "pending" || disabled || !precision) return;
-        precisionPointer.mode = "fine";
-        fineWindow = precisionWindow(precisionPointer.initial, min, max, precision.span);
-        precisionOpen = true;
-      }, precisionHoldDelay);
+      schedulePrecisionHold();
     }
     input.setPointerCapture(event.pointerId);
   }
   function pointerMove(event: PointerEvent) {
     const active = precisionPointer;
     if (!active || active.pointerId !== event.pointerId || disabled || !gesture) return;
+    active.lastX = event.clientX; active.lastY = event.clientY;
+    const wasCancelArmed = cancelArmed;
+    cancelArmed = inCancelRegion(event);
+    if (cancelArmed) { clearHold(); return; }
+    if (wasCancelArmed && active.mode !== "fine") schedulePrecisionHold();
     const deltaX = event.clientX - active.clientX, deltaY = event.clientY - active.clientY;
     if (active.mode === "pending") {
       if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < precisionMoveThreshold) return;
@@ -138,16 +154,19 @@
     }
     if (active.mode === "fine" && !deltaX) return;
     const next = active.mode === "fine" && fineWindow ? precisePositionAtPointer(event.clientX, active.clientX, active.initial, active.width, fineWindow, min, max, step) : positionAtPointer(event.clientX, active.left, active.width, min, max, step);
+    if (active.mode === "coarse") schedulePrecisionHold();
     if (next === displayedValue) return;
     draft = next;
     publish(next);
   }
   function pointerUp(event: PointerEvent) {
     if (gesture?.pointerId === event.pointerId) {
+      const precise = !!precisionPointer;
+      if (precise && inCancelRegion(event)) { cancel(); releasePointerFocus(event); return; }
       if (precisionPointer && precisionPointer.mode !== "fine" && !gesture.started) publish(displayedValue);
       finish();
+      blockedInput = precise;
     }
-    blockedInput = false;
     releasePointerFocus(event);
   }
   function pointerCancel(event: PointerEvent) {
@@ -179,6 +198,7 @@
 <input
   bind:this={input}
   class="position-slider"
+  class:has-precision={!!precision}
   type="range"
   {min}
   {max}
@@ -188,7 +208,7 @@
   aria-label={label}
   aria-valuetext={draft !== null && precision ? precision.formatValue(draft) : valueText}
   onfocus={() => { if (!gesture) blockedInput = false; }}
-  oninput={event => { if (precisionPointer) event.currentTarget.value = String(displayedValue); else publish(event.currentTarget.valueAsNumber); }}
+  oninput={event => { if (precisionPointer || blockedInput) event.currentTarget.value = String(displayedValue); else publish(event.currentTarget.valueAsNumber); }}
   onchange={() => { if (!precisionPointer) finish(); }}
   onkeydown={keyDown}
   onpointerdown={pointerDown}
@@ -196,11 +216,12 @@
   onpointerup={pointerUp}
   onpointercancel={pointerCancel}
   onlostpointercapture={pointerCancel}
+  oncontextmenu={event => { if (precisionPointer) { event.preventDefault(); event.stopPropagation(); } }}
   ondblclick={reset} />
 </span>
 {#if precision && draft !== null}
-  <span use:portal={input} bind:this={previewPanel} class="position-preview" class:precision-panel={precisionOpen} role="group" aria-label={precision.label} style:left={`${previewLeft}px`} style:top={`${previewTop}px`} style:visibility={previewPlaced ? "visible" : "hidden"}>
-    <output class="preview-value" aria-hidden="true">{precision.formatValue(displayedValue)}</output>
+  <span use:portal={input} bind:this={previewPanel} class="position-preview" class:precision-panel={precisionOpen} class:cancel-armed={cancelArmed} role="group" aria-label={precision.label} data-application-menu style:left={`${previewLeft}px`} style:top={`${previewTop}px`} style:visibility={previewPlaced ? "visible" : "hidden"}>
+    <output class="preview-value" aria-hidden="true">{cancelArmed ? cancelCaption : precision.formatValue(displayedValue)}</output>
     {#if precisionOpen && fineWindow}
       <span class="precision-label">{precision.label}</span>
       <span class="precision-scale"><span>{precision.formatValue(fineWindow.min)}</span><span>{precision.formatValue(fineWindow.max)}</span></span>
@@ -209,6 +230,7 @@
         <span class="precision-thumb" style:left={`${Math.max(0, Math.min(100, (displayedValue - fineWindow.min) / Math.max(step, fineWindow.max - fineWindow.min) * 100))}%`}></span>
       </span>
     {/if}
+    <span bind:this={cancelRegion} class="precision-cancel"><UiButton label={cancelCaption} text={cancelCaption} tone={cancelArmed ? "danger" : "default"} onclick={cancel} /></span>
   </span>
 {/if}
 
@@ -217,6 +239,7 @@
   .position-preview { position: fixed; z-index: 120; pointer-events: none; box-sizing: border-box; border-radius: var(--karatala-radius-popup, 5px); background: var(--ui-popup-surface, var(--ui-control-surface)); color: var(--ui-text); box-shadow: 0 3px 14px rgb(0 0 0 / 35%); font-variant-numeric: tabular-nums; padding: 4px 8px; font-size: 13px; white-space: nowrap; overflow: hidden; }
   .preview-value { display: block; text-align: center; }
   .precision-panel { padding: 8px; white-space: normal; }
+  .precision-cancel { display: grid; margin-top: 6px; min-height: 28px; pointer-events: auto; }
   .precision-label { display: block; font-size: 10px; color: var(--ui-text-muted); }
   .precision-scale { display: flex; justify-content: space-between; gap: 8px; margin-top: 3px; font-size: 11px; }
   .precision-track { display: block; position: relative; height: 22px; margin: 0 7px; }
@@ -228,4 +251,5 @@
   .position-slider::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5px; appearance: none; border: none; border-radius: 50%; background: var(--ui-accent-fill); box-shadow: 0 1px 4px rgb(0 0 0 / 25%); }
   .position-slider::-moz-range-thumb { width: 14px; height: 14px; border: none; border-radius: 50%; background: var(--ui-accent-fill); box-shadow: 0 1px 4px rgb(0 0 0 / 25%); }
   .position-slider:disabled { cursor: default; opacity: .5; }
+  .position-slider.has-precision { touch-action: none; }
 </style>

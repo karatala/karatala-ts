@@ -2,12 +2,14 @@ export interface PositionPrecision {
   label: string;
   formatValue: (value: number) => string;
   span?: number;
+  cancelLabel?: string;
 }
 
 export interface PositionWindow { min: number; max: number; }
 export interface PrecisionBounds { left: number; right: number; top: number; bottom: number; }
 export const precisionHoldDelay = 450;
 export const precisionMoveThreshold = 8;
+export function insidePrecisionCancel(clientX: number, clientY: number, bounds: PrecisionBounds) { return bounds.right > bounds.left && bounds.bottom > bounds.top && clientX >= bounds.left && clientX <= bounds.right && clientY >= bounds.top && clientY <= bounds.bottom; }
 
 export function snapPosition(value: number, min: number, max: number, step: number) {
   return Math.max(min, Math.min(max, Number((min + Math.round((value - min) / step) * step).toPrecision(15))));

@@ -16,7 +16,7 @@
 </script>
 
 {#if kind === "position"}
-  <UiPositionSlider label="Value" min={minimum} max={maximum} {step} {value} {disabled} precision={precise ? { label: "Fine position", formatValue: next => next.toFixed(1), span: 30 } : undefined} resetValue={0.25} onchange={change} oncommit={commit} ongesturestart={lifecycle ? start : undefined} ongesturecancel={lifecycle ? cancel : undefined} />
+  <UiPositionSlider label="Value" min={minimum} max={maximum} {step} {value} {disabled} precision={precise ? { label: "Fine position", cancelLabel: "Cancel seek", formatValue: next => next.toFixed(1), span: 30 } : undefined} resetValue={0.25} onchange={change} oncommit={commit} ongesturestart={lifecycle ? start : undefined} ongesturecancel={lifecycle ? cancel : undefined} />
 {:else if kind === "dial"}
   <UiValueControl label="Value" min={minimum} max={maximum} {step} {value} {disabled} dial resetValue={0.25} onchange={change} oncommit={lifecycle ? commit : undefined} ongesturestart={lifecycle ? start : undefined} ongesturecancel={lifecycle ? cancel : undefined} />
 {:else}
