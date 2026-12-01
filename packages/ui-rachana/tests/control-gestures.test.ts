@@ -2,9 +2,10 @@ import { afterAll, expect, test } from "bun:test";
 import { plugin } from "bun";
 import { compile } from "svelte/compiler";
 import { Window } from "happy-dom";
+import { precisionHoldDelay } from "../src/position-precision";
 
 const window = new Window();
-const names = ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "HTMLButtonElement", "HTMLMediaElement", "Element", "Node", "Text", "Comment", "Event", "MouseEvent", "PointerEvent", "KeyboardEvent", "getComputedStyle"];
+const names = ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "HTMLButtonElement", "HTMLMediaElement", "Element", "Node", "Text", "Comment", "Event", "MouseEvent", "PointerEvent", "KeyboardEvent", "ResizeObserver", "getComputedStyle"];
 const previous = new Map(names.map(name => [name, Object.getOwnPropertyDescriptor(globalThis, name)]));
 for (const name of names) Object.defineProperty(globalThis, name, { configurable: true, writable: true, value: Reflect.get(window, name) });
 const captures = new WeakMap<HTMLElement, number>();
@@ -27,7 +28,8 @@ function fixture(props: Partial<Parameters<typeof Fixture>[1]> = {}) {
   const component = mount(Fixture, { target: root, props: { ...props, report: (phase: string, value?: number) => { events.push(value === undefined ? [phase] : [phase, value]); } } });
   flushSync();
   const control = root.querySelector<HTMLElement>("input, button, [role='slider']")!;
-  function pointer(type: string, clientX = 0) { control.dispatchEvent(new window.PointerEvent(type, { pointerId: 1, button: 0, clientX, bubbles: true })); flushSync(); }
+  if (props.precise) control.getBoundingClientRect = () => ({ left: 10, right: 210, top: 10, bottom: 34, width: 200, height: 24, x: 10, y: 10, toJSON: () => ({}) });
+  function pointer(type: string, clientX = 0, clientY = 0) { control.dispatchEvent(new window.PointerEvent(type, { pointerId: 1, button: 0, clientX, clientY, bubbles: true, cancelable: true })); flushSync(); }
   function input(value: number) { const field = control as HTMLInputElement; field.value = String(value); field.dispatchEvent(new window.Event("input", { bubbles: true })); flushSync(); }
   function key(value: string) { control.dispatchEvent(new window.KeyboardEvent("keydown", { key: value, bubbles: true, cancelable: true })); flushSync(); }
   async function close() { await unmount(component); root.remove(); }
@@ -52,6 +54,83 @@ test("legacy slider commit omits unchanged values and reset keeps the existing c
     expect(state.events).toEqual([["change", 0.8], ["change", 0.5]]);
     state.control.dispatchEvent(new window.MouseEvent("dblclick", { bubbles: true }));
     expect(state.events.at(-1)).toEqual(["commit", 0.25]);
+  } finally { await state.close(); }
+});
+
+test("precise slider tap and coarse drag publish only deliberate gestures and commit once", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110);
+    expect(state.events).toEqual([]);
+    expect(window.document.querySelector(".preview-value")?.textContent).toBe("50.0");
+    expect(state.root.querySelector(".position-preview")).toBeNull();
+    state.pointer("pointerup", 110);
+    state.control.dispatchEvent(new window.Event("change", { bubbles: true }));
+    expect(state.events).toEqual([["start", 20], ["change", 50], ["commit", 50]]);
+    state.pointer("pointerdown", 50); state.pointer("pointermove", 90); state.pointer("pointerup", 90);
+    expect(state.events.slice(-3)).toEqual([["start", 20], ["change", 40], ["commit", 40]]);
+    expect(window.document.querySelector(".precision-panel")).toBeNull();
+  } finally { await state.close(); }
+});
+
+test("precision hold previews a narrow range without seeking and release commits one fine change", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110);
+    state.input(80); state.control.dispatchEvent(new window.Event("change", { bubbles: true })); flushSync();
+    expect(state.events).toEqual([]);
+    expect((state.control as HTMLInputElement).value).toBe("50");
+    expect(captures.has(state.control)).toBe(true);
+    await Bun.sleep(precisionHoldDelay + 15); flushSync();
+    expect(state.events).toEqual([]);
+    expect(window.document.querySelector(".precision-panel")?.getAttribute("aria-label")).toBe("Fine position");
+    expect(window.document.querySelector(".precision-panel")?.parentElement).toBe(window.document.body);
+    expect(window.document.querySelector(".precision-scale")?.textContent).toBe("35.065.0");
+    state.pointer("pointermove", 120);
+    expect(state.events).toEqual([["start", 20], ["change", 51.5]]);
+    expect(window.document.querySelector(".preview-value")?.textContent).toBe("51.5");
+    state.pointer("pointerup", 120);
+    expect(state.events.at(-1)).toEqual(["commit", 51.5]);
+    expect(state.events.filter(event => event[0] === "commit")).toHaveLength(1);
+    expect(window.document.querySelector(".precision-panel")).toBeNull();
+    expect(captures.has(state.control)).toBe(false);
+  } finally { await state.close(); }
+});
+
+test("an unmoved hold and a vertical scroll never seek", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110);
+    await Bun.sleep(precisionHoldDelay + 15); flushSync();
+    state.pointer("pointerup", 110);
+    expect(state.events).toEqual([]);
+    state.pointer("pointerdown", 110); state.pointer("pointermove", 112, 20); state.pointer("pointerup", 112, 20);
+    await Bun.sleep(precisionHoldDelay + 15); flushSync();
+    expect(state.events).toEqual([]);
+    expect(window.document.querySelector(".precision-panel")).toBeNull();
+  } finally { await state.close(); }
+});
+
+test("precision cancellation keeps the original value and rejects stale native input", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110);
+    await Bun.sleep(precisionHoldDelay + 15); flushSync();
+    state.pointer("pointermove", 120); state.key("Escape"); state.input(70); state.pointer("pointerup", 120);
+    expect(state.events).toEqual([["start", 20], ["change", 51.5], ["cancel"]]);
+    expect(window.document.querySelector(".precision-panel")).toBeNull();
+    expect(captures.has(state.control)).toBe(false);
+  } finally { await state.close(); }
+});
+
+test("disabling a pending precision hold clears the timer without opening or seeking", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110); state.component.disable(); flushSync();
+    await Bun.sleep(precisionHoldDelay + 15); flushSync(); state.pointer("pointerup", 110);
+    expect(state.events).toEqual([]);
+    expect(window.document.querySelector(".precision-panel")).toBeNull();
+    expect(captures.has(state.control)).toBe(false);
   } finally { await state.close(); }
 });
 

@@ -7,7 +7,7 @@
     "sourcePath": "src/frontend/dialogs/ModalDialog.svelte",
     "sourceSha256": "df521870dee46c3ea5846841e72c78ea9ba5553f77609ac688ff37b8e600fade",
     "unchangedBytes": false,
-    "adaptation": "application import boundary or icon metadata/geometry types; source styles and interaction code retained"
+    "adaptation": "application host/icon boundary; logical visual-viewport workarea with fixed scale/origin probe; shared CSS min/max bounds constrained to the same zoomed workarea; physical gutters, content/chrome fitting and visual viewport resize/scroll; original portrait layout keys, persistence, drag/resize and focus behavior retained"
   },
   {
     "package": "ui-rachana",
@@ -187,7 +187,7 @@
     "sourcePath": "src/frontend/ui/UiPositionSlider.svelte",
     "sourceSha256": "fed773a85a281cd78993f5f5899070ffa0ffedf6e072da87cef5b87e1963adb6",
     "unchangedBytes": false,
-    "adaptation": "optional fractional step and cancellable local draft; start/live/commit/cancel gesture callbacks; atomic keyboard and reset; pointer capture, Escape, blur, disable and unmount cleanup; omitted reset disables double-click reset; original live callback mode and unchanged-commit guard retained"
+    "adaptation": "optional fractional step and cancellable local draft; start/live/commit/cancel gesture callbacks; atomic keyboard and reset; pointer capture, Escape, blur, disable and unmount cleanup; opt-in held precision with caller units/formatting, shared portal and pure bounded coarse/fine/viewport geometry; stationary holds do not commit; precision scroll/resize cancellation; original native path and unchanged-commit guard retained when precision is omitted"
   },
   {
     "package": "ui-rachana",
@@ -227,7 +227,7 @@
     "sourcePath": "src/frontend/ui/UiSegmentedGroup.svelte",
     "sourceSha256": "b8f1dc0d640ec5e67f449fe29c9e9ed97840e030b6f88079dacae885c7a557a0",
     "unchangedBytes": false,
-    "adaptation": "opt-in plain appearance removes group/segment fills and uses accent for selected, hover and focus; default appearance and geometry retained"
+    "adaptation": "opt-in plain appearance removes group/segment fills and uses accent for selected, hover and focus; opt-in primary appearance joins adjacent primary actions on one outer surface; default appearance and geometry retained"
   },
   {
     "package": "ui-rachana",

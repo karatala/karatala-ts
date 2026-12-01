@@ -22,6 +22,7 @@
     "./module-loader.ts": "./src/module-loader.ts",
     "./picker-filter.css": "./src/picker-filter.css",
     "./portal.ts": "./src/portal.ts",
+    "./position-precision.ts": "./src/position-precision.ts",
     "./presentation.css": "./src/presentation.css",
     "./swipe-tabs.ts": "./src/swipe-tabs.ts",
     "./TimelineFlag.svelte": "./src/TimelineFlag.svelte",

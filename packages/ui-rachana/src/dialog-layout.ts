@@ -1,0 +1,14 @@
+import type { WindowGeometry } from "./host";
+
+export interface DialogWorkarea { x: number; y: number; width: number; height: number; inset: number; }
+export function logicalDialogWorkarea(viewport: { left: number; top: number; width: number; height: number }, scale: number, origin = { x: 0, y: 0 }): DialogWorkarea {
+  return { x: (viewport.left - origin.x) / scale, y: (viewport.top - origin.y) / scale, width: viewport.width / scale, height: viewport.height / scale, inset: 12 / scale };
+}
+
+export function fitDialogGeometry(next: WindowGeometry, area: DialogWorkarea, limits: { minimumWidth: number; maximumWidth: number; chromeHeight: number; contentHeight: number; portraitInitial: boolean }): WindowGeometry {
+  const maximumWidth = Math.max(1, Math.min(area.width - area.inset * 2, limits.maximumWidth));
+  const width = Math.min(Math.max(limits.minimumWidth, next.width), maximumWidth);
+  const top = area.y + (limits.portraitInitial ? area.height / 2 : area.inset);
+  const height = Math.min(Math.max(next.height, limits.chromeHeight), limits.contentHeight, Math.max(1, area.y + area.height - top - area.inset));
+  return { width, height, x: Math.max(area.x + area.inset, Math.min(next.x, area.x + area.width - width - area.inset)), y: Math.max(top, Math.min(next.y, area.y + area.height - height - area.inset)) };
+}

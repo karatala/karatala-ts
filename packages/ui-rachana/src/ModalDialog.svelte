@@ -7,6 +7,7 @@
   import UiButton from "./UiButton.svelte";
   import { uiIcons } from "./icons";
   import { useWindowLayouts } from "./host";
+  import { fitDialogGeometry, logicalDialogWorkarea, type DialogWorkarea } from "./dialog-layout";
 
   let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, modal = true, stretchContent = false, translate: translateLabel, class: className = "" }: {
     title: string;
@@ -31,9 +32,11 @@
   let panel = $state<HTMLElement | null>(null);
   let content = $state<HTMLElement | null>(null);
   let geometry = $state<Geometry | null>(null);
+  let coordinateSpace = $state<HTMLElement | null>(null);
+  let workarea = $state<DialogWorkarea | null>(null);
   let previousContentLimit = Infinity;
   let gesture = $state.raw<{ pointerId: number; startX: number; startY: number; geometry: Geometry; scale: number; resize: boolean } | null>(null);
-  const geometryStyle = $derived(geometry ? `left:${geometry.x}px;top:${geometry.y}px;right:auto;bottom:auto;transform:none;width:${geometry.width}px;height:${geometry.height}px` : undefined);
+  const geometryStyle = $derived(`${workarea ? `--dialog-viewport-width:${Math.max(1, workarea.width - workarea.inset * 2)}px;--dialog-viewport-height:${Math.max(1, workarea.height - workarea.inset * 2)}px;` : ""}${geometry ? `left:${geometry.x}px;top:${geometry.y}px;right:auto;bottom:auto;transform:none;width:${geometry.width}px;height:${geometry.height}px` : ""}`);
 
   function close() { if (onclose) { save(); onclose(); } }
 
@@ -87,12 +90,19 @@
   }
 
   function scale() {
-    return panel ? panel.getBoundingClientRect().width / panel.offsetWidth || 1 : 1;
+    return coordinateSpace?.getBoundingClientRect().width || Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  }
+  function viewportArea() {
+    const visual = window.visualViewport, root = document.documentElement.getBoundingClientRect();
+    const viewportLeft = visual?.offsetLeft ?? 0, viewportRight = viewportLeft + (visual?.width ?? window.innerWidth);
+    const left = Math.max(viewportLeft, root.left), right = Math.min(viewportRight, root.right > root.left ? root.right : viewportRight);
+    const origin = coordinateSpace?.getBoundingClientRect();
+    return logicalDialogWorkarea({ left, top: visual?.offsetTop ?? 0, width: Math.max(1, right - left), height: visual?.height ?? window.innerHeight }, scale(), { x: origin?.left ?? 0, y: origin?.top ?? 0 });
   }
   function measure(): Geometry {
     const bounds = panel!.getBoundingClientRect();
-    const screenScale = scale();
-    return { x: bounds.left / screenScale, y: bounds.top / screenScale, width: panel!.offsetWidth, height: panel!.offsetHeight };
+    const screenScale = scale(), origin = coordinateSpace?.getBoundingClientRect();
+    return { x: (bounds.left - (origin?.left ?? 0)) / screenScale, y: (bounds.top - (origin?.top ?? 0)) / screenScale, width: bounds.width / screenScale, height: bounds.height / screenScale };
   }
   function portraitDock() {
     return window.matchMedia("(max-width: 640px) and (orientation: portrait)").matches;
@@ -107,23 +117,20 @@
     const footer = panel.querySelector<HTMLElement>(":scope > .modal-actions");
     const padding = (Number.parseFloat(styles.paddingTop) || 0) + (Number.parseFloat(styles.paddingBottom) || 0);
     const gaps = (Number.parseFloat(styles.rowGap) || 0) * (footer ? 2 : 1);
-    return Math.ceil(padding + gaps + (header?.offsetHeight ?? 0) + (footer?.offsetHeight ?? 0));
+    const screenScale = scale();
+    return Math.ceil(padding + gaps + (header?.getBoundingClientRect().height ?? 0) / screenScale + (footer?.getBoundingClientRect().height ?? 0) / screenScale);
   }
   function contentHeightLimit(chromeHeight = windowChromeHeight()) {
     return stretchContent || !content ? Infinity : chromeHeight + content.scrollHeight;
   }
   function fit(next: Geometry, initial = false): Geometry {
-    const screenScale = scale();
-    const viewportWidth = window.innerWidth / screenScale;
-    const viewportHeight = window.innerHeight / screenScale;
+    const area = viewportArea();
+    workarea = area;
     const styles = panel ? getComputedStyle(panel) : null;
     const minimumWidth = Number.parseFloat(styles?.getPropertyValue("--dialog-min-width") ?? "") || 0;
-    const maximumWidth = Math.max(1, Math.min(viewportWidth - 24, Number.parseFloat(styles?.maxWidth ?? "") || Infinity));
-    const width = Math.min(Math.max(minimumWidth, next.width), maximumWidth);
-    const top = initial && portraitDock() ? viewportHeight / 2 : 12;
+    const maximumWidth = Number.parseFloat(styles?.maxWidth ?? "") || Infinity;
     const chromeHeight = windowChromeHeight();
-    const height = Math.min(Math.max(next.height, chromeHeight), contentHeightLimit(chromeHeight), Math.max(1, viewportHeight - top - 12));
-    return { width, height, x: Math.max(12, Math.min(next.x, viewportWidth - width - 12)), y: Math.max(top, Math.min(next.y, viewportHeight - height - 12)) };
+    return fitDialogGeometry(next, area, { minimumWidth, maximumWidth, chromeHeight, contentHeight: contentHeightLimit(chromeHeight), portraitInitial: initial && portraitDock() });
   }
   function save() {
     if (panel) layouts?.save(storageKey(), measure());
@@ -190,11 +197,16 @@
     mutation.observe(observedPanel, { childList: true });
     if (observedContent) mutation.observe(observedContent, { childList: true });
     window.addEventListener("resize", resize);
+    const visual = window.visualViewport;
+    visual?.addEventListener("resize", resize);
+    visual?.addEventListener("scroll", resize);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       mutation.disconnect();
       window.removeEventListener("resize", resize);
+      visual?.removeEventListener("resize", resize);
+      visual?.removeEventListener("scroll", resize);
     };
   });
 </script>
@@ -248,10 +260,11 @@
 {/snippet}
 
 <div use:portal use:windowBehavior data-ui-window style="display:contents">
+  <span bind:this={coordinateSpace} aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;visibility:hidden;pointer-events:none"></span>
   {#if modal}
     <div class="modal-overlay" aria-hidden="true" onpointerdown={close}></div>
   {/if}
-  <div bind:this={panel} role="dialog" aria-modal={modal || undefined} aria-labelledby={titleId} tabindex="-1" class={`modal-dialog ${className}`} class:has-stretch-content={stretchContent} style={geometryStyle}>
+  <div bind:this={panel} role="dialog" aria-modal={modal || undefined} aria-labelledby={titleId} tabindex="-1" class={`modal-dialog ${className}`} class:has-stretch-content={stretchContent} style={geometryStyle} style:visibility={workarea ? "visible" : "hidden"}>
     {@render windowContent()}
   </div>
 </div>

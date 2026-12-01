@@ -18,12 +18,12 @@ function family(name: string): string {
 const catalog = [];
 for (const variant of ["rachana", "komandir"]) {
   const directory = `packages/ui-${variant}/src`;
-  const demo = await readFile(resolve(root, `demo/src/${variant === "rachana" ? "Rachana" : "Komandir"}Demos.svelte`), "utf8");
+  const demo = (await readFile(resolve(root, `demo/src/${variant === "rachana" ? "Rachana" : "Komandir"}Demos.svelte`), "utf8")).replaceAll("\r\n", "\n");
   const branches = [...demo.matchAll(/(?:\{#if|\{:else if) name\s*===?\s*[^\n]+/g)];
   for (const filename of (await readdir(resolve(root, directory))).filter(filename => filename.endsWith(".svelte")).sort()) {
     const name = filename.slice(0, -7);
     const source = `${directory}/${filename}`;
-    const contents = await readFile(resolve(root, source), "utf8");
+    const contents = (await readFile(resolve(root, source), "utf8")).replaceAll("\r\n", "\n");
     let props = contents.match(/\blet \{[\s\S]*?\$props\(\)/)?.[0] ?? "";
     const script = contents.match(/<script lang="ts"[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? "";
     const type = script.match(/(?:interface Props|type Props)[\s\S]*?\n  (?:\}|let)/)?.[0];
