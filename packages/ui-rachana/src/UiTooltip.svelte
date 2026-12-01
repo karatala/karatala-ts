@@ -75,11 +75,14 @@
     tooltip.style.maxHeight = `${(bottomEdge - topEdge) / scale}px`;
     tooltip.style.overflowY = "auto";
     tooltip.style.boxSizing = "border-box";
+    tooltip.style.width = "max-content";
     tooltip.style.maxWidth = `${Math.min(sections.length ? 420 : shortcutId ? 360 : 280, (rightEdge - leftEdge) / scale)}px`;
     const anchor = target.getBoundingClientRect();
     const bounds = tooltip.getBoundingClientRect();
-    left = Math.max(leftEdge, Math.min(anchor.left, rightEdge - bounds.width)) / scale;
-    top = Math.max(topEdge, Math.min(anchor.bottom + 6 + bounds.height <= bottomEdge ? anchor.bottom + 6 : anchor.top - bounds.height - 6, bottomEdge - bounds.height)) / scale;
+    const originLeft = bounds.left - left * scale;
+    const originTop = bounds.top - top * scale;
+    left = (Math.max(leftEdge, Math.min(anchor.left, rightEdge - bounds.width)) - originLeft) / scale;
+    top = (Math.max(topEdge, Math.min(anchor.bottom + 6 + bounds.height <= bottomEdge ? anchor.bottom + 6 : anchor.top - bounds.height - 6, bottomEdge - bounds.height)) - originTop) / scale;
   }
   $effect(() => {
     if (!tooltip || !text) return;

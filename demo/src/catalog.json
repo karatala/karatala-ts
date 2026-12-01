@@ -295,9 +295,9 @@
     "name": "UiTextInput",
     "family": "layout",
     "importPath": "@karatala/ui-rachana/UiTextInput.svelte",
-    "props": "let { value = $bindable(\"\"), input = $bindable(), type = \"text\", class: className = \"\", ...attributes }: Omit<HTMLInputAttributes, \"value\" | \"class\" | \"type\"> & { value?: string; input?: HTMLInputElement; type?: \"text\" | \"search\" | \"email\" | \"password\" | \"url\" | \"time\"; class?: string } = $props()",
+    "props": "let { value = $bindable(\"\"), input = $bindable(), type = \"text\", path, class: className = \"\", ...attributes }: Omit<HTMLInputAttributes, \"value\" | \"class\" | \"type\"> & { value?: string; input?: HTMLInputElement; type?: \"text\" | \"search\" | \"email\" | \"password\" | \"url\" | \"time\"; path?: string; class?: string } = $props()",
     "source": "packages/ui-rachana/src/UiTextInput.svelte",
-    "usage": "<UiTextInput aria-label=\"Sample text\" bind:value={text} {disabled} /><UiTextInput aria-label=\"Schedule time\" type=\"time\" value=\"22:30\" {disabled} />"
+    "usage": "<UiTextInput aria-label=\"Sample text\" bind:value={text} {disabled} /><UiTextInput aria-label=\"Text with a leading icon\" path={uiIcons.star} bind:value={text} {disabled} /><UiTextInput aria-label=\"Schedule time\" type=\"time\" value=\"22:30\" {disabled} />"
   },
   {
     "id": "rachana/UiTooltip",

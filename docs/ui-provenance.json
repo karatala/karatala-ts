@@ -277,7 +277,7 @@
     "sourcePath": "src/frontend/ui/UiTextInput.svelte",
     "sourceSha256": "95a5d90cd710b375440ad9e2eeb17932f885dabac4a71f441f736390359c1339",
     "unchangedBytes": false,
-    "adaptation": "native time type and a reserved bottom focus line without a surrounding border or full outline; theme-owned corner radius with the original native fallback"
+    "adaptation": "native time type and a reserved bottom focus line without a surrounding border or full outline; theme-owned corner radius with the original native fallback; optional decorative leading icon with native value/input bindings and attribute/event forwarding retained"
   },
   {
     "package": "ui-rachana",
@@ -286,8 +286,8 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiTooltip.svelte",
     "sourceSha256": "645f7f6f54a59c643f87fcf7a29846f94d83f6732bd4be696003c1aa0596f058",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "intrinsic content width within the existing tooltip limits and visual viewport; root zoom and measured fixed-containing-block origin correction during edge placement"
   },
   {
     "package": "ui-rachana",
