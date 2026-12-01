@@ -10,6 +10,7 @@
     path?: string;
     iconUrl?: string;
     size?: number;
+    width?: number;
     iconSize?: number;
     text?: string;
     active?: boolean | "mixed";
@@ -31,6 +32,7 @@
     path,
     iconUrl,
     size,
+    width,
     iconSize,
     text,
     active,
@@ -54,7 +56,8 @@
   const classes = $derived(`ui-button is-${variant} is-${tone} is-${shape} ${hasFill ? "is-filled" : ""} ${className}`);
   const controlSize = $derived(typeof size === "number" && Number.isFinite(size) ? Math.max(20, Math.min(64, size)) : undefined);
   const glyphSize = $derived(typeof iconSize === "number" && Number.isFinite(iconSize) ? Math.max(12, Math.min(48, iconSize)) : undefined);
-  const dimensions = $derived(`${style ?? ""};${controlSize ? `width:${controlSize}px;min-width:${controlSize}px;height:${controlSize}px;min-height:${controlSize}px;--ui-tab-button-height:${controlSize}px;` : ""}${glyphSize ? `--ui-button-icon-size:${glyphSize}px;` : ""}`);
+  const controlWidth = $derived(typeof width === "number" && Number.isFinite(width) ? Math.max(20, Math.min(640, width)) : controlSize);
+  const dimensions = $derived(`${style ?? ""};${controlWidth ? `width:${controlWidth}px;min-width:${controlWidth}px;` : ""}${controlSize ? `height:${controlSize}px;min-height:${controlSize}px;--ui-tab-button-height:${controlSize}px;` : ""}${glyphSize ? `--ui-button-icon-size:${glyphSize}px;` : ""}`);
   function pointerUp(event: PointerEvent & { currentTarget: HTMLButtonElement }) {
     onpointerup?.(event);
     releasePointerFocus(event);

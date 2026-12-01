@@ -67,6 +67,9 @@
         "@karatala/dom-input": "file:../dom-input",
         "@karatala/ui-komandir": "file:../ui-komandir",
       },
+      "devDependencies": {
+        "happy-dom": "20.14.5",
+      },
       "peerDependencies": {
         "svelte": "^5.46.4",
       },

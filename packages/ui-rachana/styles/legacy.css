@@ -222,11 +222,12 @@
   display: flex;
   width: min(560px, calc(100vw - 24px));
   height: min(680px, calc(100dvh - 24px));
-  --dialog-max-width: calc(100vw / var(--app-fullscreen-scale) - var(--app-inset-left) - var(--app-inset-right) - 24px);
+  --dialog-max-width: min(var(--dialog-viewport-width, 100000px), calc(100vw / var(--app-fullscreen-scale) - var(--app-inset-left) - var(--app-inset-right) - 24px));
   --dialog-min-width: 360px;
   min-width: min(var(--dialog-min-width), var(--dialog-max-width));
   max-width: var(--dialog-max-width);
-  max-height: calc(var(--app-viewport-height) - 24px);
+  max-height: min(var(--dialog-viewport-height, 100000px), calc(var(--app-viewport-height) - 24px));
+  min-height: 0;
   overflow: hidden;
   flex-direction: column;
   --dialog-inset: var(--popup-inset, 8px);

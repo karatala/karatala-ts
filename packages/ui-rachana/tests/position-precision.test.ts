@@ -1,0 +1,36 @@
+import { expect, test } from "bun:test";
+import { positionAtPointer, precisePositionAtPointer, precisionWindow, snapPosition, placePrecisionOverlay } from "../src/position-precision";
+
+test("coarse positions use physical bounds, clamp at both ends and retain fractional step origins", () => {
+  expect(positionAtPointer(110, 10, 200, 0, 100, 0.1)).toBe(50);
+  expect(positionAtPointer(-20, 10, 200, 0, 100, 0.1)).toBe(0);
+  expect(positionAtPointer(300, 10, 200, 0, 100, 0.1)).toBe(100);
+  expect(positionAtPointer(110, 10, 0, 5, 100, 0.1)).toBe(5);
+  expect(snapPosition(0.253, 0.05, 1, 0.1)).toBe(0.25);
+});
+
+test("precision windows keep their complete span at the beginning and end", () => {
+  expect(precisionWindow(50, 0, 100, 30)).toEqual({ min: 35, max: 65 });
+  expect(precisionWindow(2, 0, 100, 30)).toEqual({ min: 0, max: 30 });
+  expect(precisionWindow(99, 0, 100, 30)).toEqual({ min: 70, max: 100 });
+  expect(precisionWindow(12, 10, 20, 30)).toEqual({ min: 10, max: 20 });
+  expect(precisionWindow(50, 0, 100, NaN)).toEqual({ min: 35, max: 65 });
+});
+
+test("fine pointer movement is relative to the held value, bounded and stable at zoomed physical widths", () => {
+  const range = precisionWindow(50, 0, 100, 30);
+  expect(precisePositionAtPointer(110, 110, 50, 200, range, 0, 100, 0.1)).toBe(50);
+  expect(precisePositionAtPointer(120, 110, 50, 200, range, 0, 100, 0.1)).toBe(51.5);
+  expect(precisePositionAtPointer(125, 110, 50, 300, range, 0, 100, 0.1)).toBe(51.5);
+  expect(precisePositionAtPointer(10000, 110, 50, 200, range, 0, 100, 0.1)).toBe(65);
+  expect(precisePositionAtPointer(-10000, 110, 50, 200, range, 0, 100, 0.1)).toBe(35);
+  expect(precisePositionAtPointer(120, 110, 50, 0, range, 0, 100, 0.1)).toBe(50);
+});
+
+test("fine overlays flip above a bottom dock and stay inside a narrow visual viewport", () => {
+  const viewport = { left: 8, right: 367, top: 8, bottom: 804 }, size = { width: 351, height: 114 };
+  expect(placePrecisionOverlay({ left: 12, right: 363, top: 670, bottom: 706 }, size, viewport, 24, true)).toEqual({ left: 12, top: 532, side: "top" });
+  expect(placePrecisionOverlay({ left: 12, right: 363, top: 200, bottom: 236 }, size, viewport, 24, true)).toEqual({ left: 12, top: 260, side: "bottom" });
+  expect(placePrecisionOverlay({ left: 0, right: 351, top: 200, bottom: 236 }, size, viewport, 24, false)).toEqual({ left: 8, top: 62, side: "top" });
+  expect(placePrecisionOverlay({ left: 12, right: 363, top: 10, bottom: 46 }, size, viewport, 24, false).side).toBe("bottom");
+});

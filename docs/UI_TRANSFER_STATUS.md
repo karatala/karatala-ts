@@ -1,11 +1,25 @@
 # UI transfer status
 
+## Window and primary action bounds, 2026-12-01
+
+- ✅ ModalDialog uses the same logical visual-viewport workarea for geometry and shared CSS min/max bounds. A fixed scale/origin probe and 12 physical pixel gutters cover root zoom, moved/restored windows and keyboard-sized viewports without feature CSS overrides. Portrait storage keys, focus and drag/resize remain in their existing owner.
+- ✅ Four pure dialog-layout tests pass with 14 assertions. The shared demo type check passes with zero errors and warnings; these checks do not establish native-device acceptance.
+- ✅ Consumer browser checks at 320/375 pixels and 150 percent keep dialog edges at 12 physical pixels and the footer inside the viewport. Creating a playlist through that dialog also completed.
+- ✅ Primary segmented groups have a real adjacent action/options example beside the default and plain variants. The rectangular button width and precision slider options remain in their own public APIs.
+
+## Held position precision, 2026-12-01
+
+- ✅ Added opt-in UiPositionSlider precision with caller labels, formatting and units. A stationary 450ms hold previews a narrow range without committing, horizontal motion uses that range, and release commits once. Shared portal placement escapes fixed-dock stacking, prefers below with an above fallback, and preserves viewport bounds/finger space without layout changes. Omitted precision keeps the native path.
+- ✅ The focused geometry and mounted control suites pass 37 tests with 148 assertions, including coarse/fine boundaries, zoomed widths, bottom-dock placement, portal ownership, hold-only release, vertical cancellation, native events during a custom hold, stale input and existing regulator lifecycles. The live slider example includes the optional mode.
+- ✅ An isolated browser fixture with the real control and a synthetic pointer checked bottom-dock flipping at 375 pixels, below placement at 320 pixels, BODY portal/z-index 120, one release commit and no additional commit on cancellation. It does not establish physical touch behavior.
+- [ ] Actual browser touch and native WebView acceptance remain consumer checks.
+
 ## Regulator gestures and parameter tile, 2026-11-30
 
 - ✅ Rebased the regulator gesture and parameter tile extensions onto bbea164 without changing their source behavior. Package contracts retain the upstream button, segment, select and corner rules beside the complete gesture lifecycle.
 - ✅ Added a real UiParameterTile page with square and wide memory examples, fractional values, disabled state and start/commit/cancel callbacks. Refreshed all 71 catalog pages, including the complete UiValueControl and UiPositionSlider props. Corrected their adaptation records and recorded the shared-authored tile source separately from its visual reference.
 - ✅ The focused control suite passes 28 tests with 100 assertions. The updated demo source compiles with no warnings, and its catalog entries include all three regulator lifecycle callbacks.
-- [ ] The full demo type check requires the unresolved workspace packages ui-komandir and ui-bootstrap, and Monaco, in this checkout. The attempted check reports those missing modules and cascading type errors; no dependencies were installed. Browser, native and touch acceptance remain separate consumer checks.
+- ✅ The full demo type check now passes in the consumer checkout with the workspace controls, Monaco and existing cached tooling available. Physical touch and native acceptance remain consumer checks.
 
 ## Shared integration review, 2026-11-29
 
