@@ -49,6 +49,7 @@ Optional colorSampler adds a screen eyedropper through a cancellable host callba
 - Use short labels. Give icon-only buttons accessible action names. Put long explanations in Help.
 - Errors say what failed, quote an invalid value when useful, give a valid example and explain recovery. Keep parser positions and diagnostic codes in developer logs.
 - Numeric units follow the number inside the control, for example 75 % or 120 BPM. Avoid repeating the unit in the visible field label.
+- Icon-only buttons and color swatches are square, with centered artwork. Caption buttons are at least as wide as their standard height. ColorPicker tools use 26 px squares and 16 px icons in both variants.
 - Keep window actions at the bottom. Fit nonstretching content; do not add empty card/window height. Use standard group, field and table spacing.
 - Temporary messages use an overlay notification or reserved status area. They must not move toolbar, address, rows or content.
 - Separate flat surfaces with space and color. Do not add decorative borders or shadows. Retain functional focus, active-item, drop-target, tab and separator indicators, and approved popup-shell treatment. Do not rewrite existing variant styles as part of new feature layout.

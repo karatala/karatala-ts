@@ -7,9 +7,9 @@
 .color-picker-editor { display: flex; flex-direction: column; min-height: 0; }
 .color-picker-toolbar { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; min-width: 0; padding-bottom: 8px; }
 .color-picker-spacer { flex: 1 1 6px; min-width: 3px; align-self: stretch; }
-.color-picker-header-swatch { flex: 0 0 18px; height: 24px; border-radius: var(--karatala-radius-field, 4px); }
+.color-picker-header-swatch { display: block; flex: 0 0 26px; box-sizing: border-box; width: 26px; min-width: 26px; height: 26px; min-height: 26px; border-radius: var(--karatala-radius-field, 4px); }
 .color-picker-toolbar input.color-picker-hex { flex: 0 1 68px; width: 68px; padding-inline: 4px; font-variant-numeric: tabular-nums; }
-.color-picker-toolbar .color-picker-icon.ui-button.ui-button.ui-button { flex: 0 0 24px; width: 24px; min-width: 24px; padding: 0; background: transparent; }
+.color-picker-toolbar .color-picker-icon.ui-button.ui-button.ui-button { display: inline-flex; flex: 0 0 26px; align-items: center; justify-content: center; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 0; background: transparent; }
 .color-picker-icon svg { display: block; width: 16px; height: 16px; fill: currentColor; }
 .color-picker-toolbar .ui-choice > .ui-button.ui-button.ui-button { min-width: 0; padding-inline: 5px; }
 .color-picker-confirmation { position: absolute; inset: 0; display: grid; align-content: center; gap: 12px; padding: 8px; color: var(--theme-workbench-foreground); background: var(--theme-workbench-surface); }
@@ -36,6 +36,8 @@
 
 /* Approved KoMandir controls, scoped for use without controls.css. */
 .color-picker-form .ui-button.ui-button.ui-button {
+  min-width: 26px;
+  height: 26px;
   gap: 5px;
   min-height: 26px;
   padding: 3px 8px;

@@ -53,7 +53,7 @@
   const options=[{value:"all",label:"All"},{value:"files",label:"Files"},{value:"folders",label:"Folders"},{value:"unavailable",label:"Unavailable",disabled:true}];
   const date={parts:[{text:"2026-11-26",muted:false},{text:" 12:30",muted:true}],visible:"2026-11-26 12:30",full:"2026-11-26 12:30:00"};
   const iconPickerHost = createMemoryIconPickerHost();
-  provideKomandirUiHost(iconPickerHost.icons);
+  provideKomandirUiHost({ ...iconPickerHost.icons, themedIcon: (_name, _value, key) => key === "extension:.exe" ? { url: "/sample-icon.svg" } : undefined });
   provideIconPickerHost(iconPickerHost.picker);
   onMount(()=>{for(const [key,colorValue]of Object.entries(palettes.commander))document.documentElement.style.setProperty(key,colorValue);});
   function launch(event:MouseEvent){trigger=event.currentTarget as HTMLElement;open=true;}
@@ -79,7 +79,19 @@
   {:else if name==="Tooltip"}<Button title="Save the memory sample" data-shortcut-command="sample.save" {disabled} onclick={()=>status="Save clicked"}>Hover or focus to assign shortcut</Button>
   {:else if name==="Keycap"}<Keycap text="Ctrl" /><Keycap text="Enter" tone="gray" /><Keycap text="Esc" tone="red" />
   {:else if name==="ShortcutHint"}<ShortcutHint bindings={[{ctrl:true,key:"s"},{meta:true,key:"s"}]} />
-  {:else if name==="Icon"}<Icon name="sharedControls.check" /><Icon name="sharedControls.remove" /><Icon name="sharedControls.dropdown" />
+  {:else if name==="Icon"}
+    <Icon name="sharedControls.check" />
+    <Icon name="sharedControls.remove" />
+    <Icon name="sharedControls.dropdown" />
+    <span title="Application icon, with an extension-theme fallback">
+      <Icon name="fileEntries.file" themeKey="extension:.exe" applicationUrl="/sample-icon.svg?application=1" />
+    </span>
+    <span title="Unavailable application icon, retaining its extension-theme fallback">
+      <Icon name="fileEntries.file" themeKey="extension:.exe" applicationUrl="/missing-application-icon.png" />
+    </span>
+    <span title="Explicit icon takes priority over the application icon">
+      <Icon name="fileEntries.file" value="sharedControls.check" themeKey="extension:.exe" applicationUrl="/sample-icon.svg?application=1" />
+    </span>
   {:else if name==="IconPicker"}<IconPicker value={iconValue} fallbackName="fileEntries.file" {disabled} onChange={next=>{iconValue=next;status="Assigned icon: "+(next??"Inherit");}} />
   {:else if name==="SvgIcon"}<div style="width:36px;height:36px"><SvgIcon url="/sample-icon.svg" viewBox="0 0 24 24" onError={()=>status="Could not load the sample icon. Reload this example."} /></div>
   {:else if name==="MessageBar"}<MessageBar role="status" message="The memory sample is ready." />

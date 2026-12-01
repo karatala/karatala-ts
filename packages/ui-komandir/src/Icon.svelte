@@ -15,8 +15,7 @@
   let customUrl = $derived(fileReference && commandIconUrl(fileReference, size && size > 16 ? 32 : 16));
   let custom2x = $derived(fileReference && (!size || size <= 16) ? commandIconUrl(fileReference, 32) : undefined);
   let commandImage = $derived(customUrl && customUrl !== failedCustomUrl ? customUrl : undefined);
-  let extensionImage = $derived(themed && applicationUrl && themeKey ? themedIcon(undefined, value, themeKey)?.url : undefined);
-  let nativeImage = $derived(!commandImage && (!extensionImage || extensionImage === failedUrl) && applicationUrl !== failedApplicationUrl ? applicationUrl : undefined);
+  let nativeImage = $derived(!commandImage && !value && applicationUrl !== failedApplicationUrl ? applicationUrl : undefined);
   let asset = $derived(themeReference ? referencedIcon(themeReference) : themed ? themedIcon(name, value, themeKey) : undefined);
   let url = $derived(commandImage ?? asset?.url);
   let vector = $derived(!commandImage && asset?.viewBox && url !== failedUrl ? asset : undefined);

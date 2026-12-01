@@ -467,7 +467,7 @@
     "sourcePath": "folder-sync/src/web/ui/Icon.svelte",
     "sourceSha256": "d60639f820dab48fcc4ceca5560c0cf9d486beb970bb8be2aba9c53d9c9e2679",
     "unchangedBytes": false,
-    "adaptation": "application import boundary or icon metadata/geometry types; source styles and interaction code retained"
+    "adaptation": "application host boundary; native application icons take priority over generic extension themes, with loading/error fallback and explicit value/file overrides retained"
   },
   {
     "package": "ui-komandir",

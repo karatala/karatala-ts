@@ -487,7 +487,7 @@
     "importPath": "@karatala/ui-komandir/Icon.svelte",
     "props": "let { name, value, themeKey, reference, applicationUrl, size, lazy = false, centerArtwork = false, themed = themeEnabled, class: className = \"\" }: { name?: IconName; value?: string; themeKey?: string; reference?: CommandIconReference; applicationUrl?: string; size?: number; lazy?: boolean; centerArtwork?: boolean; themed?: boolean; class?: string } = $props()",
     "source": "packages/ui-komandir/src/Icon.svelte",
-    "usage": "<Icon name=\"sharedControls.check\" /><Icon name=\"sharedControls.remove\" /><Icon name=\"sharedControls.dropdown\" />"
+    "usage": "<Icon name=\"sharedControls.check\" />\n    <Icon name=\"sharedControls.remove\" />\n    <Icon name=\"sharedControls.dropdown\" />\n    <span title=\"Application icon, with an extension-theme fallback\">\n      <Icon name=\"fileEntries.file\" themeKey=\"extension:.exe\" applicationUrl=\"/sample-icon.svg?application=1\" />\n    </span>\n    <span title=\"Unavailable application icon, retaining its extension-theme fallback\">\n      <Icon name=\"fileEntries.file\" themeKey=\"extension:.exe\" applicationUrl=\"/missing-application-icon.png\" />\n    </span>\n    <span title=\"Explicit icon takes priority over the application icon\">\n      <Icon name=\"fileEntries.file\" value=\"sharedControls.check\" themeKey=\"extension:.exe\" applicationUrl=\"/sample-icon.svg?application=1\" />\n    </span>"
   },
   {
     "id": "komandir/IconButton",

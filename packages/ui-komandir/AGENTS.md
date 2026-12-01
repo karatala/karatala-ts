@@ -17,6 +17,7 @@
 - Do not import application source, filesystem policy, Settings or native services.
 - Portal, Dialog, Popover and overlay-focus form one overlay cluster. Connect the cluster together so one document does not get two independent overlay stacks.
 - controls.css retains existing global selectors. Consumers own theme roles and document styling; do not present it as an isolated theme reset.
+- Icon gives a supplied applicationUrl priority over the generic theme/type image. Keep the theme image as the loading/error fallback. An explicit value or file reference remains authoritative; never launch a program to read its icon.
 - select-presentation.css owns the selected Rachana field and compact menu-row style for Dropdown and UiSelect. Dropdown retains its keyboard/pointer handlers and overlay stack. Native variables supply colors; --karatala-radius-* supplies corners with source-compatible fallbacks. The private outlined chevron uses bundled KoMandir geometry without an application icon service.
 - Copy the full local dependency closure. Only application-dependent code needs an adapter; extraction does not require a behavior redesign.
 - IconPicker requires provideIconPickerHost before mounting. The application owns its icon catalog, allowed values, loaders, revision cache and active theme. Keep original request cancellation, debounce, batching and explicit commit behavior. Imports must not start a load.
@@ -30,6 +31,7 @@
 ## Verification
 
 - Distinguish source extraction, application connection and runtime checks. Run install/build/device checks only when requested.
+- `bun test packages/ui-komandir/tests/application-icon.test.ts` checks rendered application icon priority, retained fallback markup and explicit overrides with an in-memory host. Browser checks cover loading/error events. These checks do not read or launch real applications.
 
 ## Child DOX Index
 

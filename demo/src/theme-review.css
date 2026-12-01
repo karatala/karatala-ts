@@ -91,6 +91,7 @@
   background: var(--theme-editor-accent-background);
 }
 :root[data-theme-preview-mode] .ui-button.ui-button.ui-button:disabled { color: var(--theme-editor-disabled-text); }
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-button.ui-button.ui-button:disabled { opacity: 1; }
 :root[data-theme-preview-mode] .ui-button.ui-button.ui-button:disabled:not(.is-plain *) { background: var(--theme-editor-disabled-background); }
 :root[data-theme-preview-mode] .ui-check-button.ui-button { color: var(--theme-editor-button-text); background: var(--theme-editor-button-background); }
 :root[data-theme-preview-mode] .ui-dropdown-options [data-highlighted]:not([data-disabled]) { color: var(--theme-editor-accent-text); background: var(--theme-editor-accent-background); }
