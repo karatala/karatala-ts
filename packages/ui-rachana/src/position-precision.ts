@@ -3,6 +3,8 @@ export interface PositionPrecision {
   formatValue: (value: number) => string;
   span?: number;
   cancelLabel?: string;
+  coarseLabel?: string;
+  applyLabel?: string;
 }
 
 export interface PositionWindow { min: number; max: number; }

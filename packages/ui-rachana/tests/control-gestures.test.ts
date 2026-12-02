@@ -8,7 +8,7 @@ const { window, captures, restore } = installGestureTestDom();
 plugin({ name: "shared-control-gestures", setup(build) {
   build.onLoad({ filter: /\.svelte$/ }, async ({ path }) => ({ contents: compile(await Bun.file(path).text(), { filename: path, generate: "client" }).js.code, loader: "js" }));
 } });
-const { mount, unmount, flushSync } = await import("svelte");
+const { mount, unmount, flushSync, tick } = await import("svelte");
 const Fixture = (await import("./control-gesture-fixture.svelte")).default;
 afterAll(async () => {
   plugin.clearAll(); await restore();
@@ -80,7 +80,7 @@ test("precision hold previews a narrow range without seeking and release commits
     expect(window.document.querySelector(".precision-scale")?.textContent).toBe("35.065.0");
     state.pointer("pointermove", 120);
     expect(state.events).toEqual([["start", 20], ["change", 51.5]]);
-    expect(window.document.querySelector(".preview-value")?.textContent).toBe("51.5");
+    expect([...window.document.querySelectorAll(".ruler-value")].map(output => output.textContent)).toEqual(["51.5", "51.5"]);
     state.pointer("pointerup", 120);
     expect(state.events.at(-1)).toEqual(["commit", 51.5]);
     expect(state.events.filter(event => event[0] === "commit")).toHaveLength(1);
@@ -155,7 +155,7 @@ test("dragging into the visible cancel region discards the fine gesture and late
     cancelBounds(); state.pointer("pointermove", 120, 10, "touch");
     state.pointer("pointermove", 100, 110, "touch");
     expect(window.document.querySelector(".position-preview")?.classList.contains("cancel-armed")).toBe(true);
-    expect(window.document.querySelector(".preview-value")?.textContent).toBe("Cancel seek");
+    expect(window.document.querySelector<HTMLButtonElement>(".precision-cancel button")?.classList.contains("is-danger")).toBe(true);
     state.pointer("pointerup", 100, 110, "touch"); state.input(90); state.control.dispatchEvent(new window.Event("change", { bubbles: true }));
     expect(state.events).toEqual([["start", 20], ["change", 51.5], ["cancel"]]);
     expect((state.control as HTMLInputElement).value).toBe("20");
@@ -170,6 +170,82 @@ test("leaving the cancel region resumes the same fine gesture", async () => {
     state.pointer("pointerdown", 110, 10); await Bun.sleep(precisionHoldDelay + 15); flushSync();
     cancelBounds(); state.pointer("pointermove", 100, 110); state.pointer("pointermove", 130, 10); state.pointer("pointerup", 130, 10);
     expect(state.events).toEqual([["start", 20], ["change", 53], ["commit", 53]]);
+  } finally { await state.close(); }
+});
+
+test("one touch popup exposes both ticked rulers after release and applies the selected fine value once", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110, 10, "touch");
+    await Bun.sleep(precisionHoldDelay + 15); flushSync();
+    state.pointer("pointerup", 110, 10, "touch");
+    expect(state.events).toEqual([]);
+    expect(captures.has(state.control)).toBe(false);
+    const panel = window.document.querySelector<HTMLElement>(".precision-panel")!;
+    const [full, fine] = panel.querySelectorAll<HTMLInputElement>("input[type=range]");
+    expect(panel.querySelectorAll(".ruler-ticks > span")).toHaveLength(42);
+    expect([full.min, full.max, fine.min, fine.max]).toEqual(["0", "100", "35", "65"]);
+    full.value = "83"; full.dispatchEvent(new window.Event("input", { bubbles: true })); flushSync();
+    expect([fine.min, fine.max]).toEqual(["68", "98"]);
+    fine.value = "83.7"; fine.dispatchEvent(new window.Event("input", { bubbles: true })); flushSync();
+    expect([...panel.querySelectorAll(".ruler-value")].map(output => output.textContent)).toEqual(["83.7", "83.7"]);
+    expect(state.events).toEqual([["start", 20], ["change", 83], ["change", 83.7]]);
+    panel.querySelector<HTMLButtonElement>(".precision-apply button")!.click(); flushSync();
+    expect(state.events.at(-1)).toEqual(["commit", 83.7]);
+    expect(state.events.filter(event => event[0] === "commit")).toHaveLength(1);
+    expect(window.document.querySelector(".precision-panel")).toBeNull();
+  } finally { await state.close(); }
+});
+
+test("releasing a coarse drag after it settles into a hold leaves both rulers open", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110, 10, "touch");
+    state.pointer("pointermove", 130, 10, "touch");
+    await Bun.sleep(precisionHoldDelay + 15); flushSync();
+    state.pointer("pointerup", 130, 10, "touch");
+    expect(state.events).toEqual([["start", 20], ["change", 60]]);
+    expect(window.document.querySelector(".precision-scale")?.textContent).toBe("45.075.0");
+    window.document.querySelector<HTMLButtonElement>(".precision-apply button")!.click(); flushSync();
+    expect(state.events.at(-1)).toEqual(["commit", 60]);
+  } finally { await state.close(); }
+});
+
+test("a held pointer can cross both popup scales without jumping when it changes rows", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110, 10, "touch");
+    await Bun.sleep(precisionHoldDelay + 15); flushSync();
+    const [full, fine] = window.document.querySelectorAll<HTMLInputElement>(".precision-panel input[type=range]");
+    function bounds(top: number) { return () => ({ left: 10, right: 210, top, bottom: top + 32, width: 200, height: 32, x: 10, y: top, toJSON: () => ({}) }); }
+    full.getBoundingClientRect = bounds(100);
+    fine.getBoundingClientRect = bounds(160);
+    state.pointer("pointermove", 115, 115, "touch");
+    expect(state.events).toEqual([]);
+    state.pointer("pointermove", 135, 115, "touch");
+    expect(state.events.at(-1)).toEqual(["change", 60]);
+    state.pointer("pointermove", 130, 170, "touch");
+    expect(state.events.at(-1)).toEqual(["change", 60]);
+    state.pointer("pointermove", 120, 170, "touch");
+    state.pointer("pointerup", 120, 170, "touch");
+    expect(state.events).toEqual([["start", 20], ["change", 60], ["change", 58.5], ["commit", 58.5]]);
+  } finally { await state.close(); }
+});
+
+test("opening precision from the keyboard focuses the fine ruler and Escape restores the original slider", async () => {
+  const state = fixture({ precise: true, initial: 20, maximum: 100 });
+  try {
+    state.control.focus();
+    state.key("Enter");
+    await tick();
+    const fine = window.document.querySelector<HTMLInputElement>('.precision-panel input[aria-label="Fine position"]')!;
+    expect(window.document.activeElement).toBe(fine);
+    fine.value = "21";
+    fine.dispatchEvent(new window.Event("input", { bubbles: true }));
+    fine.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); flushSync();
+    expect(window.document.activeElement).toBe(state.control);
+    expect(state.events).toEqual([["start", 20], ["change", 21], ["cancel"]]);
+    expect((state.control as HTMLInputElement).value).toBe("20");
   } finally { await state.close(); }
 });
 
