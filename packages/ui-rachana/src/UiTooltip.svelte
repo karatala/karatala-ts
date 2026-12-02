@@ -4,7 +4,7 @@
   import { portal } from "./portal";
 
   type ShortcutTarget = { id: string; label: string; value: string };
-  let { delayMs, resolveShortcuts, shortcutEditor }: { delayMs: number; resolveShortcuts?: (element: Element) => ShortcutTarget[]; shortcutEditor?: Snippet<[ShortcutTarget[], string]> } = $props();
+  let { delayMs, touchButtonHints = false, onTouchHintChange, resolveShortcuts, shortcutEditor }: { delayMs: number; touchButtonHints?: boolean; onTouchHintChange?: (active: boolean) => void; resolveShortcuts?: (element: Element) => ShortcutTarget[]; shortcutEditor?: Snippet<[ShortcutTarget[], string]> } = $props();
   const tooltipId = $props.id();
   let tooltip = $state<HTMLDivElement>()!;
   let text = $state("");
@@ -21,7 +21,9 @@
   let keyboardInput = false;
   let hold: { timer: ReturnType<typeof setTimeout>; pointerId: number; startX: number; startY: number } | null = null;
   let heldPointerId: number | null = null;
-  let suppressClick = false;
+  let suppressClick: Element | null = null;
+  let touchGap = 0;
+  const touchButtons = "button, [role=button], [role=tab], [role=checkbox], [role=switch], input[type=button], input[type=submit], input[type=reset]";
 
   function clearHold() { if (hold) clearTimeout(hold.timer); hold = null; }
 
@@ -35,6 +37,7 @@
       else target.removeAttribute("aria-describedby");
     }
     target = null;
+    touchGap = 0;
     text = "";
     shortcut = "";
     shortcutId = null;
@@ -47,7 +50,7 @@
     if (!element.isConnected || !plain && element.closest(".ui-wheel-button, .ui-wheel-popup")) return close();
     target = element;
     flushSync(() => {
-      text = element.getAttribute("data-ui-tooltip") ?? element.getAttribute("aria-description") ?? element.getAttribute("aria-label") ?? "";
+      text = element.getAttribute("data-ui-tooltip") ?? element.getAttribute("aria-description") ?? element.getAttribute("aria-label") ?? (touchGap ? element.textContent?.trim() || (element instanceof HTMLInputElement ? element.value : "") : "");
       shortcut = plain ? "" : element.closest("[data-ui-shortcut]")?.getAttribute("data-ui-shortcut") ?? "";
       shortcutTargets = plain || !shortcutEditor ? [] : resolveShortcuts?.(element) ?? [];
       shortcutId = shortcutTargets[0]?.id ?? null;
@@ -60,7 +63,7 @@
       }
     });
     const clipped = element instanceof HTMLElement && (element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight);
-    if (!text || !sections.length && !shortcut && !shortcutId && !clipped && text.trim() === element.textContent?.trim()) return close();
+    if (!text || !sections.length && !shortcut && !shortcutId && !touchGap && !clipped && text.trim() === element.textContent?.trim()) return close();
     element.setAttribute("aria-describedby", [element.getAttribute("aria-describedby"), tooltipId].filter(Boolean).join(" "));
     place();
   }
@@ -72,18 +75,25 @@
     const topEdge = (viewport?.offsetTop ?? 0) + 8;
     const rightEdge = leftEdge + (viewport?.width ?? window.innerWidth) - 16;
     const bottomEdge = topEdge + (viewport?.height ?? window.innerHeight) - 16;
-    tooltip.style.maxHeight = `${(bottomEdge - topEdge) / scale}px`;
     tooltip.style.overflowY = "auto";
     tooltip.style.boxSizing = "border-box";
     tooltip.style.width = "max-content";
     tooltip.style.maxWidth = `${Math.min(sections.length ? 420 : shortcutId ? 360 : 280, (rightEdge - leftEdge) / scale)}px`;
     const anchor = target.getBoundingClientRect();
+    const gap = touchGap || 6;
+    const above = Math.max(0, anchor.top - gap - topEdge);
+    const below = Math.max(0, bottomEdge - anchor.bottom - gap);
+    tooltip.style.maxHeight = `${(touchGap ? Math.max(above, below) : bottomEdge - topEdge) / scale}px`;
+    tooltip.style.visibility = touchGap && Math.max(above, below) < 24 ? "hidden" : "";
     const bounds = tooltip.getBoundingClientRect();
     const originLeft = bounds.left - left * scale;
     const originTop = bounds.top - top * scale;
-    left = (Math.max(leftEdge, Math.min(anchor.left, rightEdge - bounds.width)) - originLeft) / scale;
-    top = (Math.max(topEdge, Math.min(anchor.bottom + 6 + bounds.height <= bottomEdge ? anchor.bottom + 6 : anchor.top - bounds.height - 6, bottomEdge - bounds.height)) - originTop) / scale;
+    const preferredLeft = touchGap ? anchor.left + (anchor.width - bounds.width) / 2 : anchor.left;
+    const placeAbove = touchGap ? above >= bounds.height || above >= below : anchor.bottom + gap + bounds.height > bottomEdge;
+    left = (Math.max(leftEdge, Math.min(preferredLeft, rightEdge - bounds.width)) - originLeft) / scale;
+    top = (Math.max(topEdge, Math.min(placeAbove ? anchor.top - bounds.height - gap : anchor.bottom + gap, bottomEdge - bounds.height)) - originTop) / scale;
   }
+  $effect(() => { onTouchHintChange?.(Boolean(pinned && text && touchGap)); });
   $effect(() => {
     if (!tooltip || !text) return;
     const observer = new ResizeObserver(place);
@@ -127,24 +137,26 @@
   function press(event: PointerEvent) {
     keyboardInput = false;
     heldPointerId = null;
-    suppressClick = false;
+    suppressClick = null;
     if (event.target instanceof Node && tooltip?.contains(event.target)) { pinned = true; clearTimeout(leaveTimer); return; }
     close();
     if (event.pointerType === "mouse" || event.button !== 0 || !(event.target instanceof Element)) return;
-    if (event.target.closest("[data-hold-action], .ui-combo-button, .ui-combo-trigger, .ui-wheel-button, [role=slider], input[type=range]")) return;
+    const holdOwner = event.target.closest("[data-hold-action], .ui-combo-button, .ui-combo-trigger, .ui-wheel-button, [role=slider], input[type=range]");
+    if (holdOwner && (!touchButtonHints || !holdOwner.matches(".swipe-action"))) return;
     if (event.target.closest("[data-hold-context]") && !event.target.closest("input, select, textarea")) return;
-    const element = event.target.closest<HTMLElement | SVGElement>("[title], [data-ui-tooltip], [data-ui-help], [aria-description], [role=button][aria-label], [role=checkbox][aria-label], [role=switch][aria-label], [role=tab][aria-label], button[aria-label], input[aria-label], select[aria-label], textarea[aria-label], [data-ui-tooltip-detail] button, [data-ui-tooltip-detail] input");
+    const element = event.target.closest<HTMLElement | SVGElement>(touchButtonHints ? touchButtons : "[title], [data-ui-tooltip], [data-ui-help], [aria-description], [role=button][aria-label], [role=checkbox][aria-label], [role=switch][aria-label], [role=tab][aria-label], button[aria-label], input[aria-label], select[aria-label], textarea[aria-label], [data-ui-tooltip-detail] button, [data-ui-tooltip-detail] input");
     if (!element) return;
     const title = element.getAttribute("title");
     if (title !== null) { element.setAttribute("data-ui-tooltip", title); element.removeAttribute("title"); }
     hold = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, timer: setTimeout(() => {
       hold = null;
+      if (touchButtonHints) touchGap = Math.max(24, Math.min(48, event.height / 2 + 12));
       show(element, true);
       if (!text) return;
       pinned = true;
       if (element instanceof HTMLElement) element.blur();
       heldPointerId = event.pointerId;
-      suppressClick = true;
+      suppressClick = element;
     }, 550) };
   }
   function move(event: PointerEvent) { if (hold && event.pointerId === hold.pointerId && Math.hypot(event.clientX - hold.startX, event.clientY - hold.startY) > 10) clearHold(); }
@@ -156,7 +168,7 @@
   }
   function cancel() { heldPointerId = null; close(); }
   function context(event: MouseEvent) {
-    if (hold || heldPointerId !== null || suppressClick && event.target instanceof Node && target?.contains(event.target)) { event.preventDefault(); return; }
+    if (hold || heldPointerId !== null || event.target instanceof Node && suppressClick?.contains(event.target)) { event.preventDefault(); return; }
     if (!resolveShortcuts || !shortcutEditor || !(event.target instanceof Element)) return;
     const element = event.target.closest<HTMLButtonElement>("button");
     if (!element || element.closest("[data-hold-context], .ui-wheel-button, .ui-wheel-popup") || !resolveShortcuts(element).length) return;
@@ -180,7 +192,11 @@
     if (!(event.target instanceof Node && tooltip?.contains(event.target))) place();
   }
   function click(event: MouseEvent) {
-    if (suppressClick) { suppressClick = false; event.preventDefault(); event.stopPropagation(); return; }
+    if (suppressClick && (!touchButtonHints || event.detail > 0)) {
+      const suppress = !touchButtonHints || event.target instanceof Node && suppressClick.contains(event.target);
+      suppressClick = null;
+      if (suppress) { event.preventDefault(); event.stopPropagation(); return; }
+    }
     const element = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-ui-help]") : null;
     if (!element) return;
     const wasPinned = pinned && target === element;

@@ -8,7 +8,7 @@
   import { portal } from "./portal";
   import { focusMenuItem, hasEscapePriorityOwner } from "./menu-keyboard";
 
-  let { children, label, onopen, onselect, actionsFor, holdOnMouse = false, class: className = "shell-menu" }: { children: Snippet; label: string; holdOnMouse?: boolean; onopen?: () => void; onselect?: () => void; actionsFor?: (target: Element, clientX?: number) => ContextMenuAction[]; class?: string } = $props();
+  let { children, label, onopen, onselect, actionsFor, holdOnMouse = false, holdOnControls = true, class: className = "shell-menu" }: { children: Snippet; label: string; holdOnMouse?: boolean; holdOnControls?: boolean; onopen?: () => void; onselect?: () => void; actionsFor?: (target: Element, clientX?: number) => ContextMenuAction[]; class?: string } = $props();
   let actions = $state.raw<ContextMenuAction[]>([]);
   let menu = $state<HTMLDivElement | null>(null);
   let open = $state(false);
@@ -63,6 +63,7 @@
     menu.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus({ preventScroll: true });
   }
   function context(event: MouseEvent) {
+    if (!holdOnControls && event.defaultPrevented) return;
     if (event.target instanceof Element && show(event.target, event.clientX, event.clientY)) {
       event.preventDefault(); event.stopPropagation();
     }
@@ -71,6 +72,7 @@
     clearHold(); suppressRelease = false;
     if (event.button !== 0 || event.pointerType === "mouse" && !holdOnMouse || !(event.target instanceof Element) || holdOnMouse && event.target.closest("input, select, textarea, [role=slider], [data-hold-action]")) return;
     const target = event.target;
+    if (!holdOnControls && target.closest("button, [role=button], [role=tab], [role=checkbox], [role=switch], input, select, textarea")) return;
     hold = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, timer: setTimeout(() => {
       suppressRelease = show(target, event.clientX, event.clientY);
     }, 550) };
@@ -95,7 +97,7 @@
 
 <svelte:window onpointerdowncapture={event => { if (open && event.target instanceof Node && !menu?.contains(event.target)) close(); }} onpointermovecapture={move} onpointerupcapture={clearHold} onpointercancelcapture={clearHold} onkeydowncapture={keyDown} onresize={() => close()}
   onscrollcapture={event => { if (open && event.target !== menu) close(); }} onblur={() => close()} />
-<div style="display:contents" role="presentation" data-hold-context={actionsFor && !holdOnMouse ? undefined : ""} oncontextmenu={context} onpointerdowncapture={down} onpointerupcapture={release} onpointercancelcapture={release} onclickcapture={click} onkeydown={triggerKey}>
+<div style="display:contents" role="presentation" data-hold-context={holdOnControls && (!actionsFor || holdOnMouse) ? "" : undefined} oncontextmenu={context} onpointerdowncapture={down} onpointerupcapture={release} onpointercancelcapture={release} onclickcapture={click} onkeydown={triggerKey}>
   {@render children()}
 </div>
 {#if open}
