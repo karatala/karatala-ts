@@ -16,7 +16,7 @@
 
 ## Card swipe action, 2026-12-01
 
-- ✅ Added UiSwipeAction as a shared-authored wrapper over caller-owned card content and the prepared removal button. A 75 percent left swipe requests removal once on release; partial drags return, vertical gestures preserve panning and child actions keep their own behavior. Keyboard focus reveals the removal button; Enter/Space or Delete requests removal and Escape closes the reveal. Domain deletion, confirmation, errors and pending state remain caller-owned.
+- ✅ Added UiSwipeAction as a shared-authored wrapper over caller-owned card content and the prepared removal button. A short intentional left swipe retains the removal button, and a long swipe requests removal once on release. Vertical gestures preserve panning and child actions keep their own behavior. Keyboard focus reveals the removal button. Enter, Space or Delete requests removal, and Escape closes the reveal. Domain deletion, confirmation, errors and pending state remain caller-owned.
 - ✅ Ten focused policy/mounted tests pass with 39 assertions. They cover proportional thresholds, follow-up click suppression, partial/right/vertical movement, cancellation/capture loss/disable/disposal, child actions and the keyboard alternative. The real component has its own memory-only example and package export.
 - ✅ The precision, control-gesture and swipe suites also pass together: 54 tests and 214 assertions. Their shared test DOM keeps Svelte's cached window owner consistent across files while each mounted fixture retains its own cleanup.
 - [ ] Physical touch scrolling and native WebView acceptance remain consumer checks.
