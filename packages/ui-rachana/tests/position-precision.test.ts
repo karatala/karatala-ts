@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { positionAtPointer, precisePositionAtPointer, precisionWindow, snapPosition, placePrecisionOverlay, insidePrecisionCancel } from "../src/position-precision";
+import { alignPrecisionOverlay, positionAtPointer, precisePositionAtPointer, precisionWindow, snapPosition, placePrecisionOverlay, insidePrecisionCancel } from "../src/position-precision";
 
 test("coarse positions use physical bounds, clamp at both ends and retain fractional step origins", () => {
   expect(positionAtPointer(110, 10, 200, 0, 100, 0.1)).toBe(50);
@@ -43,4 +43,13 @@ test("cancel hit testing uses physical viewport coordinates and excludes empty b
   expect(insidePrecisionCancel(29, 425, region)).toBe(false);
   expect(insidePrecisionCancel(150, 449, region)).toBe(false);
   expect(insidePrecisionCancel(0, 0, { left: 0, right: 0, top: 0, bottom: 0 })).toBe(false);
+});
+
+test("the overlay aligns its lower ruler over the base slider and stays inside the viewport", () => {
+  const viewport = { left: 8, right: 367, top: 8, bottom: 659 };
+  const panel = { left: 0, right: 318, top: 0, bottom: 215 };
+  const coarse = { left: 18, right: 300, top: 147, bottom: 198 };
+  expect(alignPrecisionOverlay({ left: 42, right: 324, top: 542, bottom: 578 }, panel, coarse, viewport)).toEqual({ left: 24, top: 387.5 });
+  expect(alignPrecisionOverlay({ left: 1, right: 283, top: 50, bottom: 86 }, panel, coarse, viewport)).toEqual({ left: 8, top: 8 });
+  expect(alignPrecisionOverlay({ left: 85, right: 367, top: 640, bottom: 676 }, panel, coarse, viewport)).toEqual({ left: 49, top: 444 });
 });

@@ -2,7 +2,7 @@
   import { onDestroy, tick, untrack } from "svelte";
   import { releasePointerFocus } from "@karatala/dom-input";
   import { hasEscapePriorityOwner } from "./menu-keyboard";
-  import { positionAtPointer, precisePositionAtPointer, precisionHoldDelay, precisionMoveThreshold, precisionWindow, placePrecisionOverlay, insidePrecisionCancel, snapPosition, type PositionPrecision, type PositionWindow } from "./position-precision";
+  import { alignPrecisionOverlay, positionAtPointer, precisePositionAtPointer, precisionHoldDelay, precisionMoveThreshold, precisionWindow, placePrecisionOverlay, insidePrecisionCancel, snapPosition, type PositionPrecision, type PositionWindow } from "./position-precision";
   import { portal } from "./portal";
   import UiButton from "./UiButton.svelte";
   import { useLanguage } from "./host";
@@ -50,12 +50,13 @@
   let restorePrecisionFocus = false;
   let holdTimer: ReturnType<typeof setTimeout> | null = null;
   let input = $state<HTMLInputElement>();
-  let gesture: { initial: number; current: number; started: boolean; pointerId: number | null } | null = null;
+  let gesture: { initial: number; current: number; started: boolean; pointerId: number | null; capture?: HTMLInputElement } | null = null;
   let blockedInput = false;
   onDestroy(cancel);
   $effect(() => { if (disabled) cancel(); });
   const displayedValue = $derived(draft ?? value);
   const previewActive = $derived(draft !== null);
+  const overlay = $derived(precision?.presentation === "overlay");
   const componentId = $props.id();
   const popupId = `${componentId}-precision`;
   const language = useLanguage();
@@ -99,17 +100,18 @@
     const anchor = input.getBoundingClientRect(), maxWidth = Math.max(0, limits.right - limits.left);
     previewPanel.style.maxWidth = `${maxWidth / zoom}px`;
     previewPanel.style.maxHeight = `${Math.max(0, limits.bottom - limits.top) / zoom}px`;
-    previewPanel.style.width = precisionOpen ? `${Math.min(440, maxWidth / zoom)}px` : "max-content";
+    const desiredWidth = overlay ? Math.max(260, anchor.width / zoom + 24) : 440;
+    previewPanel.style.width = precisionOpen ? `${Math.min(desiredWidth, maxWidth / zoom)}px` : "max-content";
     const bounds = previewPanel.getBoundingClientRect();
     const originLeft = bounds.left - previewLeft * zoom, originTop = bounds.top - previewTop * zoom;
-    const point = placePrecisionOverlay(anchor, bounds, limits, 16 * zoom, false);
+    const point = overlay && precisionOpen && coarseRuler ? alignPrecisionOverlay(anchor, bounds, coarseRuler.getBoundingClientRect(), limits) : placePrecisionOverlay(anchor, bounds, limits, 16 * zoom, false);
     previewLeft = (point.left - originLeft) / zoom;
     previewTop = (point.top - originTop) / zoom;
     previewPlaced = true;
   }
   $effect(() => {
     if (!previewPanel || !previewActive || !precision) return;
-    precisionOpen;
+    precisionOpen; coarseRuler;
     untrack(placePreview);
   });
   $effect(() => {
@@ -121,7 +123,7 @@
     return () => { observer.disconnect(); viewport?.removeEventListener("scroll", placePreview); };
   });
   function begin(pointerId: number | null = null) {
-    gesture ??= { initial: value, current: value, started: false, pointerId };
+    gesture ??= { initial: value, current: value, started: false, pointerId, capture: pointerId === null ? undefined : input };
   }
   function publish(next: number) {
     if (disabled || blockedInput && !precisionDetached) return;
@@ -133,7 +135,7 @@
     onchange?.(next);
   }
   function release(active: NonNullable<typeof gesture>) {
-    if (active.pointerId !== null && input?.hasPointerCapture(active.pointerId)) input.releasePointerCapture(active.pointerId);
+    if (active.pointerId !== null && active.capture?.hasPointerCapture(active.pointerId)) active.capture.releasePointerCapture(active.pointerId);
   }
   function finish() {
     const active = gesture;
@@ -177,7 +179,9 @@
   function moveOnRuler(event: PointerEvent, active: NonNullable<typeof precisionPointer>) {
     const coarse = coarseRuler?.getBoundingClientRect(), fine = fineRuler?.getBoundingClientRect();
     const hit = (bounds?: DOMRect) => !!bounds && bounds.height > 0 && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
-    const ruler = hit(coarse) ? "coarse" : hit(fine) ? "fine" : "anchor";
+    // Keep an uninterrupted drag on the primary timeline relative to its original press.
+    const keepAnchor = overlay && active.ruler === "anchor" && hit(input?.getBoundingClientRect());
+    const ruler = keepAnchor ? "anchor" : hit(coarse) ? "coarse" : hit(fine) ? "fine" : "anchor";
     if (ruler !== active.ruler) {
       active.ruler = ruler; active.clientX = event.clientX; active.initial = displayedValue;
     }
@@ -191,6 +195,10 @@
     if (next !== displayedValue) active.adjusted = true;
     setRulerValue(next, coarseSeek ? "coarse" : "fine");
   }
+  function capturePrecisionPointer(event: PointerEvent, bounds: DOMRect, initial: number): NonNullable<typeof precisionPointer> {
+    const { pointerId, clientX, clientY } = event;
+    return { pointerId, touch: event.pointerType !== "mouse", clientX, clientY, lastX: clientX, lastY: clientY, holdX: clientX, holdY: clientY, left: bounds.left, width: bounds.width, initial, mode: "pending" };
+  }
   function pointerDown(event: PointerEvent) {
     if (disabled || event.button !== 0 || gesture || !input) return;
     blockedInput = false;
@@ -199,7 +207,7 @@
       event.preventDefault();
       const bounds = input.getBoundingClientRect();
       const initial = positionAtPointer(event.clientX, bounds.left, bounds.width, min, max, step);
-      precisionPointer = { pointerId: event.pointerId, touch: event.pointerType !== "mouse", clientX: event.clientX, clientY: event.clientY, lastX: event.clientX, lastY: event.clientY, holdX: event.clientX, holdY: event.clientY, left: bounds.left, width: bounds.width, initial, mode: "pending" };
+      precisionPointer = capturePrecisionPointer(event, bounds, initial);
       draft = initial;
       previewPlaced = false;
       if (precision.openOnPress) openPrecision(precisionPointer);
@@ -239,6 +247,7 @@
       if (active?.mode === "popup" && (precision?.openOnPress || active.touch) && !active.adjusted) {
         const held = gesture;
         held.pointerId = null;
+        held.capture = undefined;
         precisionPointer = null;
         blockedInput = true;
         precisionDetached = true;
@@ -255,6 +264,35 @@
   function pointerCancel(event: PointerEvent) {
     if (gesture?.pointerId === event.pointerId) cancel();
     releasePointerFocus(event);
+  }
+  function startDetachedRuler(event: PointerEvent, ruler: Ruler) {
+    if (!overlay || !precisionDetached || !gesture || gesture.pointerId !== null || event.button !== 0 || disabled) return;
+    event.preventDefault();
+    const target = event.currentTarget as HTMLInputElement;
+    const range = ruler === "coarse" ? fullRange : fineWindow;
+    if (!range) return;
+    const bounds = target.getBoundingClientRect();
+    const inset = target.offsetWidth > 0 ? 7 * bounds.width / target.offsetWidth : 0;
+    gesture.pointerId = event.pointerId;
+    gesture.capture = target;
+    target.setPointerCapture(event.pointerId);
+    setRulerValue(snapPosition(positionAtPointer(event.clientX, bounds.left + inset, bounds.width - 2 * inset, range.min, range.max, step), min, max, step), ruler);
+    precisionPointer = { ...capturePrecisionPointer(event, bounds, displayedValue), mode: "popup", ruler };
+  }
+  function moveDetachedRuler(event: PointerEvent) {
+    if (precisionDetached && gesture?.capture === event.currentTarget) pointerMove(event);
+  }
+  function releaseDetachedRuler(event: PointerEvent) {
+    if (gesture?.pointerId === event.pointerId && gesture.capture === event.currentTarget && precisionDetached) {
+      if (inRegion(event, cancelRegion)) cancel();
+      else { moveDetachedRuler(event); applyPrecision(); }
+    }
+    releasePointerFocus(event);
+  }
+  function rulerKeyDown(event: KeyboardEvent) {
+    if (!overlay || !precisionDetached || gesture?.pointerId !== null || event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault(); event.stopPropagation();
+    applyPrecision();
   }
   async function keyDown(event: KeyboardEvent) {
     if (!disabled && precision && !gesture && max > min && (event.key === "Enter" || event.key === " ")) {
@@ -334,21 +372,39 @@
         value={displayedValue}
         aria-label={caption}
         aria-valuetext={precision?.formatValue(displayedValue)}
-        oninput={event => setRulerValue(snapPosition(event.currentTarget.valueAsNumber, min, max, step), ruler)}
-        onpointerup={releasePointerFocus} />
+        aria-keyshortcuts={overlay ? "Enter Space" : undefined}
+        oninput={event => {
+          if (overlay && gesture?.pointerId !== null) event.currentTarget.value = String(displayedValue);
+          else setRulerValue(snapPosition(event.currentTarget.valueAsNumber, min, max, step), ruler);
+        }}
+        onkeydown={rulerKeyDown}
+        onpointerdown={event => startDetachedRuler(event, ruler)}
+        onpointermove={moveDetachedRuler}
+        onpointerup={releaseDetachedRuler}
+        onpointercancel={pointerCancel}
+        onlostpointercapture={pointerCancel} />
     </div>
     <div class="ruler-endpoints" class:precision-scale={ruler === "fine"}><span>{precision?.formatValue(range.min)}</span><span>{precision?.formatValue(range.max)}</span></div>
   </div>
 {/snippet}
+{#snippet cancelAction()}
+  <span bind:this={cancelRegion} class="precision-cancel"><UiButton label={cancelCaption} text={cancelCaption} tone={cancelArmed ? "danger" : "default"} onclick={cancel} /></span>
+{/snippet}
 {#if precision && draft !== null}
-  <div use:portal={input} bind:this={previewPanel} id={popupId} class="position-preview" class:precision-panel={precisionOpen} class:cancel-armed={cancelArmed} role={precisionOpen ? "dialog" : "presentation"} aria-label={precisionOpen ? precision.label : undefined} data-application-menu={precisionOpen ? "" : undefined} style:left={`${previewLeft}px`} style:top={`${previewTop}px`} style:visibility={previewPlaced ? "visible" : "hidden"}>
+  <div use:portal={input} bind:this={previewPanel} id={popupId} class="position-preview" class:precision-panel={precisionOpen} class:overlay-panel={overlay && precisionOpen} class:cancel-armed={cancelArmed} role={precisionOpen ? "dialog" : "presentation"} aria-label={precisionOpen ? precision.label : undefined} data-application-menu={precisionOpen ? "" : undefined} style:left={`${previewLeft}px`} style:top={`${previewTop}px`} style:visibility={previewPlaced ? "visible" : "hidden"}>
     {#if precisionOpen && fineWindow}
-      {@render rulerTrack("coarse", coarseCaption, fullRange)}
-      {@render rulerTrack("fine", precision.label, fineWindow)}
-      <div class="precision-actions">
-        <span bind:this={cancelRegion} class="precision-cancel"><UiButton label={cancelCaption} text={cancelCaption} tone={cancelArmed ? "danger" : "default"} onclick={cancel} /></span>
-        <span bind:this={applyRegion} class="precision-apply"><UiButton label={applyCaption} text={applyCaption} tone="primary" onclick={applyPrecision} /></span>
-      </div>
+      {#if overlay}
+        {@render cancelAction()}
+        {@render rulerTrack("fine", precision.label, fineWindow)}
+        {@render rulerTrack("coarse", coarseCaption, fullRange)}
+      {:else}
+        {@render rulerTrack("coarse", coarseCaption, fullRange)}
+        {@render rulerTrack("fine", precision.label, fineWindow)}
+        <div class="precision-actions">
+          {@render cancelAction()}
+          <span bind:this={applyRegion} class="precision-apply"><UiButton label={applyCaption} text={applyCaption} tone="primary" onclick={applyPrecision} /></span>
+        </div>
+      {/if}
     {:else}
       <output class="preview-value" aria-hidden="true">{precision.formatValue(displayedValue)}</output>
     {/if}
@@ -362,6 +418,7 @@
   .precision-panel { display: grid; pointer-events: auto; gap: 8px; padding: 10px 12px; white-space: normal; touch-action: none; }
   .position-ruler { display: grid; min-width: 0; gap: 1px; }
   .coarse-ruler { border-bottom: 1px solid color-mix(in srgb, currentColor 13%, transparent); padding-bottom: 6px; }
+  .overlay-panel .coarse-ruler { border-bottom: none; padding-bottom: 0; }
   .ruler-heading, .ruler-endpoints { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; line-height: 1.2; }
   .ruler-heading { min-height: 18px; font-size: 12px; }
   .ruler-value { flex: none; color: var(--ui-accent-text, var(--ui-text)); font-size: 14px; font-weight: 600; }
@@ -372,8 +429,8 @@
   .ruler-ticks > .major-tick { height: 7px; opacity: 1; }
   .precision-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .precision-cancel, .precision-apply { display: grid; min-width: 0; }
-  .precision-actions :global(.ui-button) { width: 100%; min-height: 30px; }
-  .precision-actions :global(.ui-button > span) { white-space: normal; }
+  .precision-cancel :global(.ui-button), .precision-apply :global(.ui-button) { width: 100%; min-height: 30px; }
+  .precision-cancel :global(.ui-button > span), .precision-apply :global(.ui-button > span) { white-space: normal; }
   .position-slider { box-sizing: border-box; width: 100%; min-width: 0; height: 24px; margin: 0; padding: 0; border: none; appearance: none; background: transparent; cursor: pointer; touch-action: pan-y; direction: ltr; }
   .position-slider::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--ui-segment-surface); }
   .position-slider::-moz-range-track { height: 4px; border-radius: 2px; background: var(--ui-segment-surface); }
@@ -382,4 +439,5 @@
   .position-slider:disabled { cursor: default; opacity: .5; }
   .position-slider.has-precision { touch-action: none; }
   .ruler-slider { height: 34px; padding-bottom: 6px; touch-action: none; }
+  .overlay-panel .coarse-ruler .ruler-slider { padding-bottom: 0; }
 </style>

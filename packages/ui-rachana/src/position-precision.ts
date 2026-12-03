@@ -6,6 +6,7 @@ export interface PositionPrecision {
   coarseLabel?: string;
   applyLabel?: string;
   openOnPress?: boolean;
+  presentation?: "dialog" | "overlay";
 }
 
 export interface PositionWindow { min: number; max: number; }
@@ -43,5 +44,14 @@ export function placePrecisionOverlay(anchor: PrecisionBounds, size: { width: nu
     left: Math.max(viewport.left, Math.min((anchor.left + anchor.right - size.width) / 2, viewport.right - size.width)),
     top: Math.max(viewport.top, Math.min(below ? anchor.bottom + gap : anchor.top - size.height - gap, viewport.bottom - size.height)),
     side: below ? "bottom" as const : "top" as const,
+  };
+}
+
+export function alignPrecisionOverlay(anchor: PrecisionBounds, panel: PrecisionBounds, coarse: PrecisionBounds, viewport: PrecisionBounds) {
+  const left = panel.left + (anchor.left + anchor.right - coarse.left - coarse.right) / 2;
+  const top = panel.top + (anchor.top + anchor.bottom - coarse.top - coarse.bottom) / 2;
+  return {
+    left: Math.max(viewport.left, Math.min(left, viewport.right - (panel.right - panel.left))),
+    top: Math.max(viewport.top, Math.min(top, viewport.bottom - (panel.bottom - panel.top))),
   };
 }

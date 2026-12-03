@@ -205,6 +205,60 @@ test("the immediate popup preserves coarse dragging on the playback slider and r
   } finally { await state.close(); }
 });
 
+test("the overlay starts with Cancel above the fine and full rulers, and fine release seeks once", async () => {
+  const state = fixture({ precise: true, overlay: true, openOnPress: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110, 22, "touch");
+    state.pointer("pointerup", 110, 22, "touch");
+    expect(state.events).toEqual([]);
+    const panel = window.document.querySelector<HTMLElement>(".overlay-panel")!;
+    expect([...panel.querySelectorAll("button, input")].map(control => control.getAttribute("aria-label"))).toEqual(["Cancel seek", "Fine position", "Full range"]);
+    const fine = panel.querySelector<HTMLInputElement>('input[aria-label="Fine position"]')!;
+    const rect = state.control.getBoundingClientRect();
+    fine.getBoundingClientRect = () => rect;
+    for (const [type, clientX] of [["pointerdown", 130], ["pointermove", 150], ["pointerup", 160]] as const) {
+      fine.dispatchEvent(new window.PointerEvent(type, { pointerType: "touch", pointerId: 2, button: 0, clientX, clientY: 22, bubbles: true, cancelable: true })); flushSync();
+    }
+    expect(state.events).toEqual([["start", 20], ["change", 53], ["change", 56], ["change", 57.5], ["commit", 57.5]]);
+    expect(captures.has(fine)).toBe(false);
+    expect(window.document.querySelector(".precision-panel")).toBeNull();
+  } finally { await state.close(); }
+});
+
+test("the coarse ruler can cover the primary timeline without consuming its first drag movement", async () => {
+  const state = fixture({ precise: true, overlay: true, openOnPress: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110, 22, "touch");
+    const coarse = window.document.querySelector<HTMLInputElement>(".overlay-panel .coarse-ruler input")!;
+    coarse.getBoundingClientRect = () => state.control.getBoundingClientRect();
+    state.pointer("pointermove", 112, 22, "touch");
+    expect(state.events).toEqual([]);
+    state.pointer("pointermove", 150, 22, "touch");
+    state.pointer("pointerup", 150, 22, "touch");
+    expect(state.events).toEqual([["start", 20], ["change", 70], ["commit", 70]]);
+  } finally { await state.close(); }
+});
+
+test("Cancel discards overlay previews and Enter on a ruler commits the keyboard draft", async () => {
+  const state = fixture({ precise: true, overlay: true, openOnPress: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110, 22);
+    state.pointer("pointerup", 110, 22);
+    window.document.querySelector<HTMLButtonElement>(".overlay-panel button")!.click(); flushSync();
+    expect(state.events).toEqual([]);
+    expect((state.control as HTMLInputElement).value).toBe("20");
+    state.control.focus(); state.key("Enter"); await tick();
+    const fine = window.document.querySelector<HTMLInputElement>('.overlay-panel input[aria-label="Fine position"]')!;
+    fine.value = "21";
+    fine.dispatchEvent(new window.Event("input", { bubbles: true })); flushSync();
+    expect(state.events).toEqual([["start", 20], ["change", 21]]);
+    fine.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true })); flushSync();
+    expect(state.events.at(-1)).toEqual(["commit", 21]);
+    expect(window.document.activeElement).toBe(state.control);
+    expect(window.document.querySelector(".precision-panel")).toBeNull();
+  } finally { await state.close(); }
+});
+
 test("one touch popup exposes both ticked rulers after release and applies the selected fine value once", async () => {
   const state = fixture({ precise: true, initial: 20, maximum: 100 });
   try {
