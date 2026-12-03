@@ -15,6 +15,8 @@
     options,
     direction = "vertical",
     wheel = false,
+    cycleOnClick = false,
+    size,
     centerText,
     caption,
     loop = false,
@@ -31,6 +33,8 @@
     options: readonly ComboButtonOption[];
     direction?: "horizontal" | "vertical";
     wheel?: boolean;
+    cycleOnClick?: boolean;
+    size?: number;
     centerText?: string;
     caption?: string;
     loop?: boolean;
@@ -64,6 +68,7 @@
   const currentOption = $derived(options.find((option) => option.value === value));
   const previousOption = $derived(neighbor(-1));
   const nextOption = $derived(neighbor(1));
+  const cycleOption = $derived(options[currentIndex + 1] ?? options[0]);
 
   function neighbor(offset: number) {
     if (currentIndex < 0 || !options.length) return undefined;
@@ -241,7 +246,7 @@
     session = { pointerId: event.pointerId, target, startX: event.clientX, startY: event.clientY, moved: false, threshold: event.pointerType === "touch" ? 10 : 4, wasOpen: open, fromMenu: target === panel, fromAction, paused: fromAction, startIndex: Math.max(0, options.findIndex(option => option.value === (selected ?? value))) };
     activeAction = actionAt(event);
     if (!open) {
-      holdTimer = setTimeout(() => showMenu(), 250);
+      holdTimer = setTimeout(() => showMenu(cycleOnClick), 250);
     }
     if (target !== panel || fromAction) target.setPointerCapture(event.pointerId);
   }
@@ -249,6 +254,7 @@
   function pointerMove(event: PointerEvent) {
     if (!session || session.pointerId !== event.pointerId) return;
     if (!session.moved && Math.hypot(event.clientX - session.startX, event.clientY - session.startY) <= session.threshold) return;
+    if (cycleOnClick) { if (!open) close(); return; }
     session.moved = true;
     if (!session.target.hasPointerCapture(event.pointerId)) session.target.setPointerCapture(event.pointerId);
     if (!open || gridMenu && !session.fromAction) showMenu();
@@ -267,11 +273,11 @@
     if (!action && !gesture.fromAction && !disabled && open && session.moved && insideInteraction(event)) {
       updateGesture(event);
       nextValue = selected;
-    } else if (!disabled && wheel && !open) {
+    } else if (!disabled && (wheel || cycleOnClick) && !open) {
       const bounds = target.getBoundingClientRect();
       const inside = event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
       const position = direction === "vertical" ? (event.clientY - bounds.top) / bounds.height : (event.clientX - bounds.left) / bounds.width;
-      if (inside) nextValue = (position < 0.3 ? previousOption : position > 0.7 ? nextOption : undefined)?.value ?? null;
+      if (inside) nextValue = (cycleOnClick ? cycleOption : position < 0.3 ? previousOption : position > 0.7 ? nextOption : undefined)?.value ?? null;
     }
     const wasOpen = session.wasOpen;
     const moved = session.moved;
@@ -425,8 +431,10 @@
   <UiButton
     class="ui-combo-trigger"
     {toolbar}
+    {size}
     variant={!wheel && !caption && (currentOption?.iconUrl || currentOption?.path) ? "icon" : "text"}
     {label}
+    title={cycleOnClick && currentOption ? `${label} · ${currentOption.label}` : undefined}
     path={wheel || caption ? undefined : currentOption?.path}
     iconUrl={wheel || caption ? undefined : currentOption?.iconUrl}
     text={wheel || caption || currentOption?.iconUrl || currentOption?.path ? undefined : centerText ?? currentOption?.label ?? value}
@@ -442,6 +450,7 @@
     onclick={(event) => {
       if (event.detail !== 0) return;
       if (open) close();
+      else if (cycleOnClick && cycleOption) onchange(cycleOption.value);
       else {
         openFromTrigger(true);
         menu.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus();
