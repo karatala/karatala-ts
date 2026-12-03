@@ -87,6 +87,29 @@ test("tooltips stay within a zoomed viewport at both edges and retain accessible
   }
 });
 
+test("clicking the same help trigger again closes its pinned help", async () => {
+  const root = window.document.createElement("div"), trigger = window.document.createElement("button");
+  trigger.setAttribute("aria-label", "Source help");
+  trigger.setAttribute("data-ui-help", JSON.stringify([{ title: "Import", text: "Choose a playlist." }]));
+  root.append(trigger);
+  window.document.body.append(root);
+  const component = mount(Tooltip, { target: root }); flushSync();
+  function click(target: HTMLElement) {
+    target.dispatchEvent(new window.PointerEvent("pointerdown", { pointerType: "mouse", button: 0, bubbles: true }));
+    target.dispatchEvent(new window.MouseEvent("click", { bubbles: true, detail: 1 }));
+    flushSync();
+  }
+  try {
+    click(trigger);
+    expect(window.document.querySelector("[role=tooltip]")?.textContent).toContain("Choose a playlist.");
+    click(trigger);
+    expect(window.document.querySelector("[role=tooltip]")).toBeNull();
+    click(trigger);
+    click(root);
+    expect(window.document.querySelector("[role=tooltip]")).toBeNull();
+  } finally { await unmount(component); root.remove(); }
+});
+
 test("touch button hints leave a finger gap, consume only the held action, and preserve native text selection", async () => {
   const root = window.document.createElement("div");
   const swipe = window.document.createElement("div");

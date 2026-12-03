@@ -83,13 +83,14 @@
     const gap = touchGap || 6;
     const above = Math.max(0, anchor.top - gap - topEdge);
     const below = Math.max(0, bottomEdge - anchor.bottom - gap);
-    tooltip.style.maxHeight = `${(touchGap ? Math.max(above, below) : bottomEdge - topEdge) / scale}px`;
+    const clearAnchor = touchGap > 0 || sections.length > 0;
+    tooltip.style.maxHeight = `${(clearAnchor ? Math.max(above, below) : bottomEdge - topEdge) / scale}px`;
     tooltip.style.visibility = touchGap && Math.max(above, below) < 24 ? "hidden" : "";
     const bounds = tooltip.getBoundingClientRect();
     const originLeft = bounds.left - left * scale;
     const originTop = bounds.top - top * scale;
     const preferredLeft = touchGap ? anchor.left + (anchor.width - bounds.width) / 2 : anchor.left;
-    const placeAbove = touchGap ? above >= bounds.height || above >= below : anchor.bottom + gap + bounds.height > bottomEdge;
+    const placeAbove = touchGap ? above >= bounds.height || above >= below : sections.length ? bounds.height > below && above >= below : anchor.bottom + gap + bounds.height > bottomEdge;
     left = (Math.max(leftEdge, Math.min(preferredLeft, rightEdge - bounds.width)) - originLeft) / scale;
     top = (Math.max(topEdge, Math.min(placeAbove ? anchor.top - bounds.height - gap : anchor.bottom + gap, bottomEdge - bounds.height)) - originTop) / scale;
   }
@@ -139,6 +140,7 @@
     heldPointerId = null;
     suppressClick = null;
     if (event.target instanceof Node && tooltip?.contains(event.target)) { pinned = true; clearTimeout(leaveTimer); return; }
+    if (pinned && target?.hasAttribute("data-ui-help") && event.target instanceof Node && target.contains(event.target)) return;
     close();
     if (event.pointerType === "mouse" || event.button !== 0 || !(event.target instanceof Element)) return;
     const holdOwner = event.target.closest("[data-hold-action], .ui-combo-button, .ui-combo-trigger, .ui-wheel-button, [role=slider], input[type=range]");
