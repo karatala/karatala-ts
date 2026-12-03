@@ -70,7 +70,10 @@
     fineWindow = null; previewPlaced = false; cancelArmed = false;
     if (restorePrecisionFocus) { restorePrecisionFocus = false; input?.focus({ preventScroll: true }); }
   }
-  function openPrecision() {
+  function openPrecision(active?: NonNullable<typeof precisionPointer>) {
+    if (active) {
+      active.initial = displayedValue; active.clientX = active.lastX; active.mode = "popup"; active.ruler = "anchor";
+    }
     fineWindow = precisionWindow(displayedValue, min, max, precision?.span);
     precisionOpen = true;
   }
@@ -82,8 +85,7 @@
     holdTimer = setTimeout(() => {
       holdTimer = null;
       if (precisionPointer !== active || active.mode === "popup" || disabled || !precision || cancelArmed) return;
-      active.initial = displayedValue; active.clientX = active.lastX; active.mode = "popup"; active.ruler = "anchor";
-      openPrecision();
+      openPrecision(active);
     }, precisionHoldDelay);
   }
   function inRegion(event: PointerEvent, element: HTMLElement | null) { return !!element && insidePrecisionCancel(event.clientX, event.clientY, element.getBoundingClientRect()); }
@@ -179,12 +181,15 @@
     if (ruler !== active.ruler) {
       active.ruler = ruler; active.clientX = event.clientX; active.initial = displayedValue;
     }
-    const range = ruler === "coarse" ? fullRange : fineWindow;
+    const coarseAnchor = ruler === "anchor" && precision?.openOnPress;
+    const coarseSeek = ruler === "coarse" || coarseAnchor;
+    const range = coarseSeek ? fullRange : fineWindow;
     if (!range || event.clientX === active.clientX) return;
+    if (coarseAnchor && !active.adjusted && Math.abs(event.clientX - active.clientX) < precisionMoveThreshold) return;
     const width = (ruler === "coarse" ? coarse?.width : ruler === "fine" ? fine?.width : undefined) || active.width;
     const next = precisePositionAtPointer(event.clientX, active.clientX, active.initial, width, range, min, max, step);
     if (next !== displayedValue) active.adjusted = true;
-    setRulerValue(next, ruler === "coarse" ? "coarse" : "fine");
+    setRulerValue(next, coarseSeek ? "coarse" : "fine");
   }
   function pointerDown(event: PointerEvent) {
     if (disabled || event.button !== 0 || gesture || !input) return;
@@ -197,7 +202,8 @@
       precisionPointer = { pointerId: event.pointerId, touch: event.pointerType !== "mouse", clientX: event.clientX, clientY: event.clientY, lastX: event.clientX, lastY: event.clientY, holdX: event.clientX, holdY: event.clientY, left: bounds.left, width: bounds.width, initial, mode: "pending" };
       draft = initial;
       previewPlaced = false;
-      schedulePrecisionHold();
+      if (precision.openOnPress) openPrecision(precisionPointer);
+      else schedulePrecisionHold();
     }
     input.setPointerCapture(event.pointerId);
   }
@@ -230,7 +236,7 @@
       const active = precisionPointer;
       if (active && inRegion(event, cancelRegion)) { cancel(); releasePointerFocus(event); return; }
       if (active?.mode === "popup" && inRegion(event, applyRegion)) { applyPrecision(); releasePointerFocus(event); return; }
-      if (active?.mode === "popup" && active.touch && !active.adjusted) {
+      if (active?.mode === "popup" && (precision?.openOnPress || active.touch) && !active.adjusted) {
         const held = gesture;
         held.pointerId = null;
         precisionPointer = null;

@@ -187,7 +187,7 @@
     "sourcePath": "src/frontend/ui/UiPositionSlider.svelte",
     "sourceSha256": "fed773a85a281cd78993f5f5899070ffa0ffedf6e072da87cef5b87e1963adb6",
     "unchangedBytes": false,
-    "adaptation": "optional fractional step and cancellable local draft, start/live/commit/cancel gesture callbacks, atomic keyboard and reset, pointer capture and cleanup, opt-in portal popup with full-range and fine rulers, caller units and captions, bounded geometry, touch hold/release and keyboard entry, Apply/Cancel and captured-pointer cancellation, late-native-event guard and retained native path when precision is omitted"
+    "adaptation": "optional fractional step and cancellable local draft, start/live/commit/cancel gesture callbacks, atomic keyboard and reset, pointer capture and cleanup, opt-in portal popup with full-range and fine rulers, caller units and captions, bounded geometry, hold or immediate press activation and keyboard entry, Apply/Cancel and captured-pointer cancellation, late-native-event guard and retained native path when precision is omitted"
   },
   {
     "package": "ui-rachana",

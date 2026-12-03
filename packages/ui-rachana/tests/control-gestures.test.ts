@@ -173,6 +173,38 @@ test("leaving the cancel region resumes the same fine gesture", async () => {
   } finally { await state.close(); }
 });
 
+for (const pointerType of ["touch", "mouse"]) {
+  test(`${pointerType} press opens both rulers immediately and tap release leaves the choice ready to apply`, async () => {
+    const state = fixture({ precise: true, openOnPress: true, initial: 20, maximum: 100 });
+    try {
+      state.pointer("pointerdown", 110, 10, pointerType);
+      const panel = window.document.querySelector<HTMLElement>(".precision-panel")!;
+      expect(panel.querySelectorAll("input[type=range]")).toHaveLength(2);
+      state.pointer("pointermove", 112, 11, pointerType);
+      state.pointer("pointerup", 112, 11, pointerType);
+      expect(state.events).toEqual([]);
+      expect(captures.has(state.control)).toBe(false);
+      expect(window.document.querySelector(".precision-panel")).toBe(panel);
+      panel.querySelector<HTMLButtonElement>(".precision-apply button")!.click(); flushSync();
+      expect(state.events).toEqual([["start", 20], ["change", 50], ["commit", 50]]);
+      expect(window.document.querySelector(".precision-panel")).toBeNull();
+    } finally { await state.close(); }
+  });
+}
+
+test("the immediate popup preserves coarse dragging on the playback slider and re-centers the fine ruler", async () => {
+  const state = fixture({ precise: true, openOnPress: true, initial: 20, maximum: 100 });
+  try {
+    state.pointer("pointerdown", 110, 10, "touch");
+    state.pointer("pointermove", 150, 10, "touch");
+    expect(window.document.querySelector(".precision-scale")?.textContent).toBe("55.085.0");
+    expect(state.events).toEqual([["start", 20], ["change", 70]]);
+    state.pointer("pointerup", 150, 10, "touch");
+    expect(state.events.at(-1)).toEqual(["commit", 70]);
+    expect(window.document.querySelector(".precision-panel")).toBeNull();
+  } finally { await state.close(); }
+});
+
 test("one touch popup exposes both ticked rulers after release and applies the selected fine value once", async () => {
   const state = fixture({ precise: true, initial: 20, maximum: 100 });
   try {

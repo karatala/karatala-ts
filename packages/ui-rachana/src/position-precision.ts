@@ -5,6 +5,7 @@ export interface PositionPrecision {
   cancelLabel?: string;
   coarseLabel?: string;
   applyLabel?: string;
+  openOnPress?: boolean;
 }
 
 export interface PositionWindow { min: number; max: number; }
