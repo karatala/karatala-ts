@@ -16,12 +16,13 @@
   let top = $state(0);
   let maxWidth = $state(1);
   let origin: HTMLElement | null = null;
+  let triggerAnchor: HTMLElement | null = null;
   let keyboardOpened = false;
   let hold: { pointerId: number; startX: number; startY: number; timer: ReturnType<typeof setTimeout> } | null = null;
   let suppressRelease = false;
 
   function clearHold() { if (hold) clearTimeout(hold.timer); hold = null; }
-  function close(restoreFocus = false) { clearHold(); open = false; if (restoreFocus && keyboardOpened) origin?.focus({ preventScroll: true }); }
+  function close(restoreFocus = false) { clearHold(); open = false; triggerAnchor = null; if (restoreFocus && keyboardOpened) origin?.focus({ preventScroll: true }); }
   function viewportBounds() {
     const viewport = window.visualViewport;
     const root = document.documentElement.getBoundingClientRect();
@@ -33,6 +34,7 @@
     const next = actionsFor?.(target, keyboard ? undefined : clientX) ?? (onselect ? [{ label, run: onselect }] : []);
     if (!next.length) return false;
     clearHold();
+    triggerAnchor = null;
     origin = target.closest("button") ?? target.querySelector("button") ?? (target instanceof HTMLElement ? target : null);
     keyboardOpened = keyboard;
     onopen?.();
@@ -48,8 +50,15 @@
   }
 
   export function openFromTrigger(trigger: HTMLElement, keyboard: boolean) {
+    if (open && triggerAnchor === trigger) { close(keyboard); return true; }
     const bounds = trigger.getBoundingClientRect();
-    return show(trigger, bounds.left, bounds.bottom, keyboard);
+    if (!show(trigger, bounds.left, bounds.bottom, keyboard)) return false;
+    triggerAnchor = trigger;
+    return true;
+  }
+
+  function dismissOutside(event: PointerEvent) {
+    if (open && event.target instanceof Node && !menu?.contains(event.target) && !triggerAnchor?.contains(event.target)) close();
   }
 
   function place(clientX: number, clientY: number, scale: number) {
@@ -95,7 +104,7 @@
   onDestroy(clearHold);
 </script>
 
-<svelte:window onpointerdowncapture={event => { if (open && event.target instanceof Node && !menu?.contains(event.target)) close(); }} onpointermovecapture={move} onpointerupcapture={clearHold} onpointercancelcapture={clearHold} onkeydowncapture={keyDown} onresize={() => close()}
+<svelte:window onpointerdowncapture={dismissOutside} onpointermovecapture={move} onpointerupcapture={clearHold} onpointercancelcapture={clearHold} onkeydowncapture={keyDown} onresize={() => close()}
   onscrollcapture={event => { if (open && event.target !== menu) close(); }} onblur={() => close()} />
 <div style="display:contents" role="presentation" data-hold-context={holdOnControls && (!actionsFor || holdOnMouse) ? "" : undefined} oncontextmenu={context} onpointerdowncapture={down} onpointerupcapture={release} onpointercancelcapture={release} onclickcapture={click} onkeydown={triggerKey}>
   {@render children()}

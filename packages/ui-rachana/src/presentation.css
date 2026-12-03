@@ -25,6 +25,7 @@
 .ui-notice > svg { flex: 0 0 auto; color: var(--ui-notice-icon); }
 .ui-notice.is-error > svg { color: var(--ui-error-icon); }
 .ui-notice .ui-button:not(.is-close):not(.is-danger) { color: inherit; background: color-mix(in srgb, currentColor 12%, transparent); }
+.ui-notice .ui-button.is-control:not(.is-filled, .is-close, .is-danger) { background: transparent; }
 .ui-notice.has-close { min-height: 42px; padding-inline-end: 44px; }
 .ui-notice > .ui-notice-close.ui-button { position: absolute; inset-block-start: 7px; inset-inline-end: 7px; }
 .ui-status-banner:not(.is-error) { color: var(--ui-text); background: var(--ui-menu-surface); }

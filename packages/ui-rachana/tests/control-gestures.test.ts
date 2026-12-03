@@ -28,6 +28,28 @@ function fixture(props: Partial<Parameters<typeof Fixture>[1]> = {}) {
   return { events, root, control, component, pointer, input, key, close };
 }
 
+test("repeating a menu trigger closes on click while another trigger opens its own actions", async () => {
+  const state = fixture({ kind: "menu" });
+  try {
+    const [first, second] = state.root.querySelectorAll<HTMLSpanElement>("button span");
+    const menu = () => window.document.querySelector('[role="menu"]');
+    function press(target: HTMLElement) { target.dispatchEvent(new window.PointerEvent("pointerdown", { pointerId: 1, pointerType: "touch", button: 0, bubbles: true })); flushSync(); }
+    function click(target: HTMLElement) { target.dispatchEvent(new window.MouseEvent("click", { detail: 1, bubbles: true })); flushSync(); }
+    press(first); click(first);
+    expect(menu()?.textContent?.trim()).toBe("First");
+    press(first);
+    expect(menu()).not.toBeNull();
+    click(first);
+    expect(menu()).toBeNull();
+    expect(state.events).toEqual([["opened"]]);
+    press(first); click(first);
+    press(second); click(second);
+    expect(menu()?.textContent?.trim()).toBe("Second");
+    press(state.root);
+    expect(menu()).toBeNull();
+  } finally { await state.close(); }
+});
+
 test("slider movement back to the start still ends once, including live parent updates", async () => {
   const state = fixture({ follow: true });
   try {
