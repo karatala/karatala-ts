@@ -14,13 +14,15 @@ afterAll(async () => {
   plugin.clearAll(); await restore();
 });
 
-function fixture(width = 300, zoom = 1) {
+function fixture(width = 300, zoom = 1, multi = false, primary: "enabled" | "disabled" | "button" = "enabled") {
   const events: string[] = [], root = window.document.createElement("div");
   window.document.body.append(root);
-  const component = mount(Fixture, { target: root, props: { report: action => events.push(action) } }); flushSync();
+  const component = mount(Fixture, { target: root, props: { report: action => events.push(action), multi, primary } }); flushSync();
   const host = root.querySelector<HTMLElement>('[role="group"]')!, title = root.querySelector<HTMLElement>(".card-title")!, button = root.querySelector<HTMLButtonElement>('[aria-label="Remove recording"]')!;
   host.getBoundingClientRect = () => ({ left: 0, right: width, top: 0, bottom: 80, width, height: 80, x: 0, y: 0, toJSON: () => ({}) });
   const revealWidth = swipeActionRevealWidth * zoom;
+  const rightShelf = root.querySelector<HTMLElement>(".swipe-right");
+  if (rightShelf) rightShelf.getBoundingClientRect = () => ({ ...host.getBoundingClientRect(), left: 0, right: 2 * revealWidth, width: 2 * revealWidth });
   root.querySelector<HTMLElement>(".swipe-remove")!.getBoundingClientRect = () => ({ left: width - revealWidth, right: width, top: 0, bottom: 80, width: revealWidth, height: 80, x: width - revealWidth, y: 0, toJSON: () => ({}) });
   const content = root.querySelector<HTMLElement>(".swipe-content")!;
   function pointer(type: string, clientX = width, clientY = 20, target: HTMLElement = title) { const event = new window.PointerEvent(type, { pointerId: 1, pointerType: "touch", button: 0, clientX, clientY, bubbles: true, cancelable: true }); target.dispatchEvent(event); flushSync(); return event; }
@@ -145,3 +147,61 @@ test("the prepared removal button reveals on keyboard focus, supports Delete and
     state.component.disable(); flushSync(); expect(state.button.disabled).toBe(true); state.button.click(); expect(state.events).toEqual(["remove"]);
   } finally { await state.close(); }
 });
+
+test("full right swipe from the center activates the configured primary once on release", async () => {
+  const state = fixture(360, 1.5, true);
+  try {
+    state.pointer("pointerdown", 180);
+    state.pointer("pointermove", 343);
+    expect(state.host.classList.contains("armed")).toBe(true);
+    expect(state.events).toEqual([]);
+    state.pointer("pointerup", 343);
+    state.pointer("pointerup", 343);
+    expect(state.events).toEqual(["append"]);
+    expect(state.content.style.transform).toBe("translateX(0)");
+  } finally { await state.close(); }
+});
+
+test("short right swipe at mobile zoom reveals both actions and lets the user choose the second", async () => {
+  const state = fixture(360, 1.5, true);
+  try {
+    state.pointer("pointerdown", 75);
+    state.pointer("pointermove", 135);
+    state.pointer("pointerup", 135);
+    expect(state.events).toEqual([]);
+    expect(state.content.style.transform).toBe("translateX(112px)");
+    const next = state.root.querySelector<HTMLButtonElement>('[aria-label="Play next"]')!;
+    state.pointer("pointerdown", 110, 20, next);
+    next.click(); flushSync();
+    expect(state.events).toEqual(["next"]);
+    expect(state.content.style.transform).toBe("translateX(0)");
+  } finally { await state.close(); }
+});
+
+test("closing an open action shelf cannot trigger the opposite side's removal", async () => {
+  const state = fixture(360, 1, true);
+  try {
+    state.pointer("pointerdown", 40);
+    state.pointer("pointermove", 95);
+    state.pointer("pointerup", 95);
+    state.pointer("pointerdown", 310);
+    state.pointer("pointermove", 10);
+    state.pointer("pointerup", 10);
+    expect(state.events).toEqual([]);
+    expect(state.content.style.transform).toBe("translateX(0)");
+  } finally { await state.close(); }
+});
+
+for (const primary of ["disabled", "button"] as const) {
+  test(`full swipe only reveals when the primary is ${primary}`, async () => {
+    const state = fixture(360, 1, true, primary);
+    try {
+      state.pointer("pointerdown", 20);
+      state.pointer("pointermove", 350);
+      expect(state.host.classList.contains("armed")).toBe(false);
+      state.pointer("pointerup", 350);
+      expect(state.content.style.transform).toBe("translateX(112px)");
+      expect(state.events).toEqual([]);
+    } finally { await state.close(); }
+  });
+}
