@@ -16,6 +16,8 @@ export const precisionMoveThreshold = 8;
 export function insidePrecisionCancel(clientX: number, clientY: number, bounds: PrecisionBounds) { return bounds.right > bounds.left && bounds.bottom > bounds.top && clientX >= bounds.left && clientX <= bounds.right && clientY >= bounds.top && clientY <= bounds.bottom; }
 
 export function snapPosition(value: number, min: number, max: number, step: number) {
+  if (value <= min) return min;
+  if (value >= max) return max;
   return Math.max(min, Math.min(max, Number((min + Math.round((value - min) / step) * step).toPrecision(15))));
 }
 
@@ -33,7 +35,7 @@ export function precisionWindow(value: number, min: number, max: number, request
 export function precisePositionAtPointer(clientX: number, startX: number, initial: number, width: number, range: PositionWindow, min: number, max: number, step: number) {
   if (width <= 0 || max <= min) return initial;
   const next = initial + (clientX - startX) / width * (range.max - range.min);
-  return snapPosition(Math.max(range.min, Math.min(range.max, next)), min, max, step);
+  return Math.max(range.min, Math.min(range.max, snapPosition(next, min, max, step)));
 }
 
 export function placePrecisionOverlay(anchor: PrecisionBounds, size: { width: number; height: number }, viewport: PrecisionBounds, gap: number, preferBelow: boolean) {
@@ -48,10 +50,25 @@ export function placePrecisionOverlay(anchor: PrecisionBounds, size: { width: nu
 }
 
 export function alignPrecisionOverlay(anchor: PrecisionBounds, panel: PrecisionBounds, coarse: PrecisionBounds, viewport: PrecisionBounds) {
-  const left = panel.left + (anchor.left + anchor.right - coarse.left - coarse.right) / 2;
+  const width = panel.right - panel.left;
+  const left = Math.max(viewport.left, Math.min((anchor.left + anchor.right - width) / 2, viewport.right - width));
   const top = panel.top + (anchor.top + anchor.bottom - coarse.top - coarse.bottom) / 2;
   return {
-    left: Math.max(viewport.left, Math.min(left, viewport.right - (panel.right - panel.left))),
+    left,
     top: Math.max(viewport.top, Math.min(top, viewport.bottom - (panel.bottom - panel.top))),
+    trackLeft: Math.max(0, anchor.left - left),
+    trackWidth: Math.max(0, Math.min(anchor.right, left + width) - Math.max(anchor.left, left)),
   };
+}
+
+export function rangePointerTrack(left: number, width: number, thumbInset: number) {
+  const inset = Math.min(Math.max(0, thumbInset), width / 2);
+  return { left: left + inset, width: width - 2 * inset };
+}
+
+export function positionAtRangePress(clientX: number, track: { left: number; width: number }, range: PositionWindow, value: number, min: number, max: number, step: number, thumbInset: number) {
+  if (track.width <= 0 || range.max <= range.min) return value;
+  const thumbX = track.left + track.width * (value - range.min) / (range.max - range.min);
+  if (Math.abs(clientX - thumbX) <= thumbInset) return value;
+  return precisePositionAtPointer(clientX, track.left, range.min, track.width, range, min, max, step);
 }

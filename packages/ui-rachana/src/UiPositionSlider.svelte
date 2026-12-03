@@ -2,7 +2,7 @@
   import { onDestroy, tick, untrack } from "svelte";
   import { releasePointerFocus } from "@karatala/dom-input";
   import { hasEscapePriorityOwner } from "./menu-keyboard";
-  import { alignPrecisionOverlay, positionAtPointer, precisePositionAtPointer, precisionHoldDelay, precisionMoveThreshold, precisionWindow, placePrecisionOverlay, insidePrecisionCancel, snapPosition, type PositionPrecision, type PositionWindow } from "./position-precision";
+  import { alignPrecisionOverlay, positionAtPointer, positionAtRangePress, precisePositionAtPointer, precisionHoldDelay, precisionMoveThreshold, precisionWindow, placePrecisionOverlay, rangePointerTrack, insidePrecisionCancel, snapPosition, type PositionPrecision, type PositionWindow } from "./position-precision";
   import { portal } from "./portal";
   import UiButton from "./UiButton.svelte";
   import { useLanguage } from "./host";
@@ -100,11 +100,17 @@
     const anchor = input.getBoundingClientRect(), maxWidth = Math.max(0, limits.right - limits.left);
     previewPanel.style.maxWidth = `${maxWidth / zoom}px`;
     previewPanel.style.maxHeight = `${Math.max(0, limits.bottom - limits.top) / zoom}px`;
-    const desiredWidth = overlay ? Math.max(260, anchor.width / zoom + 24) : 440;
+    const desiredWidth = overlay ? Math.max(260, anchor.width / zoom + 36) : 440;
     previewPanel.style.width = precisionOpen ? `${Math.min(desiredWidth, maxWidth / zoom)}px` : "max-content";
     const bounds = previewPanel.getBoundingClientRect();
     const originLeft = bounds.left - previewLeft * zoom, originTop = bounds.top - previewTop * zoom;
-    const point = overlay && precisionOpen && coarseRuler ? alignPrecisionOverlay(anchor, bounds, coarseRuler.getBoundingClientRect(), limits) : placePrecisionOverlay(anchor, bounds, limits, 16 * zoom, false);
+    let point;
+    if (overlay && precisionOpen && coarseRuler) {
+      const aligned = alignPrecisionOverlay(anchor, bounds, coarseRuler.getBoundingClientRect(), limits);
+      previewPanel.style.setProperty("--precision-track-inset", `${aligned.trackLeft / zoom}px`);
+      previewPanel.style.setProperty("--precision-track-width", `${aligned.trackWidth / zoom}px`);
+      point = aligned;
+    } else point = placePrecisionOverlay(anchor, bounds, limits, 16 * zoom, false);
     previewLeft = (point.left - originLeft) / zoom;
     previewTop = (point.top - originTop) / zoom;
     previewPlaced = true;
@@ -176,12 +182,16 @@
     draft = next;
     publish(next);
   }
+  function thumbInset(slider: HTMLInputElement, bounds: DOMRect) {
+    const size = Number.parseFloat(getComputedStyle(slider).getPropertyValue("--position-thumb-size")) || 14;
+    return slider.offsetWidth > 0 ? size / 2 * bounds.width / slider.offsetWidth : 0;
+  }
   function moveOnRuler(event: PointerEvent, active: NonNullable<typeof precisionPointer>) {
     const coarse = coarseRuler?.getBoundingClientRect(), fine = fineRuler?.getBoundingClientRect();
     const hit = (bounds?: DOMRect) => !!bounds && bounds.height > 0 && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
     // Keep an uninterrupted drag on the primary timeline relative to its original press.
     const keepAnchor = overlay && active.ruler === "anchor" && hit(input?.getBoundingClientRect());
-    const ruler = keepAnchor ? "anchor" : hit(coarse) ? "coarse" : hit(fine) ? "fine" : "anchor";
+    const ruler = keepAnchor ? "anchor" : hit(coarse) ? "coarse" : hit(fine) ? "fine" : overlay ? active.ruler ?? "anchor" : "anchor";
     if (ruler !== active.ruler) {
       active.ruler = ruler; active.clientX = event.clientX; active.initial = displayedValue;
     }
@@ -190,12 +200,16 @@
     const range = coarseSeek ? fullRange : fineWindow;
     if (!range || event.clientX === active.clientX) return;
     if (coarseAnchor && !active.adjusted && Math.abs(event.clientX - active.clientX) < precisionMoveThreshold) return;
-    const width = (ruler === "coarse" ? coarse?.width : ruler === "fine" ? fine?.width : undefined) || active.width;
+    const bounds = ruler === "coarse" ? coarse : ruler === "fine" ? fine : undefined;
+    const slider = ruler === "coarse" ? coarseRuler : ruler === "fine" ? fineRuler : undefined;
+    const width = bounds && slider && bounds.width > 0
+      ? bounds.width - (overlay ? 2 * thumbInset(slider, bounds) : 0)
+      : active.width;
     const next = precisePositionAtPointer(event.clientX, active.clientX, active.initial, width, range, min, max, step);
     if (next !== displayedValue) active.adjusted = true;
     setRulerValue(next, coarseSeek ? "coarse" : "fine");
   }
-  function capturePrecisionPointer(event: PointerEvent, bounds: DOMRect, initial: number): NonNullable<typeof precisionPointer> {
+  function capturePrecisionPointer(event: PointerEvent, bounds: { left: number; width: number }, initial: number): NonNullable<typeof precisionPointer> {
     const { pointerId, clientX, clientY } = event;
     return { pointerId, touch: event.pointerType !== "mouse", clientX, clientY, lastX: clientX, lastY: clientY, holdX: clientX, holdY: clientY, left: bounds.left, width: bounds.width, initial, mode: "pending" };
   }
@@ -206,8 +220,12 @@
     if (precision && max > min) {
       event.preventDefault();
       const bounds = input.getBoundingClientRect();
-      const initial = positionAtPointer(event.clientX, bounds.left, bounds.width, min, max, step);
-      precisionPointer = capturePrecisionPointer(event, bounds, initial);
+      const inset = overlay ? thumbInset(input, bounds) : 0;
+      const track = rangePointerTrack(bounds.left, bounds.width, inset);
+      const initial = overlay
+        ? positionAtRangePress(event.clientX, track, fullRange, value, min, max, step, inset)
+        : positionAtPointer(event.clientX, track.left, track.width, min, max, step);
+      precisionPointer = capturePrecisionPointer(event, track, initial);
       draft = initial;
       previewPlaced = false;
       if (precision.openOnPress) openPrecision(precisionPointer);
@@ -244,6 +262,7 @@
       const active = precisionPointer;
       if (active && inRegion(event, cancelRegion)) { cancel(); releasePointerFocus(event); return; }
       if (active?.mode === "popup" && inRegion(event, applyRegion)) { applyPrecision(); releasePointerFocus(event); return; }
+      if (overlay && active?.mode === "popup") moveOnRuler(event, active);
       if (active?.mode === "popup" && (precision?.openOnPress || active.touch) && !active.adjusted) {
         const held = gesture;
         held.pointerId = null;
@@ -272,12 +291,12 @@
     const range = ruler === "coarse" ? fullRange : fineWindow;
     if (!range) return;
     const bounds = target.getBoundingClientRect();
-    const inset = target.offsetWidth > 0 ? 7 * bounds.width / target.offsetWidth : 0;
+    const inset = thumbInset(target, bounds), track = rangePointerTrack(bounds.left, bounds.width, inset);
     gesture.pointerId = event.pointerId;
     gesture.capture = target;
     target.setPointerCapture(event.pointerId);
-    setRulerValue(snapPosition(positionAtPointer(event.clientX, bounds.left + inset, bounds.width - 2 * inset, range.min, range.max, step), min, max, step), ruler);
-    precisionPointer = { ...capturePrecisionPointer(event, bounds, displayedValue), mode: "popup", ruler };
+    setRulerValue(positionAtRangePress(event.clientX, track, range, displayedValue, min, max, step, inset), ruler);
+    precisionPointer = { ...capturePrecisionPointer(event, track, displayedValue), mode: "popup", ruler };
   }
   function moveDetachedRuler(event: PointerEvent) {
     if (precisionDetached && gesture?.capture === event.currentTarget) pointerMove(event);
@@ -309,7 +328,7 @@
     event.preventDefault(); event.stopPropagation();
     if (gesture) return;
     blockedInput = false;
-    const next = Math.max(min, Math.min(max, event.key === "Home" ? min : event.key === "End" ? max : Number((min + Math.round((value - min + direction * step) / step) * step).toPrecision(15))));
+    const next = snapPosition(event.key === "Home" ? min : event.key === "End" ? max : value + direction * step, min, max, step);
     if (next === value) return;
     publish(next); finish();
   }
@@ -418,7 +437,12 @@
   .precision-panel { display: grid; pointer-events: auto; gap: 8px; padding: 10px 12px; white-space: normal; touch-action: none; }
   .position-ruler { display: grid; min-width: 0; gap: 1px; }
   .coarse-ruler { border-bottom: 1px solid color-mix(in srgb, currentColor 13%, transparent); padding-bottom: 6px; }
+  .overlay-panel { gap: 7px; padding: 8px 0 9px; background: linear-gradient(90deg, transparent, var(--ui-menu-surface, var(--ui-control-surface)) 14% 86%, transparent); box-shadow: none; }
+  .overlay-panel .position-ruler { margin-left: var(--precision-track-inset, 12px); width: var(--precision-track-width, calc(100% - 24px)); }
   .overlay-panel .coarse-ruler { border-bottom: none; padding-bottom: 0; }
+  .overlay-panel .precision-cancel { justify-self: center; max-width: calc(100% - 24px); }
+  .overlay-panel .precision-cancel :global(.ui-button) { min-height: 26px; }
+  .overlay-panel .ruler-heading { min-height: 16px; }
   .ruler-heading, .ruler-endpoints { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; line-height: 1.2; }
   .ruler-heading { min-height: 18px; font-size: 12px; }
   .ruler-value { flex: none; color: var(--ui-accent-text, var(--ui-text)); font-size: 14px; font-weight: 600; }
@@ -431,13 +455,15 @@
   .precision-cancel, .precision-apply { display: grid; min-width: 0; }
   .precision-cancel :global(.ui-button), .precision-apply :global(.ui-button) { width: 100%; min-height: 30px; }
   .precision-cancel :global(.ui-button > span), .precision-apply :global(.ui-button > span) { white-space: normal; }
-  .position-slider { box-sizing: border-box; width: 100%; min-width: 0; height: 24px; margin: 0; padding: 0; border: none; appearance: none; background: transparent; cursor: pointer; touch-action: pan-y; direction: ltr; }
+  .position-slider { --position-thumb-size: 14px; box-sizing: border-box; width: 100%; min-width: 0; height: 24px; margin: 0; padding: 0; border: none; appearance: none; background: transparent; cursor: pointer; touch-action: pan-y; direction: ltr; }
   .position-slider::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--ui-segment-surface); }
   .position-slider::-moz-range-track { height: 4px; border-radius: 2px; background: var(--ui-segment-surface); }
-  .position-slider::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5px; appearance: none; border: none; border-radius: 50%; background: var(--ui-accent-fill); box-shadow: 0 1px 4px rgb(0 0 0 / 25%); }
-  .position-slider::-moz-range-thumb { width: 14px; height: 14px; border: none; border-radius: 50%; background: var(--ui-accent-fill); box-shadow: 0 1px 4px rgb(0 0 0 / 25%); }
+  .position-slider::-webkit-slider-thumb { width: var(--position-thumb-size); height: var(--position-thumb-size); margin-top: -5px; appearance: none; border: none; border-radius: 50%; background: var(--ui-accent-fill); box-shadow: 0 1px 4px rgb(0 0 0 / 25%); }
+  .position-slider::-moz-range-thumb { width: var(--position-thumb-size); height: var(--position-thumb-size); border: none; border-radius: 50%; background: var(--ui-accent-fill); box-shadow: 0 1px 4px rgb(0 0 0 / 25%); }
   .position-slider:disabled { cursor: default; opacity: .5; }
   .position-slider.has-precision { touch-action: none; }
   .ruler-slider { height: 34px; padding-bottom: 6px; touch-action: none; }
-  .overlay-panel .coarse-ruler .ruler-slider { padding-bottom: 0; }
+  .overlay-panel .ruler-slider { height: 35px; padding-bottom: 9px; }
+  .overlay-panel .coarse-ruler .ruler-track { padding-bottom: 10px; }
+  .overlay-panel .coarse-ruler .ruler-slider { height: 24px; padding-bottom: 0; }
 </style>

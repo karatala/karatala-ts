@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { alignPrecisionOverlay, positionAtPointer, precisePositionAtPointer, precisionWindow, snapPosition, placePrecisionOverlay, insidePrecisionCancel } from "../src/position-precision";
+import { alignPrecisionOverlay, positionAtPointer, positionAtRangePress, precisePositionAtPointer, precisionWindow, rangePointerTrack, snapPosition, placePrecisionOverlay, insidePrecisionCancel } from "../src/position-precision";
 
 test("coarse positions use physical bounds, clamp at both ends and retain fractional step origins", () => {
   expect(positionAtPointer(110, 10, 200, 0, 100, 0.1)).toBe(50);
@@ -49,7 +49,19 @@ test("the overlay aligns its lower ruler over the base slider and stays inside t
   const viewport = { left: 8, right: 367, top: 8, bottom: 659 };
   const panel = { left: 0, right: 318, top: 0, bottom: 215 };
   const coarse = { left: 18, right: 300, top: 147, bottom: 198 };
-  expect(alignPrecisionOverlay({ left: 42, right: 324, top: 542, bottom: 578 }, panel, coarse, viewport)).toEqual({ left: 24, top: 387.5 });
-  expect(alignPrecisionOverlay({ left: 1, right: 283, top: 50, bottom: 86 }, panel, coarse, viewport)).toEqual({ left: 8, top: 8 });
-  expect(alignPrecisionOverlay({ left: 85, right: 367, top: 640, bottom: 676 }, panel, coarse, viewport)).toEqual({ left: 49, top: 444 });
+  expect(alignPrecisionOverlay({ left: 42, right: 324, top: 542, bottom: 578 }, panel, coarse, viewport)).toEqual({ left: 24, top: 387.5, trackLeft: 18, trackWidth: 282 });
+  expect(alignPrecisionOverlay({ left: 1, right: 283, top: 50, bottom: 86 }, panel, coarse, viewport)).toEqual({ left: 8, top: 8, trackLeft: 0, trackWidth: 275 });
+  expect(alignPrecisionOverlay({ left: 85, right: 367, top: 640, bottom: 676 }, panel, coarse, viewport)).toEqual({ left: 49, top: 444, trackLeft: 36, trackWidth: 282 });
+  expect(alignPrecisionOverlay({ left: 24, right: 305, top: 542, bottom: 578 }, { ...panel, right: 351 }, coarse, viewport)).toEqual({ left: 8, top: 387.5, trackLeft: 16, trackWidth: 281 });
+});
+
+test("native thumb travel preserves off-center grabs and reaches non-grid endpoints", () => {
+  const range = { min: 0, max: 962.75 }, track = rangePointerTrack(44, 282, 10.5);
+  expect(track).toEqual({ left: 54.5, width: 261 });
+  const midpoint = track.left + track.width / 2;
+  expect(positionAtRangePress(midpoint - 7, track, range, range.max / 2, 0, range.max, 0.1, 10.5)).toBe(range.max / 2);
+  expect(positionAtRangePress(track.left, track, range, 500, 0, range.max, 0.1, 10.5)).toBe(0);
+  expect(positionAtRangePress(track.left + track.width, track, range, 500, 0, range.max, 0.1, 10.5)).toBe(range.max);
+  const fine = { min: 932.75, max: 962.75 };
+  expect(precisePositionAtPointer(track.left - 999, track.left, 960.2, track.width, fine, 0, range.max, 0.1)).toBe(fine.min);
 });
