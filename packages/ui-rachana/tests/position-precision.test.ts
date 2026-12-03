@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { alignPrecisionOverlay, positionAtPointer, positionAtRangePress, precisePositionAtPointer, precisionWindow, rangePointerTrack, snapPosition, placePrecisionOverlay, insidePrecisionCancel } from "../src/position-precision";
+import { alignPrecisionOverlay, closestPrecisionMark, insidePrecisionCancel, placePrecisionOverlay, positionAtPointer, positionAtRangePress, precisePositionAtPointer, precisionMarkPositions, precisionWindow, rangePointerTrack, snapPosition, timeRulerTicks } from "../src/position-precision";
 
 test("coarse positions use physical bounds, clamp at both ends and retain fractional step origins", () => {
   expect(positionAtPointer(110, 10, 200, 0, 100, 0.1)).toBe(50);
@@ -15,6 +15,28 @@ test("precision windows keep their complete span at the beginning and end", () =
   expect(precisionWindow(99, 0, 100, 30)).toEqual({ min: 70, max: 100 });
   expect(precisionWindow(12, 10, 20, 30)).toEqual({ min: 10, max: 20 });
   expect(precisionWindow(50, 0, 100, NaN)).toEqual({ min: 35, max: 65 });
+});
+
+test("time ticks align to seconds, minutes and ten-minute intervals", () => {
+  const fine = timeRulerTicks({ min: 39.5, max: 69.5 });
+  expect(fine).toHaveLength(30);
+  expect(fine[0]).toEqual({ position: 0.5 / 30 * 100, major: true });
+  expect(timeRulerTicks({ min: 0, max: 43 * 60 })).toHaveLength(44);
+  const long = timeRulerTicks({ min: 0, max: 108 * 60 });
+  expect(long).toHaveLength(11);
+  expect(long[6]).toEqual({ position: 3600 / 6480 * 100, major: true });
+  expect(timeRulerTicks({ min: 0, max: 1000 * 3600 }).length).toBeLessThanOrEqual(61);
+});
+
+test("visible ruler marks clip intervals, retain labels and limit dense marks", () => {
+  const point = { id: "point", time: 52, label: "Bookmark", color: "red" };
+  const segment = { id: "segment", time: 30, end: 50, label: "Subtitle", color: "green" };
+  const later = { id: "later", time: 65, label: "Chapter", color: "gold" };
+  const projected = precisionMarkPositions([segment, point, later], { min: 40, max: 60 }, true);
+  expect(projected).toEqual([{ marker: segment, from: 0, to: 50 }, { marker: point, from: 60, to: 60 }]);
+  expect(closestPrecisionMark(projected, 52)).toEqual(point);
+  const dense = Array.from({ length: 10000 }, (_, index) => ({ id: String(index), time: index, label: "", color: "gold" }));
+  expect(precisionMarkPositions(dense, { min: 0, max: 10000 }, false)).toHaveLength(91);
 });
 
 test("fine pointer movement is relative to the held value, bounded and stable at zoomed physical widths", () => {

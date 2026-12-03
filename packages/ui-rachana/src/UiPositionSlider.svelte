@@ -2,9 +2,10 @@
   import { onDestroy, tick, untrack } from "svelte";
   import { releasePointerFocus } from "@karatala/dom-input";
   import { hasEscapePriorityOwner } from "./menu-keyboard";
-  import { alignPrecisionOverlay, positionAtPointer, positionAtRangePress, precisePositionAtPointer, precisionHoldDelay, precisionMoveThreshold, precisionWindow, placePrecisionOverlay, rangePointerTrack, insidePrecisionCancel, snapPosition, type PositionPrecision, type PositionWindow } from "./position-precision";
+  import { alignPrecisionOverlay, closestPrecisionMark, insidePrecisionCancel, placePrecisionOverlay, positionAtPointer, positionAtRangePress, precisePositionAtPointer, precisionHoldDelay, precisionMarkPositions, precisionMoveThreshold, precisionWindow, rangePointerTrack, snapPosition, timeRulerTicks, type PositionPrecision, type PositionWindow } from "./position-precision";
   import { portal } from "./portal";
   import UiButton from "./UiButton.svelte";
+  import UiIcon from "./UiIcon.svelte";
   import { useLanguage } from "./host";
 
   let { label, min = 0, max, value, valueText, step = 1, resetValue, disabled = false, precision, onchange, oncommit, ongesturestart, ongesturecancel }: {
@@ -63,7 +64,7 @@
   const cancelCaption = $derived(precision?.cancelLabel ?? language.translate("Cancel"));
   const coarseCaption = $derived(precision?.coarseLabel ?? language.translate("Full range"));
   const applyCaption = $derived(precision?.applyLabel ?? language.translate("Apply"));
-  const ticks = Array.from({ length: 21 }, (_, index) => index * 5);
+  const proportionalTicks = Array.from({ length: 21 }, (_, index) => ({ position: index * 5, major: index % 5 === 0 }));
   const fullRange = $derived({ min, max });
   function clearHold() { if (holdTimer !== null) clearTimeout(holdTimer); holdTimer = null; }
   function clearPrecision() {
@@ -372,6 +373,9 @@
   ondblclick={reset} />
 </span>
 {#snippet rulerTrack(ruler: Ruler, caption: string, range: PositionWindow)}
+  {@const ticks = precision?.rulerUnits === "seconds" ? timeRulerTicks(range) : proportionalTicks}
+  {@const marks = precisionMarkPositions(precision?.markers ?? [], range, ruler === "fine")}
+  {@const nearest = ruler === "fine" ? closestPrecisionMark(marks, displayedValue) : undefined}
   <div class="position-ruler" class:coarse-ruler={ruler === "coarse"}>
     <div class="ruler-heading">
       <span>{caption}</span>
@@ -379,8 +383,15 @@
     </div>
     <div class="ruler-track">
       <div class="ruler-ticks" aria-hidden="true">
-        {#each ticks as position}<span class:major-tick={position % 25 === 0} style:left={`${position}%`}></span>{/each}
+        {#each ticks as tick}<span class:major-tick={tick.major} style:left={`${tick.position}%`}></span>{/each}
       </div>
+      {#if marks.length}
+        <div class="ruler-marks" aria-hidden="true">
+          {#each marks as mark (mark.marker.id)}
+            <span class="ruler-mark" class:range-mark={mark.from < mark.to} style:left={`${mark.from}%`} style:width={mark.from < mark.to ? `${mark.to - mark.from}%` : undefined} style:--mark-color={mark.marker.color}></span>
+          {/each}
+        </div>
+      {/if}
       <input
         bind:this={() => ruler === "coarse" ? coarseRuler : fineRuler, element => { if (ruler === "coarse") coarseRuler = element; else fineRuler = element; }}
         class="position-slider ruler-slider"
@@ -390,6 +401,7 @@
         {step}
         value={displayedValue}
         aria-label={caption}
+        aria-describedby={nearest ? `${popupId}-marker` : undefined}
         aria-valuetext={precision?.formatValue(displayedValue)}
         aria-keyshortcuts={overlay ? "Enter Space" : undefined}
         oninput={event => {
@@ -404,6 +416,17 @@
         onlostpointercapture={pointerCancel} />
     </div>
     <div class="ruler-endpoints" class:precision-scale={ruler === "fine"}><span>{precision?.formatValue(range.min)}</span><span>{precision?.formatValue(range.max)}</span></div>
+    {#if ruler === "fine" && precision?.markers?.length}
+      <div class="ruler-marker-label" id={`${popupId}-marker`}>
+        {#if nearest}
+          <span class="ruler-marker-time" style:color={nearest.color}>
+            {#if nearest.icon}<UiIcon path={nearest.icon} size={12} />{:else}<span class="ruler-marker-dot"></span>{/if}
+            {precision.formatValue(nearest.time)}
+          </span>
+          <span class="ruler-marker-text">{nearest.label}</span>
+        {/if}
+      </div>
+    {/if}
   </div>
 {/snippet}
 {#snippet cancelAction()}
@@ -437,7 +460,7 @@
   .precision-panel { display: grid; pointer-events: auto; gap: 8px; padding: 10px 12px; white-space: normal; touch-action: none; }
   .position-ruler { display: grid; min-width: 0; gap: 1px; }
   .coarse-ruler { border-bottom: 1px solid color-mix(in srgb, currentColor 13%, transparent); padding-bottom: 6px; }
-  .overlay-panel { gap: 7px; padding: 8px 0 9px; background: linear-gradient(90deg, transparent, var(--ui-menu-surface, var(--ui-control-surface)) 14% 86%, transparent); box-shadow: none; }
+  .overlay-panel { gap: 7px; padding: 8px 0 9px; background: var(--ui-canvas, var(--ui-menu-surface, var(--ui-control-surface))); color: var(--ui-text); }
   .overlay-panel .position-ruler { margin-left: var(--precision-track-inset, 12px); width: var(--precision-track-width, calc(100% - 24px)); }
   .overlay-panel .coarse-ruler { border-bottom: none; padding-bottom: 0; }
   .overlay-panel .precision-cancel { justify-self: center; max-width: calc(100% - 24px); }
@@ -451,18 +474,27 @@
   .ruler-ticks { position: absolute; inset: auto 8px 5px; height: 7px; pointer-events: none; color: var(--ui-text-muted); }
   .ruler-ticks > span { position: absolute; bottom: 0; width: 1px; height: 4px; background: currentColor; opacity: .65; }
   .ruler-ticks > .major-tick { height: 7px; opacity: 1; }
+  .overlay-panel .ruler-ticks, .ruler-marks { inset-inline: calc(var(--position-thumb-size) / 2); }
+  .ruler-marks { position: absolute; top: 6px; height: 12px; pointer-events: none; }
+  .ruler-mark { position: absolute; top: 0; width: 2px; min-width: 2px; height: 12px; transform: translateX(-50%); background: var(--mark-color); }
+  .ruler-mark.range-mark { top: 2px; height: 2px; transform: none; }
+  .ruler-marker-label { display: flex; align-items: center; gap: 5px; min-width: 0; min-height: 16px; font-size: 11px; }
+  .ruler-marker-time { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+  .ruler-marker-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .ruler-marker-text { overflow: hidden; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
   .precision-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .precision-cancel, .precision-apply { display: grid; min-width: 0; }
   .precision-cancel :global(.ui-button), .precision-apply :global(.ui-button) { width: 100%; min-height: 30px; }
   .precision-cancel :global(.ui-button > span), .precision-apply :global(.ui-button > span) { white-space: normal; }
-  .position-slider { --position-thumb-size: 14px; box-sizing: border-box; width: 100%; min-width: 0; height: 24px; margin: 0; padding: 0; border: none; appearance: none; background: transparent; cursor: pointer; touch-action: pan-y; direction: ltr; }
+  .position-control, .position-preview { --position-thumb-size: 14px; }
+  .position-slider { box-sizing: border-box; width: 100%; min-width: 0; height: 24px; margin: 0; padding: 0; border: none; appearance: none; background: transparent; cursor: pointer; touch-action: pan-y; direction: ltr; }
   .position-slider::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--ui-segment-surface); }
   .position-slider::-moz-range-track { height: 4px; border-radius: 2px; background: var(--ui-segment-surface); }
   .position-slider::-webkit-slider-thumb { width: var(--position-thumb-size); height: var(--position-thumb-size); margin-top: -5px; appearance: none; border: none; border-radius: 50%; background: var(--ui-accent-fill); box-shadow: 0 1px 4px rgb(0 0 0 / 25%); }
   .position-slider::-moz-range-thumb { width: var(--position-thumb-size); height: var(--position-thumb-size); border: none; border-radius: 50%; background: var(--ui-accent-fill); box-shadow: 0 1px 4px rgb(0 0 0 / 25%); }
   .position-slider:disabled { cursor: default; opacity: .5; }
   .position-slider.has-precision { touch-action: none; }
-  .ruler-slider { height: 34px; padding-bottom: 6px; touch-action: none; }
+  .ruler-slider { position: relative; height: 34px; padding-bottom: 6px; touch-action: none; }
   .overlay-panel .ruler-slider { height: 35px; padding-bottom: 9px; }
   .overlay-panel .coarse-ruler .ruler-track { padding-bottom: 10px; }
   .overlay-panel .coarse-ruler .ruler-slider { height: 24px; padding-bottom: 0; }

@@ -7,6 +7,17 @@ export interface PositionPrecision {
   applyLabel?: string;
   openOnPress?: boolean;
   presentation?: "dialog" | "overlay";
+  rulerUnits?: "seconds";
+  markers?: readonly PositionPrecisionMarker[];
+}
+
+export interface PositionPrecisionMarker {
+  id: string;
+  time: number;
+  end?: number;
+  label: string;
+  color: string;
+  icon?: string;
 }
 
 export interface PositionWindow { min: number; max: number; }
@@ -30,6 +41,54 @@ export function precisionWindow(value: number, min: number, max: number, request
   const span = Math.min(max - min, Number.isFinite(requestedSpan) && requestedSpan > 0 ? requestedSpan : 30);
   const start = Math.max(min, Math.min(max - span, value - span / 2));
   return { min: start, max: start + span };
+}
+
+function positionPercent(value: number, range: PositionWindow) {
+  return Math.max(0, Math.min(100, (value - range.min) / (range.max - range.min) * 100));
+}
+
+export function timeRulerTicks(range: PositionWindow) {
+  const duration = range.max - range.min;
+  if (!Number.isFinite(duration) || duration <= 0) return [];
+  const baseStep = duration > 3600 ? 600 : duration >= 60 ? 60 : duration >= 5 ? 1 : 0.2;
+  const step = baseStep * Math.max(1, Math.ceil(duration / (baseStep * 60)));
+  const majorEvery = step >= 600 ? 6 : 5;
+  const first = Math.ceil(range.min / step);
+  const count = Math.floor(range.max / step) - first + 1;
+  return Array.from({ length: Math.min(count, 61) }, (_, index) => {
+    const tick = first + index;
+    return { position: positionPercent(tick * step, range), major: tick % majorEvery === 0 };
+  });
+}
+
+type PrecisionMarkPosition = { marker: PositionPrecisionMarker; from: number; to: number };
+export function precisionMarkPositions(markers: readonly PositionPrecisionMarker[], range: PositionWindow, fine: boolean) {
+  if (range.max <= range.min) return [];
+  const density = fine ? 60 : 90;
+  const positions = new Map<number, PrecisionMarkPosition>();
+  for (const marker of markers) {
+    if (!Number.isFinite(marker.time) || marker.time > range.max) continue;
+    const end = marker.end !== undefined && Number.isFinite(marker.end) ? Math.max(marker.time, marker.end) : marker.time;
+    if (end < range.min) continue;
+    const from = positionPercent(marker.time, range);
+    const to = positionPercent(end, range);
+    const cell = Math.round(from / 100 * density);
+    const previous = positions.get(cell);
+    if (previous && (previous.marker.label || !marker.label) && (previous.from === previous.to || from !== to)) continue;
+    positions.set(cell, { marker, from, to });
+  }
+  return [...positions.values()];
+}
+
+export function closestPrecisionMark(positions: readonly PrecisionMarkPosition[], value: number) {
+  let closest: PositionPrecisionMarker | undefined;
+  let distance = Infinity;
+  for (const { marker } of positions) {
+    if (!marker.label) continue;
+    const candidate = Math.abs(marker.time - value);
+    if (candidate < distance) { closest = marker; distance = candidate; }
+  }
+  return closest;
 }
 
 export function precisePositionAtPointer(clientX: number, startX: number, initial: number, width: number, range: PositionWindow, min: number, max: number, step: number) {

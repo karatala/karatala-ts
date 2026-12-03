@@ -261,6 +261,28 @@ test("the coarse ruler can cover the primary timeline without consuming its firs
   } finally { await state.close(); }
 });
 
+test("the overlay renders colored marks for both windows and describes the closest fine mark", async () => {
+  const state = fixture({ precise: true, overlay: true, openOnPress: true, initial: 51, maximum: 180, markers: [
+    { id: "opening", time: 52, label: "Opening", color: "red", icon: "M5 5h14v14H5z" },
+    { id: "verse", time: 70, end: 100, label: "Verse", color: "gold" },
+  ] });
+  try {
+    state.key("Enter"); await tick();
+    const panel = window.document.querySelector(".overlay-panel")!;
+    const fine = panel.querySelector(".position-ruler:not(.coarse-ruler)")!;
+    const full = panel.querySelector(".coarse-ruler")!;
+    expect(fine.querySelectorAll(".ruler-mark")).toHaveLength(1);
+    expect(full.querySelectorAll(".ruler-mark")).toHaveLength(2);
+    expect(full.querySelector(".range-mark")?.getAttribute("style")).toContain("gold");
+    expect(fine.querySelector(".ruler-marker-label")?.textContent).toContain("Opening");
+    expect(fine.querySelector(".ruler-marker-label svg")).not.toBeNull();
+    expect(full.querySelectorAll(".ruler-ticks > span")).toHaveLength(4);
+    expect(fine.querySelectorAll(".ruler-ticks > span")).toHaveLength(31);
+    state.key("Escape");
+    expect(state.events).toEqual([]);
+  } finally { await state.close(); }
+});
+
 test("Cancel discards overlay previews and Enter on a ruler commits the keyboard draft", async () => {
   const state = fixture({ precise: true, overlay: true, openOnPress: true, initial: 20, maximum: 100 });
   try {
