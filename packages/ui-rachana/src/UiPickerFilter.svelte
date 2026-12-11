@@ -2,8 +2,8 @@
   import UiTextInput from "./UiTextInput.svelte";
   import type { Snippet } from "svelte";
   import { useTranslation } from "./host";
-  import UiSegmentedButton from "./UiSegmentedButton.svelte";
   import UiSegmentedGroup from "./UiSegmentedGroup.svelte";
+  import UiCheckboxButton from "./UiCheckboxButton.svelte";
   import { uiIcons } from "./icons";
 
   let { query = $bindable(""), favoritesOnly = $bindable(false), searchLabel, showSearch = true, searchInput = $bindable(), children, onchange }: {
@@ -21,11 +21,11 @@
 <div class="instrument-source-filter">
   <UiSegmentedGroup label={searchLabel}>
     {@render children()}
-    <UiSegmentedButton class="instrument-favorites-filter" path={uiIcons.star} label={language.translate("Favorites only")} active={favoritesOnly} onclick={() => { favoritesOnly = !favoritesOnly; onchange?.(); }} />
   </UiSegmentedGroup>
 </div>
-{#if showSearch}
-  <div class="instrument-search">
+<div class="instrument-search">
+  {#if showSearch}
     <UiTextInput bind:input={searchInput} type="search" bind:value={query} placeholder={searchLabel} aria-label={searchLabel} oninput={() => onchange?.()} />
-  </div>
-{/if}
+  {/if}
+  <UiCheckboxButton class="instrument-favorites-filter" compact path={uiIcons.star} text={language.translate("only")} label={language.translate("Favorites only")} title={language.translate("Favorites only")} checked={favoritesOnly} onchange={checked => { favoritesOnly = checked; onchange?.(); }} />
+</div>
