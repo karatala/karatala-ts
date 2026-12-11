@@ -6,13 +6,14 @@
   import UiCheckboxButton from "./UiCheckboxButton.svelte";
   import { uiIcons } from "./icons";
 
-  let { query = $bindable(""), favoritesOnly = $bindable(false), searchLabel, showSearch = true, searchInput = $bindable(), children, onchange }: {
+  let { query = $bindable(""), favoritesOnly = $bindable(false), searchLabel, showSearch = true, searchInput = $bindable(), children, trailing, onchange }: {
     query?: string;
     favoritesOnly?: boolean;
     searchLabel: string;
     showSearch?: boolean;
     searchInput?: HTMLInputElement;
     children: Snippet;
+    trailing?: Snippet;
     onchange?: () => void;
   } = $props();
   const language = useTranslation();
@@ -28,4 +29,7 @@
     <UiTextInput bind:input={searchInput} type="search" bind:value={query} placeholder={searchLabel} aria-label={searchLabel} oninput={() => onchange?.()} />
   {/if}
   <UiCheckboxButton class="instrument-favorites-filter" compact path={uiIcons.star} text={language.translate("only")} label={language.translate("Favorites only")} title={language.translate("Favorites only")} checked={favoritesOnly} onchange={checked => { favoritesOnly = checked; onchange?.(); }} />
+  {#if trailing}
+    {@render trailing()}
+  {/if}
 </div>
