@@ -8,6 +8,7 @@
 
 - `src/pointer-focus.ts` releases pointer focus on the target window's next frame.
 - `src/hover-input.ts` owns document hover listeners and returns their disposer.
+- `src/context-menu.ts` stops the browser or WebView page menu outside editable text and returns its disposer. Applications show their own menus from their own contextmenu handlers.
 - `tests/hover-input.test.ts` preserves the existing Rachana DOM checks. `README.md` records provenance and limitations.
 
 ## Local Contracts

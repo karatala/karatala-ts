@@ -6,6 +6,8 @@
 
 `installHoverInput(ownerWindow: Window): () => void` saves the document root's `data-ui-hover` value and starts with `false`. Capture/passive pointerover, pointermove and pointerdown listeners enable hover for mouse and disable it for touch/pen. Other pointer types do not change the value. Window blur disables hover. Disposal removes all four listeners and restores the original attribute. Use one owner per document.
 
+`suppressNativeContextMenu(ownerDocument: Document): () => void` calls preventDefault on contextmenu events outside editable text, so the browser or WebView page menu (Back, Reload, Inspect) never opens. Text fields keep the system edit menu. Application handlers still receive the event. `isEditableTextTarget` is the shared check.
+
 ```ts
 import { installHoverInput, releasePointerFocus } from "@karatala/dom-input";
 

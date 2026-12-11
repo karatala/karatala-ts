@@ -7,7 +7,8 @@
 ## Ownership
 
 - Each package owns its implementation, contract, provenance and checks. Applications own commands, data, persistence, permissions and activation policy.
-- `packages/dom-input/AGENTS.md` owns M01. Other packages are not approved by its presence.
+- `packages/dom-input/AGENTS.md` owns M01 and the native context menu policy. Other packages are not approved by its presence.
+- `packages/date-format/AGENTS.md` owns the common date and time pattern. Applications own the stored setting and its field.
 - `packages/ui-theme/AGENTS.md` owns opt-in color aliases and separate corner presets. docs/UI_GUIDE.md owns common usage rules; application catalogs retain product approval. New shared presentation uses aliases; existing variants keep native color tokens and behavior. UiSelect and Dropdown share the selected Rachana presentation and KoMandir chevron.
 - `packages/ui-rachana/AGENTS.md` and `packages/ui-komandir/AGENTS.md` own the preserved UI variants from each application. Extract ready components with their dependency closure; compare variants only when choosing a common replacement or changing behavior.
 - `packages/ui-bootstrap/AGENTS.md` owns the independent static/DOM loading and emergency UI. Applications load its inline connection before their framework graph and own fatal-error policy and platform callbacks.
@@ -43,3 +44,4 @@
 - `packages/web-updater/AGENTS.md`: web-bundle core and optional native update hosts.
 - `packages/offline-shell/AGENTS.md`: production/development shell worker mechanisms.
 - `packages/browser-files/AGENTS.md`: browser picker and drop capture.
+- `packages/date-format/AGENTS.md`: common date and time pattern variables and rendering.
