@@ -22,7 +22,7 @@
   onclick={event => onchange(!checked, event)}>
   <span class="checkbox-mark" class:is-checked={checked || mixed} aria-hidden="true">
     {#if checked || mixed}
-      <svg width={markSize} height={markSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d={mixed ? "M6 12H18" : "M5 12.5L9.75 17.25L19 7"} /></svg>
+      <svg width={markSize} height={markSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path style="fill: none; stroke: currentColor" d={mixed ? "M6 12H18" : "M5 12.5L9.75 17.25L19 7"} /></svg>
     {/if}
   </span>
   {#if path}
