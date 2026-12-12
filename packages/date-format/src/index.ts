@@ -6,7 +6,7 @@ const shortMonths: Record<string, readonly string[]> = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   ru: ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"],
 };
-export const DEFAULT_DATE_FORMAT = "YYYY-MM-DD HH:ii(:ss)";
+export const DEFAULT_DATE_FORMAT = "YYYY MMM DD HH:ii(:ss)";
 export const DATE_FORMAT_ERROR = "Use a format such as DD MMM YYYY HH:ii(:ss) or MM/DD/YYYY hh:ii(:ss) A.";
 export const DATE_FORMAT_TOKENS = ["YYYY", "MM", "MMM", "DD", "HH", "hh", "ii", "ss", "A"] as const;
 type Field = typeof DATE_FORMAT_TOKENS[number];
@@ -51,16 +51,16 @@ function monthName(month: number, language: string): string {
   catch { return shortMonths.en![month]!; }
 }
 
-/** `shorten` hides the year, month and day parts that match `today`. */
-export function renderDate(value: string | number | Date | null | undefined, today: Date, pieces: readonly DateFormatPiece[], shorten: boolean, language: string): FormattedDate | null {
+/** `shorten` true hides the year, month and day parts that match `today`; "year" hides only the current year. */
+export function renderDate(value: string | number | Date | null | undefined, today: Date, pieces: readonly DateFormatPiece[], shorten: boolean | "year", language: string): FormattedDate | null {
   if (value === null || value === undefined || value === "") return null;
   const date = value instanceof Date ? value : new Date(value);
   if (!Number.isFinite(date.getTime())) return null;
   const year = date.getFullYear(), month = date.getMonth(), day = date.getDate(), hour = date.getHours();
   const pad = (number: number) => String(number).padStart(2, "0");
   const values: Record<Field, string> = { YYYY: String(year).padStart(4, "0"), MM: pad(month + 1), MMM: monthName(month, language), DD: pad(day), HH: pad(hour), hh: pad(hour % 12 || 12), ii: pad(date.getMinutes()), ss: pad(date.getSeconds()), A: hour < 12 ? "AM" : "PM" };
-  const sameYear = shorten && year === today.getFullYear();
-  const sameMonth = sameYear && month === today.getMonth();
+  const sameYear = shorten !== false && year === today.getFullYear();
+  const sameMonth = shorten === true && sameYear && month === today.getMonth();
   const sameDay = sameMonth && day === today.getDate();
   let dateMask = 0;
   for (const piece of pieces) {
@@ -87,8 +87,8 @@ export function renderDate(value: string | number | Date | null | undefined, tod
   return { parts, visible, full };
 }
 
-/** Formats a whole timestamp as plain text. An invalid format uses DEFAULT_DATE_FORMAT; an invalid date gives an empty string. */
-export function formatDateTime(value: string | number | Date | null | undefined, format: string = DEFAULT_DATE_FORMAT, language = "en"): string {
+/** Formats a timestamp as plain text and hides the current year by default. An invalid format uses DEFAULT_DATE_FORMAT; an invalid date gives an empty string. */
+export function formatDateTime(value: string | number | Date | null | undefined, format: string = DEFAULT_DATE_FORMAT, language = "en", shorten: boolean | "year" = "year"): string {
   const pieces = compileDateFormat(format) ?? compileDateFormat(DEFAULT_DATE_FORMAT)!;
-  return renderDate(value, new Date(), pieces, false, language)?.full ?? "";
+  return renderDate(value, new Date(), pieces, shorten, language)?.visible ?? "";
 }

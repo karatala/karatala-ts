@@ -11,7 +11,7 @@
 
 ## Local Contracts
 
-- The default is `YYYY-MM-DD HH:ii(:ss)`, which shows `2026-07-16 11:52:02`.
+- The default is `YYYY MMM DD HH:ii(:ss)`. `formatDateTime` hides the current year by default, so it shows `Jul 16 11:52:02` this year and `2025 Jul 16 11:52:02` for an older date.
 - Keep pattern syntax and validation identical in all consumers. Do not add locale-dependent defaults.
 - Runtime code has no dependencies and does nothing on import. Month names use built-in English and Russian tables and Intl for other languages.
 
