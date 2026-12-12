@@ -1,6 +1,6 @@
 # KoMandir UI variants
 
-All 32 public controls from KoMandir's src/web/ui with their props, interaction code, styles and local helper closure, plus the standalone TextEditor derived from ContentViewer. IconPicker takes its catalog and loading operations from icon-picker-host.ts.
+All 31 public controls from KoMandir's src/web/ui with their props, interaction code, styles and local helper closure, plus the standalone TextEditor derived from ContentViewer. IconPicker takes its catalog and loading operations from icon-picker-host.ts.
 
 ```ts
 import CheckButton from "@karatala/ui-komandir/CheckButton.svelte";

@@ -8,7 +8,6 @@
   const { choices: ICON_CHOICES, valueError: ICON_VALUE_ERROR, isConfiguredIcon, searchTranslation, loadCachedCommandIcons, loadCommandIconCatalog, loadIconTheme, loadIconThemes, activeIconThemeId, cachedIconTheme, rememberIconTheme } = useIconPickerHost();
   import Button from "./Button.svelte";
   import Dropdown from "./Dropdown.svelte";
-  import IconButton from "./IconButton.svelte";
   import Icon from "./Icon.svelte";
   import HelpButton from "./HelpButton.svelte";
   import MessageBar from "./MessageBar.svelte";
@@ -154,7 +153,7 @@
 
 <div class="icon-picker">
   <span>{message("Icon")}</span>
-  <IconButton class="icon-picker-trigger" label={message("Choose icon")} {disabled} aria-haspopup="dialog" aria-expanded={Boolean(anchor)}
+  <Button icon class="icon-picker-trigger" label={message("Choose icon")} {disabled} aria-haspopup="dialog" aria-expanded={Boolean(anchor)}
     title={value || fallback || message("Inherit")}
     onclick={event => {
       if (anchor) { anchor = null; return; }
@@ -169,7 +168,7 @@
       anchor = event.currentTarget;
     }}>
     <Icon name={value ? undefined : fallbackName} value={value ?? fallback} reference={value ? undefined : fallbackReference} />
-  </IconButton>
+  </Button>
 </div>
 
 {#if anchor}
@@ -185,10 +184,10 @@
     <Dropdown label={message("Icon category")} value={category} options={categories} disabled={loadingThemes || categories.length <= 1} onChange={value => { category = value; shown = 160; }} />
     <div class="icon-picker-results" bind:this={results} role="group" aria-label={message("Available icons")} aria-busy={loading || loadingCache || loadingThemes}>
       {#each choices.slice(0, shown) as icon (icon.value)}
-        <IconButton class="icon-picker-choice" label={icon.label} title={icon.group ? iconAssetGroupHint(icon.group, icon.label, message) : icon.value}
+        <Button icon class="icon-picker-choice" label={icon.label} title={icon.group ? iconAssetGroupHint(icon.group, icon.label, message) : icon.value}
           aria-pressed={icon.selected || source.trim() === icon.value} onkeydown={navigate} onclick={() => choose(icon.value)}>
           <Icon value={icon.value} reference={icon.reference} lazy />
-        </IconButton>
+        </Button>
       {:else}
         <span class="icon-picker-empty" role="status">{message(loading || loadingCache || loadingThemes ? "Loading icons…" : "No matching icons.")}</span>
       {/each}

@@ -5,7 +5,7 @@
   import Portal from "./internal/Portal.svelte";
   import { popupContains } from "./portal.ts";
   import { containModalTab, registerOverlay, returnFocus } from "./overlay-focus.ts";
-  import IconButton from "./IconButton.svelte";
+  import Button from "./Button.svelte";
   import Icon from "./Icon.svelte";
   import WindowTitleBar from "./WindowTitleBar.svelte";
 
@@ -148,18 +148,18 @@
     {/snippet}
       {@render titleButtons?.()}
       {#if onOpenWindow}
-        <IconButton ghost label={message("Open in separate window")} onclick={onOpenWindow}>
+        <Button icon ghost label={message("Open in separate window")} onclick={onOpenWindow}>
           <Icon name="window.detach" />
-        </IconButton>
+        </Button>
       {/if}
       {#if !compact}
-        <IconButton ghost label={message(maximized ? "Restore window size" : "Maximize")} aria-pressed={maximized} onclick={toggleMaximized}>
+        <Button icon ghost label={message(maximized ? "Restore window size" : "Maximize")} aria-pressed={maximized} onclick={toggleMaximized}>
           <Icon name={maximized ? "window.restore" : "window.maximize"} />
-        </IconButton>
+        </Button>
       {/if}
-      <IconButton ghost class="ui-close-button" label={message("Close")} disabled={closeDisabled} onclick={close}>
+      <Button icon ghost class="ui-close-button" label={message("Close")} disabled={closeDisabled} onclick={close}>
         <Icon name="sharedControls.remove" />
-      </IconButton>
+      </Button>
   </WindowTitleBar>
     <div class="window-content" data-window-content tabindex="-1" bind:this={body}>
       {@render children()}

@@ -355,9 +355,9 @@
     "name": "Button",
     "family": "buttons",
     "importPath": "@karatala/ui-komandir/Button.svelte",
-    "props": "interface Props extends HTMLButtonAttributes {\n    plain?: boolean;\n    tone?: \"default\" | \"primary\" | \"danger\";\n  }\n\nlet { type = \"button\", children, class: className = \"\", plain = false, tone = \"default\", ...attributes }: Props = $props()",
+    "props": "interface Props extends HTMLButtonAttributes {\n    plain?: boolean;\n    tone?: \"default\" | \"primary\" | \"danger\";\n    /** Accessible name; required for a button without visible text. */\n    label?: string;\n    /** Square icon-only shape with centered contents. */\n    icon?: boolean;\n    /** Transparent icon button surface. */\n    ghost?: boolean;\n  }\n\nlet { type = \"button\", children, class: className = \"\", plain = false, tone = \"default\", label, icon = false, ghost = false, ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/Button.svelte",
-    "usage": "<Button {disabled} onclick={()=>status=\"Default clicked\"}>Default</Button><Button tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"}>Save</Button><Button tone=\"danger\" {disabled}>Remove</Button>"
+    "usage": "<Button {disabled} onclick={()=>status=\"Default clicked\"}>Default</Button><Button tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"}>Save</Button><Button tone=\"danger\" {disabled}>Remove</Button><Button icon label=\"Close example\" {disabled} onclick={()=>status=\"Close requested\"}><Icon name=\"sharedControls.remove\" /></Button><Button icon ghost label=\"Ghost close example\" {disabled}><Icon name=\"sharedControls.remove\" /></Button>"
   },
   {
     "id": "komandir/CheckButton",
@@ -488,16 +488,6 @@
     "props": "let { name, value, themeKey, reference, applicationUrl, size, lazy = false, centerArtwork = false, themed = themeEnabled, class: className = \"\" }: { name?: IconName; value?: string; themeKey?: string; reference?: CommandIconReference; applicationUrl?: string; size?: number; lazy?: boolean; centerArtwork?: boolean; themed?: boolean; class?: string } = $props()",
     "source": "packages/ui-komandir/src/Icon.svelte",
     "usage": "<Icon name=\"sharedControls.check\" />\n    <Icon name=\"sharedControls.remove\" />\n    <Icon name=\"sharedControls.dropdown\" />\n    <span title=\"Application icon, with an extension-theme fallback\">\n      <Icon name=\"fileEntries.file\" themeKey=\"extension:.exe\" applicationUrl=\"/sample-icon.svg?application=1\" />\n    </span>\n    <span title=\"Unavailable application icon, retaining its extension-theme fallback\">\n      <Icon name=\"fileEntries.file\" themeKey=\"extension:.exe\" applicationUrl=\"/missing-application-icon.png\" />\n    </span>\n    <span title=\"Explicit icon takes priority over the application icon\">\n      <Icon name=\"fileEntries.file\" value=\"sharedControls.check\" themeKey=\"extension:.exe\" applicationUrl=\"/sample-icon.svg?application=1\" />\n    </span>"
-  },
-  {
-    "id": "komandir/IconButton",
-    "variant": "komandir",
-    "name": "IconButton",
-    "family": "buttons",
-    "importPath": "@karatala/ui-komandir/IconButton.svelte",
-    "props": "interface Props extends Omit<HTMLButtonAttributes, \"aria-label\"> {\n    label: string;\n    plain?: boolean;\n    tone?: \"default\" | \"primary\" | \"danger\";\n    ghost?: boolean;\n  }\n\nlet { label, children, ghost = false, class: className = \"\", ...attributes }: Props = $props()",
-    "source": "packages/ui-komandir/src/IconButton.svelte",
-    "usage": "<IconButton label=\"Close example\" {disabled} onclick={()=>status=\"Close requested\"}><Icon name=\"sharedControls.remove\" /></IconButton>"
   },
   {
     "id": "komandir/IconPicker",
@@ -677,7 +667,7 @@
     "importPath": "@karatala/ui-komandir/WindowTitleBar.svelte",
     "props": "let { heading, center, actions, trailingDrag, children }: { heading: Snippet; center?: Snippet; actions?: Snippet; trailingDrag?: Snippet; children: Snippet } = $props()",
     "source": "packages/ui-komandir/src/WindowTitleBar.svelte",
-    "usage": "<div class=\"title-stage\"><WindowTitleBar>{#snippet heading()}<strong>Memory window</strong>{/snippet}<IconButton label=\"Close title example\" onclick={()=>status=\"Close requested\"}><Icon name=\"sharedControls.remove\" /></IconButton></WindowTitleBar></div>"
+    "usage": "<div class=\"title-stage\"><WindowTitleBar>{#snippet heading()}<strong>Memory window</strong>{/snippet}<Button icon label=\"Close title example\" onclick={()=>status=\"Close requested\"}><Icon name=\"sharedControls.remove\" /></Button></WindowTitleBar></div>"
   },
   {
     "id": "bootstrap/StartupScreen",

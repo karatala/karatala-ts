@@ -10,7 +10,7 @@ New features use a listed control and its existing props, size, spacing, icon sc
 
 | Task | Start with | Keep explicit |
 | --- | --- | --- |
-| Action or icon action | UiButton; Button/IconButton | Accessible label, disabled state, command callback |
+| Action or icon action | UiButton; Button (`icon` for icon-only) | Accessible label, disabled state, command callback |
 | Boolean or mixed choice | UiCheckboxButton, UiSwitch; CheckButton/CheckMark, Switch | Mixed state, caption and application value |
 | Bounded number | UiNumberStepper | Min/max/step, commit timing and suffix after the number inside the control |
 | Text, search, time or multiline value | UiTextInput, UiTextArea, UiField | Form label, native attributes, draft and validation owner |

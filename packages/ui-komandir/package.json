@@ -36,7 +36,6 @@
     "./icon-svg-reference.ts": "./src/icon-svg-reference.ts",
     "./icon-theme-path.ts": "./src/icon-theme-path.ts",
     "./Icon.svelte": "./src/Icon.svelte",
-    "./IconButton.svelte": "./src/IconButton.svelte",
     "./Keycap.svelte": "./src/Keycap.svelte",
     "./MessageBar.svelte": "./src/MessageBar.svelte",
     "./MiniPopup.svelte": "./src/MiniPopup.svelte",

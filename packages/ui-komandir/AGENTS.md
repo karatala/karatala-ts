@@ -36,3 +36,4 @@
 ## Child DOX Index
 
 - `src/internal/AGENTS.md`: shared picker state, rendering adapters and optional popup movement without document-wide styles.
+- Button has no separate IconButton. Use icon for the square icon-only shape, label for the accessible name and ghost for a transparent icon surface.

@@ -3,7 +3,6 @@
   import { useKomandirUiHost } from "./host";
   const { message } = useKomandirUiHost();
   import Icon from "./Icon.svelte";
-  import IconButton from "./IconButton.svelte";
   import Button from "./Button.svelte";
 
   let { text, role = "alert", pending = false, link, action, onRetry, onClose }: { text: string; role?: "alert" | "status"; pending?: boolean; link?: { href: string; label: string; onOpen?(): void }; action?: { label: string; run(): void }; onRetry?(): void; onClose(): void } = $props();
@@ -20,13 +19,13 @@
         <a class="ui-button" href={link.href} target="_blank" rel="noopener" onclick={event => { link?.onOpen?.(); if (event.detail) event.currentTarget.blur(); }}>{link.label}</a>
       {/if}
       {#if onRetry}
-        <IconButton ghost label={message("Retry")} disabled={pending} aria-busy={pending} onclick={event => { onRetry?.(); if (event.detail) event.currentTarget.blur(); }}>
+        <Button icon ghost label={message("Retry")} disabled={pending} aria-busy={pending} onclick={event => { onRetry?.(); if (event.detail) event.currentTarget.blur(); }}>
           <Icon name="navigation.reload" class={pending ? "notification-spinner" : ""} />
-        </IconButton>
+        </Button>
       {/if}
-      <IconButton ghost class="ui-close-button" label={message("Dismiss notification")} onclick={event => { onClose(); if (event.detail) event.currentTarget.blur(); }}>
+      <Button icon ghost class="ui-close-button" label={message("Dismiss notification")} onclick={event => { onClose(); if (event.detail) event.currentTarget.blur(); }}>
         <Icon name="sharedControls.remove" />
-      </IconButton>
+      </Button>
     </div>
   </aside>
 </Portal>
