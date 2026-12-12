@@ -56,3 +56,4 @@
 ## Child DOX Index
 
 - No child scopes.
+- UiFavoriteButton keeps an unselected star faintly visible (85% opacity) instead of hiding it until row hover. A compact UiCheckboxButton orders mark, text, then icon from left to right.

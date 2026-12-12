@@ -139,5 +139,50 @@
     "choice": "merge",
     "updated": "2026-12-12T13:55:02.940Z",
     "note": "чтото среднее по стилю, у рачана серый фон кривой не факт что нужен, у командира не факт что нужна текста"
+  },
+  "component/buttons/Button": {
+    "choice": "merge",
+    "updated": "2026-12-12T15:32:58.264Z",
+    "note": "мы уже кнопки отдельно проработали, не знаю где и зачем нужны 2 большие кнопки из варианта рачана"
+  },
+  "component/buttons/FavoriteButton": {
+    "choice": "edit",
+    "updated": "2026-12-12T15:33:52.348Z",
+    "note": "выключенный не видно на этом фоне вообще, фон кнопки при ховере не нужен"
+  },
+  "component/buttons/IconButton": {
+    "choice": "drop",
+    "updated": "2026-12-12T15:34:22.676Z",
+    "note": "а разве обычная кнопка не делает все то же самое?"
+  },
+  "component/buttons/SplitButton": {
+    "note": "по сути это визуальный вариант сегмент кнопки, хз стоит оставить или нет",
+    "updated": "2026-12-12T15:35:07.666Z",
+    "choice": "edit"
+  },
+  "component/checks/CheckMark": {
+    "choice": "edit",
+    "updated": "2026-12-12T15:36:01.711Z",
+    "note": "разве это уже не используется в checkbutton и в таблицах?"
+  },
+  "component/colors/ColorPicker": {
+    "choice": "merge",
+    "updated": "2026-12-12T15:30:54.549Z",
+    "note": "а в чем вообще разница кноме цветов и скруглений темы?"
+  },
+  "component/selection/PickerFilter": {
+    "choice": "drop",
+    "updated": "2026-12-12T15:38:43.279Z",
+    "note": "я не знаю, если не переиспользуется нигде то можно наверн удалить, но  checkbutton тут явно не правильный почемуто - иконка звезды слева а не справа от текста"
+  },
+  "component/selection/SegmentedButton": {
+    "choice": "edit",
+    "updated": "2026-12-12T15:39:33.149Z",
+    "note": "ничего не понял, SegmentedButton и UiSegmentedButton разные чтоль?"
+  },
+  "component/selection/SegmentedControl": {
+    "choice": "merge",
+    "updated": "2026-12-12T15:40:26.490Z",
+    "note": "в чем разница с  SegmentedButton\\UiSegmentedButton?"
   }
 }
