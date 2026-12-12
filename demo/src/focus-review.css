@@ -33,6 +33,7 @@
 /* Sliders and disclosure rows have no field border; an inset shadow draws the same bottom line without moving the layout. */
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(input[type="range"], summary):focus-visible { outline: none; box-shadow: inset 0 -2px 0 var(--theme-demo-focus); }
 
-/* Buttons move down slightly while pressed, like a pressed shortcut keycap. */
-:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) button.ui-button:active:not(:disabled) { transform: translateY(1px); }
-@media (prefers-reduced-motion: reduce) { :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) button.ui-button:active:not(:disabled) { transform: none; } }
+/* Filled buttons look raised like the Rachana shortcut keycap: a darker bottom edge under the button. While pressed, the button moves down onto that edge. Declared after the focus reset so the edge stays visible on focus. */
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) button.ui-button.ui-button:not(.is-plain, .is-plain *, .ui-segmented *, .ui-segmented-group *, .ui-segmented-control *, .ui-number-stepper *, .ui-switch, [role="combobox"], .is-table-checkbox, .ui-close-button, .is-close, .ui-color-picker, :disabled) { box-shadow: 0 2px 0 rgb(0 0 0 / 35%); transition: transform 60ms ease-out, box-shadow 60ms ease-out; }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) button.ui-button.ui-button:not(.is-plain, .is-plain *, .ui-segmented *, .ui-segmented-group *, .ui-segmented-control *, .ui-number-stepper *, .ui-switch, [role="combobox"], .is-table-checkbox, .ui-close-button, .is-close, .ui-color-picker, :disabled):active { transform: translateY(2px); box-shadow: 0 0 0 rgb(0 0 0 / 35%); }
+@media (prefers-reduced-motion: reduce) { :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) button.ui-button.ui-button:not(.is-plain, .is-plain *, .ui-segmented *, .ui-segmented-group *, .ui-segmented-control *, .ui-number-stepper *, .ui-switch, [role="combobox"], .is-table-checkbox, .ui-close-button, .is-close, .ui-color-picker, :disabled) { transition: none; } }
