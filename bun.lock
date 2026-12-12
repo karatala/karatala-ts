@@ -8,7 +8,7 @@
     "demo": {
       "name": "@karatala/demo",
       "dependencies": {
-        "@karatala/dom-input": "workspace:*",
+        "@karatala/karatala-ts": "workspace:*",
         "@karatala/ui-bootstrap": "workspace:*",
         "@karatala/ui-komandir": "workspace:*",
         "@karatala/ui-rachana": "workspace:*",
@@ -24,26 +24,26 @@
         "vite": "8.3.0",
       },
     },
-    "packages/browser-files": {
-      "name": "@karatala/browser-files",
-      "version": "0.1.0",
-    },
-    "packages/dom-input": {
-      "name": "@karatala/dom-input",
+    "packages/karatala-ts": {
+      "name": "@karatala/karatala-ts",
       "version": "0.1.0",
       "devDependencies": {
         "happy-dom": "20.14.5",
       },
-    },
-    "packages/offline-shell": {
-      "name": "@karatala/offline-shell",
-      "version": "0.1.0",
+      "peerDependencies": {
+        "@capacitor/core": "^8.0.0",
+        "@capgo/capacitor-updater": "8.54.0",
+      },
+      "optionalPeers": [
+        "@capacitor/core",
+        "@capgo/capacitor-updater",
+      ],
     },
     "packages/ui-bootstrap": {
       "name": "@karatala/ui-bootstrap",
       "version": "0.1.0",
       "dependencies": {
-        "@karatala/dom-input": "file:../dom-input",
+        "@karatala/karatala-ts": "file:../karatala-ts",
       },
       "devDependencies": {
         "happy-dom": "20.14.5",
@@ -64,7 +64,7 @@
       "name": "@karatala/ui-rachana",
       "version": "0.1.0",
       "dependencies": {
-        "@karatala/dom-input": "file:../dom-input",
+        "@karatala/karatala-ts": "file:../karatala-ts",
         "@karatala/ui-komandir": "file:../ui-komandir",
       },
       "devDependencies": {
@@ -77,18 +77,6 @@
     "packages/ui-theme": {
       "name": "@karatala/ui-theme",
       "version": "0.1.0",
-    },
-    "packages/web-updater": {
-      "name": "@karatala/web-updater",
-      "version": "0.1.0",
-      "peerDependencies": {
-        "@capacitor/core": "^8.0.0",
-        "@capgo/capacitor-updater": "8.54.0",
-      },
-      "optionalPeers": [
-        "@capacitor/core",
-        "@capgo/capacitor-updater",
-      ],
     },
   },
   "packages": {
@@ -108,13 +96,9 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@karatala/browser-files": ["@karatala/browser-files@workspace:packages/browser-files"],
-
     "@karatala/demo": ["@karatala/demo@workspace:demo"],
 
-    "@karatala/dom-input": ["@karatala/dom-input@workspace:packages/dom-input"],
-
-    "@karatala/offline-shell": ["@karatala/offline-shell@workspace:packages/offline-shell"],
+    "@karatala/karatala-ts": ["@karatala/karatala-ts@workspace:packages/karatala-ts"],
 
     "@karatala/ui-bootstrap": ["@karatala/ui-bootstrap@workspace:packages/ui-bootstrap"],
 
@@ -123,8 +107,6 @@
     "@karatala/ui-rachana": ["@karatala/ui-rachana@workspace:packages/ui-rachana"],
 
     "@karatala/ui-theme": ["@karatala/ui-theme@workspace:packages/ui-theme"],
-
-    "@karatala/web-updater": ["@karatala/web-updater@workspace:packages/web-updater"],
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.6", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || 2.0.0-beta.2", "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2" } }, "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw=="],
 
@@ -289,8 +271,6 @@
     "ws": ["ws@8.23.0", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ=="],
 
     "zimmerframe": ["zimmerframe@1.1.5", "", {}, "sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA=="],
-
-    "@karatala/ui-bootstrap/@karatala/dom-input": ["@karatala/dom-input@file:packages/dom-input", { "devDependencies": { "happy-dom": "20.14.5" } }],
 
     "svelte/magic-string": ["magic-string@0.30.21", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.5" } }, "sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ=="],
   }
