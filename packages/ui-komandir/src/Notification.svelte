@@ -33,7 +33,7 @@
 
 <style>
   .ui-notification { position: fixed; top: 48px; right: 16px; z-index: 2400; display: flex; align-items: flex-start; gap: 8px; box-sizing: border-box; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 64px); padding: 10px; border-radius: var(--ui-corner-radius, 6px); color: var(--theme-workbench-foreground); background: color-mix(in srgb, var(--delete) 20%, var(--theme-workbench-surface)); box-shadow: var(--ui-popup-shadow); font-size: var(--ui-font-normal); line-height: 1.5; animation: notification-enter 150ms ease-out; }
-  .ui-notification p { flex: 1; min-width: 0; max-height: 30dvh; margin: 0; overflow: auto; overflow-wrap: anywhere; }
+  .ui-notification p { flex: 1; display: flex; align-items: center; min-width: 0; min-height: var(--notification-action-height, 26px); max-height: 30dvh; margin: 0; overflow: auto; overflow-wrap: anywhere; }
   .ui-notification[role="status"] { background: var(--theme-workbench-surface); }
   .notification-actions { display: flex; gap: 3px; }
   .notification-actions a { flex: none; align-self: flex-start; white-space: nowrap; text-decoration: none; }

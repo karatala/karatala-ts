@@ -63,7 +63,7 @@
   {:else if name === "UiTextArea"}<UiTextArea aria-label="Sample multiline text" bind:value={text} rows={4} maxlength={1000} {disabled} />
   {:else if name === "UiField"}<UiField label="Name"><UiTextInput aria-label="Name" bind:value={text} {disabled} /></UiField>
   {:else if name === "UiLoading"}<UiLoading label="Loading sample" />
-  {:else if name === "UiFloatingToolbar"}<div class="toolbar-stage"><UiFloatingToolbar label="Sample tools"><UiButton label="Add" variant="icon" text="+" /><UiButton label="Close tool" path={uiIcons.close} variant="icon" /></UiFloatingToolbar><p>Content area</p></div>
+  {:else if name === "UiFloatingToolbar"}<div class="toolbar-stage"><UiFloatingToolbar label="Sample tools"><UiButton label="Add" variant="icon" path="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" /><UiButton label="Close tool" path={uiIcons.close} variant="icon" /></UiFloatingToolbar><p>Content area</p></div>
   {:else if name === "UiIcon"}<UiIcon path={uiIcons.star} label="Star" /><UiIcon path={uiIcons.close} label="Close" />
   {:else if name === "UiCheckboxButton"}<UiCheckboxButton label="Enabled option" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label="Icon-only option" text="" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton compact label="Mixed state" checked={false} mixed {disabled} onchange={next=>checked=next} /><UiCheckboxButton appearance="table" label="Table selection" text="" {checked} {disabled} onchange={next=>checked=next} /><UiCheckboxButton appearance="table" label="Mixed table selection" text="" checked={false} mixed {disabled} onchange={next=>checked=next} />
   {:else if name === "UiSwitch"}<UiSwitch label="Automatic mode" {checked} {disabled} onchange={next=>checked=next} />
