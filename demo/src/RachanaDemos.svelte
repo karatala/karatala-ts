@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { installHoverInput } from "@karatala/dom-input";
+  import { installHoverInput } from "@karatala/karatala-ts/dom-input";
   import { provideRachanaUiHost } from "@karatala/ui-rachana/host.ts";
   import { uiIcons } from "@karatala/ui-rachana/icons.ts";
   import { browserColorSampler } from "@karatala/ui-komandir/color-sampler.ts";

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
   import { hasEscapePriorityOwner } from "./menu-keyboard";
-  import { releasePointerFocus } from "@karatala/dom-input";
+  import { releasePointerFocus } from "@karatala/karatala-ts/dom-input";
 
   let {
     label,

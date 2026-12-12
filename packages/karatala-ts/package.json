@@ -1,0 +1,40 @@
+{
+  "name": "@karatala/karatala-ts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "sideEffects": false,
+  "exports": {
+    "./date-format": "./src/date-format/index.ts",
+    "./dom-input": "./src/dom-input/index.ts",
+    "./dom-input/pointer-focus": "./src/dom-input/pointer-focus.ts",
+    "./dom-input/hover-input": "./src/dom-input/hover-input.ts",
+    "./dom-input/context-menu": "./src/dom-input/context-menu.ts",
+    "./browser-files": "./src/browser-files/index.ts",
+    "./offline-shell": "./src/offline-shell/index.ts",
+    "./web-updater": "./src/web-updater/core.ts",
+    "./web-updater/bun": "./src/web-updater/bun-host.ts",
+    "./web-updater/capacitor": "./src/web-updater/capacitor-host.ts",
+    "./web-updater/zip": "./src/web-updater/zip.ts"
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capgo/capacitor-updater": "8.54.0"
+  },
+  "peerDependenciesMeta": {
+    "@capacitor/core": {
+      "optional": true
+    },
+    "@capgo/capacitor-updater": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "bun test ./tests",
+    "check": "tsc --project tsconfig.json"
+  },
+  "devDependencies": {
+    "happy-dom": "20.14.5"
+  }
+}

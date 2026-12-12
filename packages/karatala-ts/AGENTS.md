@@ -1,0 +1,29 @@
+# @karatala/karatala-ts
+
+## Purpose
+
+- Own the shared non-UI logic for KoMandir, Rachana, Shravanam and future consumers as one package with one import path per module.
+
+## Ownership
+
+- Each folder in `src/` is one module with its own AGENTS.md and README.md. Tests for a module are in `tests/<module>/`.
+- `package.json` exports lists every public import path. Applications import only paths from that list, for example `@karatala/karatala-ts/date-format`.
+- UI packages (`ui-komandir`, `ui-rachana`, `ui-bootstrap`, `ui-theme`) stay separate because they need Svelte, CSS or Monaco.
+
+## Local Contracts
+
+- `sideEffects` is false. Importing any path must not start services, request permissions, register listeners or perform I/O, so bundlers keep only the code that an application imports.
+- A module must not import Svelte, CSS or another module's internal files. Host-specific code (Bun, Capacitor, node:zlib) has its own import path and is never reached from a portable path.
+- Add a new module as a new `src/<module>/` folder with an exports entry, AGENTS.md, README.md and tests. Do not create a new package for non-UI logic.
+
+## Verification
+
+- `bun test ./tests` from this folder runs all module tests. `bun run check` type-checks all modules except the Capacitor host, which needs its optional peers.
+
+## Child DOX Index
+
+- `src/date-format/AGENTS.md`: common date and time pattern variables and rendering.
+- `src/dom-input/AGENTS.md`: pointer focus, hover owner and native context menu suppression.
+- `src/browser-files/AGENTS.md`: browser picker and drop capture.
+- `src/offline-shell/AGENTS.md`: production and development shell worker generation.
+- `src/web-updater/AGENTS.md`: web-bundle core and optional native update hosts.

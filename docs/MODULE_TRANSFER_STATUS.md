@@ -4,10 +4,10 @@ Owner: karatala-ts owns source, public contracts, provenance and portable checks
 
 | Module | Found/matched | Extracted | Consumer connection | Verified |
 | --- | --- | --- | --- | --- |
-| M02 release discovery/orchestration | ✅ Rachana independent core | ✅ @karatala/web-updater root, byte-identical source | ✅ Rachana and Shravanam import the public core; [ ] KoMandir | ✅ Release/runtime/save-order checks and Rachana consumer checks passed; Shravanam source connection reviewed |
+| M02 release discovery/orchestration | ✅ Rachana independent core | ✅ @karatala/karatala-ts/web-updater root, byte-identical source | ✅ Rachana and Shravanam import the public core; [ ] KoMandir | ✅ Release/runtime/save-order checks and Rachana consumer checks passed; Shravanam source connection reviewed |
 | M03 Bun/ZIP and optional Capacitor | ✅ Rachana independent host entries | ✅ Explicit /bun, /zip, /capacitor entries, byte-identical source | ✅ Rachana host entries; Shravanam Bun desktop and Android/Capgo adapters with readiness/save barriers; [ ] KoMandir | ✅ Rachana package types and Bun/ZIP recovery checks passed; Shravanam source connection reviewed; [ ] native/Capacitor lifecycle acceptance |
-| M04 offline shell | ✅ Three existing policies retained | ✅ @karatala/offline-shell source generators | ✅ Shravanam listed shell; Rachana cached production and network-first development shells | ✅ Generated-script checks and isolated real-worker browser checks in both consumers; [ ] target-device acceptance |
-| M07 browser picker/drop | ✅ Shravanam filter boundary identified | ✅ @karatala/browser-files with caller options | ✅ Shravanam media adapter retains its filters and caller types | ✅ Memory checks and consumer picker callback check passed; [ ] native picker/grants |
+| M04 offline shell | ✅ Three existing policies retained | ✅ @karatala/karatala-ts/offline-shell source generators | ✅ Shravanam listed shell; Rachana cached production and network-first development shells | ✅ Generated-script checks and isolated real-worker browser checks in both consumers; [ ] target-device acceptance |
+| M07 browser picker/drop | ✅ Shravanam filter boundary identified | ✅ @karatala/karatala-ts/browser-files with caller options | ✅ Shravanam media adapter retains its filters and caller types | ✅ Memory checks and consumer picker callback check passed; [ ] native picker/grants |
 
 ## Transfer boundaries
 

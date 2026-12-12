@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
-  import { installHoverInput } from "@karatala/dom-input";
+  import { installHoverInput } from "@karatala/karatala-ts/dom-input";
   import "@karatala/ui-theme/komandir.css";
   import UiTextInput from "@karatala/ui-rachana/UiTextInput.svelte";
   import { provideKomandirUiHost } from "@karatala/ui-komandir/host.ts";

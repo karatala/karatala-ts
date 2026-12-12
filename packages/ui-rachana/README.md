@@ -9,7 +9,7 @@ import UiSelect from "@karatala/ui-rachana/UiSelect.svelte";
 import "@karatala/ui-rachana/styles.css";
 ```
 
-Svelte 5 is a peer. @karatala/dom-input supplies the shared pointer helper. There is no Bun/native runtime or install hook. The consumer compiles source and supplies the existing theme roles. styles.css is an opt-in bundle of existing UI selectors/tokens in original cascade order; it does not import music layout, audio or application services. Retain existing application theme styles while reconnecting consumers, then remove duplicates as a separate style-owner change.
+Svelte 5 is a peer. @karatala/karatala-ts/dom-input supplies the shared pointer helper. There is no Bun/native runtime or install hook. The consumer compiles source and supplies the existing theme roles. styles.css is an opt-in bundle of existing UI selectors/tokens in original cascade order; it does not import music layout, audio or application services. Retain existing application theme styles while reconnecting consumers, then remove duplicates as a separate style-owner change.
 
 ## Host boundary
 

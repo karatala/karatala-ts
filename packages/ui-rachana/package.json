@@ -69,7 +69,7 @@
     "happy-dom": "20.14.5"
   },
   "dependencies": {
-    "@karatala/dom-input": "file:../dom-input",
+    "@karatala/karatala-ts": "file:../karatala-ts",
     "@karatala/ui-komandir": "file:../ui-komandir"
   }
 }

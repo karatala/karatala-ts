@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onDestroy, tick, untrack } from "svelte";
-  import { releasePointerFocus } from "@karatala/dom-input";
+  import { releasePointerFocus } from "@karatala/karatala-ts/dom-input";
   import { hasEscapePriorityOwner } from "./menu-keyboard";
   import { alignPrecisionOverlay, closestPrecisionMark, insidePrecisionCancel, placePrecisionOverlay, positionAtPointer, positionAtRangePress, precisePositionAtPointer, precisionHoldDelay, precisionMarkPositions, precisionMoveThreshold, precisionWindow, rangePointerTrack, snapPosition, timeRulerTicks, type PositionPrecision, type PositionWindow } from "./position-precision";
   import { portal } from "./portal";

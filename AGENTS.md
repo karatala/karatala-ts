@@ -7,12 +7,10 @@
 ## Ownership
 
 - Each package owns its implementation, contract, provenance and checks. Applications own commands, data, persistence, permissions and activation policy.
-- `packages/dom-input/AGENTS.md` owns M01 and the native context menu policy. Other packages are not approved by its presence.
-- `packages/date-format/AGENTS.md` owns the common date and time pattern. Applications own the stored setting and its field.
+- `packages/karatala-ts/AGENTS.md` owns all shared non-UI logic as one package, `@karatala/karatala-ts`, with one import path per module: date-format, dom-input (M01 and the native context menu policy), browser-files, offline-shell and web-updater. New non-UI logic becomes a module there, not a new package. Applications own stored settings and their fields.
 - `packages/ui-theme/AGENTS.md` owns opt-in color aliases and separate corner presets. docs/UI_GUIDE.md owns common usage rules; application catalogs retain product approval. New shared presentation uses aliases; existing variants keep native color tokens and behavior. UiSelect and Dropdown share the selected Rachana presentation and KoMandir chevron.
 - `packages/ui-rachana/AGENTS.md` and `packages/ui-komandir/AGENTS.md` own the preserved UI variants from each application. Extract ready components with their dependency closure; compare variants only when choosing a common replacement or changing behavior.
 - `packages/ui-bootstrap/AGENTS.md` owns the independent static/DOM loading and emergency UI. Applications load its inline connection before their framework graph and own fatal-error policy and platform callbacks.
-- `packages/web-updater/AGENTS.md` owns release discovery, the separate Bun/Capacitor update entries and ZIP checks. `packages/offline-shell/AGENTS.md` owns explicit worker generation and the three preserved cache policies. `packages/browser-files/AGENTS.md` owns read-only picker/drop mechanisms with caller-owned filters.
 - `demo/AGENTS.md` owns individual component pages, shared family pages and isolated live previews. scripts/update-catalog.ts generates its runtime component/props/usage index.
 - `tools/AGENTS.md` owns optional repository synchronization. docs/REPOSITORY_SYNC.md owns its setup and operating limits. It is not a runtime package dependency.
 
@@ -35,13 +33,9 @@
 ## Child DOX Index
 
 - `tools/AGENTS.md`: cross-platform Git synchronization, local registry and isolated checks.
-- `packages/dom-input/AGENTS.md`: DOM focus/hover helpers and their tests.
+- `packages/karatala-ts/AGENTS.md`: shared non-UI modules (date-format, dom-input, browser-files, offline-shell, web-updater) and their tests.
 - `packages/ui-theme/AGENTS.md`: CSS color aliases, corner presets, root boundary and palette ownership.
 - `packages/ui-rachana/AGENTS.md`: preserved Rachana component variants.
 - `packages/ui-komandir/AGENTS.md`: preserved KoMandir component variants and overlay cluster.
 - `packages/ui-bootstrap/AGENTS.md`: first-paint and emergency DOM controls without a framework runtime.
 - `demo/AGENTS.md`: local component catalog and memory-only examples.
-- `packages/web-updater/AGENTS.md`: web-bundle core and optional native update hosts.
-- `packages/offline-shell/AGENTS.md`: production/development shell worker mechanisms.
-- `packages/browser-files/AGENTS.md`: browser picker and drop capture.
-- `packages/date-format/AGENTS.md`: common date and time pattern variables and rendering.

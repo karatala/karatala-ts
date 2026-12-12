@@ -1,7 +1,7 @@
 [
   {
-    "package": "web-updater",
-    "file": "src/core.ts",
+    "package": "karatala-ts",
+    "file": "src/web-updater/core.ts",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "0231177ddb5739742c5faef40432e9cc35a11b3c",
     "sourcePath": "modules/web-updater/core.ts",
@@ -10,8 +10,8 @@
     "adaptation": "none; independent explicit core, Bun, Capacitor and ZIP exports"
   },
   {
-    "package": "web-updater",
-    "file": "src/bun-host.ts",
+    "package": "karatala-ts",
+    "file": "src/web-updater/bun-host.ts",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "0231177ddb5739742c5faef40432e9cc35a11b3c",
     "sourcePath": "modules/web-updater/bun-host.ts",
@@ -20,8 +20,8 @@
     "adaptation": "none; independent explicit core, Bun, Capacitor and ZIP exports"
   },
   {
-    "package": "web-updater",
-    "file": "src/capacitor-host.ts",
+    "package": "karatala-ts",
+    "file": "src/web-updater/capacitor-host.ts",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "0231177ddb5739742c5faef40432e9cc35a11b3c",
     "sourcePath": "modules/web-updater/capacitor-host.ts",
@@ -30,8 +30,8 @@
     "adaptation": "none; independent explicit core, Bun, Capacitor and ZIP exports"
   },
   {
-    "package": "web-updater",
-    "file": "src/zip.ts",
+    "package": "karatala-ts",
+    "file": "src/web-updater/zip.ts",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "0231177ddb5739742c5faef40432e9cc35a11b3c",
     "sourcePath": "modules/web-updater/zip.ts",
@@ -40,8 +40,8 @@
     "adaptation": "none; independent explicit core, Bun, Capacitor and ZIP exports"
   },
   {
-    "package": "browser-files",
-    "file": "src/index.ts",
+    "package": "karatala-ts",
+    "file": "src/browser-files/index.ts",
     "sourceRepository": "karatala/shravanam",
     "sourceRevision": "3393f3a877c8048a516e3a981325f5f0662f13a8",
     "sourcePath": "src/browser-files.ts",
@@ -50,8 +50,8 @@
     "adaptation": "Media filtering is a caller-supplied picker option; BrowserPickedFile replaces the product-specific type name. Preserve null for unsupported picker, rejected cancellation and synchronous drop capture."
   },
   {
-    "package": "offline-shell",
-    "file": "src/listed-shell.ts",
+    "package": "karatala-ts",
+    "file": "src/offline-shell/listed-shell.ts",
     "sourceRepository": "karatala/shravanam",
     "sourceRevision": "3393f3a877c8048a516e3a981325f5f0662f13a8",
     "sourcePath": "public/service-worker.js",
@@ -60,8 +60,8 @@
     "adaptation": "Move registration/cache/fetch effects into an explicit self-contained installer. Namespace, revision, file list and optional activation message/development manifest are caller data. Retain separate listed cache-first, reload-aware cache-first and development network-first policies. Resolve development navigation/manifest paths against the worker scope."
   },
   {
-    "package": "offline-shell",
-    "file": "src/cached-shell.ts",
+    "package": "karatala-ts",
+    "file": "src/offline-shell/cached-shell.ts",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "0231177ddb5739742c5faef40432e9cc35a11b3c",
     "sourcePath": "public/service-worker.js",
@@ -70,8 +70,8 @@
     "adaptation": "Move registration/cache/fetch effects into an explicit self-contained installer. Namespace, revision, file list and optional activation message/development manifest are caller data. Retain separate listed cache-first, reload-aware cache-first and development network-first policies. Resolve development navigation/manifest paths against the worker scope."
   },
   {
-    "package": "offline-shell",
-    "file": "src/development-shell.ts",
+    "package": "karatala-ts",
+    "file": "src/offline-shell/development-shell.ts",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "0231177ddb5739742c5faef40432e9cc35a11b3c",
     "sourcePath": "public/service-worker-dev.js",

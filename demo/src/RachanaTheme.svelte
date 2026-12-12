@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
-  import { installHoverInput } from "@karatala/dom-input";
+  import { installHoverInput } from "@karatala/karatala-ts/dom-input";
   import "@karatala/ui-rachana/styles.css";
   import "@karatala/ui-theme/rachana.css";
   import { provideRachanaUiHost } from "@karatala/ui-rachana/host.ts";

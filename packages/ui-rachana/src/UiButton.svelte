@@ -2,7 +2,7 @@
   import type { Snippet } from "svelte";
   import type { HTMLButtonAttributes } from "svelte/elements";
   import UiIcon from "./UiIcon.svelte";
-  import { releasePointerFocus } from "@karatala/dom-input";
+  import { releasePointerFocus } from "@karatala/karatala-ts/dom-input";
 
   type Props = {
     label: string;

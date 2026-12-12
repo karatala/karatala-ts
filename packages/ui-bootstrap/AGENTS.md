@@ -11,7 +11,7 @@
 
 ## Local Contracts
 
-- Importing the package performs no I/O and installs no listeners. It needs only browser DOM and @karatala/dom-input; never import Svelte, Bun or a native bridge.
+- Importing the package performs no I/O and installs no listeners. It needs only browser DOM and @karatala/karatala-ts/dom-input; never import Svelte, Bun or a native bridge.
 - Insert startupMarkup before connectStartup. Inline its styles and the independent connection bundle before loading the application graph, so an application import, parse or mount failure cannot remove recovery controls.
 - Callers own language, error wording, global exception policy, clipboard permissions and native commands. Render error text as a textarea value, never HTML.
 - Error state is sticky until reload or disposal. A late complete call must not hide it. showError can restore the root after a successful startup removed it.

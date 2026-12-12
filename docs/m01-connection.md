@@ -13,10 +13,10 @@ Owner: karatala-ts. Source plans: Rachana `SHARED_REPOSITORY_PLAN.md` §7 and `U
 Each consumer adds this dependency to its own package.json, then updates its lockfile and installed resolution in an authorized dependency-install step:
 
 ```json
-"@karatala/dom-input": "file:vendor/shared/packages/dom-input"
+"@karatala/karatala-ts": "file:vendor/shared/packages/karatala-ts"
 ```
 
-Use `import { releasePointerFocus } from "@karatala/dom-input"` or `import { installHoverInput } from "@karatala/dom-input"`. Preserve all call sites, callback order, mounting and disposal. No aliases or application-to-application imports are needed.
+Use `import { releasePointerFocus } from "@karatala/karatala-ts/dom-input"` or `import { installHoverInput } from "@karatala/karatala-ts/dom-input"`. Preserve all call sites, callback order, mounting and disposal. No aliases or application-to-application imports are needed.
 
 | Consumer | Imports to replace |
 | --- | --- |

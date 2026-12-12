@@ -2,7 +2,7 @@
   import { onDestroy, type Snippet } from "svelte";
   import type { ControlColorSection } from "./control-types";
   import { hasEscapePriorityOwner } from "./menu-keyboard";
-  import { releasePointerFocus } from "@karatala/dom-input";
+  import { releasePointerFocus } from "@karatala/karatala-ts/dom-input";
   const volumeSections: ControlColorSection[] = [
     { color: "#36c978", from: 0 },
     { color: "#ffd34e", from: 50 },

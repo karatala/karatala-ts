@@ -22,6 +22,6 @@ The standalone catalog preview is /startup-preview.html, outside the Svelte prev
 
 ## Source
 
-Derived from karatala/Komprohit at de1c0135c8e6d1f766c54c095eee90d4ee3a3c14: src/app/startup-error.ts and index.html. The pure DOM error field, MDI copy/reload paths and startup presentation are retained with namespaced selectors. Window controls use the existing Rachana MDI geometry and explicit callbacks instead of DesktopStartupHeader's Svelte graph. Markup escaping, lifecycle, labels and modal focus form the reusable boundary. Shared pointer focus release comes from @karatala/dom-input.
+Derived from karatala/Komprohit at de1c0135c8e6d1f766c54c095eee90d4ee3a3c14: src/app/startup-error.ts and index.html. The pure DOM error field, MDI copy/reload paths and startup presentation are retained with namespaced selectors. Window controls use the existing Rachana MDI geometry and explicit callbacks instead of DesktopStartupHeader's Svelte graph. Markup escaping, lifecycle, labels and modal focus form the reusable boundary. Shared pointer focus release comes from @karatala/karatala-ts/dom-input.
 
 Source hashes and adaptations are in ../../docs/ui-provenance.json. GPL v3 and MDI attribution/license text are retained here.

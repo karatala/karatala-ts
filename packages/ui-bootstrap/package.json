@@ -9,7 +9,7 @@
     "./styles.css": "./src/styles.css"
   },
   "dependencies": {
-    "@karatala/dom-input": "file:../dom-input"
+    "@karatala/karatala-ts": "file:../karatala-ts"
   },
   "devDependencies": {
     "happy-dom": "20.14.5"

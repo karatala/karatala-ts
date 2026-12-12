@@ -1,4 +1,4 @@
-import { releasePointerFocus } from "@karatala/dom-input";
+import { releasePointerFocus } from "@karatala/karatala-ts/dom-input";
 import { startupLabels, type StartupLabels } from "./markup";
 export { startupMarkup, startupLabels, type StartupLabels, type StartupMarkup } from "./markup";
 
