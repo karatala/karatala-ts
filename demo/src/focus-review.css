@@ -9,7 +9,8 @@
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper:has(:focus-visible)::after {
   content: "";
   position: absolute;
-  inset-inline: 0;
+  /* Stay clear of rounded corners so the line looks the same on every control. */
+  inset-inline: var(--theme-demo-focus-inset, 4px);
   bottom: 0;
   z-index: 2;
   height: 2px;
@@ -28,3 +29,10 @@
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper:has(:focus-visible) .ui-button.ui-button.ui-button { background: transparent; }
 /* A switch marks only its track, so the label text is not highlighted. */
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-switch:focus-visible :is(.ui-switch-track, .switch-track) { outline: 2px solid var(--theme-demo-focus); outline-offset: 2px; box-shadow: none; }
+
+/* Fields, select triggers and disclosure rows draw the same straight inset line instead of a rounded bottom border. !important wins over the broad global field selectors. */
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(input:not([type="checkbox"], [type="radio"], [type="color"]), textarea, button[role="combobox"], summary):focus-visible:not(.ui-number-stepper *) { outline: none; border-bottom-color: transparent !important; background-image: linear-gradient(var(--theme-demo-focus), var(--theme-demo-focus)) !important; background-repeat: no-repeat !important; background-origin: border-box !important; background-position: 50% 100% !important; background-size: calc(100% - 2 * var(--theme-demo-focus-inset, 4px)) 2px !important; }
+
+/* Buttons move down slightly while pressed, like a pressed shortcut keycap. */
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) button.ui-button:active:not(:disabled) { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) button.ui-button:active:not(:disabled) { transform: none; } }
