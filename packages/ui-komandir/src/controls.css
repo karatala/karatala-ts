@@ -84,16 +84,11 @@
 .ui-choice > .ui-button { flex: 1 0 auto; white-space: nowrap; }
 .ui-choice-field { display: grid; gap: 4px; min-width: 0; }
 .ui-choice-field > span { color: var(--theme-workbench-muted); font-size: var(--ui-font-small); }
-.ui-split-button .ui-button.ui-split-action {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
+/* SplitButton uses the .ui-segmented group, so the corners and the 1 px gap match SegmentedControl. */
 .ui-split-button .ui-button.ui-split-menu {
   width: 20px;
   min-width: 20px;
   padding: 0;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
 }
 
 /* Shared select presentation owns fields and rows. This variant owns placement and palette inputs. */
