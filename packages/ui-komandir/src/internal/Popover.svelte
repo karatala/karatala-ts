@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, type Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
-  import { registerOverlay, returnFocus } from "./overlay-focus.ts";
+  import { registerOverlay, returnFocus } from "../overlay-focus.ts";
 
   interface Props extends Pick<HTMLAttributes<HTMLDivElement>, "class" | "style" | "tabindex" | "aria-label" | "aria-labelledby" | "aria-busy" | "onpointerdown" | "oncontextmenu"> {
     id?: string;

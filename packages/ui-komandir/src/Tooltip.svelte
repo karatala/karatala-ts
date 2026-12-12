@@ -15,7 +15,7 @@
   import { formatShortcut, shortcutFromEvent, shortcutSignature, type ShortcutBindings, type ShortcutCommandId, type KeyboardShortcut } from "./shortcut-codec.ts";
   import ShortcutHint from "./ShortcutHint.svelte";
   import Keycap from "./Keycap.svelte";
-  import Popover from "./Popover.svelte";
+  import Popover from "./internal/Popover.svelte";
   import Button from "./Button.svelte";
   import { useKomandirUiHost } from "./host";
   const { message } = useKomandirUiHost();

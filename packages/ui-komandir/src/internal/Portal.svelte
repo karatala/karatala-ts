@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { portal } from "./portal.ts";
+  import { portal } from "../portal.ts";
 
   let { children, to = "body" }: { children: Snippet; to?: string } = $props();
 </script>

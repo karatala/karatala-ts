@@ -18,7 +18,7 @@ New features use a listed control and its existing props, size, spacing, icon sc
 | Step, wheel or slider value | UiStepControl, UiValueControl, UiWheelButton, UiPositionSlider | Immediate/committed updates, reset and cancellation |
 | Segment or page choice | UiSegmentedButton/Control/Group; SegmentedControl/TabSurface | Both variants are allowed. Preserve keyboard and repeat-selection contracts. |
 | Dropdown or grid | UiSelect, UiComboButton, UiZoomSelect; Dropdown | Value type, disabled options, pointer focus and unchanged-value behavior |
-| Window or popup | ModalDialog, UiMiniPopup; WindowDialog, Dialog, MiniPopup, Popover, ConfirmPopover | Modal/nonmodal focus, nested Escape, trigger return and optional application geometry |
+| Window or popup | ModalDialog, UiMiniPopup; WindowDialog, MiniPopup, ConfirmPopover | Modal/nonmodal focus, nested Escape, trigger return and optional application geometry |
 | Context menu | UiContextMenu; ContextMenu, ContextSubmenu, ContextAction | Application commands, one overlay stack and keyboard opening |
 | Help and key hints | UiHelp, UiTooltip, UiKeycap, UiShortcutHint; HelpButton, Tooltip, Keycap, ShortcutHint | Automatic hint, explicit longer help and the correct shortcut save policy |
 | Color or icon | KoMandir ColorPicker; UiColorPicker for a Rachana host; IconPicker; UiIcon/Icon/SvgIcon | Commit/cancel, authored viewBox, catalog and cancellable loaders |

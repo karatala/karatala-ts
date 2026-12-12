@@ -1,15 +1,15 @@
 <script lang="ts">
   import { onMount, tick, type Snippet } from "svelte";
-  import Portal from "./Portal.svelte";
+  import Portal from "./internal/Portal.svelte";
   import { popupContains } from "./portal.ts";
-  import Popover from "./Popover.svelte";
+  import Popover from "./internal/Popover.svelte";
   import IconButton from "./IconButton.svelte";
   import Icon from "./Icon.svelte";
   import { useKomandirUiHost } from "./host";
   import { dragPopup } from "./internal/popup-drag.ts";
   const { message } = useKomandirUiHost();
 
-  let { title, trigger, side = "bottom", pending = false, draggable = false, showHeader = true, initialFocus, class: className = "", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: "bottom" | "right"; pending?: boolean; draggable?: boolean; showHeader?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): boolean | void; onFocusReturn(): void } = $props();
+  let { title, trigger, side = "bottom", align = "start", pending = false, draggable = false, showHeader = true, initialFocus, class: className = "", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: "bottom" | "right"; align?: "start" | "center"; pending?: boolean; draggable?: boolean; showHeader?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): boolean | void; onFocusReturn(): void } = $props();
   const popupId = $props.id();
   let left = $state(0);
   let top = $state(0);
@@ -39,7 +39,7 @@
       const bounds = root.getBoundingClientRect();
       const gap = 6 * scale;
       const flip = side === "right" ? rightEdge - anchor.right < bounds.width + gap && anchor.left - leftEdge > rightEdge - anchor.right : bottomEdge - anchor.bottom < bounds.height + gap && anchor.top - topEdge > bottomEdge - anchor.bottom;
-      const desiredLeft = side === "right" ? flip ? anchor.left - bounds.width - gap : anchor.right + gap : anchor.left;
+      const desiredLeft = side === "right" ? flip ? anchor.left - bounds.width - gap : anchor.right + gap : align === "center" ? anchor.left + (anchor.width - bounds.width) / 2 : anchor.left;
       const desiredTop = side === "bottom" ? flip ? anchor.top - bounds.height - gap : anchor.bottom + gap : anchor.top;
       left = Math.max(leftEdge, Math.min(desiredLeft, rightEdge - bounds.width)) / scale;
       top = Math.max(topEdge, Math.min(desiredTop, bottomEdge - bounds.height)) / scale;

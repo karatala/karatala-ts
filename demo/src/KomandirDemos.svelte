@@ -15,7 +15,6 @@
   import ContextMenu from "@karatala/ui-komandir/ContextMenu.svelte";
   import ContextSubmenu from "@karatala/ui-komandir/ContextSubmenu.svelte";
   import DataTable from "@karatala/ui-komandir/DataTable.svelte";
-  import Dialog from "@karatala/ui-komandir/Dialog.svelte";
   import Dropdown from "@karatala/ui-komandir/Dropdown.svelte";
   import FileDate from "@karatala/ui-komandir/FileDate.svelte";
   import HelpButton from "@karatala/ui-komandir/HelpButton.svelte";
@@ -27,8 +26,6 @@
   import MiniPopup from "@karatala/ui-komandir/MiniPopup.svelte";
   import Notification from "@karatala/ui-komandir/Notification.svelte";
   import PathLabel from "@karatala/ui-komandir/PathLabel.svelte";
-  import Popover from "@karatala/ui-komandir/Popover.svelte";
-  import Portal from "@karatala/ui-komandir/Portal.svelte";
   import RowSweepHandle from "@karatala/ui-komandir/RowSweepHandle.svelte";
   import SegmentedControl from "@karatala/ui-komandir/SegmentedControl.svelte";
   import ShortcutHint from "@karatala/ui-komandir/ShortcutHint.svelte";
@@ -62,7 +59,7 @@
   function select(next:string){value=next;status="Selected: "+next;}
 </script>
 <div class="preview-host">
-  {#if ["Button","IconButton","IconPicker","CheckButton","Switch","Dropdown","SegmentedControl","TabSurface","SplitButton","Tooltip","Notification","WindowDialog","MiniPopup","ConfirmPopover","ContextMenu","ContextSubmenu","ContextAction","Portal","Dialog","Popover"].includes(name)}<div class="preview-tools"><CheckButton label="Disabled" checked={disabled} onChange={next=>disabled=next} /></div>{/if}
+  {#if ["Button","IconButton","IconPicker","CheckButton","Switch","Dropdown","SegmentedControl","TabSurface","SplitButton","Tooltip","Notification","WindowDialog","MiniPopup","ConfirmPopover","ContextMenu","ContextSubmenu","ContextAction"].includes(name)}<div class="preview-tools"><CheckButton label="Disabled" checked={disabled} onChange={next=>disabled=next} /></div>{/if}
   <div class="sample">
   {#if name==="TextEditor"}<div class="preview-tools"><Button disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||"text";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</Button><CheckButton label="Read only" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style="width:100%;height:320px"><TextEditor bind:this={textEditor} label="Example document" language="markdown" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status="Cannot start the local editor"} /></div>
   {:else if name==="Button"}<Button {disabled} onclick={()=>status="Default clicked"}>Default</Button><Button tone="primary" {disabled} onclick={()=>status="Saved"}>Save</Button><Button tone="danger" {disabled}>Remove</Button>
@@ -105,8 +102,6 @@
   {:else if name==="MiniPopup"}<Button {disabled} onclick={launch}>Open popup</Button>{#if open}<MiniPopup title="Memory popup" {trigger} onClose={close} onFocusReturn={focusReturn}><input aria-label="Popup name" value="Sample" /><Button onclick={close}>Close</Button></MiniPopup>{/if}
   {:else if name==="ConfirmPopover"}<Button {disabled} onclick={launch}>Confirm action</Button>{#if open}<ConfirmPopover label="Confirm sample" message="Apply this memory-only action?" confirmLabel="Apply" cancelLabel="Cancel" left={20} top={75} {trigger} pending={false} error="" onConfirm={()=>{status="Applied";close();}} onClose={close} onFocusReturn={focusReturn} />{/if}
   {:else if name==="ContextMenu"||name==="ContextSubmenu"||name==="ContextAction"}<Button {disabled} onclick={launch}>Open actions</Button>{#if open}<ContextMenu label="Sample actions" {trigger} onClose={close} onFocusReturn={focusReturn}><Button role="menuitem" onclick={()=>{status="Open requested";close();}}>Open</Button><ContextAction label="Copy sample" onclick={()=>{status="Copy requested";close();}}><Icon name="sharedControls.check" /></ContextAction><ContextSubmenu label="More"><Button role="menuitem" onclick={()=>{status="Details requested";close();}}>Details</Button></ContextSubmenu></ContextMenu>{/if}
-  {:else if name==="Portal"}<Button {disabled} onclick={launch}>Show portalled content</Button>{#if open}<Portal><div class="demo-overlay"><p>Rendered through Portal into this document.</p><Button onclick={close}>Close portal</Button></div></Portal>{/if}
-  {:else if name==="Dialog"||name==="Popover"}<Button {disabled} onclick={launch}>Open {name}</Button>{#if open}<Portal>{#if name==="Dialog"}<Dialog class="demo-overlay" aria-label="Memory dialog" onClose={close} onFocusReturn={focusReturn}><p>Modal focus and Escape owner</p><input aria-label="Dialog text" value="Sample" /><Button onclick={close}>Close dialog</Button></Dialog>{:else}<Popover class="demo-overlay" aria-label="Memory popover" onClose={close} onFocusReturn={focusReturn}><p>Nonmodal popover</p><Button onclick={close}>Close popover</Button></Popover>{/if}</Portal>{/if}
   {/if}
   </div>
   <output class="demo-status" aria-label="Example result">{status}</output>

@@ -2,8 +2,8 @@
   import { useKomandirUiHost } from "./host";
   const { message } = useKomandirUiHost();
   import { onMount, setContext, tick, untrack, type Snippet } from "svelte";
-  import Popover from "./Popover.svelte";
-  import Portal from "./Portal.svelte";
+  import Popover from "./internal/Popover.svelte";
+  import Portal from "./internal/Portal.svelte";
   import Button from "./Button.svelte";
   import { popupContains } from "./portal.ts";
   import "./context-menu.css";

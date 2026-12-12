@@ -1,6 +1,6 @@
 # KoMandir UI variants
 
-All 35 existing controls from KoMandir's src/web/ui with their props, interaction code, styles and local helper closure, plus the standalone TextEditor derived from ContentViewer. IconPicker takes its catalog and loading operations from icon-picker-host.ts.
+All 32 public controls from KoMandir's src/web/ui with their props, interaction code, styles and local helper closure, plus the standalone TextEditor derived from ContentViewer. IconPicker takes its catalog and loading operations from icon-picker-host.ts.
 
 ```ts
 import CheckButton from "@karatala/ui-komandir/CheckButton.svelte";
@@ -58,7 +58,7 @@ IconPicker requires provideIconPickerHost from icon-picker-host.ts in addition t
 
 The component instance exposes `applyEdit(transform)`. The transform receives the current plain model text and `{start, end}` selection offsets, then returns `{start, end, text, selectionStart, selectionEnd}`. The first range is replaced with `text`; selection offsets refer to the resulting document. Offsets exclude an optional BOM, which the model retains. This synchronous operation acts on that editor only, emits its normal input callback, adds a native undo boundary and restores focus/selection. It returns false for unavailable/read-only/disabled editors, invalid ranges or an oversized edit. `focus()` returns focus to an available non-disabled editor without editing its text or selection. Hosts build formatting controls from their prepared buttons and retain application history; this editor does not execute Markdown or HTML. Map `editorGutter.background` and `editorOverviewRuler.background` to the editor surface in a custom Monaco theme so the model has no contrasting side strips.
 
-Adopt Portal, Dialog, Popover, portal.ts and overlay-focus.ts together with their callers so one document has one stack. Table selection/commands, path authorization and persisted window policy stay with callers. See ../../docs/ui-provenance.json for every source path/hash and ../../docs/UI_TRANSFER_STATUS.md for checks. Source revision: ffb699e5b5d31007932ebe912dc5e20d3d77cad4 in the KoMandir Bun utilities repository.
+Portal and Popover are private (src/internal) and Dialog was removed: use MiniPopup, ConfirmPopover, ContextMenu or WindowDialog. portal.ts and overlay-focus.ts keep one overlay stack per document. Table selection/commands, path authorization and persisted window policy stay with callers. See ../../docs/ui-provenance.json for every source path/hash and ../../docs/UI_TRANSFER_STATUS.md for checks. Source revision: ffb699e5b5d31007932ebe912dc5e20d3d77cad4 in the KoMandir Bun utilities repository.
 
 - ✅ Extracted all 35 components and local CSS/helpers with host boundaries for translations, icons, window storage and picker loading.
 - ✅ Shared demo type/Svelte check, all preview mounts and representative actions completed.

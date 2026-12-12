@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Portal from "./Portal.svelte";
+  import Portal from "./internal/Portal.svelte";
   import { useKomandirUiHost } from "./host";
   const { message } = useKomandirUiHost();
   import Icon from "./Icon.svelte";

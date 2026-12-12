@@ -2,7 +2,7 @@
   import { useKomandirUiHost } from "./host";
   const { message, loadInterfaceState, saveInterfaceState } = useKomandirUiHost();
   import { onMount, type Snippet } from "svelte";
-  import Portal from "./Portal.svelte";
+  import Portal from "./internal/Portal.svelte";
   import { popupContains } from "./portal.ts";
   import { containModalTab, registerOverlay, returnFocus } from "./overlay-focus.ts";
   import IconButton from "./IconButton.svelte";

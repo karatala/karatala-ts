@@ -7,7 +7,7 @@
     "importPath": "@karatala/ui-rachana/ModalDialog.svelte",
     "props": "let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, modal = true, stretchContent = false, translate: translateLabel, class: className = \"\" }: {\n    title: string;\n    layoutKey: string;\n    onclose?: () => void;\n    translate?: (text: string) => string;\n    children: Snippet;\n    actions?: Snippet;\n    titleStart?: Snippet;\n    titleEnd?: Snippet;\n    showTitle?: boolean;\n    modal?: boolean;\n    stretchContent?: boolean;\n    class?: string;\n  } = $props()",
     "source": "packages/ui-rachana/src/ModalDialog.svelte",
-    "usage": "<UiButton label=\"Open window\" text=\"Open window\" {disabled} onclick={()=>open=true} />{#if open}<ModalDialog title=\"Memory window\" layoutKey=\"demo\" onclose={()=>open=false}><UiTextInput aria-label=\"Window text\" bind:value={text} /><UiHelp label=\"Window help\" sections={[{title:\"Help\",text:\"First Escape closes help, second closes this window.\"}]} />{#snippet actions()}<UiButton label=\"Save window\" text=\"Save\" onclick={()=>{status=\"Saved: \"+text;open=false;}} /><UiButton label=\"Cancel window\" text=\"Cancel\" onclick={()=>open=false} />{/snippet}</ModalDialog>{/if}"
+    "usage": "<UiButton label=\"Open window\" text=\"Open window\" {disabled} onclick={()=>open=true} />{#if open}<ModalDialog title=\"Memory window\" layoutKey=\"demo\" onclose={()=>open=false}>{#snippet titleEnd()}<UiHelp label=\"Window help\" sections={[{title:\"Help\",text:\"First Escape closes help, second closes this window.\"}]} />{/snippet}<UiTextInput aria-label=\"Window text\" bind:value={text} />{#snippet actions()}<UiButton label=\"Save window\" text=\"Save\" onclick={()=>{status=\"Saved: \"+text;open=false;}} /><UiButton label=\"Cancel window\" text=\"Cancel\" onclick={()=>open=false} />{/snippet}</ModalDialog>{/if}"
   },
   {
     "id": "rachana/TimelineFlag",
@@ -75,7 +75,7 @@
     "name": "UiContextMenu",
     "family": "menus",
     "importPath": "@karatala/ui-rachana/UiContextMenu.svelte",
-    "props": "let { children, label, onopen, onselect, actionsFor, holdOnMouse = false, class: className = \"shell-menu\" }: { children: Snippet; label: string; holdOnMouse?: boolean; onopen?: () => void; onselect?: () => void; actionsFor?: (target: Element, clientX?: number) => ContextMenuAction[]; class?: string } = $props()",
+    "props": "let { children, label, onopen, onselect, actionsFor, holdOnMouse = false, holdOnControls = true, class: className = \"shell-menu\" }: { children: Snippet; label: string; holdOnMouse?: boolean; holdOnControls?: boolean; onopen?: () => void; onselect?: () => void; actionsFor?: (target: Element, clientX?: number) => ContextMenuAction[]; class?: string } = $props()",
     "source": "packages/ui-rachana/src/UiContextMenu.svelte",
     "usage": "<UiContextMenu label=\"Sample actions\" actionsFor={()=>[{label:\"Open\",run:()=>status=\"Open requested\"},{label:\"Copy\",run:()=>status=\"Copy requested\"}]}><UiButton label=\"Context menu target\" text=\"Right-click or Shift+F10\" {disabled} /></UiContextMenu>"
   },
@@ -185,7 +185,7 @@
     "name": "UiPickerFilter",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiPickerFilter.svelte",
-    "props": "let { query = $bindable(\"\"), favoritesOnly = $bindable(false), searchLabel, showSearch = true, searchInput = $bindable(), children, onchange }: {\n    query?: string;\n    favoritesOnly?: boolean;\n    searchLabel: string;\n    showSearch?: boolean;\n    searchInput?: HTMLInputElement;\n    children: Snippet;\n    onchange?: () => void;\n  } = $props()",
+    "props": "let { query = $bindable(\"\"), favoritesOnly = $bindable(false), searchLabel, showSearch = true, searchInput = $bindable(), children, trailing, onchange }: {\n    query?: string;\n    favoritesOnly?: boolean;\n    searchLabel: string;\n    showSearch?: boolean;\n    searchInput?: HTMLInputElement;\n    children: Snippet;\n    trailing?: Snippet;\n    onchange?: () => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiPickerFilter.svelte",
     "usage": "<UiPickerFilter searchLabel=\"Search samples\" bind:query={text} bind:favoritesOnly={checked}><UiSegmentedButton label=\"All\" text=\"All\" active /></UiPickerFilter>"
   },
@@ -275,7 +275,7 @@
     "name": "UiSwipeAction",
     "family": "buttons",
     "importPath": "@karatala/ui-rachana/UiSwipeAction.svelte",
-    "props": "let { label, removeLabel, path, disabled = false, onremove, children }: { label: string; removeLabel: string; path: string; disabled?: boolean; onremove: () => void | Promise<void>; children: Snippet } = $props()",
+    "props": "let { label, leftActions, rightActions = [], removeLabel, path, disabled = false, onremove, children }: {\n    label: string;\n    leftActions?: readonly SwipeAction[];\n    rightActions?: readonly SwipeAction[];\n    removeLabel?: string;\n    path?: string;\n    disabled?: boolean;\n    onremove?: () => unknown;\n    children: Snippet;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiSwipeAction.svelte",
     "usage": "<div class=\"swipe-stage\"><UiSwipeAction label=\"Sample card\" removeLabel=\"Remove sample\" path={uiIcons.close} {disabled} onremove={()=>{status=\"Removal requested\";}}><article class=\"swipe-card\"><span>A complete sample title that wraps to the available card width</span><UiButton label=\"Open sample\" text=\"Open\" {disabled} onclick={()=>status=\"Open requested\"} /></article></UiSwipeAction></div>"
   },
@@ -315,7 +315,7 @@
     "name": "UiTooltip",
     "family": "help",
     "importPath": "@karatala/ui-rachana/UiTooltip.svelte",
-    "props": "let { delayMs, resolveShortcuts, shortcutEditor }: { delayMs: number; resolveShortcuts?: (element: Element) => ShortcutTarget[]; shortcutEditor?: Snippet<[ShortcutTarget[], string]> } = $props()",
+    "props": "let { delayMs, touchButtonHints = false, onTouchHintChange, resolveShortcuts, shortcutEditor }: { delayMs: number; touchButtonHints?: boolean; onTouchHintChange?: (active: boolean) => void; resolveShortcuts?: (element: Element) => ShortcutTarget[]; shortcutEditor?: Snippet<[ShortcutTarget[], string]> } = $props()",
     "source": "packages/ui-rachana/src/UiTooltip.svelte",
     "usage": "<UiButton label=\"Tooltip example\" text=\"Hover or focus\" title=\"A real delayed tooltip\" />"
   },
@@ -335,7 +335,7 @@
     "name": "UiWheelButton",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiWheelButton.svelte",
-    "props": "let {\n    label,\n    value,\n    options,\n    direction = \"vertical\",\n    wheel = false,\n    centerText,\n    caption,\n    loop = false,\n    stepMultiplier = 1,\n    dragMultiplier = 1,\n    toolbar = false,\n    disabled = false,\n    actions,\n    class: className = \"\",\n    onchange,\n  }: {\n    label: string;\n    value: string;\n    options: readonly ComboButtonOption[];\n    direction?: \"horizontal\" | \"vertical\";\n    wheel?: boolean;\n    centerText?: string;\n    caption?: string;\n    loop?: boolean;\n    stepMultiplier?: number;\n    dragMultiplier?: number;\n    toolbar?: boolean;\n    disabled?: boolean;\n    actions?: WheelCommandActions;\n    class?: string;\n    onchange: (value: string) => void;\n  } = $props()",
+    "props": "let {\n    label,\n    value,\n    options,\n    direction = \"vertical\",\n    wheel = false,\n    cycleOnClick = false,\n    size,\n    centerText,\n    caption,\n    loop = false,\n    stepMultiplier = 1,\n    dragMultiplier = 1,\n    toolbar = false,\n    disabled = false,\n    actions,\n    class: className = \"\",\n    onchange,\n  }: {\n    label: string;\n    value: string;\n    options: readonly ComboButtonOption[];\n    direction?: \"horizontal\" | \"vertical\";\n    wheel?: boolean;\n    cycleOnClick?: boolean;\n    size?: number;\n    centerText?: string;\n    caption?: string;\n    loop?: boolean;\n    stepMultiplier?: number;\n    dragMultiplier?: number;\n    toolbar?: boolean;\n    disabled?: boolean;\n    actions?: WheelCommandActions;\n    class?: string;\n    onchange: (value: string) => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiWheelButton.svelte",
     "usage": "<UiWheelButton label=\"Scope wheel\" value={choice} {options} wheel {disabled} onchange={select} /><UiContextMenu label=\"Wheel command card\" actionsFor={()=>[{label:\"Command details\",run:()=>status=\"Command details\"}]}><UiWheelButton label=\"Wheel with command actions\" value={choice} {options} wheel {disabled} actions={{closeLabel:\"Close\",helpLabel:\"Help\",favoriteLabel:\"Favorite\",favorite:checked,toggleFavorite:()=>{checked=!checked;},closeHelp:()=>{status=\"Help requested\";}}} onchange={select} /></UiContextMenu>"
   },
@@ -450,16 +450,6 @@
     "usage": "<DataTable role=\"table\" aria-label=\"Sample records\" style={\"--table-columns:\"+width+\"px 70px;--table-min-width:220px\"}><div class=\"ui-table-header\" role=\"row\"><ColumnHeader label=\"Name\" sorted={ascending?\"ascending\":\"descending\"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><span role=\"columnheader\">Size</span></div>{#each [{name:\"Alpha.txt\",size:10},{name:\"Beta.txt\",size:20}] as row,idx}<TableRow active={idx===1} selected={idx===0}><span role=\"cell\">{row.name}</span><span role=\"cell\">{row.size}</span></TableRow>{/each}</DataTable>"
   },
   {
-    "id": "komandir/Dialog",
-    "variant": "komandir",
-    "name": "Dialog",
-    "family": "windows",
-    "importPath": "@karatala/ui-komandir/Dialog.svelte",
-    "props": "interface Props extends Pick<HTMLAttributes<HTMLDivElement>, \"class\" | \"style\" | \"aria-label\" | \"aria-labelledby\" | \"onmousedown\"> {\n    children: Snippet;\n    onClose(): void;\n    initialFocus?: string;\n    interactiveBackground?: boolean;\n    onFocusReturn(): void;\n  }\n\nlet { children, onClose, initialFocus, interactiveBackground = false, onFocusReturn, ...attributes }: Props = $props()",
-    "source": "packages/ui-komandir/src/Dialog.svelte",
-    "usage": "<Button {disabled} onclick={launch}>Open {name}</Button>{#if open}<Portal>{#if name===\"Dialog\"}<Dialog class=\"demo-overlay\" aria-label=\"Memory dialog\" onClose={close} onFocusReturn={focusReturn}><p>Modal focus and Escape owner</p><input aria-label=\"Dialog text\" value=\"Sample\" /><Button onclick={close}>Close dialog</Button></Dialog>{:else}<Popover class=\"demo-overlay\" aria-label=\"Memory popover\" onClose={close} onFocusReturn={focusReturn}><p>Nonmodal popover</p><Button onclick={close}>Close popover</Button></Popover>{/if}</Portal>{/if}"
-  },
-  {
     "id": "komandir/Dropdown",
     "variant": "komandir",
     "name": "Dropdown",
@@ -545,7 +535,7 @@
     "name": "MiniPopup",
     "family": "windows",
     "importPath": "@karatala/ui-komandir/MiniPopup.svelte",
-    "props": "let { title, trigger, side = \"bottom\", pending = false, draggable = false, showHeader = true, initialFocus, class: className = \"\", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: \"bottom\" | \"right\"; pending?: boolean; draggable?: boolean; showHeader?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): boolean | void; onFocusReturn(): void } = $props()",
+    "props": "let { title, trigger, side = \"bottom\", align = \"start\", pending = false, draggable = false, showHeader = true, initialFocus, class: className = \"\", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: \"bottom\" | \"right\"; align?: \"start\" | \"center\"; pending?: boolean; draggable?: boolean; showHeader?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): boolean | void; onFocusReturn(): void } = $props()",
     "source": "packages/ui-komandir/src/MiniPopup.svelte",
     "usage": "<Button {disabled} onclick={launch}>Open popup</Button>{#if open}<MiniPopup title=\"Memory popup\" {trigger} onClose={close} onFocusReturn={focusReturn}><input aria-label=\"Popup name\" value=\"Sample\" /><Button onclick={close}>Close</Button></MiniPopup>{/if}"
   },
@@ -568,26 +558,6 @@
     "props": "let { value, children }: { value: string; children?: Snippet<[string]> } = $props()",
     "source": "packages/ui-komandir/src/PathLabel.svelte",
     "usage": "<div style=\"width:240px;max-width:100%\"><PathLabel value=\"/Documents/Projects/Archive/Long folder/recording.wav\" /></div>"
-  },
-  {
-    "id": "komandir/Popover",
-    "variant": "komandir",
-    "name": "Popover",
-    "family": "windows",
-    "importPath": "@karatala/ui-komandir/Popover.svelte",
-    "props": "interface Props extends Pick<HTMLAttributes<HTMLDivElement>, \"class\" | \"style\" | \"tabindex\" | \"aria-label\" | \"aria-labelledby\" | \"aria-busy\" | \"onpointerdown\" | \"oncontextmenu\"> {\n    id?: string;\n    children: Snippet;\n    onClose(): void;\n    onFocusReturn(): void;\n    autoFocus?: boolean;\n  }\n\nlet { children, onClose, onFocusReturn, autoFocus = true, ...attributes }: Props = $props()",
-    "source": "packages/ui-komandir/src/Popover.svelte",
-    "usage": "<Button {disabled} onclick={launch}>Open {name}</Button>{#if open}<Portal>{#if name===\"Dialog\"}<Dialog class=\"demo-overlay\" aria-label=\"Memory dialog\" onClose={close} onFocusReturn={focusReturn}><p>Modal focus and Escape owner</p><input aria-label=\"Dialog text\" value=\"Sample\" /><Button onclick={close}>Close dialog</Button></Dialog>{:else}<Popover class=\"demo-overlay\" aria-label=\"Memory popover\" onClose={close} onFocusReturn={focusReturn}><p>Nonmodal popover</p><Button onclick={close}>Close popover</Button></Popover>{/if}</Portal>{/if}"
-  },
-  {
-    "id": "komandir/Portal",
-    "variant": "komandir",
-    "name": "Portal",
-    "family": "windows",
-    "importPath": "@karatala/ui-komandir/Portal.svelte",
-    "props": "let { children, to = \"body\" }: { children: Snippet; to?: string } = $props()",
-    "source": "packages/ui-komandir/src/Portal.svelte",
-    "usage": "<Button {disabled} onclick={launch}>Show portalled content</Button>{#if open}<Portal><div class=\"demo-overlay\"><p>Rendered through Portal into this document.</p><Button onclick={close}>Close portal</Button></div></Portal>{/if}"
   },
   {
     "id": "komandir/RowSweepHandle",
@@ -697,7 +667,7 @@
     "importPath": "@karatala/ui-komandir/WindowDialog.svelte",
     "props": "let { title, titleContent, titleActions, titleButtons, stateKey, initialSize, layer = 0, nonModal = false, blocked = false, closeDisabled = false, topmost = true, toolbarEditing = false, children, onClose, onOpenWindow, onFocusReturn, onActivate, onMoveEnd }: { title: string; titleContent?: Snippet; titleActions?: Snippet; titleButtons?: Snippet; stateKey?: string; initialSize?: { width: number; height: number }; layer?: number; nonModal?: boolean; blocked?: boolean; closeDisabled?: boolean; topmost?: boolean; toolbarEditing?: boolean; children: Snippet; onClose(): void; onOpenWindow?(): void; onFocusReturn?(): void; onActivate?(): void; onMoveEnd?(event: PointerEvent): void } = $props()",
     "source": "packages/ui-komandir/src/WindowDialog.svelte",
-    "usage": "<Button {disabled} onclick={launch}>Open window</Button>{#if open}<WindowDialog title=\"Memory window\" initialSize={{width:480,height:300}} onClose={close} onFocusReturn={focusReturn}><div class=\"demo-window-content\"><label>Name<input aria-label=\"Window name\" value=\"Sample\" /></label><ColorPicker label=\"Window color\" value={color} onChange={next=>color=next} /><HelpButton message=\"Help inside the window. Escape closes help first.\" /><div class=\"window-actions\"><Button onclick={()=>{status=\"Saved\";close();}}>Save</Button><Button onclick={close}>Cancel</Button></div></div></WindowDialog>{/if}"
+    "usage": "<Button {disabled} onclick={launch}>Open window</Button>{#if open}<WindowDialog title=\"Memory window\" initialSize={{width:480,height:300}} onClose={close} onFocusReturn={focusReturn}>{#snippet titleButtons()}<HelpButton message=\"Help inside the window. Escape closes help first.\" />{/snippet}<div class=\"demo-window-content\"><label>Name<input aria-label=\"Window name\" value=\"Sample\" /></label><ColorPicker label=\"Window color\" value={color} onChange={next=>color=next} /><div class=\"window-actions\"><Button onclick={()=>{status=\"Saved\";close();}}>Save</Button><Button onclick={close}>Cancel</Button></div></div></WindowDialog>{/if}"
   },
   {
     "id": "komandir/WindowTitleBar",

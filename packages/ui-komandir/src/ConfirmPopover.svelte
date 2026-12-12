@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
-  import Popover from "./Popover.svelte";
+  import Popover from "./internal/Popover.svelte";
   import Button from "./Button.svelte";
   import MessageBar from "./MessageBar.svelte";
   import "./confirm-popover.css";

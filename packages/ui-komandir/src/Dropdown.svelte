@@ -2,7 +2,7 @@
   import { onMount, tick } from "svelte";
   import Button from "./Button.svelte";
   import DropdownChevron from "./internal/DropdownChevron.svelte";
-  import Portal from "./Portal.svelte";
+  import Portal from "./internal/Portal.svelte";
   import { registerOverlay } from "./overlay-focus.ts";
   import { popupContains } from "./portal.ts";
   import "./controls.css";

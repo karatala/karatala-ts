@@ -15,7 +15,7 @@
 
 - Preserve public props and existing KoMandir theme roles. Keep these variants separate from Rachana controls until a common replacement is chosen.
 - Do not import application source, filesystem policy, Settings or native services.
-- Portal, Dialog, Popover and overlay-focus form one overlay cluster. Connect the cluster together so one document does not get two independent overlay stacks.
+- internal/Portal.svelte, internal/Popover.svelte and overlay-focus form one overlay cluster. Portal and Popover are private building blocks of ContextMenu, Dropdown, MiniPopup, ConfirmPopover, Notification, Tooltip and WindowDialog; they are not exported. Use MiniPopup for an anchored popup (align="center" centers it under its trigger). Dialog was removed on 2026-12-12 because no application used it.
 - controls.css retains existing global selectors. Consumers own theme roles and document styling; do not present it as an isolated theme reset.
 - Icon gives a supplied applicationUrl priority over the generic theme/type image. Keep the theme image as the loading/error fallback. An explicit value or file reference remains authoritative; never launch a program to read its icon.
 - select-presentation.css owns the selected Rachana field and compact menu-row style for Dropdown and UiSelect. Dropdown retains its keyboard/pointer handlers and overlay stack. Native variables supply colors; --karatala-radius-* supplies corners with source-compatible fallbacks. The private outlined chevron uses bundled KoMandir geometry without an application icon service.
