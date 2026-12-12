@@ -365,7 +365,7 @@
     "name": "CheckButton",
     "family": "checks",
     "importPath": "@karatala/ui-komandir/CheckButton.svelte",
-    "props": "let { checked, label, title, disabled = false, onChange }: { checked: boolean; label: string; title?: string; disabled?: boolean; onChange(checked: boolean): void } = $props()",
+    "props": "let { checked, label, title, disabled = false, dense = false, fill = false, onChange }: { checked: boolean; label: string; title?: string; disabled?: boolean; dense?: boolean; fill?: boolean; onChange(checked: boolean): void } = $props()",
     "source": "packages/ui-komandir/src/CheckButton.svelte",
     "usage": "<CheckButton label=\"Include folders\" {checked} {disabled} onChange={next=>checked=next} />"
   },
@@ -375,9 +375,9 @@
     "name": "CheckMark",
     "family": "checks",
     "importPath": "@karatala/ui-komandir/CheckMark.svelte",
-    "props": "let { checked, size = 16 }: { checked: boolean; size?: 12 | 16 } = $props()",
+    "props": "let { checked, size = 18 }: { checked: boolean; size?: 14 | 16 | 18 } = $props()",
     "source": "packages/ui-komandir/src/CheckMark.svelte",
-    "usage": "<CheckMark checked={false} /><CheckMark checked /><CheckMark checked size={12} />"
+    "usage": "<CheckMark checked={false} /><CheckMark checked /><CheckMark checked size={14} />"
   },
   {
     "id": "komandir/ColorPicker",

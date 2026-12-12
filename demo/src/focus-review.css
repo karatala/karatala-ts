@@ -5,7 +5,7 @@
 
 :where(:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"])) :where(button:not(.color-picker-hue, .color-picker-plane), [role="option"], .ui-number-stepper) { position: relative; }
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(button.ui-button.ui-button, button:not(.color-picker-hue, .color-picker-plane), [role="option"]):focus-visible { outline: none; box-shadow: none; }
-:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(button:not(.color-picker-hue, .color-picker-plane, [role="combobox"]), [role="option"]):focus-visible::after,
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(button:not(.color-picker-hue, .color-picker-plane, [role="combobox"], .ui-switch), [role="option"]):focus-visible::after,
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper:has(:focus-visible)::after {
   content: "";
   position: absolute;
@@ -26,3 +26,5 @@
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper input:focus-visible { border-bottom-color: transparent !important; }
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper.ui-number-stepper button:focus-visible::after { content: none; }
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper:has(:focus-visible) .ui-button.ui-button.ui-button { background: transparent; }
+/* A switch marks only its track, so the label text is not highlighted. */
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-switch:focus-visible :is(.ui-switch-track, .switch-track) { outline: 2px solid var(--theme-demo-focus); outline-offset: 2px; box-shadow: none; }

@@ -65,7 +65,7 @@
   {:else if name==="Button"}<Button {disabled} onclick={()=>status="Default clicked"}>Default</Button><Button tone="primary" {disabled} onclick={()=>status="Saved"}>Save</Button><Button tone="danger" {disabled}>Remove</Button>
   {:else if name==="IconButton"}<IconButton label="Close example" {disabled} onclick={()=>status="Close requested"}><Icon name="sharedControls.remove" /></IconButton>
   {:else if name==="CheckButton"}<CheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} />
-  {:else if name==="CheckMark"}<CheckMark checked={false} /><CheckMark checked /><CheckMark checked size={12} />
+  {:else if name==="CheckMark"}<CheckMark checked={false} /><CheckMark checked /><CheckMark checked size={14} />
   {:else if name==="Switch"}<Switch label="Automatic mode" {checked} {disabled} onChange={next=>checked=next} />
   {:else if name==="ColorPicker"}<ColorPicker label="Item color" value={color} colorSampler={browserColorSampler()} draggable onChange={next=>{color=next;status="Committed color: "+next;}} />
   {:else if name==="Dropdown"}<div style="width:240px;max-width:100%"><Dropdown label="File scope" {value} {options} {disabled} onChange={select} /></div>

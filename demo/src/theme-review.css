@@ -79,7 +79,7 @@
   --select-on-active: var(--theme-editor-accent-text);
 }
 :root[data-theme-preview-mode] .ui-mini-popup { color: var(--theme-editor-popup-text); background: var(--theme-editor-popup-background); }
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger, .ui-dropdown, .is-table-checkbox):not(.is-plain *, .ui-number-stepper *) {
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger, .ui-dropdown, .is-table-checkbox, .ui-switch):not(.is-plain *, .ui-number-stepper *) {
   color: var(--theme-editor-button-text);
   background: var(--theme-editor-button-background);
 }
