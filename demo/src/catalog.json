@@ -97,7 +97,7 @@
     "importPath": "@karatala/ui-rachana/UiField.svelte",
     "props": "let { label, stacked = false, children }: { label?: string; stacked?: boolean; children: Snippet } = $props()",
     "source": "packages/ui-rachana/src/UiField.svelte",
-    "usage": "<UiField label=\"Name\"><UiTextInput aria-label=\"Name\" bind:value={text} {disabled} /></UiField>"
+    "usage": "<div class=\"field-variants\"><UiField label=\"Label left\"><UiTextInput aria-label=\"Label left\" bind:value={text} {disabled} /></UiField><UiField label=\"Label above\" stacked><UiTextInput aria-label=\"Label above\" bind:value={text} {disabled} /></UiField><UiField><UiTextInput aria-label=\"No visible label\" bind:value={text} {disabled} /></UiField></div>"
   },
   {
     "id": "rachana/UiFloatingToolbar",
@@ -107,7 +107,7 @@
     "importPath": "@karatala/ui-rachana/UiFloatingToolbar.svelte",
     "props": "let { label, children }: { label: string; children: Snippet } = $props()",
     "source": "packages/ui-rachana/src/UiFloatingToolbar.svelte",
-    "usage": "<div class=\"toolbar-stage\"><UiFloatingToolbar label=\"Sample tools\"><UiButton label=\"Add\" variant=\"icon\" path=\"M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z\" /><UiButton label=\"Close tool\" path={uiIcons.close} variant=\"icon\" /></UiFloatingToolbar><p>Content area</p></div>"
+    "usage": "<div class=\"toolbar-stage\"><UiFloatingToolbar label=\"Sample tools\"><UiButton label=\"Add\" variant=\"icon\" path=\"M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z\" data-ui-tooltip-detail={JSON.stringify({ text: \"Adds a new item after the selected one. Right-click any tool to read what it does.\" })} /><UiButton label=\"Close tool\" path={uiIcons.close} variant=\"icon\" data-ui-tooltip-detail={JSON.stringify({ text: \"Hides this toolbar until you open the tool again.\" })} /></UiFloatingToolbar><p>Content area</p></div>"
   },
   {
     "id": "rachana/UiHelp",
@@ -145,9 +145,9 @@
     "name": "UiLoading",
     "family": "layout",
     "importPath": "@karatala/ui-rachana/UiLoading.svelte",
-    "props": "let { label, class: className = \"\" }: { label: string; class?: string } = $props()",
+    "props": "let { label, size = 28, inline = false, tone = \"accent\", kind = \"spin\", class: className = \"\" }: { label: string; size?: number; inline?: boolean; tone?: \"accent\" | \"current\" | \"muted\"; kind?: \"spin\" | \"dots\"; class?: string } = $props()",
     "source": "packages/ui-rachana/src/UiLoading.svelte",
-    "usage": "<UiLoading label=\"Loading sample\" />"
+    "usage": "<div class=\"loading-variants\"><UiLoading label=\"Loading sample\" /><UiLoading label=\"Loading dots\" kind=\"dots\" /><span>Inline <UiLoading label=\"Loading inline\" size={14} inline /> current <UiLoading label=\"Loading current color\" size={14} inline tone=\"current\" /> muted <UiLoading label=\"Loading muted\" size={14} inline tone=\"muted\" kind=\"dots\" /></span></div>"
   },
   {
     "id": "rachana/UiMiniPopup",
@@ -205,9 +205,9 @@
     "name": "UiResizeHandle",
     "family": "layout",
     "importPath": "@karatala/ui-rachana/UiResizeHandle.svelte",
-    "props": "let {\n    label,\n    value,\n    minimum,\n    maximum,\n    increaseDirection = 1,\n    orientation = \"horizontal\",\n    shadow = false,\n    fromParentEdge = false,\n    unitsPerPixel = 1,\n    keyboardStep = 8,\n    cancelBehavior = \"restore\",\n    class: className = \"\",\n    onstart,\n    onchange,\n    oncommit,\n    onreset,\n  }: {\n    label: string;\n    value: number;\n    minimum: number;\n    maximum: number;\n    increaseDirection?: 1 | -1;\n    orientation?: \"horizontal\" | \"vertical\";\n    shadow?: boolean;\n    fromParentEdge?: boolean;\n    unitsPerPixel?: number;\n    keyboardStep?: number;\n    cancelBehavior?: \"restore\" | \"keep\";\n    class?: string;\n    onstart?: () => void;\n    onchange: (value: number) => void;\n    oncommit?: (value: number) => void;\n    onreset?: (event: MouseEvent) => void;\n  } = $props()",
+    "props": "let {\n    label,\n    value,\n    minimum,\n    maximum,\n    increaseDirection = 1,\n    orientation = \"horizontal\",\n    shadow = false,\n    grip = false,\n    fromParentEdge = false,\n    unitsPerPixel = 1,\n    keyboardStep = 8,\n    cancelBehavior = \"restore\",\n    class: className = \"\",\n    onstart,\n    onchange,\n    oncommit,\n    onreset,\n  }: {\n    label: string;\n    value: number;\n    minimum: number;\n    maximum: number;\n    increaseDirection?: 1 | -1;\n    orientation?: \"horizontal\" | \"vertical\";\n    shadow?: boolean;\n    /** Shows a short rounded line in the center, like the Rachana sidebar and bottom panel grips. */\n    grip?: boolean;\n    fromParentEdge?: boolean;\n    unitsPerPixel?: number;\n    keyboardStep?: number;\n    cancelBehavior?: \"restore\" | \"keep\";\n    class?: string;\n    onstart?: () => void;\n    onchange: (value: number) => void;\n    oncommit?: (value: number) => void;\n    onreset?: (event: MouseEvent) => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiResizeHandle.svelte",
-    "usage": "<div class=\"resize-stage\" style:width={value+80+\"px\"}><span>Resizable panel</span><UiResizeHandle label=\"Resize panel\" {value} minimum={0} maximum={150} onchange={number} onreset={()=>number(75)} /></div>"
+    "usage": "<div class=\"resize-stage\" style:width={value+80+\"px\"}><span>Resizable panel</span><UiResizeHandle label=\"Resize panel\" {value} minimum={0} maximum={150} onchange={number} onreset={()=>number(75)} /></div><div class=\"resize-stage\" style:width={value+80+\"px\"}><span>With grip</span><UiResizeHandle label=\"Resize panel with grip\" grip {value} minimum={0} maximum={150} onchange={number} onreset={()=>number(75)} /></div>"
   },
   {
     "id": "rachana/UiSegmentedButton",
