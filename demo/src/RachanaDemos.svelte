@@ -108,8 +108,8 @@
   .favorite-stage { display:flex; align-items:center; gap:10px; }
   .toolbar-stage { position:relative; width:100%; min-height:100px; }
   .resize-stage { display:flex; min-height:50px; justify-content:space-between; background:var(--ui-control-surface); padding:8px; }
-  .parameter-tile-stage { width:56px; height:56px; }
-  .parameter-tile-stage.is-wide { width:118px; }
+  .parameter-tile-stage { width:48px; height:30px; margin-top:34px; }
+  .parameter-tile-stage.is-wide { width:96px; }
   .swipe-stage { width: min(100%, 320px); }
   .swipe-card { display: flex; align-items: center; gap: 8px; padding: 12px; background: var(--ui-control-surface); }
   .swipe-card span { min-width: 0; }

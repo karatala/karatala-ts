@@ -214,6 +214,7 @@
     tabindex={disabled ? -1 : 0}
     class={`ui-slider mixer-slider ${className}`}
     class:is-disabled={disabled}
+    class:is-dragging={dragging}
     aria-label={label}
     aria-valuemin={min}
     aria-valuemax={max}
