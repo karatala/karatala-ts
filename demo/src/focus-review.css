@@ -1,6 +1,13 @@
 /* Keyboard-focus experiment for the theme documents and their palette editor only. */
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) {
   --theme-demo-focus: var(--theme-editor-accent-background, var(--theme-workbench-accent, var(--ui-accent)));
+  /* Focus and field lines: the text color mixed with grey. The value is substituted where it is used, so currentColor is the color of that control. Light palettes use one fixed grey instead. */
+  --theme-demo-line: color-mix(in srgb, currentColor 35%, #808080);
+}
+:root[data-theme-preview-mode="light"] {
+  /* One grey for every line in light palettes: field lines, focus lines and the raised button edge. */
+  --theme-demo-line: #8c8c8c;
+  --karatala-color-edge: #8c8c8c;
 }
 
 :where(:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"])) :where(button:not(.color-picker-hue, .color-picker-plane), [role="option"], .ui-number-stepper) { position: relative; }
@@ -15,12 +22,12 @@
   background: none;
   z-index: 2;
   box-sizing: border-box;
-  border-bottom: 2px solid var(--theme-demo-focus-line, color-mix(in srgb, currentColor 65%, #808080));
+  border-bottom: 2px solid var(--theme-demo-focus-line, var(--theme-demo-line));
   border-radius: inherit;
   pointer-events: none;
 }
 
-:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(.ui-button.is-primary, .ui-button[data-tone="primary"], .ui-segmented > .ui-button[aria-checked="true"], .ui-segmented-control .ui-button[aria-pressed="true"], .ui-checkbox-button[aria-pressed="true"], .karatala-select-option.is-current, .karatala-select-option[data-highlighted]) { --theme-demo-focus-line: color-mix(in srgb, var(--theme-editor-button-text, white) 65%, #808080); }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(.ui-button.is-primary, .ui-button[data-tone="primary"], .ui-segmented > .ui-button[aria-checked="true"], .ui-segmented-control .ui-button[aria-pressed="true"], .ui-checkbox-button[aria-pressed="true"], .karatala-select-option.is-current, .karatala-select-option[data-highlighted]) { --theme-demo-focus-line: color-mix(in srgb, var(--theme-editor-button-text, white) 35%, #808080); }
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-segmented-group.is-plain .ui-button { --theme-demo-focus-line: var(--theme-demo-focus); }
 
 /* The stepper is one surface even when its minus button, field or plus button has focus. */
@@ -30,15 +37,15 @@
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper.ui-number-stepper button:focus-visible::after { content: none; }
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-number-stepper:has(:focus-visible) .ui-button.ui-button.ui-button { background: transparent; }
 /* A switch marks only its track, raised like a keycap, so the label text is not highlighted. */
-:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-switch:focus-visible :is(.ui-switch-track, .switch-track) { outline: none; transform: translateY(-2px); box-shadow: 0 2px 0 color-mix(in srgb, currentColor 65%, #808080) !important; }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-switch:focus-visible :is(.ui-switch-track, .switch-track) { outline: none; transform: translateY(-2px); box-shadow: 0 2px 0 var(--theme-demo-line) !important; }
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) .ui-switch:focus-visible:active :is(.ui-switch-track, .switch-track) { transform: none; box-shadow: none; }
 
 /* Sliders and disclosure rows have no field border; an inset shadow draws the same bottom line without moving the layout. */
-:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) summary:focus-visible { outline: none; box-shadow: inset 0 -2px 0 color-mix(in srgb, currentColor 65%, #808080); }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) summary:focus-visible { outline: none; box-shadow: inset 0 -2px 0 var(--theme-demo-line); }
 /* A slider marks only its thumb, raised like a keycap, on keyboard focus, mouse hover and while it is dragged or changed. */
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) input[type="range"]:focus-visible { outline: none; }
-:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) input[type="range"]:not(.color-picker-form *):is(:focus-visible, :hover, :active)::-webkit-slider-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 color-mix(in srgb, currentColor 65%, #808080), 0 5px 3px -2px rgb(0 0 0 / 35%); }
-:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) input[type="range"]:not(.color-picker-form *):is(:focus-visible, :hover, :active)::-moz-range-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 color-mix(in srgb, currentColor 65%, #808080), 0 5px 3px -2px rgb(0 0 0 / 35%); }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) input[type="range"]:not(.color-picker-form *):is(:focus-visible, :hover, :active)::-webkit-slider-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 var(--theme-demo-line); }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) input[type="range"]:not(.color-picker-form *):is(:focus-visible, :hover, :active)::-moz-range-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 var(--theme-demo-line); }
 
 /* A button that has keyboard focus rises like the Rachana shortcut keycap: it moves up and shows an edge in the focus color below, which replaces the bottom border. Grouped controls stay one flat surface. */
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) button.ui-button.ui-button:not(.is-plain, .is-plain *, .ui-segmented *, .ui-segmented-group *, .ui-segmented-control *, .ui-number-stepper *, .ui-compact-action-group *, .ui-combo-button *, .ui-switch, [role="combobox"], .is-table-checkbox, .ui-close-button, .is-close, .ui-color-picker, :disabled):focus-visible { transform: translateY(-2px); box-shadow: 0 2px 0 var(--theme-demo-focus-line, currentColor); transition: transform 60ms ease-out, box-shadow 60ms ease-out; }
@@ -47,6 +54,6 @@
 /* The raised edge is the focus mark of these buttons, so the overlay border is not drawn as a second line. */
 :root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) button.ui-button.ui-button:not(.is-plain, .is-plain *, .ui-segmented *, .ui-segmented-group *, .ui-segmented-control *, .ui-number-stepper *, .ui-compact-action-group *, .ui-combo-button *, .ui-switch, [role="combobox"], .is-table-checkbox, .ui-close-button, .is-close, .ui-color-picker, :disabled):focus-visible::after { content: none; }
 /* Focus lines use the control's text color mixed with grey, the same color as the raised edge, so they are softer on light and on accent fills. */
-:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), textarea, button[role="combobox"]):focus-visible:not(.ui-number-stepper *) { border-bottom-color: color-mix(in srgb, currentColor 65%, #808080) !important; }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), textarea, button[role="combobox"]):focus-visible:not(.ui-number-stepper *) { border-bottom-color: var(--theme-demo-line) !important; }
 /* A select field shows the same text-color line on mouse hover and while its list is open as on keyboard focus. */
-:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) button[role="combobox"].karatala-select-trigger:is(:hover:not(:disabled), [aria-expanded="true"]) { border-bottom-color: color-mix(in srgb, currentColor 65%, #808080) !important; }
+:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"]) button[role="combobox"].karatala-select-trigger:is(:hover:not(:disabled), [aria-expanded="true"]) { border-bottom-color: var(--theme-demo-line) !important; }

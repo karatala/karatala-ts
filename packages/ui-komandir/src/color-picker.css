@@ -8,7 +8,8 @@
 .color-picker-toolbar { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; min-width: 0; padding-bottom: 8px; }
 .color-picker-spacer { flex: 1 1 6px; min-width: 3px; align-self: stretch; }
 .color-picker-header-swatch { display: block; flex: 0 0 26px; box-sizing: border-box; width: 26px; min-width: 26px; height: 26px; min-height: 26px; border-radius: var(--karatala-radius-field, 4px); }
-.color-picker-tools { display: flex; align-items: center; gap: 4px; min-width: 0; } padding-inline: 4px; font-variant-numeric: tabular-nums; }
+.color-picker-tools { display: flex; align-items: center; gap: 4px; min-width: 0; }
+:is(.color-picker-toolbar, .color-picker-tools) input.color-picker-hex { flex: 1 1 0; width: 0; min-width: 0; padding-inline: 4px; font-variant-numeric: tabular-nums; }
 :is(.color-picker-toolbar, .color-picker-tools) .color-picker-icon.ui-button.ui-button.ui-button { display: inline-flex; flex: 0 0 26px; align-items: center; justify-content: center; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 0; }
 .color-picker-icon svg { display: block; width: 16px; height: 16px; fill: currentColor; }
 .color-picker-toolbar .ui-choice > .ui-button.ui-button.ui-button { min-width: 0; padding-inline: 5px; }
@@ -30,8 +31,8 @@
 .color-picker-lightness input::-webkit-slider-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: white; appearance: none; }
 .color-picker-lightness input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: white; }
 /* The white thumb rises like a key on hover, press and keyboard focus; its edge is a darker shade of the thumb, so it stays visible on the white thumb. */
-.color-picker-form .color-picker-lightness input:is(:hover, :active, :focus-visible)::-webkit-slider-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 color-mix(in srgb, white 55%, #000), 0 5px 3px -2px rgb(0 0 0 / 35%); }
-.color-picker-form .color-picker-lightness input:is(:hover, :active, :focus-visible)::-moz-range-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 color-mix(in srgb, white 55%, #000), 0 5px 3px -2px rgb(0 0 0 / 35%); }
+.color-picker-form .color-picker-lightness input:is(:hover, :active, :focus-visible)::-webkit-slider-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, white 55%, #000)); }
+.color-picker-form .color-picker-lightness input:is(:hover, :active, :focus-visible)::-moz-range-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, white 55%, #000)); }
 /* The wheel stands on the left. The right column holds, from top to bottom: the close button (the drag area of a movable popup), the eyedropper with swatch and hex field, the model switch and the three channel fields. All rows of the column share one left and one right edge, at the edges of the number fields. The column has a fixed width and the digits have one width, so a changing value never moves the step buttons. */
 .color-picker-body { display: grid; grid-template-columns: minmax(0, auto) 136px; grid-template-rows: auto 1fr; justify-content: space-between; align-items: center; column-gap: 8px; }
 .color-picker-body > .color-picker-wheel { grid-column: 1; grid-row: 1 / span 2; width: clamp(96px, calc(100dvh - 170px), 160px); }
@@ -67,7 +68,7 @@
 
 /* Buttons with a surface work like keys: on hover they rise 2 px and keep their text, icon and background colors with no glow; a 2 px edge in the text color appears under them where their bottom was, with a soft shadow below it. Press moves them back down. */
 .color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button, .ui-number-step) { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
-.color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button, .ui-number-step):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) { transform: translateY(-2px); box-shadow: 0 2px 0 color-mix(in srgb, currentColor 65%, #808080), 0 5px 3px -2px rgb(0 0 0 / 35%); text-shadow: none; }
+.color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button, .ui-number-step):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); text-shadow: none; }
 .color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button, .ui-number-step):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon) { opacity: 1; filter: none; }
 .color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button):active:not(:disabled) { transform: none; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .color-picker-form .ui-button.ui-button.ui-button { transition: none; } }

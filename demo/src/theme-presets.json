@@ -26,17 +26,17 @@
   "rachana/light": {
     "colors": {
       "accent-text": "#ffffff",
-      "disabled-text": "#9a9a9a",
+      "disabled-text": "#8a8a8a",
       "input-text": "#262626",
       "popup-text": "#262626",
       "panel-text": "#262626",
       "button-text": "#ffffff",
       "accent-background": "#007aff",
-      "disabled-background": "#d4d4d4",
+      "disabled-background": "#d2d2d2",
       "input-background": "#ffffff",
       "popup-background": "#ececec",
       "panel-background": "#ececec",
-      "button-background": "#737373"
+      "button-background": "#8c8c8c"
     },
     "radii": {
       "control": 5,
@@ -122,17 +122,17 @@
   "komandir/light": {
     "colors": {
       "accent-text": "#ffffff",
-      "disabled-text": "#9a9a9a",
+      "disabled-text": "#8a8a8a",
       "input-text": "#262626",
       "popup-text": "#262626",
       "panel-text": "#262626",
       "button-text": "#ffffff",
       "accent-background": "#007aff",
-      "disabled-background": "#d4d4d4",
+      "disabled-background": "#d2d2d2",
       "input-background": "#ffffff",
       "popup-background": "#ececec",
       "panel-background": "#ececec",
-      "button-background": "#737373"
+      "button-background": "#8c8c8c"
     },
     "radii": {
       "control": 6,
