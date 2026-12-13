@@ -42,6 +42,7 @@
   import UiZoomSelect from "@karatala/ui-rachana/UiZoomSelect.svelte";
   let { name }: { name: string } = $props();
   let value = $state(75); let choice = $state("all"); let checked = $state(false); let disabled = $state(false); let text = $state("Sample"); let open = $state(false); let status = $state("Ready");
+  let keycapPulsing = $state(true);
   let customStepValue = $state(7.5); let dragValue = $state(75);
   let gestureInitial = 75;
   const options = [{value:"all",label:"All"},{value:"files",label:"Files"},{value:"folders",label:"Folders"}];
@@ -87,7 +88,7 @@
   {:else if name === "UiPickerFilter"}<UiPickerFilter searchLabel="Search samples" bind:query={text} bind:favoritesOnly={checked}><UiSegmentedButton label="All" text="All" active /></UiPickerFilter>
   {:else if name === "UiHelp"}<UiHelp label="Example help" sections={[{title:"Help",text:"This example changes memory only. Escape closes pinned help."}]} />
   {:else if name === "UiTooltip"}<UiButton label="Tooltip example" text="Hover or focus" title="A real delayed tooltip" />
-  {:else if name === "UiKeycap"}<UiKeycap text="Ctrl" /><UiKeycap text="Enter" tone="gray" /><UiKeycap text="Esc" tone="red" />
+  {:else if name === "UiKeycap"}<UiKeycap text="Ctrl" pulsing={keycapPulsing} /><UiKeycap text="Enter" tone="gray" /><UiKeycap text="Esc" tone="red" /><UiKeycap text="Ctrl" large pulsing={keycapPulsing} /><UiKeycap text="F5" tone="red" large /><UiSwitch label="Animate" checked={keycapPulsing} onchange={(next) => keycapPulsing = next} />
   {:else if name === "UiShortcutHint"}<UiShortcutHint value="Save: Ctrl+S / Meta+S" />
   {:else if name === "UiContextMenu"}<UiContextMenu label="Sample actions" actionsFor={()=>[{label:"Open",run:()=>status="Open requested"},{label:"Copy",run:()=>status="Copy requested"}]}><UiButton label="Context menu target" text="Right-click or Shift+F10" {disabled} /></UiContextMenu>
   {:else if name === "UiMiniPopup"}<UiMiniPopup bind:open label="Memory popup">{#snippet trigger(attributes)}<UiButton {...attributes} label="Open popup" text="Open popup" {disabled} />{/snippet}<UiTextInput aria-label="Popup text" bind:value={text} /><UiColorPicker label="Popup item color" value={text.startsWith("#") ? text : "#4e7aff"} onchange={next => { text = next; status = "Committed color: " + next; }} /><UiButton label="Close popup" text="Close" onclick={()=>open=false} /></UiMiniPopup>

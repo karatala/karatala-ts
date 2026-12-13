@@ -40,7 +40,7 @@
   let { name }: { name: string } = $props();
   let value=$state("all"); let color=$state("#4e7aff"); let checked=$state(false); const demoTabs=["Documents","Downloads","Projects"]; let demoTab=$state("Documents"); let disabled=$state(false); let open=$state(false); let status=$state("Ready"); let width=$state(180); let ascending=$state(true); let trigger=$state<HTMLElement|null>(null);
   let bindings=$state({"sample.save":[{ctrl:true,key:"s"}]});
-  let iconValue=$state<string>();
+  let iconValue=$state<string>(); let keycapPulsing=$state(true);
   let editorText=$state("A local, editable document.\nNo files or network are used by this example.");
   let editorReadOnly=$state(false);
   let textEditor: ReturnType<typeof TextEditor> | undefined = $state();
@@ -72,7 +72,7 @@
   {:else if name==="SplitButton"}<SplitButton label="Save" menuLabel="More save actions" expanded={open} {disabled} onAction={()=>status="Saved"} onMenu={element=>{trigger=element;open=!open;}}>Save</SplitButton>{#if open}<ContextMenu label="Save actions" {trigger} anchor={trigger} onClose={close} onFocusReturn={focusReturn}><Button role="menuitem" onclick={()=>{status="Save as requested";close();}}>Save as</Button></ContextMenu>{/if}
   {:else if name==="HelpButton"}<HelpButton message="A real pinned help tooltip. First Escape closes help." />
   {:else if name==="Tooltip"}<Button title="Save the memory sample" data-shortcut-command="sample.save" {disabled} onclick={()=>status="Save clicked"}>Hover or focus to assign shortcut</Button>
-  {:else if name==="Keycap"}<Keycap text="Ctrl" /><Keycap text="Enter" tone="gray" /><Keycap text="Esc" tone="red" />
+  {:else if name==="Keycap"}<Keycap text="Ctrl" pulsing={keycapPulsing} /><Keycap text="Enter" tone="gray" /><Keycap text="Esc" tone="red" /><Keycap text="Ctrl" large pulsing={keycapPulsing} /><Keycap text="F5" tone="red" large /><Switch label="Animate" checked={keycapPulsing} onChange={next => keycapPulsing = next} />
   {:else if name==="ShortcutHint"}<ShortcutHint bindings={[{ctrl:true,key:"s"},{meta:true,key:"s"}]} />
   {:else if name==="Icon"}
     <Icon name="sharedControls.check" />
