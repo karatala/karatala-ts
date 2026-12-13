@@ -37,3 +37,4 @@
 
 - `src/internal/AGENTS.md`: shared picker state, rendering adapters and optional popup movement without document-wide styles.
 - Button has no separate IconButton. Use icon for the square icon-only shape, label for the accessible name and ghost for a transparent icon surface.
+- tab-surface.css owns the KoMandir folder tab look: inactive 27 px and selected 30 px tabs, the accent top border that follows the corners, a close icon button shown on hover or focus, and the opt-in .ui-tab-row that overlaps the following .ui-tab-content-header by 3 px. context-menu.css makes menu rows flex itself, so icon gaps and the submenu arrow do not depend on application button styles.

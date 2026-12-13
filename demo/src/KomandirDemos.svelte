@@ -68,7 +68,7 @@
   {:else if name==="ColorPicker"}<ColorPicker label="Item color" value={color} colorSampler={browserColorSampler()} draggable onChange={next=>{color=next;status="Committed color: "+next;}} />
   {:else if name==="Dropdown"}<div style="width:240px;max-width:100%"><Dropdown label="File scope" {value} {options} {disabled} onChange={select} /></div>
   {:else if name==="SegmentedControl"}<SegmentedControl label="File scope" {value} {options} {disabled} onChange={select} />
-  {:else if name==="TabSurface"}<div class="tab-stage"><span class="tab-note">Folder tabs above a file panel. The selected tab has the accent line only in the active panel.</span><div class="tab-row" role="tablist" aria-label="Folder tabs">{#each demoTabs as tab}<TabSurface selected={demoTab===tab} accented={!checked}><button type="button" class="tab-label" role="tab" aria-selected={demoTab===tab} onclick={()=>{demoTab=tab;status="Opened tab "+tab;}}><Icon name="fileEntries.file" value="theme:memory/icons/folder.svg" size={13} /><span>{tab}</span></button><Button icon plain label={"Close "+tab} {disabled} onclick={()=>status="Close requested: "+tab}><Icon name="sharedControls.remove" size={12} /></Button></TabSurface>{/each}</div><div class="tab-panel ui-tab-content-header" style={checked ? "--ui-tab-edge:transparent" : undefined}>C:\Users\{demoTab}</div><label class="tab-toggle"><input type="checkbox" bind:checked /> Show as inactive panel</label></div>
+  {:else if name==="TabSurface"}<div class="tab-stage"><span class="tab-note">Folder tabs above a file panel. The selected tab has the accent line only in the active panel.</span><div class="ui-tab-row tab-row" role="tablist" aria-label="Folder tabs">{#each demoTabs as tab}<TabSurface selected={demoTab===tab} accented={!checked}><button type="button" class="tab-label" role="tab" aria-selected={demoTab===tab} onclick={()=>{demoTab=tab;status="Opened tab "+tab;}}><Icon name="fileEntries.file" value="theme:memory/icons/folder.svg" size={13} /><span>{tab}</span></button><Button icon plain label={"Close "+tab} {disabled} onclick={()=>status="Close requested: "+tab}><Icon name="sharedControls.remove" size={12} /></Button></TabSurface>{/each}</div><div class="tab-panel ui-tab-content-header" style={checked ? "--ui-tab-edge:transparent" : undefined}>C:\Users\{demoTab}</div><label class="tab-toggle"><input type="checkbox" bind:checked /> Show as inactive panel</label></div>
   {:else if name==="SplitButton"}<SplitButton label="Save" menuLabel="More save actions" expanded={open} {disabled} onAction={()=>status="Saved"} onMenu={element=>{trigger=element;open=!open;}}>Save</SplitButton>{#if open}<ContextMenu label="Save actions" {trigger} anchor={trigger} onClose={close} onFocusReturn={focusReturn}><Button role="menuitem" onclick={()=>{status="Save as requested";close();}}>Save as</Button></ContextMenu>{/if}
   {:else if name==="HelpButton"}<HelpButton message="A real pinned help tooltip. First Escape closes help." />
   {:else if name==="Tooltip"}<Button title="Save the memory sample" data-shortcut-command="sample.save" {disabled} onclick={()=>status="Save clicked"}>Hover or focus to assign shortcut</Button>
@@ -114,12 +114,7 @@
   :global(:root) { --chrome-border: color-mix(in srgb, var(--theme-workbench-border) 45%, transparent); }
   .title-stage { width:100%; }
   .tab-stage { display:flex; flex-direction:column; gap:0; width:100%; }
-  /* As in KoMandir, the tab row overlaps the address header by its 3 px edge, so the selected tab covers the edge below it. */
-  .tab-row { position:relative; z-index:1; display:flex; align-items:start; gap:5px; height:30px; margin-bottom:-3px; padding:0 3px; }
-  .tab-row > :global(.ui-tab) { height:27px; min-height:0; }
-  .tab-row > :global(.ui-tab.active) { height:30px; }
-  .tab-row :global(.ui-tab .ui-icon-button) { width:21px; min-width:21px; height:21px; min-height:21px; padding:0; opacity:0; }
-  .tab-row :global(.ui-tab:is(:hover, :focus-within) .ui-icon-button) { opacity:1; }
+  .tab-row { padding:0 3px; }
   .tab-panel { padding:6px 10px; --ui-tab-content-background:var(--theme-tabs-background); }
   .tab-note { margin-bottom:8px; }
   .tab-toggle { display:flex; align-items:center; gap:6px; margin-top:10px; }

@@ -5,7 +5,8 @@
   flex: 0 0 auto;
   gap: 0;
   min-width: 0;
-  min-height: 27px;
+  height: 27px;
+  min-height: 0;
   padding: 3px 2px 0;
   border-radius: var(--ui-corner-radius, 6px) var(--ui-corner-radius, 6px) 0 0;
   color: var(--ui-tab-foreground, var(--theme-tabs-foreground));
@@ -55,6 +56,47 @@
 .ui-tab > button:disabled {
   cursor: default;
   opacity: 0.4;
+}
+
+/* The selected tab is 3 px taller, so it reaches down over the header edge below the row. */
+.ui-tab.active {
+  height: 30px;
+}
+
+.ui-tab > button[role="tab"] {
+  min-width: 50px;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* An optional close icon button appears only while the tab is hovered or focused. */
+.ui-tab > .ui-icon-button {
+  width: 21px;
+  min-width: 21px;
+  height: 21px;
+  min-height: 21px;
+  padding: 0;
+  color: var(--delete);
+  background: transparent;
+  opacity: 0;
+}
+
+.ui-tab:is(:hover, :focus-within) > .ui-icon-button:not(:disabled) {
+  opacity: 1;
+}
+
+/* Tab row placed directly above a .ui-tab-content-header. It overlaps the header edge by 3 px, so the selected tab covers the edge below it. */
+.ui-tab-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  height: 30px;
+  margin-bottom: -3px;
 }
 
 .ui-tab-content-header {
