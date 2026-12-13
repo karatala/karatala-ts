@@ -37,6 +37,7 @@
       label={surface.label}
       initialFocus={surface.initialFocus}
       restoreFocus={keyboardOpened}
+      pending={surface.busy}
       width={320}
       class="color-picker-popup rachana-color-picker"
       onbeforeclose={surface.close}>

@@ -6,7 +6,7 @@
   import { uiIcons } from "./icons";
   import { useTranslation } from "./host";
 
-  let { children, trigger, anchorElement, anchorPoint, label, title, initialFocus, restoreFocus = true, open = $bindable(false), onbeforeclose, onopenchange, class: className = "", width = 288, align = "end", side = "bottom", sideOffset = 6, viewportPadding = 12 }: {
+  let { children, trigger, anchorElement, anchorPoint, label, title, initialFocus, restoreFocus = true, pending = false, open = $bindable(false), onbeforeclose, onopenchange, class: className = "", width = 288, align = "end", side = "bottom", sideOffset = 6, viewportPadding = 12 }: {
     children: Snippet;
     trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; "aria-haspopup": "dialog"; "aria-expanded": boolean; "aria-controls": string | undefined }]>;
     anchorElement?: HTMLElement;
@@ -16,6 +16,8 @@
     title?: string;
     initialFocus?: string;
     restoreFocus?: boolean;
+    /** While true (for example during color sampling) outside presses, window blur and Escape do not close the popup. */
+    pending?: boolean;
     open?: boolean;
     onbeforeclose?: () => boolean;
     onopenchange?: (open: boolean, returnFocus?: boolean) => void;
@@ -41,6 +43,7 @@
 
   function close(restoreToAnchor = false) {
     if (!open) return true;
+    if (pending) return false;
     if (onbeforeclose?.() === false) return false;
     open = false;
     onopenchange?.(false, restoreToAnchor && restoreFocus && !openedWithPointer);
