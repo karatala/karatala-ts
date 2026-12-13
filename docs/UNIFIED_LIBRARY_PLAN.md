@@ -20,7 +20,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - [ ] Button: one button. The two large Rachana buttons: find where they are used, then keep them as a size option or drop them.
 - ✅ CheckButton (done earlier, see ui-rachana AGENTS): equal gap on 3 sides, dense 16 px mark, fill option, square icon-only, table cell without outer surface and with a contrast mark, shared check line. KoMandir CheckButton uses the same gap, line and accent colors. Left: one component after the rename.
 - ✅ Switch: one middle style (2026-12-13). Both use the same grey track (muted 40% over control), the same hover, and the track rises with an edge on Tab focus instead of a ring. Text is optional in both (UiSwitch text="", Switch compact). [ ] One component after the rename.
-- [ ] MiniPopup: KoMandir focus by default, everything else from Rachana (close on the same button that opened it). Title and close button inside as an option. No bottom close button by default.
+- ✅ MiniPopup: UiMiniPopup is the base (2026-12-13). It has the KoMandir focus rule (first field focused and selected on every opening), closes on the same trigger, and has an optional title header with a close cross. No bottom close button. [ ] Replace KoMandir MiniPopup with it in stage 6.
 - [ ] ColorPicker: one picker; the differences are only theme colors and radius (C07: KoMandir behavior).
 - [ ] SegmentedControl, SegmentedButton, SegmentedGroup: explain the difference in the guide; make SegmentedGroup the base with a controlled gap if the code allows it.
 - [ ] ContextMenu, ContextAction, ContextSubmenu, TabSurface: look and behave exactly as in KoMandir.

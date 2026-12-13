@@ -2,13 +2,18 @@
   import { tick, type Snippet } from "svelte";
   import { portal, popupContains } from "./portal";
   import { focusMenuItem, hasEscapePriorityOwner } from "./menu-keyboard";
+  import UiButton from "./UiButton.svelte";
+  import { uiIcons } from "./icons";
+  import { useTranslation } from "./host";
 
-  let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onbeforeclose, onopenchange, class: className = "", width = 288, align = "end", side = "bottom", sideOffset = 6, viewportPadding = 12 }: {
+  let { children, trigger, anchorElement, anchorPoint, label, title, initialFocus, restoreFocus = true, open = $bindable(false), onbeforeclose, onopenchange, class: className = "", width = 288, align = "end", side = "bottom", sideOffset = 6, viewportPadding = 12 }: {
     children: Snippet;
     trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; "aria-haspopup": "dialog"; "aria-expanded": boolean; "aria-controls": string | undefined }]>;
     anchorElement?: HTMLElement;
     anchorPoint?: { x: number; y: number };
     label?: string;
+    /** Optional visible title; a header with the title and a close button is shown inside the popup. */
+    title?: string;
     initialFocus?: string;
     restoreFocus?: boolean;
     open?: boolean;
@@ -21,6 +26,7 @@
     sideOffset?: number;
     viewportPadding?: number;
   } = $props();
+  const { translate } = useTranslation();
   const componentId = $props.id();
   const popupId = `${componentId}-popup`;
   let triggerAnchor = $state<HTMLElement | null>(null);
@@ -53,7 +59,12 @@
     onopenchange?.(true);
     if (openedWithPointer) clicked.blur();
     await tick();
-    if (open && !openedWithPointer) (panel?.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), [tabindex="0"]') ?? panel)?.focus({ preventScroll: true });
+    if (!open || !panel || initialFocus) return;
+    // KoMandir focus: on every opening the first enabled field takes focus and its text is selected. Without a field, a keyboard opening focuses the first action; a pointer opening leaves focus on the panel.
+    const field = panel.querySelector<HTMLElement>('input:not(:disabled):not([readonly]), select:not(:disabled), textarea:not(:disabled)');
+    const target = field ?? (openedWithPointer ? panel : panel.querySelector<HTMLElement>('button:not(:disabled), [tabindex="0"]') ?? panel);
+    target.focus({ preventScroll: true });
+    if (field instanceof HTMLInputElement) field.select();
   }
 
   function place() {
@@ -138,7 +149,8 @@
     bind:this={panel}
     id={popupId}
     role="dialog"
-    aria-label={label ?? anchor?.getAttribute("aria-label") ?? undefined}
+    aria-label={title ? undefined : label ?? anchor?.getAttribute("aria-label") ?? undefined}
+    aria-labelledby={title ? `${popupId}-title` : undefined}
     tabindex="-1"
     data-application-menu
     data-ui-popup
@@ -149,12 +161,18 @@
     style:width={`${width}px`}
     style:left={`${left}px`}
     style:top={`${top}px`}>
+    {#if title}<header class="mini-popup-heading"><strong id={`${popupId}-title`}>{title}</strong><UiButton class="mini-popup-close" variant="icon" tone="close" filled={false} label={translate("Close")} path={uiIcons.close} onclick={() => close(true)} /></header>{/if}
     {@render children()}
   </div>
 {/if}
 
 <style>
   :global(.ui-mini-popup.shell-menu), :global([data-appearance] .ui-mini-popup.shell-menu) { z-index: 120; display: grid; box-sizing: border-box; max-width: var(--mini-popup-max-width, calc(100vw - 24px)); max-height: calc(100dvh - 24px); gap: var(--popup-gap, 6px); padding: var(--popup-inset, 8px); overflow: auto; --ui-field-surface: var(--karatala-color-popup-field, color-mix(in srgb, var(--ui-menu-surface), var(--ui-menu-text) 24%)); --karatala-color-field: var(--ui-field-surface); color: var(--ui-menu-text); background: var(--ui-menu-surface, var(--karatala-color-popup)); border: none; border-radius: var(--karatala-radius-popup, 6px); box-shadow: 0 8px 28px rgb(0 0 0 / 45%); font: 12px/1.45 Tahoma, "Segoe UI", sans-serif; }
+  .mini-popup-heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .mini-popup-heading strong { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+  /* The close cross has no surface in any state; it is red and glows on mouse hover, as the KoMandir popup close. */
+  .mini-popup-heading :global(.ui-button.ui-button.ui-button.mini-popup-close), .mini-popup-heading :global(.ui-button.ui-button.ui-button.mini-popup-close:is(:hover, :active, :focus)) { width: 24px; min-width: 24px; height: 24px; min-height: 24px; padding: 2px; color: var(--ui-close, #ff3b36); background: transparent; box-shadow: none; transform: none; }
+  .mini-popup-heading :global(.ui-button.ui-button.ui-button.mini-popup-close:hover:not(:disabled)) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
   :global(.ui-mini-popup.shell-menu > :is(h2, h3)) { margin: 0; font-size: 12px; font-weight: 600; line-height: 16px; }
   :global(.ui-mini-popup.shell-menu .ui-field-row) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: center; gap: 6px 12px; min-width: 0; }
   :global(.ui-mini-popup.shell-menu .ui-field-row > span) { min-width: 0; white-space: normal; }
