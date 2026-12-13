@@ -11,6 +11,7 @@
     increaseDirection = 1,
     orientation = "horizontal",
     shadow = false,
+    grip = false,
     fromParentEdge = false,
     unitsPerPixel = 1,
     keyboardStep = 8,
@@ -28,6 +29,8 @@
     increaseDirection?: 1 | -1;
     orientation?: "horizontal" | "vertical";
     shadow?: boolean;
+    /** Shows a short rounded line in the center, like the Rachana sidebar and bottom panel grips. */
+    grip?: boolean;
     fromParentEdge?: boolean;
     unitsPerPixel?: number;
     keyboardStep?: number;
@@ -134,6 +137,7 @@
   class:is-resizing={drag !== null}
   class:is-vertical={orientation === "vertical"}
   class:has-shadow={shadow}
+  class:has-grip={grip}
   role="slider"
   tabindex="0"
   aria-label={label}
@@ -147,4 +151,12 @@
   onpointercancel={pointerCancel}
   onlostpointercapture={pointerCaptureLost}
   onkeydown={keyDown}
-  ondblclick={onreset}></div>
+  ondblclick={onreset}>{#if grip}<span class="ui-resize-grip" aria-hidden="true"></span>{/if}</div>
+
+<style>
+  /* Optional grip: a short rounded line centered on the handle. It is muted at rest and takes the accent color on hover, keyboard focus and while resizing. */
+  .ui-resize-handle.has-grip { display: flex; align-items: center; justify-content: center; overflow: visible; color: var(--ui-text-muted); }
+  .ui-resize-grip { display: block; flex: 0 0 auto; width: 4px; height: 22px; border-radius: 999px; background: currentColor; pointer-events: none; }
+  .ui-resize-handle.is-vertical .ui-resize-grip { width: 22px; height: 4px; }
+  .ui-resize-handle.has-grip:is(:hover, :focus-visible, .is-resizing) { color: var(--ui-accent-fill); }
+</style>
