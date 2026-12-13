@@ -29,6 +29,14 @@ Other prepared layout, favorite, filter, resize and timeline controls remain lis
 
 Use the KoMandir color editor for new color fields and replacements of native/system color pickers. UiColorPicker uses the same editor with the Rachana overlay shell. Both use a local draft and Apply/Cancel; applications own the committed value and persistence. Do not add another native color input.
 
+## Segment controls
+
+- UiSegmentedControl: one choice from a list of options. Give options, value and onchange; it draws the buttons itself and owns reselect (clearValue, returnOnReselect), grid columns, compact labels and swipe. Use it for a mode or a filter.
+- UiSegmentedButton: one segment button. Use it inside UiSegmentedGroup when the segments are different actions, not one value.
+- UiSegmentedGroup: a container that joins any buttons, fields or controls into one segmented strip. Appearance default, plain (no fills) or primary (joined primary actions). gap sets the space between the parts in pixels; omit it for the joined default.
+- KoMandir SegmentedControl: the KoMandir radio group with arrow, Home and End keys. It is the base for the RGB/OKLCH choice in the color editor.
+- UiSegmentedControl is not built on UiSegmentedGroup, because it adds the swipe action and grid layout to its own element. Both share the same .ui-segmented-control look.
+
 ## Selected control rules, 2026-11-29
 
 - ✅ UiNumberStepper has one Tab stop at its value. Left/Right use step, which defaults to 1. Up/Down use largeStep, which defaults to step * 10. For example, step={0.5} and largeStep={5} give two explicit keyboard increments. Modifiers retain text navigation. Minus/plus remain pointer actions and use the field surface. One bottom focus line covers the whole control. Bounds, normalization, form events and commit timing retain their existing owners.

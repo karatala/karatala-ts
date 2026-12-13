@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  let { label, children, appearance = "default", class: className = "" }: { label: string; children: Snippet; appearance?: "default" | "plain" | "primary"; class?: string } = $props();
+  let { label, children, appearance = "default", gap, class: className = "" }: { label: string; children: Snippet; appearance?: "default" | "plain" | "primary"; gap?: number; class?: string } = $props();
 </script>
 
-<div class={`ui-segmented-control ui-segmented-group ${appearance === "default" ? "" : "is-" + appearance} ${className}`} role="group" aria-label={label}>
+<div class={`ui-segmented-control ui-segmented-group ${appearance === "default" ? "" : "is-" + appearance} ${className}`} role="group" aria-label={label} style:gap={gap === undefined ? undefined : `${gap}px`}>
   {@render children()}
 </div>
 

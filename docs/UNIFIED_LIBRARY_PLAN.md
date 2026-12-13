@@ -22,7 +22,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - ✅ Switch: one middle style (2026-12-13). Both use the same grey track (muted 40% over control), the same hover, and the track rises with an edge on Tab focus instead of a ring. Text is optional in both (UiSwitch text="", Switch compact). [ ] One component after the rename.
 - ✅ MiniPopup: UiMiniPopup is the base (2026-12-13). It has the KoMandir focus rule (first field focused and selected on every opening), closes on the same trigger, and has an optional title header with a close cross. No bottom close button. [ ] Replace KoMandir MiniPopup with it in stage 6.
 - ✅ ColorPicker: one core for both (2026-12-13). Checked in the browser: same size (320 px), same layout and the same first focus (Hex field). The last behavior difference is fixed: the Rachana popup now stays open during color sampling (pending), as in KoMandir. Only theme colors and radius differ.
-- [ ] SegmentedControl, SegmentedButton, SegmentedGroup: explain the difference in the guide; make SegmentedGroup the base with a controlled gap if the code allows it.
+- ✅ SegmentedControl, SegmentedButton, SegmentedGroup (2026-12-13): the guide explains each one (docs/UI_GUIDE.md, Segment controls). UiSegmentedGroup has a gap option. It cannot be the base of UiSegmentedControl without moving the swipe action and grid onto it; that is left as it is.
 - [ ] ContextMenu, ContextAction, ContextSubmenu, TabSurface: look and behave exactly as in KoMandir.
 - ✅ HelpButton (done earlier): UiHelp shows the KoMandir circled i with no surface.
 - ✅ Keycap (done earlier): one key shape, pulsing recording animation, large option. [ ] Check the press animation for all buttons with a surface and ShortcutHint.
