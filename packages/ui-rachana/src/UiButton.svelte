@@ -75,3 +75,10 @@
 <button {...buttonProps} style={dimensions} {type} class={classes} {disabled} aria-label={label} aria-pressed={active} data-toolbar-item={toolbar || undefined} data-ui-tooltip={tooltip} {onclick} onpointerup={pointerUp}>
   {@render content()}
 </button>
+
+<style>
+  /* A button with a surface sinks a little while it is pressed. Buttons without a surface, and buttons joined into one group surface, do not move. */
+  :global(.ui-button.is-filled), :global(.ui-button.is-active) { transition: transform 80ms ease-out; }
+  :global(.ui-button:is(.is-filled, .is-active):active:not(:disabled, .ui-segmented *, .ui-segmented-group *, .ui-segmented-control *, .ui-number-stepper *, .ui-compact-action-group *)) { transform: scale(.94); }
+  @media (prefers-reduced-motion: reduce) { :global(.ui-button:is(.is-filled, .is-active):active:not(:disabled, .ui-segmented *, .ui-segmented-group *, .ui-segmented-control *, .ui-number-stepper *, .ui-compact-action-group *)) { transform: none; } }
+</style>

@@ -12,6 +12,11 @@
   cursor: pointer;
 }
 
+/* A button with a surface sinks a little while it is pressed. Ghost icon buttons, segments, tabs and menu rows do not move. */
+.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost) { transition: transform 80ms ease-out; }
+.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-segmented *, .ui-tab *, .ui-context-surface *):active:not(:disabled) { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) { .ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-segmented *, .ui-tab *, .ui-context-surface *):active:not(:disabled) { transform: none; } }
+
 .ui-button.ui-button.ui-button:hover:not(:disabled) {
   color: var(--theme-workbench-foreground);
   background: var(--theme-workbench-hover);
