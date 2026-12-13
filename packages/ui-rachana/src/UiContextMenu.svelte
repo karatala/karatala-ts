@@ -1,5 +1,5 @@
 <script module lang="ts">
-  export type ContextMenuAction = { label: string; path?: string; disabled?: boolean; run: () => void };
+  export type ContextMenuAction = { label: string; path?: string; disabled?: boolean; danger?: boolean; run: () => void };
 </script>
 
 <script lang="ts">
@@ -112,7 +112,19 @@
 {#if open}
   <div use:portal bind:this={menu} role="menu" aria-label={label} data-application-menu class={`ui-action-menu ${className}`} style:position="fixed" style:box-sizing="border-box" style:width="max-content" style:max-width={`${maxWidth}px`} style:left={`${left}px`} style:top={`${top}px`}>
     {#each actions as action (action.label)}
-      <UiButton role="menuitem" label={action.label} text={action.label} path={action.path} disabled={action.disabled} onclick={() => { close(true); action.run(); }} />
+      <UiButton role="menuitem" class={action.danger ? "ui-context-danger" : ""} filled={false} label={action.label} text={action.label} path={action.path} disabled={action.disabled} onclick={() => { close(true); action.run(); }} />
     {/each}
   </div>
 {/if}
+
+<style>
+  /* The menu looks like the KoMandir context menu: 4 px inset, 1 px between rows, 27 px rows with 8 px side padding and a 6 px gap before the icon, transparent rows, a hover fill and the accent fill for the keyboard row. Rows have no surface, so they never rise. */
+  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu) { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 4px; border-radius: var(--karatala-radius-popup, 6px); color: var(--ui-menu-text, var(--karatala-color-text)); background: var(--ui-menu-surface, var(--karatala-color-popup)); box-shadow: var(--ui-popup-shadow, 0 8px 28px rgb(0 0 0 / 45%)); font-size: var(--ui-font-normal, 12px); }
+  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button) { display: flex; align-items: center; justify-content: flex-start; gap: 6px; width: 100%; min-width: 0; height: var(--ui-menu-row-height, 27px); min-height: max(var(--ui-menu-row-height, 27px), 1em + 4px); padding: 0 8px; border-radius: var(--karatala-radius-control, 6px); color: inherit; background: transparent; text-align: left; white-space: nowrap; }
+  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button > span) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button:hover:where([data-ui-hover="true"] *):not(:disabled)) { color: inherit; background: var(--ui-control-hover, var(--karatala-color-control-hover)); }
+  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button:focus-visible:not(:disabled)) { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-accent-fill, var(--karatala-color-accent)); outline: none; }
+  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button:disabled) { opacity: .42; }
+  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button.ui-context-danger) { color: var(--ui-close, #ff3b36); }
+  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button.ui-context-danger:focus-visible:not(:disabled)) { background: color-mix(in srgb, var(--ui-close, #ff3b36) 15%, var(--ui-menu-surface, var(--karatala-color-popup))); }
+</style>

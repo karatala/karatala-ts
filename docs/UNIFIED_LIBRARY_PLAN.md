@@ -23,7 +23,9 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - ✅ MiniPopup: UiMiniPopup is the base (2026-12-13). It has the KoMandir focus rule (first field focused and selected on every opening), closes on the same trigger, and has an optional title header with a close cross. No bottom close button. [ ] Replace KoMandir MiniPopup with it in stage 6.
 - ✅ ColorPicker: one core for both (2026-12-13). Checked in the browser: same size (320 px), same layout and the same first focus (Hex field). The last behavior difference is fixed: the Rachana popup now stays open during color sampling (pending), as in KoMandir. Only theme colors and radius differ.
 - ✅ SegmentedControl, SegmentedButton, SegmentedGroup (2026-12-13): the guide explains each one (docs/UI_GUIDE.md, Segment controls). UiSegmentedGroup has a gap option. It cannot be the base of UiSegmentedControl without moving the swipe action and grid onto it; that is left as it is.
-- [ ] ContextMenu, ContextAction, ContextSubmenu, TabSurface: look and behave exactly as in KoMandir.
+- ✅ ContextMenu look (2026-12-13): UiContextMenu rows, spacing, hover, keyboard row, disabled and danger rows match KoMandir.
+- [ ] ContextMenu features: UiContextMenu has only flat actions; KoMandir also has a heading, separators, submenus (ContextSubmenu) and rows of compact actions (ContextAction). Merge them into one menu in stage 6, with the KoMandir component as the base.
+- [ ] TabSurface: Rachana has no tab surface of its own; use the KoMandir one.
 - ✅ HelpButton (done earlier): UiHelp shows the KoMandir circled i with no surface.
 - ✅ Keycap (done earlier): one key shape, pulsing recording animation, large option. [ ] Check the press animation for all buttons with a surface and ShortcutHint.
 - ✅ Tooltip (done earlier): right click pins it without flicker, long touch hold shows it and keeps the button's own hold action.
