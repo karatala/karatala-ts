@@ -10,6 +10,7 @@
   --karatala-color-control: var(--theme-workbench-raised);
   --karatala-color-control-hover: var(--theme-workbench-hover);
   --karatala-color-field: var(--theme-workbench-input);
+  --karatala-color-surface: var(--theme-workbench-surface);
   --karatala-color-popup: var(--theme-workbench-surface);
   --karatala-color-popup-field: color-mix(in srgb, var(--theme-workbench-surface), var(--theme-workbench-foreground) 24%);
   --karatala-color-text: var(--theme-workbench-foreground);

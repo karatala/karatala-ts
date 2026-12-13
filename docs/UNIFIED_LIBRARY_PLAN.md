@@ -6,8 +6,10 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 
 ## Stage 1 - common package and theme tokens
 
-- [ ] Create one package `@karatala/ui`. Start from `ui-komandir`, because most "shared" and "komandir" answers point there. Keep `ui-komandir` and `ui-rachana` as thin re-exports until all consumers move, then move them to `.deleted/`.
+- [ ] Create one package `@karatala/ui`. Start from `ui-komandir`, because most "shared" and "komandir" answers point there. The rename is done together with stage 6: the KoMandir application has about 800 imports of `@karatala/ui-komandir` and installs the package as a file snapshot, so a new package name before the consumer move would break it. Until then the merges land in `ui-komandir`.
 - [ ] One set of CSS variable names for all themes (C05: "keep each theme's own colors, but use common variable names"). The names exist already: `--karatala-color-*` and `--karatala-radius-*` in `packages/ui-theme`. Today they are one-way aliases from the app tokens. Turn the direction around: components read only `--karatala-*`, and each theme preset sets them. Inventory on 2026-12-13: KoMandir components read 81 different variables (mostly `--theme-workbench-*`), Rachana components read 152 (mostly `--ui-*`). Add a font-weight role.
+- ✅ KoMandir components read `--karatala-color-*` roles first, with the old token as fallback (112 reads, 2026-12-13). New role `surface` added to both adapters.
+- [ ] Rachana components: the same switch for the 152 `--ui-*` reads.
 - [ ] Theme presets: Rachana, Shravanam, KoMandir, Dark, Light, with color, radius and font-weight values. Move them from the demo trial (`theme-review.css`, `theme-presets.json`) into the package after the user approves the trial look.
 - [ ] Move the approved button rules (rise with edge, glow for buttons without surface, flat buttons, one text color for all enabled buttons) from the demo trial into the package.
 

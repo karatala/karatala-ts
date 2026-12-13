@@ -199,12 +199,12 @@
 <style>
   .window-layer { position: fixed; inset: 0; pointer-events: none; }
   .window-shade { position: absolute; inset: 0; background: rgb(0 0 0 / 25%); pointer-events: auto; }
-  :global(.window-dialog) { --theme-workbench-input: color-mix(in srgb, var(--theme-workbench-background), var(--theme-workbench-foreground) 24%); --karatala-color-field: var(--theme-workbench-input); position: fixed; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: 0; border-radius: var(--ui-corner-radius, 6px); color: var(--theme-workbench-foreground); background: var(--theme-workbench-background); box-shadow: var(--ui-popup-shadow); pointer-events: auto; }
+  :global(.window-dialog) { --theme-workbench-input: color-mix(in srgb, var(--karatala-color-background, var(--theme-workbench-background)), var(--karatala-color-text, var(--theme-workbench-foreground)) 24%); --karatala-color-field: var(--theme-workbench-input); position: fixed; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border: 0; border-radius: var(--ui-corner-radius, 6px); color: var(--karatala-color-text, var(--theme-workbench-foreground)); background: var(--karatala-color-background, var(--theme-workbench-background)); box-shadow: var(--ui-popup-shadow); pointer-events: auto; }
   .window-move { flex: 1; align-self: stretch; justify-content: flex-start; min-width: 0; padding: 0 6px; overflow: hidden; border: 0; color: inherit; background: transparent; cursor: move; touch-action: none; user-select: none; }
   div.window-move { padding: 0; }
-  .window-move:focus-visible { outline: none; color: var(--theme-workbench-accent); }
+  .window-move:focus-visible { outline: none; color: var(--karatala-color-accent, var(--theme-workbench-accent)); }
   .window-move strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--ui-weight-strong); }
   .window-content { flex: 1; min-width: 0; min-height: 0; overflow: hidden; container: tool-page / inline-size; }
-  .window-resize { position: absolute; right: 0; bottom: 0; width: 15px; height: 15px; min-height: 0; padding: 0; border: 0; background: linear-gradient(135deg, transparent 55%, var(--theme-workbench-muted) 56% 61%, transparent 62% 75%, var(--theme-workbench-muted) 76% 81%, transparent 82%); cursor: nwse-resize; touch-action: none; }
+  .window-resize { position: absolute; right: 0; bottom: 0; width: 15px; height: 15px; min-height: 0; padding: 0; border: 0; background: linear-gradient(135deg, transparent 55%, var(--karatala-color-muted, var(--theme-workbench-muted)) 56% 61%, transparent 62% 75%, var(--karatala-color-muted, var(--theme-workbench-muted)) 76% 81%, transparent 82%); cursor: nwse-resize; touch-action: none; }
   @media (max-width: 700px), (max-height: 500px) { :global(.window-dialog) { border-radius: 0; } .window-move { cursor: default; } }
 </style>

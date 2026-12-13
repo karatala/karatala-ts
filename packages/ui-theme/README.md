@@ -9,7 +9,7 @@ document.documentElement.dataset.karatalaTheme = "rachana";
 
 KoMandir uses komandir.css and data-karatala-theme="komandir". Shravanam uses rachana.css with its existing Rachana control tokens. Install the selected adapter on the document root, together with the existing control styles and application palette. Each detached window or iframe owns its document theme. A subtree override does not recompute an alias inherited from its ancestor; restate the aliases at that boundary or use a separate themed document. Existing controls also portal to their document.
 
-New shared presentation can use background: var(--karatala-color-background) and color: var(--karatala-color-text). Existing controls continue to read their original tokens. Change the application's source values to recolor both; setting an alias alone changes only presentation that reads it. Do not define a source token in terms of its own alias because that creates a variable cycle.
+New shared presentation can use background: var(--karatala-color-background) and color: var(--karatala-color-text). KoMandir controls read these roles first, with their original token as the fallback, so they keep working on a root without an adapter. Rachana controls still read their original tokens. A component that changes a source token locally (for example a popup field) restates the matching alias at that boundary. Change the application's source values to recolor both; setting an alias alone changes only presentation that reads it. Do not define a source token in terms of its own alias because that creates a variable cycle.
 
 | Role suffix after --karatala-color- | Rachana source | KoMandir source |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ New shared presentation can use background: var(--karatala-color-background) and
 | control | --ui-control-surface | --theme-workbench-raised |
 | control-hover | --ui-control-hover | --theme-workbench-hover |
 | field | --ui-field-surface, then --ui-control-surface | --theme-workbench-input |
+| surface | --ui-shell-surface, then --ui-surface | --theme-workbench-surface |
 | popup | --ui-menu-surface | --theme-workbench-surface |
 | popup-field | popup mixed with --ui-menu-text at 24% | popup mixed with --theme-workbench-foreground at 24% |
 | text | --ui-text | --theme-workbench-foreground |

@@ -17,6 +17,6 @@
   :global(.ui-check-button.fill.ui-button.ui-button.ui-button) { width: 100%; }
   /* Colors follow the Rachana and Shravanam checkbox button: unchecked, the button keeps its own fill and the empty mark is a light square in the text color; checked, the button takes the accent fill and the mark becomes a white square with an accent check. */
   :global(.ui-check-button.ui-button.ui-button.ui-button .ui-check-mark) { color: transparent; background: color-mix(in srgb, currentColor 85%, transparent); }
-  :global(.ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"]:not(:disabled)) { color: var(--karatala-color-on-accent, #fff); background: var(--theme-workbench-accent); }
-  :global(.ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"] .ui-check-mark.checked) { color: var(--theme-workbench-accent); background: var(--karatala-color-on-accent, #fff); }
+  :global(.ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"]:not(:disabled)) { color: var(--karatala-color-on-accent, #fff); background: var(--karatala-color-accent, var(--theme-workbench-accent)); }
+  :global(.ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"] .ui-check-mark.checked) { color: var(--karatala-color-accent, var(--theme-workbench-accent)); background: var(--karatala-color-on-accent, #fff); }
 </style>

@@ -24,11 +24,11 @@
 }
 
 .ui-tab.accented::before {
-  border-top-color: var(--theme-workbench-accent);
+  border-top-color: var(--karatala-color-accent, var(--theme-workbench-accent));
 }
 
 .ui-tab:is(:hover, :focus-within) {
-  background-image: linear-gradient(to bottom, var(--theme-workbench-hover), transparent);
+  background-image: linear-gradient(to bottom, var(--karatala-color-control-hover, var(--theme-workbench-hover)), transparent);
 }
 
 .ui-tab > button {
@@ -100,8 +100,8 @@
 }
 
 .ui-tab-content-header {
-  border-top: 3px solid var(--ui-tab-edge, var(--theme-workbench-accent));
+  border-top: 3px solid var(--ui-tab-edge, var(--karatala-color-accent, var(--theme-workbench-accent)));
   border-radius: var(--ui-corner-radius, 6px);
-  color: var(--ui-tab-content-foreground, var(--theme-workbench-foreground));
-  background: var(--ui-tab-content-background, var(--theme-workbench-surface));
+  color: var(--ui-tab-content-foreground, var(--karatala-color-text, var(--theme-workbench-foreground)));
+  background: var(--ui-tab-content-background, var(--karatala-color-surface, var(--theme-workbench-surface)));
 }

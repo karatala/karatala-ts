@@ -210,11 +210,11 @@
 {/if}
 
 <style>
-  .icon-picker { display: grid; gap: 5px; min-width: 0; align-content: start; color: var(--theme-workbench-muted); font-size: var(--ui-font-small); }
+  .icon-picker { display: grid; gap: 5px; min-width: 0; align-content: start; color: var(--karatala-color-muted, var(--theme-workbench-muted)); font-size: var(--ui-font-small); }
   .icon-picker :global(.icon-picker-trigger) { width: 28px; height: 28px; }
   .icon-picker-source { width: 100%; min-width: 0; }
   .icon-picker-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); grid-auto-rows: 30px; align-content: start; gap: 3px; min-width: 0; min-height: 0; height: min(280px, 40dvh); overflow: auto; scrollbar-gutter: stable; padding: 2px; }
   .icon-picker-results :global(.icon-picker-choice) { width: 100%; height: 30px; min-width: 0; padding: 0; background: transparent; }
-  .icon-picker-empty { grid-column: 1 / -1; padding: 6px; color: var(--theme-workbench-muted); }
+  .icon-picker-empty { grid-column: 1 / -1; padding: 6px; color: var(--karatala-color-muted, var(--theme-workbench-muted)); }
   .icon-picker-actions { display: flex; align-items: center; justify-content: end; gap: 5px; }
 </style>
