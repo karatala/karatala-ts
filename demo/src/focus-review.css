@@ -6,8 +6,8 @@
 }
 :root[data-theme-preview-mode="light"] {
   /* One grey for every line in light palettes: field lines, focus lines and the raised button edge. */
-  --theme-demo-line: #8c8c8c;
-  --karatala-color-edge: #8c8c8c;
+  --theme-demo-line: #a6a6a6;
+  --karatala-color-edge: #a6a6a6;
 }
 
 :where(:root:is([data-theme-preview-mode], [data-ui-theme="theme-editor"])) :where(button:not(.color-picker-hue, .color-picker-plane), [role="option"], .ui-number-stepper) { position: relative; }
