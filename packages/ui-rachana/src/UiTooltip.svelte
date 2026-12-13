@@ -141,9 +141,13 @@
     suppressClick = null;
     if (event.target instanceof Node && tooltip?.contains(event.target)) { pinned = true; clearTimeout(leaveTimer); return; }
     if (pinned && target?.hasAttribute("data-ui-help") && event.target instanceof Node && target.contains(event.target)) return;
+    // A right press on the shown target keeps its tooltip, so the context click does not make it flicker.
+    if (event.button === 2 && target && event.target instanceof Node && target.contains(event.target)) return;
     close();
     if (event.pointerType === "mouse" || event.button !== 0 || !(event.target instanceof Element)) return;
-    const holdOwner = event.target.closest("[data-hold-action], .ui-combo-button, .ui-combo-trigger, .ui-wheel-button, [role=slider], input[type=range]");
+    // A button with its own hold action still shows its hint, but the hint does not take the pointer or the click, so the hold action runs as usual.
+    const passive = !!event.target.closest("[data-hold-action]");
+    const holdOwner = event.target.closest(".ui-combo-button, .ui-combo-trigger, .ui-wheel-button, [role=slider], input[type=range]");
     if (holdOwner && (!touchButtonHints || !holdOwner.matches(".swipe-action"))) return;
     if (event.target.closest("[data-hold-context]") && !event.target.closest("input, select, textarea")) return;
     const element = event.target.closest<HTMLElement | SVGElement>(touchButtonHints ? touchButtons : "[title], [data-ui-tooltip], [data-ui-help], [aria-description], [role=button][aria-label], [role=checkbox][aria-label], [role=switch][aria-label], [role=tab][aria-label], button[aria-label], input[aria-label], select[aria-label], textarea[aria-label], [data-ui-tooltip-detail] button, [data-ui-tooltip-detail] input");
@@ -156,6 +160,7 @@
       show(element, true);
       if (!text) return;
       pinned = true;
+      if (passive) return;
       if (element instanceof HTMLElement) element.blur();
       heldPointerId = event.pointerId;
       suppressClick = element;
@@ -180,6 +185,20 @@
     show(element);
     pinned = !!text;
     element.blur();
+  }
+  // A right click on a button that has no context menu of its own pins its tooltip. Application menus run first and prevent the default.
+  function contextTooltip(event: MouseEvent) {
+    if (event.defaultPrevented || hold || !(event.target instanceof Element)) return;
+    const element = event.target.closest<HTMLElement>("button, [role=button]");
+    if (!element || element.closest("[data-hold-context], .ui-wheel-button, .ui-wheel-popup")) return;
+    if (!element.getAttribute("data-ui-tooltip") && !element.getAttribute("title") && !element.getAttribute("data-ui-help") && !element.getAttribute("aria-description") && !element.getAttribute("aria-label")) return;
+    event.preventDefault();
+    if (target === element && text) { pinned = true; return; }
+    const title = element.getAttribute("title");
+    if (title !== null) { element.setAttribute("data-ui-tooltip", title); element.removeAttribute("title"); }
+    close();
+    show(element);
+    pinned = !!text;
   }
   function keydown(event: KeyboardEvent) {
     keyboardInput = true;
@@ -223,7 +242,7 @@
   onDestroy(close);
 </script>
 
-<svelte:document onpointerovercapture={enter} onpointeroutcapture={leave} onfocusincapture={enter} onfocusoutcapture={leave} onpointerdowncapture={press} onpointermovecapture={move} onpointerupcapture={release} onpointercancelcapture={cancel} oncontextmenucapture={context} onclickcapture={click} onscrollcapture={scroll} />
+<svelte:document onpointerovercapture={enter} onpointeroutcapture={leave} onfocusincapture={enter} onfocusoutcapture={leave} onpointerdowncapture={press} onpointermovecapture={move} onpointerupcapture={release} onpointercancelcapture={cancel} oncontextmenucapture={context} oncontextmenu={contextTooltip} onclickcapture={click} onscrollcapture={scroll} />
 <svelte:window onkeydowncapture={keydown} onblur={close} onresize={resize} />
 
 {#if text}

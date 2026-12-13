@@ -249,6 +249,8 @@
       heldClick = null;
       if (event.target instanceof Node && popup?.contains(event.target)) { pinned = true; clearTimeout(leaveTimer); return; }
       if (pinned && target?.hasAttribute("data-tooltip-toggle") && event.target instanceof Node && target.contains(event.target)) return;
+      // A right press on the shown target keeps its tooltip, so the context click does not make it flicker.
+      if (event.button === 2 && target && event.target instanceof Node && target.contains(event.target)) return;
       close();
       if (event.pointerType === "mouse" || event.button !== 0 || !event.isPrimary) return;
       if (event.target instanceof Element && event.target.closest("[data-hold-context]")) return;
@@ -268,10 +270,9 @@
     const release = (event: PointerEvent) => {
       if (!touch || event.pointerId !== touch.id) return;
       clearTimeout(timer);
+      // The release still reaches the control, so a button with its own hold action can finish it; only the following click is suppressed.
       if (touch.shown) {
         heldClick = { element: touch.element, until: Date.now() + 1000 };
-        event.preventDefault();
-        event.stopImmediatePropagation();
         touch = null;
       } else close();
     };
@@ -293,6 +294,19 @@
     };
     const scroll = (event: Event) => { if ((pinned || content) && event.target instanceof Node && popup?.contains(event.target)) return; close(); };
     const context = (event: MouseEvent) => { if (touch && hintTarget(event) === touch.element) event.preventDefault(); };
+    // A right click on a button that has no context menu of its own pins its tooltip. Application menus run first and prevent the default.
+    const contextTooltip = (event: MouseEvent) => {
+      if (event.defaultPrevented || touch) return;
+      const element = hintTarget(event);
+      if (!element?.matches("button, [role=button], [data-tooltip]") || element.closest("[data-hold-context]")) return;
+      event.preventDefault();
+      if (target === element && text) { pinned = true; return; }
+      close();
+      target = element;
+      pinned = true;
+      void show(element);
+    };
+    const contextTooltipUntracked = (event: MouseEvent) => untrack(() => contextTooltip(event));
     const enterUntracked = (event: PointerEvent | FocusEvent) => untrack(() => enter(event));
     const leaveUntracked = (event: PointerEvent | FocusEvent) => untrack(() => leave(event));
     document.addEventListener("pointerover", enterUntracked, true);
@@ -305,6 +319,7 @@
     document.addEventListener("pointercancel", close, true);
     document.addEventListener("click", click, true);
     document.addEventListener("contextmenu", context, true);
+    window.addEventListener("contextmenu", contextTooltipUntracked);
     document.addEventListener("scroll", scroll, true);
     window.addEventListener("keydown", keyboard, true);
     window.addEventListener("blur", blur);
@@ -323,6 +338,7 @@
       document.removeEventListener("pointercancel", close, true);
       document.removeEventListener("click", click, true);
       document.removeEventListener("contextmenu", context, true);
+      window.removeEventListener("contextmenu", contextTooltipUntracked);
       document.removeEventListener("scroll", scroll, true);
       window.removeEventListener("keydown", keyboard, true);
       window.removeEventListener("blur", blur);
