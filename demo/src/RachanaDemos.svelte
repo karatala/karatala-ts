@@ -62,7 +62,7 @@
   {:else if name === "UiTextInput"}<UiTextInput aria-label="Sample text" bind:value={text} {disabled} /><UiTextInput aria-label="Text with a leading icon" path={uiIcons.star} bind:value={text} {disabled} /><UiTextInput aria-label="Schedule time" type="time" value="22:30" {disabled} />
   {:else if name === "UiColorPicker"}<UiColorPicker label="Item color" value={text.startsWith("#") ? text : "#4e7aff"} colorSampler={browserColorSampler()} draggable onchange={next => { text = next; status = "Committed color: " + next; }} />
   {:else if name === "UiTextArea"}<UiTextArea aria-label="Sample multiline text" bind:value={text} rows={4} maxlength={1000} {disabled} />
-  {:else if name === "UiField"}<UiField label="Name"><UiTextInput aria-label="Name" bind:value={text} {disabled} /></UiField>
+  {:else if name === "UiField"}<div class="field-variants"><UiField label="Label left"><UiTextInput aria-label="Label left" bind:value={text} {disabled} /></UiField><UiField label="Label above" stacked><UiTextInput aria-label="Label above" bind:value={text} {disabled} /></UiField><UiField><UiTextInput aria-label="No visible label" bind:value={text} {disabled} /></UiField></div>
   {:else if name === "UiLoading"}<UiLoading label="Loading sample" />
   {:else if name === "UiFloatingToolbar"}<div class="toolbar-stage"><UiFloatingToolbar label="Sample tools"><UiButton label="Add" variant="icon" path="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" data-ui-tooltip-detail={JSON.stringify({ text: "Adds a new item after the selected one. Right-click any tool to read what it does." })} /><UiButton label="Close tool" path={uiIcons.close} variant="icon" data-ui-tooltip-detail={JSON.stringify({ text: "Hides this toolbar until you open the tool again." })} /></UiFloatingToolbar><p>Content area</p></div>
   {:else if name === "UiIcon"}<UiIcon path={uiIcons.star} label="Star" /><UiIcon path={uiIcons.close} label="Close" />
@@ -109,6 +109,7 @@
   .favorite-stage { display:flex; align-items:center; gap:10px; }
   .toolbar-stage { position:relative; width:100%; min-height:100px; }
   .resize-stage { display:flex; min-height:50px; justify-content:space-between; background:var(--ui-control-surface); padding:8px; }
+  .field-variants { display:grid; gap:12px; width:min(320px, 100%); }
   .parameter-tile-stage { width:48px; height:30px; margin:40px 0 0 40px; }
   .parameter-tile-stage.is-wide { width:96px; }
   .swipe-stage { width: min(100%, 320px); }
