@@ -107,7 +107,7 @@
   /* A flat button keeps its text color and changes only its background: on hover (also when it is on) and darker while pressed. */
   :global([data-appearance] .ui-button.ui-button.ui-button.is-flat.is-filled:not(.is-primary, .is-danger):hover:where([data-ui-hover="true"] *):not(:disabled)) { background: var(--ui-segment-hover); }
   :global([data-appearance] .ui-button.ui-button.ui-button.is-flat.is-danger:hover:where([data-ui-hover="true"] *):not(:disabled)) { background: color-mix(in srgb, var(--ui-danger-fill) 82%, #fff); }
-  :global([data-appearance] .ui-button.ui-button.ui-button.is-flat.is-filled:not(.is-primary, .is-danger)[aria-pressed="true"]:hover:where([data-ui-hover="true"] *):not(:disabled)) { background: color-mix(in srgb, var(--ui-accent) 30%, var(--ui-segment-surface)); }
+  :global([data-appearance] .ui-button.ui-button.ui-button.is-flat.is-filled:not(.is-primary, .is-danger)[aria-pressed="true"]:hover:where([data-ui-hover="true"] *):not(:disabled)) { background: color-mix(in srgb, var(--ui-accent, var(--karatala-color-focus)) 30%, var(--ui-segment-surface)); }
   :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-flat:is(.is-filled, .is-active):active:not(:disabled)) { background: color-mix(in srgb, var(--ui-segment-hover) 70%, #000); }
   :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-flat.is-primary:active:not(:disabled)) { background: color-mix(in srgb, var(--ui-primary-fill) 75%, #000); }
   :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-flat.is-danger:active:not(:disabled)) { background: color-mix(in srgb, var(--ui-danger-fill) 75%, #000); }

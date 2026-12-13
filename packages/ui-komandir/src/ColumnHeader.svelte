@@ -134,7 +134,7 @@
     width: 11px;
   }
   .column-sort:hover {
-    background: var(--karatala-color-control-hover, var(--theme-workbench-hover));
+    background: var(--theme-workbench-hover, var(--karatala-color-control-hover));
   }
   .column-resizer {
     position: absolute;
@@ -152,7 +152,7 @@
   }
   .column-resizer.from-start { inset-inline: 0 auto; }
   .column-resizer:is(:hover, :focus-visible, .resizing) {
-    background: color-mix(in srgb, var(--karatala-color-accent, var(--theme-workbench-accent)) 65%, transparent);
+    background: color-mix(in srgb, var(--theme-workbench-accent, var(--karatala-color-accent)) 65%, transparent);
     outline: none;
   }
 </style>

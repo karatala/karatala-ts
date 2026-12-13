@@ -3,7 +3,7 @@
   padding: 3px;
   border-radius: 4px;
 }
-[data-appearance] .ui-combo-options.is-list { color: var(--ui-text); background: var(--ui-field-surface, var(--ui-control-surface)); }
+[data-appearance] .ui-combo-options.is-list { color: var(--ui-text, var(--karatala-color-text)); background: var(--ui-field-surface, var(--ui-control-surface, var(--karatala-color-control))); }
 [data-appearance] .ui-combo-options.is-list.is-toolbar { background: var(--ui-segment-surface); }
 [data-appearance] .shell-menu.ui-action-menu {
   display: grid;
@@ -31,7 +31,7 @@
 }
 [data-appearance] .ui-combo-options.is-list .ui-combo-option-content { white-space: normal; overflow-wrap: anywhere; }
 [data-appearance] .ui-combo-options.is-list .ui-combo-option-content > span { min-width: 0; }
-[data-appearance] .ui-combo-options.is-list .ui-combo-option.is-current { color: var(--ui-on-accent); background: var(--ui-segment-active); }
+[data-appearance] .ui-combo-options.is-list .ui-combo-option.is-current { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-segment-active); }
 [data-appearance] :is(.ui-combo-options.is-list .ui-combo-option:not(.is-current), .shell-menu.ui-action-menu > .ui-button):is(.is-selected, :focus-visible):not(:disabled) {
   color: var(--ui-control-hover-text);
   background: var(--ui-segment-hover);

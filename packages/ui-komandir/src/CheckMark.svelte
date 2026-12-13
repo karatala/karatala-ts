@@ -27,8 +27,8 @@
     margin: 0;
     line-height: 0;
     border-radius: var(--karatala-radius-mark, min(3px, var(--ui-corner-radius, 6px)));
-    color: var(--karatala-color-background, var(--theme-workbench-background));
-    background: color-mix(in srgb, var(--karatala-color-text, var(--theme-workbench-foreground)) 55%, var(--karatala-color-field, var(--theme-workbench-input)));
+    color: var(--theme-workbench-background, var(--karatala-color-background));
+    background: color-mix(in srgb, var(--theme-workbench-foreground, var(--karatala-color-text)) 55%, var(--theme-workbench-input, var(--karatala-color-field)));
   }
-  .ui-check-mark.checked { background: var(--karatala-color-accent, var(--theme-workbench-accent)); }
+  .ui-check-mark.checked { background: var(--theme-workbench-accent, var(--karatala-color-accent)); }
 </style>

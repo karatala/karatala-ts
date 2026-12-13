@@ -33,7 +33,7 @@
 </span>
 
 <style>
-  .ui-select { display: grid; width: 100%; min-width: 0; color: var(--ui-text); }
+  .ui-select { display: grid; width: 100%; min-width: 0; color: var(--ui-text, var(--karatala-color-text)); }
   .ui-select :global(.ui-combo-button) { min-width: 0; width: 100%; }
   .ui-select.is-toolbar { --select-field: var(--ui-segment-surface); }
 </style>

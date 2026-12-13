@@ -155,8 +155,8 @@
 
 <style>
   /* Optional grip: a short rounded line centered on the handle. It is muted at rest and takes the accent color on hover, keyboard focus and while resizing. */
-  .ui-resize-handle.has-grip { display: flex; align-items: center; justify-content: center; overflow: visible; color: var(--ui-text-muted); }
+  .ui-resize-handle.has-grip { display: flex; align-items: center; justify-content: center; overflow: visible; color: var(--ui-text-muted, var(--karatala-color-muted)); }
   .ui-resize-grip { display: block; flex: 0 0 auto; width: 4px; height: 22px; border-radius: 999px; background: currentColor; pointer-events: none; }
   .ui-resize-handle.is-vertical .ui-resize-grip { width: 22px; height: 4px; }
-  .ui-resize-handle.has-grip:is(:hover, :focus-visible, .is-resizing) { color: var(--ui-accent-fill); }
+  .ui-resize-handle.has-grip:is(:hover, :focus-visible, .is-resizing) { color: var(--ui-accent-fill, var(--karatala-color-accent)); }
 </style>

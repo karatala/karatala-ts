@@ -155,16 +155,16 @@
 
 <style>
   .swipe-action { position: relative; min-width: 0; overflow: hidden; border-radius: var(--karatala-radius-control, 5px); touch-action: pan-y; isolation: isolate; }
-  [data-tone="default"] { background: var(--ui-control-bg, var(--ui-surface)); }
-  [data-tone="primary"] { background: var(--ui-accent); }
+  [data-tone="default"] { background: var(--ui-control-bg, var(--ui-surface, var(--karatala-color-background))); }
+  [data-tone="primary"] { background: var(--ui-accent, var(--karatala-color-focus)); }
   [data-tone="danger"] { background: var(--ui-danger-fill, #983e49); }
-  .swipe-content { display: flow-root; position: relative; z-index: 2; min-width: 0; background: var(--ui-surface); transition: transform 140ms ease; }
+  .swipe-content { display: flow-root; position: relative; z-index: 2; min-width: 0; background: var(--ui-surface, var(--karatala-color-background)); transition: transform 140ms ease; }
   .dragging .swipe-content { transition: none; }
   .swipe-shelf { position: absolute; inset-block: 0; display: flex; width: min(100%, var(--swipe-shelf-width)); }
   .swipe-left { right: 0; flex-direction: row-reverse; }
   .swipe-right { left: 0; }
   .swipe-shelf.active { z-index: 1; }
-  .swipe-slot { display: grid; flex: 1 1 0; min-width: 0; place-items: center; overflow: hidden; color: var(--ui-text-bright, #fff); --ui-text-muted: currentColor; --ui-control-hover-text: currentColor; }
+  .swipe-slot { display: grid; flex: 1 1 0; min-width: 0; place-items: center; overflow: hidden; color: var(--ui-text-bright, #fff); --ui-text-muted: currentColor; --karatala-color-muted: currentColor; --ui-control-hover-text: currentColor; }
   .swipe-slot[data-tone="primary"] { color: var(--ui-on-accent, #17151a); }
   .armed .swipe-shelf.active .swipe-slot:first-child { outline: 2px solid currentColor; outline-offset: -2px; }
   @media (prefers-reduced-motion: reduce) { .swipe-content { transition: none; } }

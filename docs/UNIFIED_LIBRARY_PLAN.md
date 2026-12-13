@@ -8,8 +8,10 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 
 - [ ] Create one package `@karatala/ui`. Start from `ui-komandir`, because most "shared" and "komandir" answers point there. The rename is done together with stage 6: the KoMandir application has about 800 imports of `@karatala/ui-komandir` and installs the package as a file snapshot, so a new package name before the consumer move would break it. Until then the merges land in `ui-komandir`.
 - [ ] One set of CSS variable names for all themes (C05: "keep each theme's own colors, but use common variable names"). The names exist already: `--karatala-color-*` and `--karatala-radius-*` in `packages/ui-theme`. Today they are one-way aliases from the app tokens. Turn the direction around: components read only `--karatala-*`, and each theme preset sets them. Inventory on 2026-12-13: KoMandir components read 81 different variables (mostly `--theme-workbench-*`), Rachana components read 152 (mostly `--ui-*`). Add a font-weight role.
-- ✅ KoMandir components read `--karatala-color-*` roles first, with the old token as fallback (112 reads, 2026-12-13). New role `surface` added to both adapters.
-- [ ] Rachana components: the same switch for the 152 `--ui-*` reads.
+- ✅ KoMandir components read the old token first and the `--karatala-color-*` role as fallback (112 reads, 2026-12-13). The old token comes first because the demo and the applications override old tokens on subtrees (popup fields, plain segments). New roles `surface` and `edge` added.
+- ✅ Rachana components: the same fallback for 140 reads of the mapped `--ui-*` tokens (2026-12-13). Token definitions keep plain reads, so there is no variable cycle. Rachana-only tokens (segments, glow, chrome sizes) have no common role yet.
+- [ ] Common roles for the Rachana-only tokens that both variants need (segment fills, glow).
+- [ ] Applications define the `--karatala-*` roles instead of their own tokens; then remove the old fallbacks.
 - [ ] Theme presets: Rachana, Shravanam, KoMandir, Dark, Light, with color, radius and font-weight values. Move them from the demo trial (`theme-review.css`, `theme-presets.json`) into the package after the user approves the trial look.
 - [ ] Move the approved button rules (rise with edge, glow for buttons without surface, flat buttons, one text color for all enabled buttons) from the demo trial into the package.
 

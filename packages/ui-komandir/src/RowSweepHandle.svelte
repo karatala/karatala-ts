@@ -22,5 +22,5 @@
 </button>
 
 <style>
-  .row-sweep-handle { display: inline-grid; flex: 0 0 16px; place-items: center; box-sizing: border-box; width: 16px; height: 16px; max-height: 100%; padding: 1px; border: 0; border-radius: 4px; color: var(--karatala-color-muted, var(--theme-workbench-muted)); background: transparent; cursor: ns-resize; touch-action: none; user-select: none; }
+  .row-sweep-handle { display: inline-grid; flex: 0 0 16px; place-items: center; box-sizing: border-box; width: 16px; height: 16px; max-height: 100%; padding: 1px; border: 0; border-radius: 4px; color: var(--theme-workbench-muted, var(--karatala-color-muted)); background: transparent; cursor: ns-resize; touch-action: none; user-select: none; }
 </style>

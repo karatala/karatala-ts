@@ -474,11 +474,11 @@
 </div>
 
 <style>
-  .ui-wheel-popup { position: fixed; z-index: 150; display: flex; gap: 4px; max-width: calc(100vw - 16px); color: var(--ui-text); background: var(--ui-menu-surface); border-radius: 5px; box-shadow: 0 6px 20px rgb(0 0 0 / 45%); touch-action: none; }
+  .ui-wheel-popup { position: fixed; z-index: 150; display: flex; gap: 4px; max-width: calc(100vw - 16px); color: var(--ui-text, var(--karatala-color-text)); background: var(--ui-menu-surface, var(--karatala-color-popup)); border-radius: 5px; box-shadow: 0 6px 20px rgb(0 0 0 / 45%); touch-action: none; }
   :global([data-appearance]) .ui-wheel-popup .ui-combo-options { position: static; flex: 0 1 auto; min-width: 0; box-shadow: none; }
   .ui-wheel-actions { display: flex; flex: 0 0 auto; flex-direction: column; align-self: flex-start; gap: 4px; }
   .ui-wheel-actions :global(button.ui-button) { width: var(--wheel-action-size); min-width: var(--wheel-action-size); height: var(--wheel-action-size); min-height: var(--wheel-action-size); }
-  .ui-wheel-actions :global(button.ui-button.is-armed) { color: var(--ui-accent); background: var(--ui-segment-hover); }
+  .ui-wheel-actions :global(button.ui-button.is-armed) { color: var(--ui-accent, var(--karatala-color-focus)); background: var(--ui-segment-hover); }
   .ui-wheel-button.has-actions :global(button:disabled) { pointer-events: none; }
   .ui-wheel-button.is-wheel.is-vertical :global(.ui-combo-trigger:not(:disabled)) { cursor: ns-resize; }
   :global([data-appearance]) .ui-wheel-button.is-inline :global(.ui-combo-trigger.ui-button) { width: auto; min-width: 0; height: var(--ui-tab-button-height, 26px); min-height: var(--ui-tab-button-height, 26px); padding: 3px 6px; background: transparent; border-radius: 0; }

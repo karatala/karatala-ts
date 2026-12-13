@@ -171,24 +171,24 @@
 </div>
 
 <style>
-  .ui-number-stepper { position: relative; display: inline-flex; align-items: center; min-width: 108px; max-width: 100%; height: 26px; background: var(--ui-field-surface, var(--ui-control-surface, var(--karatala-color-field, var(--theme-workbench-input)))); border-radius: var(--karatala-radius-field, 4px); overflow: hidden; }
-  .ui-number-stepper:has(:focus-visible)::after { position: absolute; inset: auto 0 0; height: 2px; background: var(--ui-accent, var(--karatala-color-accent, var(--theme-workbench-accent))); content: ""; pointer-events: none; }
+  .ui-number-stepper { position: relative; display: inline-flex; align-items: center; min-width: 108px; max-width: 100%; height: 26px; background: var(--ui-field-surface, var(--ui-control-surface, var(--theme-workbench-input, var(--karatala-color-field)))); border-radius: var(--karatala-radius-field, 4px); overflow: hidden; }
+  .ui-number-stepper:has(:focus-visible)::after { position: absolute; inset: auto 0 0; height: 2px; background: var(--ui-accent, var(--theme-workbench-accent, var(--karatala-color-accent))); content: ""; pointer-events: none; }
   .ui-number-stepper.is-form-field { min-width: min(100%, 84px); }
   .ui-number-stepper input { box-sizing: border-box; border: 0; border-bottom: 2px solid transparent; outline: none; }
   .ui-number-stepper input:focus-visible { outline: none; }
-  :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step) { flex: 0 0 26px; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 2px; color: var(--ui-text, var(--karatala-color-text, var(--theme-workbench-foreground))); font: inherit; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none; }
+  :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step) { flex: 0 0 26px; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 2px; color: var(--ui-text, var(--theme-workbench-foreground, var(--karatala-color-text))); font: inherit; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none; }
   :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:disabled) { opacity: .4; }
   /* The − and + buttons have no surface: they never rise or get a background; on mouse hover the sign glows in its own color. */
   :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:is(:hover, :active, :focus)) { background: transparent; box-shadow: none; transform: none; }
   :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:hover:not(:disabled)) { text-shadow: 0 0 4px color-mix(in srgb, currentColor 80%, transparent); }
-  :global(:root .ui-number-stepper.ui-number-stepper.ui-number-stepper input.ui-number-stepper-input.ui-number-stepper-input) { box-sizing: border-box; flex: 1 1 36px; width: 36px; min-width: 0; height: 26px; min-height: 0; margin: 0; padding: 2px; text-align: center; font-variant-numeric: tabular-nums; color: var(--ui-text, var(--karatala-color-text, var(--theme-workbench-foreground))); appearance: textfield; background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+  :global(:root .ui-number-stepper.ui-number-stepper.ui-number-stepper input.ui-number-stepper-input.ui-number-stepper-input) { box-sizing: border-box; flex: 1 1 36px; width: 36px; min-width: 0; height: 26px; min-height: 0; margin: 0; padding: 2px; text-align: center; font-variant-numeric: tabular-nums; color: var(--ui-text, var(--theme-workbench-foreground, var(--karatala-color-text))); appearance: textfield; background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
   :global(:root .ui-number-stepper.ui-number-stepper.ui-number-stepper input.ui-number-stepper-input.ui-number-stepper-input:focus-visible) { outline: none; border-bottom-color: transparent; }
   .stepper-center { position: relative; display: flex; flex: 1 1 56px; min-width: 0; height: 26px; }
-  .stepper-arrow { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ui-text-muted, var(--karatala-color-muted, var(--theme-workbench-muted))); font-size: 8px; line-height: 1; }
+  .stepper-arrow { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ui-text-muted, var(--theme-workbench-muted, var(--karatala-color-muted))); font-size: 8px; line-height: 1; }
   .is-left { left: 3px; }
   .is-right { right: 3px; }
   input, .stepper-value { touch-action: none; cursor: ew-resize; user-select: none; }
-  .stepper-value { display: flex; box-sizing: border-box; align-items: center; flex: 1 1 56px; min-width: 0; height: 26px; padding: 0 0 0 2px; color: var(--ui-text, var(--karatala-color-text, var(--theme-workbench-foreground))); font-variant-numeric: tabular-nums; }
+  .stepper-value { display: flex; box-sizing: border-box; align-items: center; flex: 1 1 56px; min-width: 0; height: 26px; padding: 0 0 0 2px; color: var(--ui-text, var(--theme-workbench-foreground, var(--karatala-color-text))); font-variant-numeric: tabular-nums; }
   .stepper-value:focus-visible { outline: none; }
   .stepper-value-text { flex: 1; min-width: 0; text-align: center; }
   .stepper-suffix { display: flex; flex: 0 0 auto; align-items: center; padding-right: 5px; }

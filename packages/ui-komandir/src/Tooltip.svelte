@@ -427,7 +427,7 @@
 {/if}
 
 <style>
-  :global(.ui-tooltip) { position: fixed; z-index: 4000; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; max-width: min(280px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto; padding: 6px 8px; border: 0; border-radius: var(--ui-corner-radius, 6px); color: var(--karatala-color-text, var(--theme-workbench-foreground)); background: var(--karatala-color-control, var(--theme-workbench-raised)); box-shadow: var(--ui-popup-shadow); font-size: var(--ui-font-small); line-height: 1.35; pointer-events: none; overflow-wrap: anywhere; }
+  :global(.ui-tooltip) { position: fixed; z-index: 4000; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; max-width: min(280px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto; padding: 6px 8px; border: 0; border-radius: var(--ui-corner-radius, 6px); color: var(--theme-workbench-foreground, var(--karatala-color-text)); background: var(--theme-workbench-raised, var(--karatala-color-control)); box-shadow: var(--ui-popup-shadow); font-size: var(--ui-font-small); line-height: 1.35; pointer-events: none; overflow-wrap: anywhere; }
   :global(.ui-command-tooltip) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; pointer-events: auto; }
   .tooltip-formatted { display: block; padding: 9px 10px; overscroll-behavior: contain; pointer-events: auto; }
   .tooltip-text { white-space: pre-line; }
@@ -437,7 +437,7 @@
   :global(.ui-command-tooltip .shortcut-hint) { max-width: 100%; row-gap: 8px; }
   :global(.ui-command-tooltip .shortcut-chord) { flex-wrap: wrap; max-width: 100%; row-gap: 7px; }
   :global(.ui-tooltip .tooltip-shortcut-action.ui-button) { min-width: 0; min-height: 23px; padding: 2px 6px; font-size: var(--ui-font-small); }
-  :global(.tooltip-shortcut-separator) { color: var(--karatala-color-muted, var(--theme-workbench-muted)); }
+  :global(.tooltip-shortcut-separator) { color: var(--theme-workbench-muted, var(--karatala-color-muted)); }
   :global(.tooltip-keycap) { display: inline-flex; padding-bottom: 4px; }
   :global(.ui-tooltip .tooltip-error) { flex-basis: 100%; color: var(--delete); }
 </style>

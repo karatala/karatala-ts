@@ -27,7 +27,7 @@
 </header>
 
 <style>
-  .window-heading { display: flex; flex: 0 0 34px; align-items: center; gap: 3px; padding: 3px 5px; background: var(--karatala-color-background, var(--theme-workbench-background)); }
+  .window-heading { display: flex; flex: 0 0 34px; align-items: center; gap: 3px; padding: 3px 5px; background: var(--theme-workbench-background, var(--karatala-color-background)); }
   .window-heading.has-center { display: grid; grid-template-columns: minmax(84px, 1fr) min(360px, 45%) minmax(84px, 1fr); column-gap: 0; }
   .window-heading-center { min-width: 0; }
   .window-heading-actions { flex: 0 1 auto; min-width: 0; max-width: min(75%, calc(100% - 180px)); overflow: auto hidden; scrollbar-width: none; }

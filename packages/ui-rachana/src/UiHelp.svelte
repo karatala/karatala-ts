@@ -10,6 +10,6 @@
 <style>
   /* Help has no button surface in any state; hover and focus change only the icon color. */
   :global(.ui-button.ui-help-button), :global(.ui-button.ui-help-button:hover), :global(.ui-button.ui-help-button:active) { background: transparent; }
-  :global(.ui-button.ui-help-button) { color: var(--karatala-color-muted, var(--ui-text-muted)); }
-  :global(.ui-button.ui-help-button:hover), :global(.ui-button.ui-help-button[aria-expanded="true"]) { color: var(--karatala-color-text, var(--ui-text)); }
+  :global(.ui-button.ui-help-button) { color: var(--karatala-color-muted, var(--ui-text-muted, var(--karatala-color-muted))); }
+  :global(.ui-button.ui-help-button:hover), :global(.ui-button.ui-help-button[aria-expanded="true"]) { color: var(--karatala-color-text, var(--ui-text, var(--karatala-color-text))); }
 </style>
