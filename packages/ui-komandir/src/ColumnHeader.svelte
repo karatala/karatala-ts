@@ -151,8 +151,11 @@
     user-select: none;
   }
   .column-resizer.from-start { inset-inline: 0 auto; }
-  .column-resizer:is(:hover, :focus-visible, .resizing) {
+  /* The 7 px hit area reaches 3 px into the next column, but only a 2 px line on the column edge is drawn, so it never covers the next column's text. */
+  .column-resizer::after { position: absolute; inset-block: 0; right: 3px; width: 2px; content: ""; pointer-events: none; }
+  .column-resizer.from-start::after { right: auto; left: 0; }
+  .column-resizer:is(:hover, :focus-visible, .resizing) { outline: none; }
+  .column-resizer:is(:hover, :focus-visible, .resizing)::after {
     background: color-mix(in srgb, var(--theme-workbench-accent, var(--karatala-color-accent)) 65%, transparent);
-    outline: none;
   }
 </style>

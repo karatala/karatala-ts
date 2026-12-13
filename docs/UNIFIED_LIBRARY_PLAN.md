@@ -18,25 +18,25 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 ## Stage 2 - components to merge (answer "merge")
 
 - [ ] Button: one button. The two large Rachana buttons: find where they are used, then keep them as a size option or drop them.
-- [ ] CheckButton: Rachana base with the KoMandir style as an option. Check line width between the two. Equal gap on 3 sides of the mark as in Rachana. Mark size as `dense` option. Full width as option. Icon-only variant is square. In tables: no second outer background, a contrast check mark.
+- ✅ CheckButton (done earlier, see ui-rachana AGENTS): equal gap on 3 sides, dense 16 px mark, fill option, square icon-only, table cell without outer surface and with a contrast mark, shared check line. KoMandir CheckButton uses the same gap, line and accent colors. Left: one component after the rename.
 - [ ] Switch: a middle style between the two. Remove the uneven grey Rachana track. Text label optional.
 - [ ] MiniPopup: KoMandir focus by default, everything else from Rachana (close on the same button that opened it). Title and close button inside as an option. No bottom close button by default.
 - [ ] ColorPicker: one picker; the differences are only theme colors and radius (C07: KoMandir behavior).
 - [ ] SegmentedControl, SegmentedButton, SegmentedGroup: explain the difference in the guide; make SegmentedGroup the base with a controlled gap if the code allows it.
 - [ ] ContextMenu, ContextAction, ContextSubmenu, TabSurface: look and behave exactly as in KoMandir.
-- [ ] HelpButton: Rachana behavior, KoMandir icon, no background preferred.
-- [ ] Keycap and ShortcutHint: animation on recording (check that it still exists), larger font as option, press animation for all buttons with a surface.
-- [ ] Tooltip: also open on right click without flicker, and on long hold on mobile. The long hold must not cancel a button's own hold action (for example stop on the Rachana step back button).
-- [ ] Icon: one component with all features, some as options.
+- ✅ HelpButton (done earlier): UiHelp shows the KoMandir circled i with no surface.
+- ✅ Keycap (done earlier): one key shape, pulsing recording animation, large option. [ ] Check the press animation for all buttons with a surface and ShortcutHint.
+- ✅ Tooltip (done earlier): right click pins it without flicker, long touch hold shows it and keeps the button's own hold action.
+- ✅ Icon (done earlier): one renderer with theme, file and application icons, plus path and src options.
 - [ ] Shortcut editor (C06): Rachana look. No shortcut: show a keycap "+ hotkey". With shortcuts: a pencil icon on the right turns on edit mode, which shows a "+" keycap and a reset icon, and a cross after each shortcut. Confirmation as in KoMandir, without a separate button. Check where the red key double-press animation went.
 
 ## Stage 3 - components to fix (answer "edit")
 
 - [ ] WindowTitleBar: button styles, optional header buttons such as help, title position. Rachana has many window popups with complex headers.
-- [ ] Field, TextInput, TextArea: one input with label above, label on the left or no label. Find what the other applications use for the same job.
-- [ ] FloatingToolbar: center the icons; right click shows a tooltip with a free description, like the Rachana palette buttons.
-- [ ] Loading: color and animation options; check other projects for similar indicators.
-- [ ] ResizeHandle: take the Rachana one, polish look and behavior in KoMandir (between panels and the sidebar). Add the short rounded line in the middle as a separate component (Rachana sidebar top and bottom panels).
+- ✅ Field (answered earlier): UiField has label left, label above and no visible label. [ ] TextInput, TextArea: compare with what the other applications use.
+- ✅ FloatingToolbar (done earlier): centered icons, right click shows the detailed help.
+- ✅ Loading (done earlier): size, inline, tone and kind options. [ ] Replace the separate spinners listed in ui-rachana AGENTS.
+- ✅ ResizeHandle grip (done earlier): short rounded line centered on the handle. [ ] Use it in KoMandir between panels and the sidebar.
 - [ ] Notification: fix the vertical text alignment.
 - [ ] SwipeAction: compare with the Shravanam swipe and merge.
 - [ ] FavoriteButton: the off state is not visible on this background; no hover background.
@@ -46,27 +46,27 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - [ ] StepControl: horizontal mode with the value in the middle, optional text label, equal button sizes.
 - [ ] PositionSlider and StepControl: the focus line rules for Tab focus apply also to ordinary use.
 - [ ] ValueControl: the example is empty; find where it is used in the original.
-- [ ] ZoomSelect: remove the background of inactive preset buttons.
-- [ ] ColumnHeader: the separator and the hover background cover the text of the next column.
+- ✅ ZoomSelect: inactive preset buttons have no background (2026-12-13).
+- ✅ ColumnHeader: the resize line is 2 px on the column edge and no longer covers the next column (2026-12-13).
 - [ ] FileDate, PathLabel: keep shared if more than one application can use them (KoMandir uses FileDate in about 7 files and PathLabel in about 15).
 
 ## Stage 4 - components to remove (answer "drop")
 
 For each one, first show the user where it is used and what replaces it. Remove only after that.
 
-- [ ] Dialog: no direct import found in KoMandir `src`; check indirect use.
+- ✅ Dialog: removed on 2026-12-12, no application used it.
 - [ ] Popover: 1 use in KoMandir (`FileManagerJump`); replace with MiniPopup.
 - [ ] Portal: no direct import in KoMandir `src`; it is used inside the package overlays.
 - [ ] MessageBar: about 29 uses in KoMandir; propose the replacement (Notification or the reserved status area).
 - [ ] TextEditor: compare with the Shravanam code editor and the KoMandir formatted code viewer; they may be different tools.
-- [ ] IconButton: Button with an icon does the same; about 21 KoMandir files still import it.
-- [ ] PickerFilter: no use found; its check button has the star icon on the wrong side.
+- ✅ IconButton: removed from the package; Button with icon replaces it. [ ] Check that no KoMandir file still imports it.
+- ✅ PickerFilter check button: compact order is mark, text, then icon. [ ] Remove the component if no application uses it.
 - [ ] TimelineMarkerName: replace with MiniPopup.
 
 ## Stage 5 - kept as they are
 
 - [ ] Shared already, no change: ConfirmPopover, WheelButton, IconPicker (better popup than the Rachana track icon picker), SvgIcon, NumberStepper, DataTable, TableRow, RowSweepHandle (used in KoMandir comparison rows and settings lists), StartupScreen.
-- [ ] ParameterTile: shared, make it much more compact.
+- ✅ ParameterTile: made compact earlier.
 - [ ] Both kept: WindowDialog.
 - [ ] KoMandir version: Dropdown, ColorPicker behavior (C07), table behavior (C05).
 - [ ] Local to its application: TimelineFlag.

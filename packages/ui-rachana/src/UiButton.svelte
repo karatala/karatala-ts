@@ -80,7 +80,7 @@
 </button>
 
 <style>
-  /* A button with a surface works like a key. On mouse hover it rises 2 px and keeps its text and background colors with no glow; a 2 px edge in its text color appears under it, and a soft shadow lies below that edge, so the edge stays visible on light themes. While pressed it moves back down. Segment buttons rise one by one. Buttons without a surface, close buttons, buttons with the flat prop, stepper buttons and compact action groups do not move. */
+  /* A button with a surface works like a key. On mouse hover it rises 2 px and keeps its text and background colors with no glow; a 2 px edge in its text color mixed with grey (the theme can set --karatala-color-edge) appears under it, with no soft shadow. While pressed it moves back down. Segment buttons rise one by one. Buttons without a surface, close buttons, buttons with the flat prop, stepper buttons and compact action groups do not move. */
   :global(.ui-button.ui-button:is(.is-filled, .is-active, .ui-color-picker):not(.is-flat, .is-close, .ui-combo-trigger, .ui-number-stepper *, .ui-compact-action-group *)) { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
   :global([data-appearance] .ui-button.ui-button:is(.is-filled, .is-active, .ui-color-picker):not(.is-flat, .is-close, .ui-combo-trigger, .ui-number-stepper *, .ui-compact-action-group *):hover:where([data-ui-hover="true"] *):not(:disabled)) { position: relative; transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); text-shadow: none; }
   /* Hover keeps the rest colors: legacy.css skips its hover colors for buttons with a surface. */

@@ -24,7 +24,7 @@
       {/if}
       <div class="scale-presets">
         {#each presets as preset}
-          <UiButton label={`${controlNumber(preset, decimalPlaces)}%`} text={`${controlNumber(preset, decimalPlaces)}%`} active={value === preset} onclick={() => { onchange(preset); open = false; }} />
+          <UiButton label={`${controlNumber(preset, decimalPlaces)}%`} text={`${controlNumber(preset, decimalPlaces)}%`} active={value === preset} filled={value === preset} onclick={() => { onchange(preset); open = false; }} />
         {/each}
       </div>
     </UiMiniPopup>

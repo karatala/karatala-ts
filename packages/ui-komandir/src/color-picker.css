@@ -66,7 +66,7 @@
   cursor: pointer;
 }
 
-/* Buttons with a surface work like keys: on hover they rise 2 px and keep their text, icon and background colors with no glow; a 2 px edge in the text color appears under them where their bottom was, with a soft shadow below it. Press moves them back down. */
+/* Buttons with a surface work like keys: on hover they rise 2 px and keep their text, icon and background colors with no glow; a 2 px edge in the text color appears under them where their bottom was, with no soft shadow. Press moves them back down. */
 .color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button, .ui-number-step) { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
 .color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button, .ui-number-step):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); text-shadow: none; }
 .color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button, .ui-number-step):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon) { opacity: 1; filter: none; }
