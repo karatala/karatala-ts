@@ -265,5 +265,48 @@
     "choice": "shared",
     "updated": "2026-12-13T11:21:38.826Z",
     "note": "сделать гораздо компактнее"
+  },
+  "component/numbers/PositionSlider": {
+    "choice": "shared",
+    "updated": "2026-12-13T11:59:11.921Z",
+    "note": "заметки  по стилю кнопок и прочего (нижний бордер при таб активации) нужно также отнести и к обычной активации при использовании"
+  },
+  "component/numbers/StepControl": {
+    "choice": "edit",
+    "updated": "2026-12-13T11:59:25.220Z",
+    "note": "горизонтальный режим со значением по середине, текстовый лейбл опциональный и выровнять, размеры кнопок нужно одинаковые . заметки  по стилю кнопок и прочего (нижний бордер при таб активации) нужно также отнести и к обычной активации при использовании"
+  },
+  "component/numbers/ValueControl": {
+    "choice": "edit",
+    "updated": "2026-12-13T11:59:56.606Z",
+    "note": "пустота, где он в оригинале напр?"
+  },
+  "component/numbers/ZoomSelect": {
+    "choice": "edit",
+    "updated": "2026-12-13T12:00:40.181Z",
+    "note": "фоны неактивный кнопок пресетов убрать"
+  },
+  "component/tables/ColumnHeader": {
+    "choice": "edit",
+    "updated": "2026-12-13T12:01:49.266Z",
+    "note": "разделитель и фон при ховере наезжает на текст соседней колонки"
+  },
+  "component/tables/DataTable": {
+    "choice": "shared",
+    "updated": "2026-12-13T12:02:08.540Z"
+  },
+  "component/tables/FileDate": {
+    "choice": "edit",
+    "updated": "2026-12-13T12:03:27.941Z",
+    "note": "не знаю, если много где применим то наверное"
+  },
+  "component/tables/PathLabel": {
+    "choice": "edit",
+    "updated": "2026-12-13T12:03:43.795Z",
+    "note": "не знаю, если много где применим то наверное"
+  },
+  "component/tables/RowSweepHandle": {
+    "note": "это где вообще?",
+    "updated": "2026-12-13T12:04:03.923Z"
   }
 }
