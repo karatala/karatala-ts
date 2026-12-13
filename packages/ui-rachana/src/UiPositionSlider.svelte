@@ -492,6 +492,12 @@
   .position-slider::-moz-range-track { height: 4px; border-radius: 2px; background: var(--ui-segment-surface); }
   .position-slider::-webkit-slider-thumb { width: var(--position-thumb-size); height: var(--position-thumb-size); margin-top: -5px; appearance: none; border: none; border-radius: 50%; background: var(--ui-accent-fill, var(--karatala-color-accent)); box-shadow: 0 1px 4px rgb(0 0 0 / 25%); }
   .position-slider::-moz-range-thumb { width: var(--position-thumb-size); height: var(--position-thumb-size); border: none; border-radius: 50%; background: var(--ui-accent-fill, var(--karatala-color-accent)); box-shadow: 0 1px 4px rgb(0 0 0 / 25%); }
+  /* The thumb works like a key, the same for Tab focus and ordinary use: on keyboard focus, mouse hover and while it is held it rises 2 px with a 2 px edge in the text color mixed with grey below it. Only the thumb is marked, so there is no focus outline. */
+  .position-slider:focus-visible { outline: none; }
+  .position-slider::-webkit-slider-thumb { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+  .position-slider:not(:disabled):is(:focus-visible, :active)::-webkit-slider-thumb, :global([data-ui-hover="true"]) .position-slider:not(:disabled):hover::-webkit-slider-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
+  .position-slider:not(:disabled):is(:focus-visible, :active)::-moz-range-thumb, :global([data-ui-hover="true"]) .position-slider:not(:disabled):hover::-moz-range-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
+  @media (prefers-reduced-motion: reduce) { .position-slider::-webkit-slider-thumb { transition: none; } }
   .position-slider:disabled { cursor: default; opacity: .5; }
   .position-slider.has-precision { touch-action: none; }
   .ruler-slider { position: relative; height: 34px; padding-bottom: 6px; touch-action: none; }

@@ -44,7 +44,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - [ ] CheckMark: confirm it is the mark used in CheckButton and in tables; keep it internal if so.
 - [ ] ComboButton: menu orientation option (vertical, horizontal, grid with rows and columns), fix look and colors, inactive items without background.
 - ✅ StepControl: horizontal arrow mode has decrease left, the value (caption) in the middle in the normal font, increase right, with left and right arrows; the whole control is the vertical one turned sideways: 59 x 32 px, buttons 28 x 32 px, the value over the middle (2026-12-13). Vertical mode is unchanged.
-- [ ] PositionSlider and StepControl: the focus line rules for Tab focus apply also to ordinary use.
+- ✅ PositionSlider and StepControl: the Tab focus marks are now in the components and also show during ordinary use (2026-12-13). The slider thumb rises with an edge on focus, hover and hold; the step group shows one bottom line while a button has focus or is pressed.
 - [ ] ValueControl: the example is empty; find where it is used in the original.
 - ✅ ZoomSelect: inactive preset buttons have no background (2026-12-13).
 - ✅ ColumnHeader: the resize line is 2 px on the column edge and no longer covers the next column (2026-12-13).

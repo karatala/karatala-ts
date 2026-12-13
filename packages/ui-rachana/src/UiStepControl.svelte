@@ -50,6 +50,10 @@
 
 <style>
   .palette-step-control { position: relative; display: grid; flex: none; align-items: stretch; }
+  /* The group is one control: while a button in it has keyboard focus or is pressed, the whole group shows one 2 px bottom line that follows its corners, the same line as a focused text field. */
+  .palette-step-control:has(:global(:focus-visible), :global(:active:not(:disabled)))::after { position: absolute; z-index: 2; inset: 0; box-sizing: border-box; border-bottom: 2px solid var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); border-radius: inherit; content: ""; pointer-events: none; }
+  .palette-step-control > :global(.ui-button.ui-button.ui-button:focus-visible) { outline: none; box-shadow: none; }
+  .palette-step-control > :global(.ui-button.ui-button.ui-button:focus-visible::after) { content: none; }
   .is-vertical { grid-template-rows: 1fr 1fr; width: 32px; }
   .is-horizontal { grid-auto-flow: column; }
   span { position: absolute; z-index: 1; inset-inline: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; line-height: 12px; text-align: center; pointer-events: none; }
