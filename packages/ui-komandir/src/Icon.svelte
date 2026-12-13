@@ -5,7 +5,8 @@
   import { useKomandirUiHost, ICON_THEME_ENABLED, type IconName, type CommandIconReference } from "./host";
   const { iconImage, iconFallback, ensureReferencedTheme, referencedIcon, themedIcon, commandIconUrl, iconFileReference, iconThemeReference } = useKomandirUiHost();
   const themeEnabled = getContext<boolean>(ICON_THEME_ENABLED) ?? true;
-  let { name, value, themeKey, reference, applicationUrl, size, lazy = false, centerArtwork = false, themed = themeEnabled, class: className = "" }: { name?: IconName; value?: string; themeKey?: string; reference?: CommandIconReference; applicationUrl?: string; size?: number; lazy?: boolean; centerArtwork?: boolean; themed?: boolean; class?: string } = $props();
+  // path (24 x 24 filled geometry, like Rachana UiIcon) and src (a monochrome image drawn in the text color) skip the icon service. label makes the icon an accessible image instead of decoration.
+  let { name, value, themeKey, reference, applicationUrl, path, src, label, size, lazy = false, centerArtwork = false, themed = themeEnabled, class: className = "" }: { name?: IconName; value?: string; themeKey?: string; reference?: CommandIconReference; applicationUrl?: string; path?: string; src?: string; label?: string; size?: number; lazy?: boolean; centerArtwork?: boolean; themed?: boolean; class?: string } = $props();
   let failedUrl = $state<string>();
   let failedCustomUrl = $state<string>();
   let failedApplicationUrl = $state<string>();
@@ -25,7 +26,7 @@
 </script>
 
 {#snippet baseIcon(extraClass: string)}
-<span class={`app-icon ${extraClass}`} class:svg-icon={Boolean(image)} class:theme-icon={Boolean(themeImage || vector)} aria-hidden="true" style:--app-icon-size={size ? `${size}px` : undefined} style:--app-icon-image={image}>
+<span class={`app-icon ${extraClass}`} class:svg-icon={Boolean(image)} class:theme-icon={Boolean(themeImage || vector)} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} style:--app-icon-size={size ? `${size}px` : undefined} style:--app-icon-image={image}>
   {#if vector?.viewBox}
     {@const vectorUrl = vector.url}
     {#key vectorUrl}
@@ -45,7 +46,11 @@
 </span>
 {/snippet}
 
-{#if nativeImage}
+{#if path}
+  <svg class={`app-icon ${className}`} viewBox="0 0 24 24" fill="currentColor" focusable="false" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} style:--app-icon-size={size ? `${size}px` : undefined}><path d={path}></path></svg>
+{:else if src}
+  <span class={`app-icon svg-icon ${className}`} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} style:--app-icon-size={size ? `${size}px` : undefined} style:--app-icon-image={`url("${src}")`}></span>
+{:else if nativeImage}
   {@const nativeSource = nativeImage}
   <span class={`app-icon application-icon ${className}`} class:loaded={loadedApplicationUrl === nativeSource} style:--app-icon-size={size ? `${size}px` : undefined} aria-hidden="true">
     {@render baseIcon("application-placeholder")}

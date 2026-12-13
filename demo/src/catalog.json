@@ -115,7 +115,7 @@
     "name": "UiHelp",
     "family": "help",
     "importPath": "@karatala/ui-rachana/UiHelp.svelte",
-    "props": "let { label, sections, path, size, iconSize }: { label: string; sections: { title: string; text: string }[]; path?: string; size?: number; iconSize?: number } = $props()",
+    "props": "let { label, sections, path = helpPath, size, iconSize = 16 }: { label: string; sections: { title: string; text: string }[]; path?: string; size?: number; iconSize?: number } = $props()",
     "source": "packages/ui-rachana/src/UiHelp.svelte",
     "usage": "<UiHelp label=\"Example help\" sections={[{title:\"Help\",text:\"This example changes memory only. Escape closes pinned help.\"}]} />"
   },
@@ -135,9 +135,9 @@
     "name": "UiKeycap",
     "family": "help",
     "importPath": "@karatala/ui-rachana/UiKeycap.svelte",
-    "props": "let { text, path, tone = \"light\", pulsing = false }: { text: string; path?: string; tone?: \"light\" | \"gray\" | \"red\"; pulsing?: boolean } = $props()",
+    "props": "let { text, path, tone = \"light\", pulsing = false, large = false }: { text: string; path?: string; tone?: \"light\" | \"gray\" | \"red\"; pulsing?: boolean; large?: boolean } = $props()",
     "source": "packages/ui-rachana/src/UiKeycap.svelte",
-    "usage": "<UiKeycap text=\"Ctrl\" /><UiKeycap text=\"Enter\" tone=\"gray\" /><UiKeycap text=\"Esc\" tone=\"red\" />"
+    "usage": "<UiKeycap text=\"Ctrl\" pulsing={keycapPulsing} /><UiKeycap text=\"Enter\" tone=\"gray\" /><UiKeycap text=\"Esc\" tone=\"red\" /><UiKeycap text=\"Ctrl\" large pulsing={keycapPulsing} /><UiKeycap text=\"F5\" tone=\"red\" large /><UiSwitch label=\"Animate\" checked={keycapPulsing} onchange={(next) => keycapPulsing = next} />"
   },
   {
     "id": "rachana/UiLoading",
@@ -485,9 +485,9 @@
     "name": "Icon",
     "family": "icons",
     "importPath": "@karatala/ui-komandir/Icon.svelte",
-    "props": "let { name, value, themeKey, reference, applicationUrl, size, lazy = false, centerArtwork = false, themed = themeEnabled, class: className = \"\" }: { name?: IconName; value?: string; themeKey?: string; reference?: CommandIconReference; applicationUrl?: string; size?: number; lazy?: boolean; centerArtwork?: boolean; themed?: boolean; class?: string } = $props()",
+    "props": "let { name, value, themeKey, reference, applicationUrl, path, src, label, size, lazy = false, centerArtwork = false, themed = themeEnabled, class: className = \"\" }: { name?: IconName; value?: string; themeKey?: string; reference?: CommandIconReference; applicationUrl?: string; path?: string; src?: string; label?: string; size?: number; lazy?: boolean; centerArtwork?: boolean; themed?: boolean; class?: string } = $props()",
     "source": "packages/ui-komandir/src/Icon.svelte",
-    "usage": "<Icon name=\"sharedControls.check\" />\n    <Icon name=\"sharedControls.remove\" />\n    <Icon name=\"sharedControls.dropdown\" />\n    <span title=\"Application icon, with an extension-theme fallback\">\n      <Icon name=\"fileEntries.file\" themeKey=\"extension:.exe\" applicationUrl=\"/sample-icon.svg?application=1\" />\n    </span>\n    <span title=\"Unavailable application icon, retaining its extension-theme fallback\">\n      <Icon name=\"fileEntries.file\" themeKey=\"extension:.exe\" applicationUrl=\"/missing-application-icon.png\" />\n    </span>\n    <span title=\"Explicit icon takes priority over the application icon\">\n      <Icon name=\"fileEntries.file\" value=\"sharedControls.check\" themeKey=\"extension:.exe\" applicationUrl=\"/sample-icon.svg?application=1\" />\n    </span>"
+    "usage": "<Icon name=\"sharedControls.check\" />\n    <Icon name=\"sharedControls.remove\" />\n    <Icon name=\"sharedControls.dropdown\" />\n    <Icon path=\"M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z\" label=\"Star from path\" size={20} />\n    <span title=\"Application icon, with an extension-theme fallback\">\n      <Icon name=\"fileEntries.file\" themeKey=\"extension:.exe\" applicationUrl=\"/sample-icon.svg?application=1\" />\n    </span>\n    <span title=\"Unavailable application icon, retaining its extension-theme fallback\">\n      <Icon name=\"fileEntries.file\" themeKey=\"extension:.exe\" applicationUrl=\"/missing-application-icon.png\" />\n    </span>\n    <span title=\"Explicit icon takes priority over the application icon\">\n      <Icon name=\"fileEntries.file\" value=\"sharedControls.check\" themeKey=\"extension:.exe\" applicationUrl=\"/sample-icon.svg?application=1\" />\n    </span>"
   },
   {
     "id": "komandir/IconPicker",
@@ -505,9 +505,9 @@
     "name": "Keycap",
     "family": "help",
     "importPath": "@karatala/ui-komandir/Keycap.svelte",
-    "props": "let { text, tone = \"light\", pulsing = false }: { text: string; tone?: \"light\" | \"gray\" | \"red\"; pulsing?: boolean } = $props()",
+    "props": "let { text, tone = \"light\", pulsing = false, large = false }: { text: string; tone?: \"light\" | \"gray\" | \"red\"; pulsing?: boolean; large?: boolean } = $props()",
     "source": "packages/ui-komandir/src/Keycap.svelte",
-    "usage": "<Keycap text=\"Ctrl\" /><Keycap text=\"Enter\" tone=\"gray\" /><Keycap text=\"Esc\" tone=\"red\" />"
+    "usage": "<Keycap text=\"Ctrl\" pulsing={keycapPulsing} /><Keycap text=\"Enter\" tone=\"gray\" /><Keycap text=\"Esc\" tone=\"red\" /><Keycap text=\"Ctrl\" large pulsing={keycapPulsing} /><Keycap text=\"F5\" tone=\"red\" large /><Switch label=\"Animate\" checked={keycapPulsing} onChange={next => keycapPulsing = next} />"
   },
   {
     "id": "komandir/MessageBar",
