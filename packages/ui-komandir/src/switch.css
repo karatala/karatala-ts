@@ -1,13 +1,14 @@
 .ui-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-width: 0; min-height: 36px; padding: 9px 0; border: 0; border-radius: 4px; color: var(--theme-workbench-foreground, var(--karatala-color-text)); background: transparent; font: inherit; text-align: left; cursor: pointer; }
 .ui-switch-copy { display: grid; gap: 3px; min-width: 0; }
 .ui-switch-copy small { color: var(--theme-workbench-muted, var(--karatala-color-muted)); font-size: var(--ui-font-small); line-height: 1.4; }
-.ui-switch-track { display: block; flex: 0 0 32px; width: 32px; height: 19px; padding: 2px; border-radius: 12px; background: color-mix(in srgb, var(--theme-workbench-muted, var(--karatala-color-muted)) 40%, var(--theme-workbench-raised, var(--karatala-color-control))); transition: background .12s; }
-.ui-switch-track > span { display: block; width: 15px; height: 15px; border-radius: 50%; background: var(--theme-workbench-foreground, var(--karatala-color-text)); transition: transform .12s; }
+.ui-switch-track { display: block; flex: 0 0 32px; width: 32px; height: 19px; padding: 2px; border-radius: 12px; background: color-mix(in srgb, var(--theme-workbench-muted, var(--karatala-color-muted)) 40%, var(--theme-workbench-raised, var(--karatala-color-control))); transition: background .12s, transform 80ms ease-out, box-shadow 80ms ease-out; }
+.ui-switch-track > span { display: block; width: 15px; height: 15px; border-radius: 50%; background: #fff; transition: transform .12s; }
 .ui-switch[aria-checked="true"] .ui-switch-track { background: var(--theme-workbench-accent, var(--karatala-color-accent)); }
-.ui-switch[aria-checked="true"] .ui-switch-track > span { transform: translateX(13px); background: var(--theme-workbench-background, var(--karatala-color-background)); }
-/* Focus marks only the track, so the label text is not highlighted. */
+.ui-switch[aria-checked="true"] .ui-switch-track > span { transform: translateX(13px); }
+/* Focus marks only the track: it rises 2 px like a key with a 2 px edge below, so the label text is not highlighted. Pressing returns it flat. */
 .ui-switch:focus-visible { outline: none; }
-.ui-switch:focus-visible .ui-switch-track { outline: 2px solid var(--theme-workbench-accent, var(--karatala-color-accent)); outline-offset: 2px; }
+.ui-switch:focus-visible:not(:active) .ui-switch-track { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
+@media (hover: hover) and (pointer: fine) { .ui-switch:hover:not(:disabled, [aria-checked="true"]) .ui-switch-track { background: color-mix(in srgb, var(--theme-workbench-muted, var(--karatala-color-muted)) 55%, var(--theme-workbench-raised, var(--karatala-color-control))); } }
 .ui-switch:disabled { opacity: .4; cursor: default; }
 .ui-switch.compact { width: auto; min-height: 24px; padding: 2px; }
 @media (prefers-reduced-motion: reduce) { .ui-switch-track, .ui-switch-track > span { transition: none; } }

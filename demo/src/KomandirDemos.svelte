@@ -65,7 +65,7 @@
   {:else if name==="Button"}<Button {disabled} onclick={()=>status="Default clicked"}>Default</Button><Button tone="primary" {disabled} onclick={()=>status="Saved"}>Save</Button><Button tone="danger" {disabled}>Remove</Button><Button flat {disabled}>Flat</Button><Button icon label="Close example" {disabled} onclick={()=>status="Close requested"}><Icon name="sharedControls.remove" /></Button><Button icon ghost label="Ghost close example" {disabled}><Icon name="sharedControls.remove" /></Button>
     {:else if name==="CheckButton"}<CheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} />
   {:else if name==="CheckMark"}<CheckMark checked={false} /><CheckMark checked /><CheckMark checked size={14} />
-  {:else if name==="Switch"}<Switch label="Automatic mode" {checked} {disabled} onChange={next=>checked=next} />
+  {:else if name==="Switch"}<Switch label="Automatic mode" {checked} {disabled} onChange={next=>checked=next} /><Switch label="Automatic mode without text" compact {checked} {disabled} onChange={next=>checked=next} />
   {:else if name==="ColorPicker"}<ColorPicker label="Item color" value={color} colorSampler={browserColorSampler()} draggable onChange={next=>{color=next;status="Committed color: "+next;}} />
   {:else if name==="Dropdown"}<div style="width:240px;max-width:100%"><Dropdown label="File scope" {value} {options} {disabled} onChange={select} /></div>
   {:else if name==="SegmentedControl"}<SegmentedControl label="File scope" {value} {options} {disabled} onChange={select} />
