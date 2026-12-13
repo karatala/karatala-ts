@@ -106,7 +106,7 @@
   });
 
   function outside(event: PointerEvent) {
-    if (open && event.target instanceof Node && !popupContains(panel, event.target) && (anchorPoint !== undefined || !anchor?.contains(event.target)) && !close()) { event.preventDefault(); event.stopPropagation(); }
+    if (open && event.target instanceof Node && !popupContains(panel, event.target) && (anchorPoint !== undefined || !anchor?.contains(event.target))) close(); // A refused close keeps the popup open without blocking the outside press.
   }
 
   function keyDown(event: KeyboardEvent) {

@@ -30,7 +30,8 @@
   .compact :global(.theme-row:first-child) { margin-top: 0; }
   .compact :global(.theme-row .ui-select), .compact :global(.theme-row .ui-dropdown) { max-width: 180px; }
   .compact :global(.theme-row .ui-text-input) { max-width: 130px; }
-  .compact :global([data-appearance] .theme-row > .ui-checkbox-button.ui-button.is-control) { width: auto; }
+  /* A check button is as wide as its label, as in KoMandir, not the whole row. */
+  :global([data-appearance] .theme-row > .ui-checkbox-button.ui-button.is-control.ui-button) { width: auto; }
   .compact :global(.theme-status) { block-size: 2.7em; margin-top: 6px; }
   :global(.theme-popup-sample.ui-mini-popup) { position: static; width: 100%; max-width: none; max-height: none; margin-block: 12px; visibility: visible; }
   :global(.theme-popup-sample h4) { margin: 0; font: inherit; font-weight: 600; }

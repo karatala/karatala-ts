@@ -1,5 +1,5 @@
 {
-  "commander": {
+  "komandir": {
     "--theme-workbench-background": "#181818",
     "--theme-workbench-surface": "#222222",
     "--theme-workbench-raised": "#303030",

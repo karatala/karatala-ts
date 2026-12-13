@@ -21,6 +21,6 @@
   });
 </script>
 
-<div use:themePalette={{ variant: previewVariant, colors: previewVariant === "rachana" ? rachanaPalettes.original! : palettes.commander, mode: "dark" }} use:themeEditing={{ variant: previewVariant, palette: previewVariant === "rachana" ? "original" : "commander" }}>
+<div use:themePalette={{ variant: previewVariant, colors: previewVariant === "rachana" ? rachanaPalettes.original! : palettes.komandir, mode: "dark" }} use:themeEditing={{ variant: previewVariant, palette: previewVariant === "rachana" ? "original" : "komandir" }}>
   {#if Example}<Example {name} />{:else}<p class="preview-loading" role="status">{failed || "Loading example…"}</p>{/if}
 </div>

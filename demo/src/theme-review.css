@@ -1,8 +1,4 @@
 /* Reviewed demo colors for theme trials and component previews. Application palettes stay with their owners. */
-:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] {
-  --theme-preview-hover-glow: 0 0 12.6px color-mix(in srgb, var(--theme-workbench-accent) 86%, transparent);
-}
-
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-button[data-tone="primary"]:not(:disabled),
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-segmented > .ui-button[aria-checked="true"]:not(:disabled) {
   color: var(--theme-editor-accent-text, var(--karatala-color-on-accent));
@@ -19,12 +15,6 @@
   background: var(--theme-editor-accent-background, var(--theme-workbench-accent));
 }
 
-:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] :is(button, input, select, textarea, [role="option"]):hover:where([data-ui-hover="true"] *):not(:disabled):not([aria-disabled="true"]):not(.ui-button:not(.ui-icon-button-ghost)) {
-  text-shadow: var(--theme-preview-hover-glow);
-}
-:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] :is(button, [role="option"]):hover:where([data-ui-hover="true"] *):not(:disabled):not([aria-disabled="true"]):not(.ui-button:not(.ui-icon-button-ghost)) :is(svg, canvas, .ui-raster-icon) {
-  filter: drop-shadow(var(--theme-preview-hover-glow));
-}
 
 :root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-button.is-filled:disabled:not(.is-plain *) {
   background: var(--theme-editor-disabled-background, color-mix(in srgb, var(--ui-segment-surface) 55%, black));
@@ -78,7 +68,8 @@
   --select-active: var(--theme-editor-accent-background);
   --select-on-active: var(--theme-editor-accent-text);
 }
-:root[data-theme-preview-mode] .ui-mini-popup { color: var(--theme-editor-popup-text); background: var(--theme-editor-popup-background); }
+/* The reviewed popup colors also win over the Rachana shell-menu surface, so a popup stays darker than its fields. */
+:root[data-theme-preview-mode] .ui-mini-popup.ui-mini-popup.ui-mini-popup { color: var(--theme-editor-popup-text); background: var(--theme-editor-popup-background); }
 :root[data-theme-preview-mode] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger, .ui-dropdown, .is-table-checkbox, .ui-switch):not(.is-plain *, .ui-number-stepper *, .ui-compact-action-group *, .favorite-slot *, .ui-help-button, .floating-toolbar *, .ui-icon-button-ghost, .ui-button-flat:is(:hover, :active), .is-flat:is(:hover, :active), .ui-context-surface *, .ui-tab *) {
   color: var(--theme-editor-button-text);
   background: var(--theme-editor-button-background);
@@ -106,3 +97,26 @@
 /* Opaque macOS 15 samples keep white marks and switch thumbs in both appearances. */
 .theme-case.macos15 .ui-check-mark.checked { color: var(--theme-editor-accent-text); }
 .theme-case.macos15 .ui-switch .ui-switch-track > span { background: var(--theme-editor-accent-text); }
+
+/* Step buttons and the wheel use the reviewed button background in every appearance, so they stay visible on light palettes. */
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] :is(.ui-compact-action-group, .ui-wheel-button.is-wheel .ui-combo-trigger) { background: var(--theme-editor-button-background); }
+
+/* Every enabled button uses one text color, the reviewed button text, also on colored fills (primary, selected segments, checked check buttons and danger). The button fill is chosen to contrast with that text. Primary uses the same accent fill as a checked switch. */
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button.ui-button:is([data-tone="primary"], .is-primary):not(:disabled, .is-plain *),
+:root[data-theme-preview-mode] .ui-segmented > .ui-button.ui-button.ui-button.ui-button[aria-checked="true"]:not(:disabled),
+:root[data-theme-preview-mode] .ui-segmented-control .ui-button.ui-button.ui-button.ui-button[aria-pressed="true"]:not(:disabled, .is-plain *) {
+  color: var(--theme-editor-button-text);
+  background: var(--theme-editor-accent-background);
+}
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button.ui-button:is([data-tone="danger"], .is-danger):not(:disabled, .is-plain *) {
+  color: var(--theme-editor-button-text);
+  /* Danger uses the same red as the close cross in popups. */
+  background: var(--ui-close, #ff3b36);
+}
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button.ui-button:is(.ui-check-button, .ui-checkbox-button):not(:disabled) {
+  color: var(--theme-editor-button-text);
+  background: var(--theme-editor-button-background);
+}
+/* A checked check button uses the accent fill, as in Rachana, in every palette. */
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button.ui-button:is(.ui-check-button, .ui-checkbox-button)[aria-pressed="true"]:not(:disabled) { color: var(--theme-editor-button-text); background: var(--theme-editor-accent-background); }
+:root[data-theme-preview-mode] .ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"] .ui-check-mark.checked { color: var(--theme-editor-accent-background); background: white; }

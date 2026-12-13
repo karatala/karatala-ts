@@ -52,7 +52,7 @@
   const iconPickerHost = createMemoryIconPickerHost();
   provideKomandirUiHost({ ...iconPickerHost.icons, themedIcon: (_name, _value, key) => key === "extension:.exe" ? { url: "/sample-icon.svg" } : undefined });
   provideIconPickerHost(iconPickerHost.picker);
-  onMount(()=>{for(const [key,colorValue]of Object.entries(palettes.commander))document.documentElement.style.setProperty(key,colorValue);});
+  onMount(()=>{for(const [key,colorValue]of Object.entries(palettes.komandir))document.documentElement.style.setProperty(key,colorValue);});
   function launch(event:MouseEvent){trigger=event.currentTarget as HTMLElement;open=true;}
   function close(){open=false;}
   function focusReturn(){trigger?.focus();}

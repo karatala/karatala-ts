@@ -25,7 +25,8 @@ function rachanaColors(colors: RachanaPalette, light: boolean): Record<string, s
 }
 export const rachanaPalettes: Record<string, Record<string, string>> = {
   original: rachanaColors({ background: "#20222a", panels: "#171920", text: "#d8dbe3", accent: "#4e7aff" }, false),
-  light: rachanaColors({ background: "#f2f3f7", panels: "#e3e6ee", text: "#242936", accent: "#3d65d9" }, true),
+  // Light uses the macOS 15 light colors, the same source as the KoMandir light palette.
+  light: rachanaColors({ background: "#ececec", panels: "#f6f6f6", text: "#262626", accent: "#007aff" }, true),
   shravanam: {
     "--ui-surface": "#000000", "--ui-shell-surface": "#000000", "--ui-subtle-surface": "#242321",
     "--ui-text": "#e6e1d8", "--ui-text-bright": "#fff6e6", "--ui-text-muted": "#aaa69d",

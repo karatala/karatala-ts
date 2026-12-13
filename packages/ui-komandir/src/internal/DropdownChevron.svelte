@@ -5,4 +5,6 @@
 
 <style>
   svg { display: block; flex: 0 0 12px; }
+  /* The chevron is an outline. Button styles that fill icons must not turn it into a solid triangle. */
+  :global(.ui-button.ui-button.ui-button) svg { fill: none; }
 </style>

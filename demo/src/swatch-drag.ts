@@ -10,7 +10,9 @@ export function swatchDrag(node: HTMLElement, settings: Swatch) {
   let gesture: { pointerId: number; clientX: number; clientY: number; color: string; moved: boolean } | undefined;
   let target: HTMLElement | null = null;
   let suppressClick = false;
-  function highlight(next: HTMLElement | null) { target?.classList.remove("is-drop-target"); target = next && swatches.has(next) ? next : null; target?.classList.add("is-drop-target"); }
+  // While a color is dragged, the cursor shows copy over another swatch and no-drop elsewhere.
+  function showCursor(cursor: string) { button.style.cursor = cursor; node.ownerDocument.documentElement.style.cursor = cursor; }
+  function highlight(next: HTMLElement | null) { target?.classList.remove("is-drop-target"); target = next && next !== node && swatches.has(next) ? next : null; target?.classList.add("is-drop-target"); }
   function hit(event: PointerEvent) { return node.ownerDocument.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>("[data-theme-color-swatch]") ?? null; }
   function down(event: PointerEvent) {
     if (!event.isPrimary || event.button !== 0 || gesture) return;
@@ -26,6 +28,7 @@ export function swatchDrag(node: HTMLElement, settings: Swatch) {
     event.preventDefault();
     node.classList.add("is-color-dragging");
     highlight(hit(event));
+    showCursor(target ? "copy" : "no-drop");
   }
   function finish(event?: PointerEvent) {
     const current = gesture;
@@ -34,6 +37,7 @@ export function swatchDrag(node: HTMLElement, settings: Swatch) {
     const destination = event?.type === "pointerup" && current.moved ? hit(event) : null;
     if (destination && destination !== node) swatches.get(destination)?.copy(current.color);
     highlight(null);
+    showCursor("");
     node.classList.remove("is-color-dragging");
     if (button.hasPointerCapture(current.pointerId)) button.releasePointerCapture(current.pointerId);
   }

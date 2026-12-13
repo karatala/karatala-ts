@@ -81,8 +81,8 @@
 
 <style>
   /* A button with a surface works like a key. On mouse hover it rises 2 px and keeps its text and background colors with no glow; a 2 px edge in its text color appears under it, and a soft shadow lies below that edge, so the edge stays visible on light themes. While pressed it moves back down. Segment buttons rise one by one. Buttons without a surface, close buttons, buttons with the flat prop, stepper buttons and compact action groups do not move. */
-  :global(.ui-button.ui-button:is(.is-filled, .is-active):not(.is-flat, .is-close, .ui-number-stepper *, .ui-compact-action-group *)) { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
-  :global([data-appearance] .ui-button.ui-button:is(.is-filled, .is-active):not(.is-flat, .is-close, .ui-number-stepper *, .ui-compact-action-group *):hover:where([data-ui-hover="true"] *):not(:disabled)) { position: relative; transform: translateY(-2px); box-shadow: 0 2px 0 currentColor, 0 5px 3px -2px rgb(0 0 0 / 35%); text-shadow: none; }
+  :global(.ui-button.ui-button:is(.is-filled, .is-active, .ui-color-picker):not(.is-flat, .is-close, .ui-combo-trigger, .ui-number-stepper *, .ui-compact-action-group *)) { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+  :global([data-appearance] .ui-button.ui-button:is(.is-filled, .is-active, .ui-color-picker):not(.is-flat, .is-close, .ui-combo-trigger, .ui-number-stepper *, .ui-compact-action-group *):hover:where([data-ui-hover="true"] *):not(:disabled)) { position: relative; transform: translateY(-2px); box-shadow: 0 2px 0 color-mix(in srgb, currentColor 65%, #808080), 0 5px 3px -2px rgb(0 0 0 / 35%); text-shadow: none; }
   /* Hover keeps the rest colors: legacy.css skips its hover colors for buttons with a surface. */
 
   /* The segment group does not clip a raised segment. */
@@ -91,15 +91,19 @@
   :global([data-appearance] .ui-segmented-control:not(.is-compact) > .ui-button:last-child) { border-start-end-radius: var(--karatala-radius-control, 4px); border-end-end-radius: var(--karatala-radius-control, 4px); }
 
   :global([data-appearance] .ui-button.is-primary:not([aria-pressed="true"], .is-flat):hover:where([data-ui-hover="true"] *):not(:disabled)) { background: var(--ui-primary-fill); }
-  :global([data-appearance] .ui-button.ui-button:is(.is-filled, .is-active):not(.is-flat, .is-close, .ui-number-stepper *, .ui-compact-action-group *):hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon)) { filter: none; }
+  :global([data-appearance] .ui-button.ui-button:is(.is-filled, .is-active, .ui-color-picker):not(.is-flat, .is-close, .ui-combo-trigger, .ui-number-stepper *, .ui-compact-action-group *):hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon)) { filter: none; }
   /* The edge is a 2 px border in the text color outside the button: a solid shadow offset 2 px down that follows the corners and stays where the bottom was. A soft shadow lies only below it. A transparent 2 px strip under the button keeps the pointer over it near its lower edge. */
-  :global([data-appearance] .ui-button.ui-button:is(.is-filled, .is-active):not(.is-flat, .is-close, .ui-number-stepper *, .ui-compact-action-group *):hover:where([data-ui-hover="true"] *):not(:disabled)::after) { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; }
-  :global([data-appearance] .ui-button.ui-button:is(.is-filled, .is-active):not(.is-flat, .is-close):active:not(:disabled)) { transform: none; box-shadow: none; }
-  :global([data-appearance] .ui-button.ui-button.ui-button:is(.is-filled, .is-active):not(.is-flat, .is-close):active:not(:disabled)::after) { display: none; }
+  :global([data-appearance] .ui-button.ui-button:is(.is-filled, .is-active, .ui-color-picker):not(.is-flat, .is-close, .ui-combo-trigger, .ui-number-stepper *, .ui-compact-action-group *):hover:where([data-ui-hover="true"] *):not(:disabled)::after) { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; }
+  :global([data-appearance] .ui-button.ui-button:is(.is-filled, .is-active, .ui-color-picker):not(.is-flat, .is-close):active:not(:disabled)) { transform: none; box-shadow: none; }
+  :global([data-appearance] .ui-button.ui-button.ui-button:is(.is-filled, .is-active, .ui-color-picker):not(.is-flat, .is-close):active:not(:disabled)::after) { display: none; }
   /* A button with a surface keeps its icon color, brightness and glow on hover; only icon buttons without a surface light up. */
   :global([data-appearance] .ui-button.ui-button.ui-button.is-filled:hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon)) { filter: none; }
   :global([data-appearance] .ui-button.ui-button.ui-button.is-icon.is-filled:not(.is-primary, [aria-pressed="true"], [aria-expanded="true"]):hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon)) { opacity: .58; }
   :global([data-appearance] .ui-button.ui-button.ui-button.is-close.is-filled:hover:where([data-ui-hover="true"] *):not(:disabled)) { color: var(--ui-close); }
+  /* A close button with a fill follows the flat rules: it does not rise or glow; only its background changes on hover and press. */
+  :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-close.is-filled:hover:where([data-ui-hover="true"] *):not(:disabled)) { background: var(--ui-segment-hover); text-shadow: none; }
+  :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-close.is-filled:hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon)) { opacity: 1; filter: none; }
+  :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-close.is-filled:active:not(:disabled)) { background: color-mix(in srgb, var(--ui-segment-hover) 70%, #000); }
   /* A flat button keeps its text color and changes only its background: on hover (also when it is on) and darker while pressed. */
   :global([data-appearance] .ui-button.ui-button.ui-button.is-flat.is-filled:not(.is-primary, .is-danger):hover:where([data-ui-hover="true"] *):not(:disabled)) { background: var(--ui-segment-hover); }
   :global([data-appearance] .ui-button.ui-button.ui-button.is-flat.is-danger:hover:where([data-ui-hover="true"] *):not(:disabled)) { background: color-mix(in srgb, var(--ui-danger-fill) 82%, #fff); }

@@ -58,8 +58,8 @@
     });
     const outside = (event: PointerEvent) => {
       if (pending || !(event.target instanceof Node) || popupContains(root, event.target) || trigger?.contains(event.target)) return;
+      // A popup that refuses to close (for example a changed color draft) stays open, but the outside press still reaches its target, so outside fields, buttons and lists keep working.
       if (close()) restoreFocus = false;
-      else { event.preventDefault(); event.stopPropagation(); }
     };
     const blur = () => { if (!pending && close()) restoreFocus = false; };
     const viewport = window.visualViewport;

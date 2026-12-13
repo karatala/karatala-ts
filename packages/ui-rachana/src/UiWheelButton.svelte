@@ -207,7 +207,9 @@
   function insideInteraction(event: PointerEvent) {
     const triggerBounds = container.getBoundingClientRect();
     const panelBounds = panel.getBoundingClientRect();
-    return event.clientX >= Math.min(triggerBounds.left, panelBounds.left) && event.clientX <= Math.max(triggerBounds.right, panelBounds.right) && event.clientY >= Math.min(triggerBounds.top, panelBounds.top) && event.clientY <= Math.max(triggerBounds.bottom, panelBounds.bottom);
+    // The drag runs along the value axis, so a long drag past the panel end keeps scrolling to the first or last value. Only moving sideways away from the trigger and panel cancels the gesture.
+    if (direction === "vertical") return event.clientX >= Math.min(triggerBounds.left, panelBounds.left) && event.clientX <= Math.max(triggerBounds.right, panelBounds.right);
+    return event.clientY >= Math.min(triggerBounds.top, panelBounds.top) && event.clientY <= Math.max(triggerBounds.bottom, panelBounds.bottom);
   }
 
   function updateGesture(event: PointerEvent) {
