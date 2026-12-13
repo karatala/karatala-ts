@@ -19,12 +19,13 @@
 :root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-button.is-filled:disabled:not(.is-plain *) {
   background: var(--theme-editor-disabled-background, color-mix(in srgb, var(--ui-segment-surface) 55%, black));
 }
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button .checkbox-mark {
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark {
   color: inherit;
-  background: currentColor;
+  /* Off: a dim square in the button text color, so it is darker than the white mark of a checked button. */
+  background: color-mix(in srgb, currentColor 45%, transparent);
 }
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button .checkbox-mark:not(.is-checked) svg { visibility: hidden; }
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button .checkbox-mark.is-checked {
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark:not(.is-checked) svg { visibility: hidden; }
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark.is-checked {
   color: var(--ui-accent-fill);
   background: white;
 }
@@ -78,7 +79,7 @@
 :root[data-theme-preview-mode] .ui-button.ui-button.ui-button:is([data-tone="primary"], .is-primary),
 :root[data-theme-preview-mode] .ui-segmented > .ui-button[aria-checked="true"],
 :root[data-theme-preview-mode] .ui-segmented-control .ui-button[aria-pressed="true"]:not(.is-plain *),
-:root[data-theme-preview-mode] .ui-checkbox-button[aria-pressed="true"] {
+:root[data-theme-preview-mode] .ui-checkbox-button:is([aria-pressed="true"], [aria-pressed="mixed"]) {
   color: var(--theme-editor-accent-text);
   background: var(--theme-editor-accent-background);
 }
@@ -87,7 +88,7 @@
 :root[data-theme-preview-mode] .ui-button.ui-button.ui-button:disabled:not(.is-plain *, .is-table-checkbox, .ui-number-step, .ui-icon-button-ghost, .ui-close-button, .is-close) { background: var(--theme-editor-disabled-background); }
 :root[data-theme-preview-mode] .ui-check-button.ui-button { color: var(--theme-editor-button-text); background: var(--theme-editor-button-background); }
 :root[data-theme-preview-mode] .ui-dropdown-options [data-highlighted]:not([data-disabled]) { color: var(--theme-editor-accent-text); background: var(--theme-editor-accent-background); }
-:root[data-theme-preview-mode] .ui-checkbox-button .checkbox-mark.is-checked { color: var(--theme-editor-accent-background); }
+:root[data-theme-preview-mode] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark.is-checked { color: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] :is(.switch-track.is-checked, .ui-switch[aria-checked="true"] .ui-switch-track) { background: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] .ui-switch { color: var(--theme-editor-panel-text); }
 :root[data-theme-preview-mode] .ui-number-stepper .ui-button.ui-button.ui-button { background: transparent; border-radius: 0; }
@@ -119,5 +120,7 @@
   background: var(--theme-editor-button-background);
 }
 /* A checked check button uses the accent fill, as in Rachana, in every palette. */
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button.ui-button:is(.ui-check-button, .ui-checkbox-button)[aria-pressed="true"]:not(:disabled) { color: var(--theme-editor-button-text); background: var(--theme-editor-accent-background); }
+:root[data-theme-preview-mode] .ui-button.ui-button.ui-button.ui-button:is(.ui-check-button, .ui-checkbox-button):is([aria-pressed="true"], [aria-pressed="mixed"]):not(:disabled) { color: var(--theme-editor-button-text); background: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] .ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"] .ui-check-mark.checked { color: var(--theme-editor-accent-background); background: white; }
+/* A disabled check button is muted in every state: a checked or mixed mark becomes a square in the disabled text color with the glyph in the disabled fill, so it is not brighter than the disabled unchecked marks around it. */
+:root[data-theme-preview-mode] :is(.ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark.is-checked, .ui-check-button .ui-check-mark.checked):is(:disabled *) { color: var(--theme-editor-disabled-background); background: var(--theme-editor-disabled-text); }
