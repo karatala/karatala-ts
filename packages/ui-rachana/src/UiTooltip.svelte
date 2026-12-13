@@ -197,7 +197,8 @@
     const title = element.getAttribute("title");
     if (title !== null) { element.setAttribute("data-ui-tooltip", title); element.removeAttribute("title"); }
     close();
-    show(element);
+    // Detailed: a data-ui-tooltip-detail description on the button or its wrapper shows as help text, like palette buttons.
+    show(element, true);
     pinned = !!text;
   }
   function keydown(event: KeyboardEvent) {
