@@ -114,7 +114,8 @@
   :global(:root) { --chrome-border: color-mix(in srgb, var(--theme-workbench-border) 45%, transparent); }
   .title-stage { width:100%; }
   .tab-stage { display:flex; flex-direction:column; gap:0; width:100%; }
-  .tab-row { display:flex; align-items:end; gap:5px; height:30px; padding:0 3px; }
+  /* As in KoMandir, the tab row overlaps the address header by its 3 px edge, so the selected tab covers the edge below it. */
+  .tab-row { position:relative; z-index:1; display:flex; align-items:start; gap:5px; height:30px; margin-bottom:-3px; padding:0 3px; }
   .tab-row > :global(.ui-tab) { height:27px; min-height:0; }
   .tab-row > :global(.ui-tab.active) { height:30px; }
   .tab-row :global(.ui-tab .ui-icon-button) { width:21px; min-width:21px; height:21px; min-height:21px; padding:0; opacity:0; }
