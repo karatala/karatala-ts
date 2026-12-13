@@ -1,9 +1,11 @@
 <script lang="ts">
   import UiValueControl from "./UiValueControl.svelte";
+  import { useLanguage } from "./host";
 
-  let { label, caption = label, valueText, min = 0, max, value, step = 1, resetValue, disabled = false, onchange, oncommit, ongesturestart, ongesturecancel }: {
+  let { label, caption = label, cancelLabel, valueText, min = 0, max, value, step = 1, resetValue, disabled = false, onchange, oncommit, ongesturestart, ongesturecancel }: {
     label: string;
     caption?: string;
+    cancelLabel?: string;
     valueText: string;
     min?: number;
     max: number;
@@ -17,13 +19,20 @@
     ongesturecancel?: () => void;
   } = $props();
   const sections = [{ from: 0, color: "var(--karatala-color-accent, var(--ui-accent-fill))" }];
+  const language = useLanguage();
+  const cancelCaption = $derived(cancelLabel ?? language.translate("Cancel"));
+  let cancelRegion = $state<HTMLElement | null>(null);
+  let cancelArmed = $state(false);
 </script>
 
 <div class="parameter-tile-frame">
-  <UiValueControl class="ui-parameter-tile" {label} title={valueText} {valueText} {min} {max} {value} {step} {resetValue} {disabled} {sections} {onchange} {oncommit} {ongesturestart} {ongesturecancel}>
+  <UiValueControl class="ui-parameter-tile" {label} title={valueText} {valueText} {min} {max} {value} {step} {resetValue} {disabled} {sections} {onchange} {oncommit} {ongesturestart} {ongesturecancel} {cancelRegion} oncancelarmed={armed => cancelArmed = armed}>
     <span class="parameter-tile-caption" aria-hidden="true">{caption}</span>
     <span class="parameter-tile-value" aria-hidden="true">{valueText}</span>
-    <span class="parameter-tile-bubble" aria-hidden="true">{valueText}</span>
+    <span class="parameter-tile-hold" aria-hidden="true">
+      <span class="parameter-tile-bubble"><span class="parameter-tile-bubble-value">{valueText}</span><span bind:this={cancelRegion} class="parameter-tile-cancel" class:is-armed={cancelArmed}>{cancelCaption}</span></span>
+      <span class="parameter-tile-scale"><span class="parameter-tile-scale-fill"></span></span>
+    </span>
   </UiValueControl>
 </div>
 
@@ -36,11 +45,16 @@
   .parameter-tile-value { font-size: 12px; line-height: 13px; font-variant-numeric: tabular-nums; }
   .parameter-tile-frame :global(.ui-parameter-tile .ui-slider-track) { position: relative; display: block; width: 100%; height: 2px; overflow: hidden; border-radius: 1px; background: var(--karatala-color-control, var(--ui-segment-surface)); }
   .parameter-tile-frame :global(.ui-parameter-tile .ui-slider-fill) { position: absolute; left: 0; top: 0; width: var(--control-ratio); height: 100%; border-radius: inherit; background: var(--control-color); }
-  /* While held, the bar fills the whole tile like the Rachana pan dial editor, and the value shows above the tile so the finger does not cover it. */
-  .parameter-tile-frame :global(.ui-parameter-tile.is-dragging .ui-slider-track) { position: absolute; inset: 0; height: auto; border-radius: var(--karatala-radius-control, 4px); }
-  .parameter-tile-frame :global(.ui-parameter-tile.is-dragging .ui-slider-fill) { opacity: .45; }
-  .parameter-tile-bubble { position: absolute; left: 50%; bottom: calc(100% + 6px); z-index: 10; display: none; padding: 3px 8px; border-radius: var(--karatala-radius-control, 4px); color: var(--karatala-color-text, var(--ui-text)); background: var(--karatala-color-surface, var(--ui-surface-raised, #2b2f36)); font-size: 16px; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
-  .parameter-tile-frame :global(.ui-parameter-tile.is-dragging .parameter-tile-bubble) { display: block; }
+  /* While held, a 116 x 18 px scale like the Rachana pan dial editor covers the tile. The value and a Cancel target show above it, so a finger does not cover them. Releasing over Cancel restores the start value. */
+  .parameter-tile-hold { position: absolute; left: 50%; top: 50%; z-index: 10; display: none; width: max(116px, 100%); transform: translate(-50%, -50%); pointer-events: none; }
+  .parameter-tile-frame :global(.ui-parameter-tile.is-dragging .parameter-tile-hold) { display: block; }
+  .parameter-tile-frame :global(.ui-parameter-tile.is-dragging > .ui-slider-track) { visibility: hidden; }
+  .parameter-tile-scale { position: relative; display: block; height: 18px; overflow: hidden; background: var(--karatala-color-control, var(--ui-segment-surface)); }
+  .parameter-tile-scale-fill { position: absolute; inset: 0 auto 0 0; width: var(--control-ratio); background: var(--control-color); }
+  .parameter-tile-bubble { position: absolute; left: 50%; bottom: calc(100% + 8px); display: flex; align-items: center; gap: 8px; padding: 3px 3px 3px 8px; border-radius: var(--karatala-radius-control, 4px); color: var(--karatala-color-text, var(--ui-text)); background: var(--karatala-color-surface, var(--ui-surface-raised, #2b2f36)); white-space: nowrap; transform: translateX(-50%); }
+  .parameter-tile-bubble-value { font-size: 16px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  .parameter-tile-cancel { padding: 2px 8px; border-radius: var(--karatala-radius-control, 4px); background: var(--karatala-color-control, var(--ui-segment-surface)); font-size: 12px; line-height: 18px; }
+  .parameter-tile-cancel.is-armed { color: var(--ui-on-accent, #fff); background: var(--ui-danger, #d84b4b); }
   .parameter-tile-frame :global(.ui-parameter-tile.is-disabled) { opacity: .42; }
   .parameter-tile-frame :global(.ui-parameter-tile:focus-visible .parameter-tile-value) { color: var(--karatala-color-focus, var(--ui-accent)); }
 </style>

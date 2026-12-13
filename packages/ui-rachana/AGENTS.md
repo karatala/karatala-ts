@@ -57,4 +57,4 @@
 
 - No child scopes.
 - An unselected UiFavoriteButton star stays hidden until its row is hovered, focused or selected. A compact UiCheckboxButton orders mark, text, then icon from left to right.
-- UiParameterTile is compact: a 10 px caption, a 12 px value and a 2 px bar, centered in the caller's box. While the pointer holds it, the bar fills the whole tile like the pan dial editor and the value shows in a larger bubble above the tile, so a finger does not cover it. UiValueControl marks the linear slider with is-dragging during a hold.
+- UiParameterTile is compact: a 10 px caption, a 12 px value and a 2 px bar, centered in the caller's box. While the pointer holds it, a 116 x 18 px scale like the pan dial editor covers the tile, and the value and a Cancel target show above it, so a finger does not cover them. Releasing over Cancel restores the start value and calls ongesturecancel, as the Shravanam position slider does. UiValueControl marks the linear slider with is-dragging during a hold and accepts an optional cancelRegion.

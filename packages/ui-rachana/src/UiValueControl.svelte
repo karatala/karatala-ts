@@ -3,6 +3,7 @@
   import type { ControlColorSection } from "./control-types";
   import { hasEscapePriorityOwner } from "./menu-keyboard";
   import { releasePointerFocus } from "@karatala/karatala-ts/dom-input";
+  import { insidePrecisionCancel } from "./position-precision";
   const volumeSections: ControlColorSection[] = [
     { color: "#36c978", from: 0 },
     { color: "#ffd34e", from: 50 },
@@ -33,6 +34,8 @@
     oncommit,
     ongesturestart,
     ongesturecancel,
+    cancelRegion,
+    oncancelarmed,
   }: {
     label: string;
     title?: string;
@@ -53,7 +56,13 @@
     oncommit?: (value: number) => void;
     ongesturestart?: (value: number) => void;
     ongesturecancel?: () => void;
+    /** Releasing the pointer over this element cancels the drag and restores the start value. */
+    cancelRegion?: HTMLElement | null;
+    oncancelarmed?: (armed: boolean) => void;
   } = $props();
+  let cancelArmed = false;
+  function inCancel(event: PointerEvent) { return !!cancelRegion && insidePrecisionCancel(event.clientX, event.clientY, cancelRegion.getBoundingClientRect()); }
+  function armCancel(armed: boolean) { if (cancelArmed === armed) return; cancelArmed = armed; oncancelarmed?.(armed); }
   let dragging = $state(false);
   let session: { pointerId: number; target: HTMLElement; startX: number; startY: number; startValue: number; moved: boolean; threshold: number } | null = null;
   let gesture: { current: number } | null = null;
@@ -123,6 +132,8 @@
     const deltaY = event.clientY - session.startY;
     if (!session.moved && Math.hypot(deltaX, deltaY) <= session.threshold) return;
     session.moved = true;
+    armCancel(inCancel(event));
+    if (cancelArmed) return;
     const pixels = Math.abs(deltaX) >= Math.abs(deltaY) ? deltaX : -deltaY;
     change(session.startValue + (pixels / 116) * (max - min));
   }
@@ -139,6 +150,7 @@
     gesture = null;
     dragging = false;
     lastTap = 0;
+    armCancel(false);
     if (pointer?.target.hasPointerCapture(pointer.pointerId)) pointer.target.releasePointerCapture(pointer.pointerId);
     pointer?.target.blur();
     if (active) ongesturecancel?.();
@@ -150,6 +162,15 @@
   }
   function pointerUp(event: PointerEvent) {
     if (!session || session.pointerId !== event.pointerId) return;
+    if (inCancel(event)) {
+      const startValue = session.startValue, active = gesture;
+      gesture = null;
+      release(event);
+      armCancel(false);
+      if (active) { onchange(startValue); ongesturecancel?.(); }
+      releasePointerFocus(event);
+      return;
+    }
     if (!session.moved && event.pointerType !== "mouse") {
       const now = Date.now();
       if (now - lastTap < 350) {
