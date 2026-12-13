@@ -56,3 +56,4 @@
 ## Child DOX Index
 
 - No child scopes.
+- The TabSurface example reproduces the KoMandir folder tab row: tabs with a close button that appears on hover, joined to an address header with the accent top border. The ContextMenu example reproduces the file table menu: heading, commands, a submenu, a faint separator and compact action rows. Menu, tab and ghost icon buttons are excluded from the theme-review button fill.
