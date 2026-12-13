@@ -388,8 +388,8 @@
 [data-appearance="rachana-dark"] .ui-button.is-filled { background: var(--ui-segment-surface); }
 [data-appearance="rachana-dark"] .ui-button:disabled { opacity: .4; cursor: default; box-shadow: none; text-shadow: none; }
 [data-appearance="rachana-dark"] .ui-button:disabled :is(svg, .ui-raster-icon) { filter: none; }
-[data-appearance="rachana-dark"] .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-button:focus-visible { color: var(--ui-accent); outline: 0; text-shadow: none; }
-[data-appearance="rachana-dark"] .ui-button:is(:hover:where([data-ui-hover="true"] *), :focus-visible, [aria-pressed="true"], [aria-expanded="true"]):not(:disabled) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
+[data-appearance="rachana-dark"] .ui-button:not(:is(.is-filled, .is-active):not(.is-close), .color-picker-form *):hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-button:focus-visible { color: var(--ui-accent); outline: 0; text-shadow: none; }
+[data-appearance="rachana-dark"] .ui-button:is(:hover:where([data-ui-hover="true"] *), :focus-visible, [aria-pressed="true"], [aria-expanded="true"]):not(:disabled, .color-picker-form *) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
 [data-appearance="rachana-dark"] .ui-button[aria-pressed="true"] { color: var(--ui-accent); text-shadow: none; }
 [data-appearance="rachana-dark"] .ui-button.is-primary { color: var(--ui-on-accent); background: var(--ui-primary-fill); }
 [data-appearance="rachana-dark"] .ui-button.is-primary:hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-button.is-primary[aria-pressed="true"] { color: var(--ui-on-accent); background: var(--ui-primary-hover-fill); box-shadow: 0 0 8px rgb(78 151 224 / 38%); }
@@ -424,10 +424,10 @@
 :is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control { display: inline-flex; overflow: hidden; border-radius: var(--karatala-radius-control, 4px); background: var(--ui-segment-group-surface, var(--ui-segment-surface)); }
 :is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button { flex: 1 1 auto; min-width: 26px; height: 26px; padding: 2px 8px; color: var(--ui-segment-text, var(--ui-text)); background: transparent; border: none; border-radius: 0; box-shadow: none; text-shadow: none; }
 [data-appearance="rachana-dark"] .ui-segmented-control:not(:where(.command-palette *)) .ui-button.ui-segmented-button.is-icon:not(:disabled) :is(svg, .ui-raster-icon) { opacity: 1; }
-:is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-control-hover-text); background: var(--ui-segment-hover); text-shadow: none; }
+:is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:not(.is-filled):hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-control-hover-text); background: var(--ui-segment-hover); text-shadow: none; }
 :is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:is([aria-pressed="true"], [aria-current="page"]) { color: var(--ui-on-accent); background: var(--ui-segment-active); text-shadow: none; }
 @media (hover: hover) and (pointer: fine) {
-  :is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:is([aria-pressed="true"], [aria-current="page"]):hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-on-accent); background: var(--ui-segment-active-hover); text-shadow: none; }
+  :is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:not(.is-filled):is([aria-pressed="true"], [aria-current="page"]):hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-on-accent); background: var(--ui-segment-active-hover); text-shadow: none; }
 }
 
 @keyframes visual-metronome-pulse {

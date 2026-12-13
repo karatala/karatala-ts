@@ -12,7 +12,7 @@ New features use a listed control and its existing props, size, spacing, icon sc
 | --- | --- | --- |
 | Action or icon action | UiButton; Button (`icon` for icon-only) | Accessible label, disabled state, command callback |
 | Boolean or mixed choice | UiCheckboxButton, UiSwitch; CheckButton/CheckMark, Switch | Mixed state, caption and application value |
-| Bounded number | UiNumberStepper | Min/max/step, commit timing and suffix after the number inside the control |
+| Bounded number | NumberStepper (KoMandir) or UiNumberStepper (Rachana) | One shared field: min/max/step, commit timing and suffix after the number inside the control |
 | Text, search, time or multiline value | UiTextInput, UiTextArea, UiField | Form label, native attributes, draft and validation owner |
 | Document, subtitle or script editor | KoMandir TextEditor | Plain strings, lazy local Monaco engine/worker/theme, draft history, validation and persistence owned by the host |
 | Step, wheel or slider value | UiStepControl, UiValueControl, UiWheelButton, UiPositionSlider | Immediate/committed updates, reset and cancellation |
@@ -34,7 +34,7 @@ Use the KoMandir color editor for new color fields and replacements of native/sy
 - ✅ UiNumberStepper has one Tab stop at its value. Left/Right use step, which defaults to 1. Up/Down use largeStep, which defaults to step * 10. For example, step={0.5} and largeStep={5} give two explicit keyboard increments. Modifiers retain text navigation. Minus/plus remain pointer actions and use the field surface. One bottom focus line covers the whole control. Bounds, normalization, form events and commit timing retain their existing owners.
 - ✅ Switch uses the smaller KoMandir track as the standard: 32 by 19 px with a 15 px thumb. UiSwitch keeps its label, row hit area, callback and focus behavior.
 - ✅ Both color editors have one compact tool row: eyedropper icon, swatch, short Hex input, spacer, standard RGB/OKLCH segments, spacer and close icon. The accessible popup name remains; there is no visible title. Close stays red and has the requested hover glow. The body has one bounded scroller; actions stay at the bottom.
-- ✅ Apply commits once. Cancel discards without a question. Closing, Escape, outside click or closing through the trigger asks Apply / Discard / Keep editing when the draft changed or contains invalid input. Keep editing retains the draft; Discard restores the opening preview. Escape in that question means Keep editing. Invalid input cannot be applied. With no edits, dismissal needs no question.
+- ✅ Apply commits once. Cancel discards without a question. Escape, outside click or closing through the trigger keeps the editor open, with no question, when the draft changed or contains invalid input. The close cross works like Cancel and restores the opening preview. Invalid input cannot be applied. With no edits, dismissal needs no question.
 - ✅ Disabled controls keep native disabled behavior and a clear muted state. Component previews use the saved reviewed palette instead of the Rachana fallback gold accent. Palette trials remain in the demo; applications still own adoption.
 - [ ] Review a full redesign of the close and checkbox buttons separately. The current fix does not approve a new shape or layout for them.
 - [ ] Check the selected behavior in the native WebView and on touch devices after consumer connection.
@@ -48,6 +48,7 @@ Optional colorSampler adds a screen eyedropper through a cancellable host callba
 - Editable fields have no full color outline or surrounding border. Use the reserved bottom line for keyboard focus and a distinct field surface in popups. Keep existing functional focus indicators on buttons, sliders and color-wheel handles.
 - Use short labels. Give icon-only buttons accessible action names. Put long explanations in Help.
 - Errors say what failed, quote an invalid value when useful, give a valid example and explain recovery. Keep parser positions and diagnostic codes in developer logs.
+- Never use a native number input (input type number) in shared packages, demos or applications. Use NumberStepper or UiNumberStepper. bun run check:demo runs scripts/check-number-inputs.ts and fails on a native number input outside NumberStepper.svelte.
 - Numeric units follow the number inside the control, for example 75 % or 120 BPM. Avoid repeating the unit in the visible field label.
 - Icon-only buttons and color swatches are square, with centered artwork. Caption buttons are at least as wide as their standard height. ColorPicker tools use 26 px squares and 16 px icons in both variants.
 - Keep window actions at the bottom. Fit nonstretching content; do not add empty card/window height. Use standard group, field and table spacing.

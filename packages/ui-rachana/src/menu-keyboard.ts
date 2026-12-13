@@ -2,9 +2,7 @@ export function isMenuArrowKey(event: KeyboardEvent) {
   return !event.defaultPrevented && !event.altKey && !event.ctrlKey && !event.metaKey && (event.key === "ArrowDown" || event.key === "ArrowUp");
 }
 
-export function hasEscapePriorityOwner(ownerDocument: Document) {
-  return [...ownerDocument.querySelectorAll<HTMLElement>("[data-shortcut-recording], [data-ui-tooltip-pinned]")].some(owner => !owner.closest("[inert]") && owner.getClientRects().length > 0);
-}
+export { hasEscapePriorityOwner } from "@karatala/ui-komandir/escape-priority.ts";
 
 export function menuNavigationIndex(event: KeyboardEvent, length: number, current: number, columns = 1, step = 1, wrap = false) {
   if (!length || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;

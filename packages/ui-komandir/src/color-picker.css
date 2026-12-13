@@ -9,12 +9,9 @@
 .color-picker-spacer { flex: 1 1 6px; min-width: 3px; align-self: stretch; }
 .color-picker-header-swatch { display: block; flex: 0 0 26px; box-sizing: border-box; width: 26px; min-width: 26px; height: 26px; min-height: 26px; border-radius: var(--karatala-radius-field, 4px); }
 .color-picker-toolbar input.color-picker-hex { flex: 0 1 68px; width: 68px; padding-inline: 4px; font-variant-numeric: tabular-nums; }
-.color-picker-toolbar .color-picker-icon.ui-button.ui-button.ui-button { display: inline-flex; flex: 0 0 26px; align-items: center; justify-content: center; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 0; background: transparent; }
+.color-picker-toolbar .color-picker-icon.ui-button.ui-button.ui-button { display: inline-flex; flex: 0 0 26px; align-items: center; justify-content: center; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 0; }
 .color-picker-icon svg { display: block; width: 16px; height: 16px; fill: currentColor; }
 .color-picker-toolbar .ui-choice > .ui-button.ui-button.ui-button { min-width: 0; padding-inline: 5px; }
-.color-picker-confirmation { position: absolute; inset: 0; display: grid; align-content: center; gap: 12px; padding: 8px; color: var(--theme-workbench-foreground); background: var(--theme-workbench-surface); }
-.color-picker-confirmation p { margin: 0; }
-.color-picker-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .color-picker-scroll { display: grid; grid-auto-rows: max-content; align-content: start; gap: 9px; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--theme-workbench-muted) transparent; }
 .color-picker-wheel { position: relative; width: clamp(96px, calc(100dvh - 250px), 184px); aspect-ratio: 1; max-width: 100%; margin: 0 auto; }
 .color-picker-wheel button { position: absolute; display: block; box-sizing: border-box; padding: 0; border: 0; color: inherit; background: transparent; touch-action: none; user-select: none; cursor: crosshair; }
@@ -23,13 +20,18 @@
 .color-picker-wheel canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
 .color-picker-marker { position: absolute; width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 2px white, 0 0 0 3px black; transform: translate(-50%, -50%); pointer-events: none; }
 .color-picker-wheel button:focus-visible { outline: 3px solid var(--theme-workbench-accent); }
-.color-picker-form label { display: grid; gap: 4px; min-width: 0; color: var(--theme-workbench-muted); font-size: var(--ui-font-small); }
+.color-picker-form :is(label, .color-picker-channel) { display: grid; gap: 4px; min-width: 0; color: var(--theme-workbench-muted); font-size: var(--ui-font-small); }
 .color-picker-lightness > span { display: flex; align-items: center; justify-content: space-between; }
 .color-picker-lightness output { color: var(--theme-workbench-foreground); font-variant-numeric: tabular-nums; }
 .color-picker-lightness input { width: 100%; height: 14px; margin: 3px 0; border: 0; border-radius: 7px; appearance: none; accent-color: var(--theme-workbench-accent); cursor: pointer; }
 .color-picker-lightness input::-webkit-slider-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: white; appearance: none; }
 .color-picker-lightness input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: white; }
+/* The white thumb rises like a key on hover, press and keyboard focus; its edge is a darker shade of the thumb, so it stays visible on the white thumb. */
+.color-picker-form .color-picker-lightness input:is(:hover, :active, :focus-visible)::-webkit-slider-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 color-mix(in srgb, white 55%, #000), 0 5px 3px -2px rgb(0 0 0 / 35%); }
+.color-picker-form .color-picker-lightness input:is(:hover, :active, :focus-visible)::-moz-range-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 color-mix(in srgb, white 55%, #000), 0 5px 3px -2px rgb(0 0 0 / 35%); }
 .color-picker-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+/* Channel values use the shared number field, sized to the grid column. */
+.color-picker-form .color-picker-channels .ui-number-stepper.ui-number-stepper { width: 100%; min-width: 0; }
 .color-picker-form input { min-width: 0; width: 100%; font: inherit; }
 .color-picker-note { min-height: 2.7em; color: var(--theme-workbench-muted); font-size: var(--ui-font-small); line-height: 1.35; }
 .color-picker-actions { display: flex; flex: 0 0 auto; padding-top: 9px; justify-content: flex-end; gap: 6px; }
@@ -50,14 +52,17 @@
   cursor: pointer;
 }
 
-.color-picker-form .ui-button.ui-button.ui-button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) {
-  color: var(--theme-workbench-foreground);
-  background: var(--theme-workbench-hover);
-}
+/* Buttons with a surface work like keys: on hover they rise 2 px and keep their text, icon and background colors with no glow; a 2 px edge in the text color appears under them where their bottom was, with a soft shadow below it. Press moves them back down. */
+.color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button) { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+.color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) { transform: translateY(-2px); box-shadow: 0 2px 0 currentColor, 0 5px 3px -2px rgb(0 0 0 / 35%); text-shadow: none; }
+.color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon) { opacity: 1; filter: none; }
+.color-picker-form .ui-button.ui-button.ui-button:not(.ui-close-button):active:not(:disabled) { transform: none; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .color-picker-form .ui-button.ui-button.ui-button { transition: none; } }
 
+/* A selected segment uses the default segment style: the accent fill with the primary text color. */
 .color-picker-form .ui-button.ui-button.ui-button:is([aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"], .active) {
-  color: var(--theme-workbench-accent);
-  background: color-mix(in srgb, var(--theme-workbench-accent) 16%, var(--theme-workbench-raised));
+  color: var(--ui-on-accent, var(--theme-workbench-background));
+  background: var(--theme-workbench-accent);
 }
 
 .color-picker-form .ui-button.ui-button.ui-button[data-tone="primary"] {
@@ -66,20 +71,12 @@
   font-weight: var(--ui-weight-strong);
 }
 
-.color-picker-form .ui-button.ui-button.ui-button[data-tone="primary"]:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) {
-  color: var(--theme-workbench-background);
-  background: color-mix(in srgb, var(--theme-workbench-accent) 85%, var(--theme-workbench-foreground));
-}
 
 .color-picker-form .ui-button.ui-button.ui-button[data-tone="danger"] {
   color: var(--delete);
   background: color-mix(in srgb, var(--delete) 12%, var(--theme-workbench-raised));
 }
 
-.color-picker-form .ui-button.ui-button.ui-button[data-tone="danger"]:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) {
-  color: var(--delete);
-  background: color-mix(in srgb, var(--delete) 20%, var(--theme-workbench-raised));
-}
 
 .color-picker-form .ui-button.ui-button.ui-button:focus-visible {
   outline: 2px solid var(--theme-workbench-accent);

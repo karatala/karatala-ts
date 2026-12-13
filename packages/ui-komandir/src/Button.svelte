@@ -12,9 +12,11 @@
     icon?: boolean;
     /** Transparent icon button surface. */
     ghost?: boolean;
+    /** Turns off the key behavior on hover: the button does not rise and shows no lower edge. */
+    flat?: boolean;
   }
-  let { type = "button", children, class: className = "", plain = false, tone = "default", label, icon = false, ghost = false, ...attributes }: Props = $props();
-  const classes = $derived(`${icon ? "ui-icon-button" : ""}${icon && ghost ? " ui-icon-button-ghost" : ""} ${className}`.trim());
+  let { type = "button", children, class: className = "", plain = false, tone = "default", label, icon = false, ghost = false, flat = false, ...attributes }: Props = $props();
+  const classes = $derived(`${icon ? "ui-icon-button" : ""}${icon && ghost ? " ui-icon-button-ghost" : ""}${flat ? " ui-button-flat" : ""} ${className}`.trim());
 </script>
 
 <ButtonBody {...attributes} aria-label={label ?? attributes["aria-label"]} {type} {plain} {tone} class={classes}>

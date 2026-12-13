@@ -44,3 +44,8 @@
     </Button>
   {/each}
 </div>
+
+<style>
+  /* The group scrolls sideways when it is too narrow, and a scroll box cuts off anything outside it. This room above and below keeps a raised segment and its edge visible wherever the control is used; the negative margin keeps the layout size unchanged. */
+  .ui-choice { padding-block: 2px 3px; margin-block: -2px -3px; }
+</style>

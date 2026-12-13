@@ -24,6 +24,7 @@
   import MessageBar from "@karatala/ui-komandir/MessageBar.svelte";
   import MiniPopup from "@karatala/ui-komandir/MiniPopup.svelte";
   import Notification from "@karatala/ui-komandir/Notification.svelte";
+  import NumberStepper from "@karatala/ui-komandir/NumberStepper.svelte";
   import PathLabel from "@karatala/ui-komandir/PathLabel.svelte";
   import RowSweepHandle from "@karatala/ui-komandir/RowSweepHandle.svelte";
   import SegmentedControl from "@karatala/ui-komandir/SegmentedControl.svelte";
@@ -40,7 +41,7 @@
   let { name }: { name: string } = $props();
   let value=$state("all"); let color=$state("#4e7aff"); let checked=$state(false); const demoTabs=["Documents","Downloads","Projects"]; let demoTab=$state("Documents"); let disabled=$state(false); let open=$state(false); let status=$state("Ready"); let width=$state(180); let ascending=$state(true); let trigger=$state<HTMLElement|null>(null);
   let bindings=$state({"sample.save":[{ctrl:true,key:"s"}]});
-  let iconValue=$state<string>(); let keycapPulsing=$state(true);
+  let iconValue=$state<string>(); let keycapPulsing=$state(true); let stepperValue=$state(75);
   let editorText=$state("A local, editable document.\nNo files or network are used by this example.");
   let editorReadOnly=$state(false);
   let textEditor: ReturnType<typeof TextEditor> | undefined = $state();
@@ -61,7 +62,7 @@
   {#if ["Button","IconPicker","CheckButton","Switch","Dropdown","SegmentedControl","TabSurface","SplitButton","Tooltip","Notification","WindowDialog","MiniPopup","ConfirmPopover","ContextMenu","ContextSubmenu","ContextAction"].includes(name)}<div class="preview-tools"><CheckButton label="Disabled" checked={disabled} onChange={next=>disabled=next} /></div>{/if}
   <div class="sample">
   {#if name==="TextEditor"}<div class="preview-tools"><Button disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||"text";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</Button><CheckButton label="Read only" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style="width:100%;height:320px"><TextEditor bind:this={textEditor} label="Example document" language="markdown" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status="Cannot start the local editor"} /></div>
-  {:else if name==="Button"}<Button {disabled} onclick={()=>status="Default clicked"}>Default</Button><Button tone="primary" {disabled} onclick={()=>status="Saved"}>Save</Button><Button tone="danger" {disabled}>Remove</Button><Button icon label="Close example" {disabled} onclick={()=>status="Close requested"}><Icon name="sharedControls.remove" /></Button><Button icon ghost label="Ghost close example" {disabled}><Icon name="sharedControls.remove" /></Button>
+  {:else if name==="Button"}<Button {disabled} onclick={()=>status="Default clicked"}>Default</Button><Button tone="primary" {disabled} onclick={()=>status="Saved"}>Save</Button><Button tone="danger" {disabled}>Remove</Button><Button flat {disabled}>Flat</Button><Button icon label="Close example" {disabled} onclick={()=>status="Close requested"}><Icon name="sharedControls.remove" /></Button><Button icon ghost label="Ghost close example" {disabled}><Icon name="sharedControls.remove" /></Button>
     {:else if name==="CheckButton"}<CheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} />
   {:else if name==="CheckMark"}<CheckMark checked={false} /><CheckMark checked /><CheckMark checked size={14} />
   {:else if name==="Switch"}<Switch label="Automatic mode" {checked} {disabled} onChange={next=>checked=next} />
@@ -72,6 +73,7 @@
   {:else if name==="SplitButton"}<SplitButton label="Save" menuLabel="More save actions" expanded={open} {disabled} onAction={()=>status="Saved"} onMenu={element=>{trigger=element;open=!open;}}>Save</SplitButton>{#if open}<ContextMenu label="Save actions" {trigger} anchor={trigger} onClose={close} onFocusReturn={focusReturn}><Button role="menuitem" onclick={()=>{status="Save as requested";close();}}>Save as</Button></ContextMenu>{/if}
   {:else if name==="HelpButton"}<HelpButton message="A real pinned help tooltip. First Escape closes help." />
   {:else if name==="Tooltip"}<Button title="Save the memory sample" data-shortcut-command="sample.save" {disabled} onclick={()=>status="Save clicked"}>Hover or focus to assign shortcut</Button>
+  {:else if name==="NumberStepper"}<NumberStepper label="Size" min={0} max={100} suffix="%" {disabled} value={stepperValue} onchange={next=>{stepperValue=next; status=`Size ${next}%`;}} /><NumberStepper label="Opacity" min={0} max={1} step={0.05} allowFractionalInput decimalPlaces={2} {disabled} value={0.5} />
   {:else if name==="Keycap"}<Keycap text="Ctrl" pulsing={keycapPulsing} /><Keycap text="Enter" tone="gray" /><Keycap text="Esc" tone="red" /><Keycap text="Ctrl" large pulsing={keycapPulsing} /><Keycap text="F5" tone="red" large /><Switch label="Animate" checked={keycapPulsing} onChange={next => keycapPulsing = next} />
   {:else if name==="ShortcutHint"}<ShortcutHint bindings={[{ctrl:true,key:"s"},{meta:true,key:"s"}]} />
   {:else if name==="Icon"}

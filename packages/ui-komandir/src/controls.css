@@ -12,12 +12,17 @@
   cursor: pointer;
 }
 
-/* A button with a surface sinks a little while it is pressed. Ghost icon buttons, segments, tabs and menu rows do not move. */
-.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost) { transition: transform 80ms ease-out; }
-.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-segmented *, .ui-tab *, .ui-context-surface *):active:not(:disabled) { transform: scale(.94); }
-@media (prefers-reduced-motion: reduce) { .ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-segmented *, .ui-tab *, .ui-context-surface *):active:not(:disabled) { transform: none; } }
+/* A button with a surface works like a key. On mouse hover it rises 2 px and keeps its colors; a 2 px edge in its text color appears under it, and a soft shadow lies below that edge, so the edge stays visible on light themes. While pressed it moves back down. Segment buttons rise one by one. Ghost icon buttons, close buttons, buttons with the flat prop, tabs and menu rows do not move and keep their hover colors. */
+.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-tab *, .ui-context-surface *) { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-tab *, .ui-context-surface *):hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 2px 0 currentColor, 0 5px 3px -2px rgb(0 0 0 / 35%); }
+.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-tab *, .ui-context-surface *):active:not(:disabled) { transform: none; box-shadow: none; }
+.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-tab *, .ui-context-surface *):active:not(:disabled)::after { display: none; }
+/* The edge is a 2 px border in the text color outside the button: a solid shadow offset 2 px down, so it follows the corners and stays where the bottom of the button was. A soft shadow lies only below that edge. A transparent 2 px strip under the button keeps the pointer over it, so hovering near the lower edge does not make it jump. */
+.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-tab *, .ui-context-surface *):hover:not(:disabled) { position: relative; }
+.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-tab *, .ui-context-surface *):hover:not(:disabled)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; }
+@media (prefers-reduced-motion: reduce) { .ui-button.ui-button.ui-button:not(.ui-icon-button-ghost) { transition: none; } }
 
-.ui-button.ui-button.ui-button:hover:not(:disabled) {
+.ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *):hover:not(:disabled) {
   color: var(--theme-workbench-foreground);
   background: var(--theme-workbench-hover);
 }
@@ -33,7 +38,7 @@
   font-weight: var(--ui-weight-strong);
 }
 
-.ui-button.ui-button.ui-button[data-tone="primary"]:hover:not(:disabled) {
+.ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *)[data-tone="primary"]:hover:not(:disabled) {
   color: var(--theme-workbench-background);
   background: color-mix(in srgb, var(--theme-workbench-accent) 85%, var(--theme-workbench-foreground));
 }
@@ -43,7 +48,7 @@
   background: color-mix(in srgb, var(--delete) 12%, var(--theme-workbench-raised));
 }
 
-.ui-button.ui-button.ui-button[data-tone="danger"]:hover:not(:disabled) {
+.ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *)[data-tone="danger"]:hover:not(:disabled) {
   color: var(--delete);
   background: color-mix(in srgb, var(--delete) 20%, var(--theme-workbench-raised));
 }
@@ -54,8 +59,11 @@
 }
 
 .ui-close-button.ui-button.ui-button:is(:hover, :focus):not(:disabled) {
-  color: var(--delete);
   outline-color: var(--delete);
+}
+/* Only a close cross without a surface turns red on hover; a close button with a surface keeps its icon color. */
+.ui-close-button.ui-button.ui-button:is(.ui-icon-button-ghost, .mini-popup-close):is(:hover, :focus):not(:disabled) {
+  color: var(--delete);
 }
 
 .ui-button.ui-button.ui-button:disabled {
@@ -64,7 +72,9 @@
 }
 
 .ui-button.ui-icon-button.ui-icon-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 26px; min-width: 0; min-height: 0; height: auto; aspect-ratio: 1; padding: 0; }
-.ui-button.ui-icon-button.ui-icon-button-ghost { background: transparent; }
+/* An icon button without a surface (ghost, or the popup close cross) never gets a background: not on hover, press, pressed state or focus. On mouse hover its icon glows in the icon color instead; the filter is on the button because masked icons would cut off their own glow. */
+.ui-button.ui-button.ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .mini-popup-close), .ui-button.ui-button.ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .mini-popup-close):is(:hover, :active, :focus, [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"], .active) { background: transparent; }
+.ui-button.ui-button.ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .mini-popup-close):hover:not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
 .ui-button.ui-icon-button.ui-help-button,
 .ui-button.ui-icon-button.ui-help-button:hover:not(:disabled) { background: transparent; }
 .ui-help-button:hover:not(:disabled) { color: var(--theme-workbench-accent); }
@@ -85,6 +95,7 @@
   border-top-right-radius: var(--karatala-radius-control, var(--ui-corner-radius, 6px));
   border-bottom-right-radius: var(--karatala-radius-control, var(--ui-corner-radius, 6px));
 }
+/* The scroll box keeps 2 px above and 3 px below without moving the layout, so a raised segment and its shadow are not cut off. */
 .ui-choice { min-width: 0; max-width: 100%; overflow-x: auto; align-self: start; }
 .ui-choice > .ui-button { flex: 1 0 auto; white-space: nowrap; }
 .ui-choice-field { display: grid; gap: 4px; min-width: 0; }

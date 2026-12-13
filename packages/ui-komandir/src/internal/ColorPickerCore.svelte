@@ -10,6 +10,7 @@
   import { oklchToRgb, parseHexColor, rgbToHex, rgbToOklch, type OklchColor, type SrgbColor } from "../color-space.ts";
   import Button from "./Button.svelte";
   import SegmentedControl from "./SegmentedControl.svelte";
+  import NumberStepper from "../NumberStepper.svelte";
   import { dragPopup } from "./popup-drag.ts";
 
   let { value, label, onChange, onPreview, colorSampler, draggable = false, trigger: renderTrigger, popup: renderPopup, translate: message }: { value: string; label: string; onChange(value: string): void; onPreview?: (value: string) => void; colorSampler?: ColorSampler; draggable?: boolean; trigger: Snippet<[PickerTrigger]>; popup: Snippet<[PickerPopup]>; translate(text: string, values?: Record<string, string | number>): string } = $props();
@@ -25,9 +26,7 @@
   let model = $state<"oklch" | "rgb">("oklch");
   let openingValue = "";
   let openingHex = $state("");
-  let confirming = $state(false);
   let invalidFields = $state(false);
-  let confirmationOrigin: HTMLElement | null = null;
   let previewed = false;
   let sampling = $state(false);
   let sampleError = $state("");
@@ -49,7 +48,6 @@
     hexText = rgbToHex(color);
     openingValue = value;
     openingHex = hexText;
-    confirming = false;
     invalidFields = false;
     previewed = false;
     sampleError = "";
@@ -57,23 +55,12 @@
   }
   function preview() { if (onPreview) { previewed = true; onPreview(rgbToHex(oklchToRgb(draft))); } }
   function validateFields() { void tick().then(() => invalidFields = !!form && !form.checkValidity()); }
-  function discard() { sampleAbort?.abort(); sampleAbort = undefined; sampling = false; if (previewed) onPreview?.(openingValue); previewed = false; confirming = false; open = false; }
-  function keepEditing() { flushSync(() => confirming = false); confirmationOrigin?.focus({ preventScroll: true }); }
+  function discard() { sampleAbort?.abort(); sampleAbort = undefined; sampling = false; if (previewed) onPreview?.(openingValue); previewed = false; open = false; }
+  // An outside click, Escape or the trigger closes an unchanged editor. With a changed or invalid draft the editor simply stays open; Cancel or the close cross discards it and Apply commits it.
   function close(): boolean {
-    if (sampling) return false;
-    if (confirming) { keepEditing(); return false; }
-    if (dirty) { confirmationOrigin = document.activeElement instanceof HTMLElement ? document.activeElement : null; confirming = true; return false; }
+    if (sampling || dirty) return false;
     discard();
     return true;
-  }
-  function focusConfirmation(node: HTMLElement) { void tick().then(() => node.querySelector<HTMLElement>("[data-keep-editing]")?.focus({ preventScroll: true })); }
-  function confirmationKey(event: KeyboardEvent) {
-    if (event.key !== "Tab") return;
-    const buttons = [...(event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
-    const idx = buttons.indexOf(document.activeElement as HTMLButtonElement);
-    event.preventDefault();
-    event.stopPropagation();
-    buttons[(idx + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length]?.focus();
   }
   onDestroy(() => { sampleAbort?.abort(); if (previewed) onPreview?.(openingValue); });
   async function sampleScreen() {
@@ -107,17 +94,12 @@
     draft = { ...next, hue: next.chroma < 0.000001 ? draft.hue : next.hue };
     preview();
   }
-  function changeChannel(channel: keyof SrgbColor, event: Event): void {
-    const input = event.currentTarget as HTMLInputElement;
-    if (input.validity.valid && Number.isFinite(input.valueAsNumber)) update(rgbToOklch({ ...display, [channel]: input.valueAsNumber }));
-  }
   function changeComponent(component: keyof OklchColor, event: Event): void {
     const input = event.currentTarget as HTMLInputElement;
     if (input.validity.valid && Number.isFinite(input.valueAsNumber)) update({ ...draft, [component]: input.valueAsNumber / (component === "lightness" ? 100 : 1) });
   }
   function apply(): void {
     if (sampling || !validHex) return;
-    if (confirming) keepEditing();
     if (!form?.reportValidity()) return;
     previewed = false;
     onChange(hex);
@@ -196,7 +178,7 @@
 {#if open}
   {#snippet content()}
     <form bind:this={form} class="color-picker-form" tabindex="-1" oninput={validateFields} onsubmit={event => { event.preventDefault(); apply(); }}>
-      <div class="color-picker-editor" inert={confirming}>
+      <div class="color-picker-editor">
         <header class="color-picker-toolbar" use:dragPopup={draggable} role="group" aria-label={message(draggable ? "Move popup" : "Color tools")}>
           <Button class="color-picker-icon" aria-label={message("Eyedropper")} title={colorSampler?.sample ? message("Pick a color from the screen") : message(colorSampler?.unavailableReason ?? "Screen eyedropper is unavailable here. Enter a color such as #ffcc00.")} disabled={!colorSampler?.sample || sampling} onclick={sampleScreen}>
             <!-- Material Design Icons: mdiEyedropper, Apache-2.0. See ICON-LICENSES.md. -->
@@ -204,10 +186,9 @@
           </Button>
           <i class="color-picker-header-swatch" style:background={hex} aria-hidden="true"></i>
           <input class="color-picker-hex color-picker-input" aria-label={message("Hex color")} value={hexText} oninput={readHex} spellcheck="false" maxlength="7" required pattern={"#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?"} aria-invalid={!validHex} />
-          <span class="color-picker-spacer"></span>
           <SegmentedControl label={message("Color model")} value={model} options={[{ value: "rgb", label: "RGB" }, { value: "oklch", label: "OKLCH" }]} onChange={next => { model = next; validateFields(); }} />
           <span class="color-picker-spacer"></span>
-          <Button class="color-picker-icon ui-close-button" aria-label={message("Close")} title={message("Close")} disabled={sampling} onclick={close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" /></svg></Button>
+          <Button class="color-picker-icon ui-close-button" aria-label={message("Close")} title={message("Close")} disabled={sampling} onclick={discard}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" /></svg></Button>
         </header>
       <div class="color-picker-scroll">
         <div class="color-picker-wheel">
@@ -256,24 +237,24 @@
         </label>
         <div class="color-picker-channels">
           {#if model === "oklch"}
-            <label>
-              <span>{message("Lightness")} %</span>
-              <input class="color-picker-input" type="number" min="0" max="100" step="0.1" required value={Number((draft.lightness * 100).toFixed(1))} oninput={event => changeComponent("lightness", event)} />
-            </label>
-            <label>
-              <span>{message("Chroma")}</span>
-              <input class="color-picker-input" type="number" min="0" max={maxChroma} step="0.001" required value={Number(draft.chroma.toFixed(3))} oninput={event => changeComponent("chroma", event)} />
-            </label>
-            <label>
-              <span>{message("Hue")} °</span>
-              <input class="color-picker-input" type="number" min="0" max="360" step="1" required value={Math.round(draft.hue)} oninput={event => changeComponent("hue", event)} />
-            </label>
+            <div class="color-picker-channel">
+              <span aria-hidden="true">{message("Lightness")} %</span>
+              <NumberStepper label={message("Lightness")} min={0} max={100} step={0.1} allowFractionalInput decimalPlaces={1} value={Number((draft.lightness * 100).toFixed(1))} onchange={next => update({ ...draft, lightness: next / 100 })} translate={message} />
+            </div>
+            <div class="color-picker-channel">
+              <span aria-hidden="true">{message("Chroma")}</span>
+              <NumberStepper label={message("Chroma")} min={0} max={maxChroma} step={0.001} allowFractionalInput decimalPlaces={3} value={Number(draft.chroma.toFixed(3))} onchange={next => update({ ...draft, chroma: next })} translate={message} />
+            </div>
+            <div class="color-picker-channel">
+              <span aria-hidden="true">{message("Hue")} °</span>
+              <NumberStepper label={message("Hue")} min={0} max={360} step={1} value={Math.round(draft.hue)} onchange={next => update({ ...draft, hue: next })} translate={message} />
+            </div>
           {:else}
             {#each [{ key: "red", label: message("Red") }, { key: "green", label: message("Green") }, { key: "blue", label: message("Blue") }] as channel (channel.key)}
-              <label>
-                <span>{channel.label}</span>
-                <input class="color-picker-input" type="number" min="0" max="255" step="1" required value={Math.round(display[channel.key as keyof SrgbColor])} oninput={event => changeChannel(channel.key as keyof SrgbColor, event)} />
-              </label>
+              <div class="color-picker-channel">
+                <span aria-hidden="true">{channel.label}</span>
+                <NumberStepper label={channel.label} min={0} max={255} step={1} value={Math.round(display[channel.key as keyof SrgbColor])} onchange={next => update(rgbToOklch({ ...display, [channel.key]: next }))} translate={message} />
+              </div>
             {/each}
           {/if}
         </div>
@@ -284,16 +265,6 @@
         <Button type="submit" tone="primary" disabled={!validHex || sampling}>{message("Apply")}</Button>
       </div>
       </div>
-      {#if confirming}
-        <div class="color-picker-confirmation" role="alertdialog" tabindex="-1" aria-modal="true" aria-label={message("Apply color changes?")} onkeydown={confirmationKey} use:focusConfirmation>
-          <p>{message(!validHex ? "Enter a color such as #ffcc00 before Apply. Choose Keep editing to correct it." : invalidFields ? "Correct the color fields before Apply. Choose Keep editing, or Discard to restore the opening color." : "Apply color changes before closing?")}</p>
-          <div class="color-picker-confirm-actions">
-            <Button data-keep-editing onclick={keepEditing}>{message("Keep editing")}</Button>
-            <Button onclick={discard}>{message("Discard")}</Button>
-            <Button tone="primary" disabled={!validHex || invalidFields} onclick={apply}>{message("Apply")}</Button>
-          </div>
-        </div>
-      {/if}
     </form>
   {/snippet}
   {@render renderPopup({ label, trigger, initialFocus: keyboardOpened ? ".color-picker-hex" : ".color-picker-form", busy: sampling, close, returnFocus: () => trigger?.focus(), content })}

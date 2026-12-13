@@ -9,7 +9,7 @@
   "scripts": {
     "test:repo-sync": "bun test --timeout 30000 tools/tests/repo-sync.test.ts",
     "demo": "bun run --cwd demo dev",
-    "check:demo": "bun run --cwd demo check",
+    "check:demo": "bun scripts/check-number-inputs.ts && bun run --cwd demo check",
     "catalog:update": "bun scripts/update-catalog.ts",
     "test:modules": "bun test packages/karatala-ts/tests"
   }

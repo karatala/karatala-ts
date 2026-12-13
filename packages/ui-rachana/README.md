@@ -47,7 +47,7 @@ UiParameterTile composes that same UiValueControl gesture owner with a small cap
 
 ## Common color editor and fields
 
-UiColorPicker accepts value, label, class and onchange. It uses the KoMandir color core from the sibling ui-komandir package, with Rachana UiButton/UiMiniPopup and its existing overlay stack. No KoMandir document stylesheet is loaded. RGB/OKLCH edits stay in a draft; Apply publishes once and Cancel discards it. Closing a changed or invalid draft asks Apply / Discard / Keep editing. UiMiniPopup adds optional initialFocus, restoreFocus and onbeforeclose; returning false from onbeforeclose keeps it open. Pointer opening focuses the form; keyboard opening focuses Hex and returns to the trigger after closing.
+UiColorPicker accepts value, label, class and onchange. It uses the KoMandir color core from the sibling ui-komandir package, with Rachana UiButton/UiMiniPopup and its existing overlay stack. No KoMandir document stylesheet is loaded. RGB/OKLCH edits stay in a draft; Apply publishes once and Cancel discards it. A changed or invalid draft keeps the editor open on Escape, outside click or trigger dismissal, with no question; Cancel or the close cross discards it. UiMiniPopup adds optional initialFocus, restoreFocus and onbeforeclose; returning false from onbeforeclose keeps it open. Pointer opening focuses the form; keyboard opening focuses Hex and returns to the trigger after closing.
 
 Editable fields have no full outline or surrounding border. A reserved bottom line shows keyboard focus. Popup/window fields use a distinct local surface. Existing number, validation and commit behavior is retained.
 

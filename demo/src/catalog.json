@@ -35,9 +35,9 @@
     "name": "UiButton",
     "family": "buttons",
     "importPath": "@karatala/ui-rachana/UiButton.svelte",
-    "props": "type Props = {\n    label: string;\n    title?: string;\n    path?: string;\n    iconUrl?: string;\n    size?: number;\n    width?: number;\n    iconSize?: number;\n    text?: string;\n    active?: boolean | \"mixed\";\n    disabled?: boolean;\n    toolbar?: boolean;\n    filled?: boolean;\n    variant?: \"control\" | \"icon\" | \"text\";\n    tone?: \"default\" | \"primary\" | \"danger\" | \"close\";\n    shape?: \"circle\" | \"rounded\";\n    class?: string;\n    type?: \"button\" | \"reset\" | \"submit\";\n    onclick?: (event: MouseEvent) => void;\n    onpointerup?: (event: PointerEvent & { currentTarget: HTMLButtonElement }) => void;\n    children?: Snippet;\n  }\n\nlet {\n    label,\n    title,\n    path,\n    iconUrl,\n    size,\n    width,\n    iconSize,\n    text,\n    active,\n    disabled = false,\n    toolbar = false,\n    filled,\n    variant = \"control\",\n    tone = \"default\",\n    shape = \"rounded\",\n    class: className = \"\",\n    type = \"button\",\n    onclick,\n    onpointerup,\n    children,\n    style,\n    ...buttonProps\n  }: Props = $props()",
+    "props": "type Props = {\n    label: string;\n    title?: string;\n    path?: string;\n    iconUrl?: string;\n    size?: number;\n    width?: number;\n    iconSize?: number;\n    text?: string;\n    active?: boolean | \"mixed\";\n    disabled?: boolean;\n    toolbar?: boolean;\n    filled?: boolean;\n    /** Turns off the key behavior on hover: the button does not rise and shows no lower edge. */\n    flat?: boolean;\n    variant?: \"control\" | \"icon\" | \"text\";\n    tone?: \"default\" | \"primary\" | \"danger\" | \"close\";\n    shape?: \"circle\" | \"rounded\";\n    class?: string;\n    type?: \"button\" | \"reset\" | \"submit\";\n    onclick?: (event: MouseEvent) => void;\n    onpointerup?: (event: PointerEvent & { currentTarget: HTMLButtonElement }) => void;\n    children?: Snippet;\n  }\n\nlet {\n    label,\n    title,\n    path,\n    iconUrl,\n    size,\n    width,\n    iconSize,\n    text,\n    active,\n    disabled = false,\n    toolbar = false,\n    filled,\n    flat = false,\n    variant = \"control\",\n    tone = \"default\",\n    shape = \"rounded\",\n    class: className = \"\",\n    type = \"button\",\n    onclick,\n    onpointerup,\n    children,\n    style,\n    ...buttonProps\n  }: Props = $props()",
     "source": "packages/ui-rachana/src/UiButton.svelte",
-    "usage": "<UiButton label=\"Default action\" text=\"Default\" {disabled} onclick={()=>status=\"Default clicked\"} /><UiButton label=\"Save\" text=\"Save\" tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"} /><UiButton label=\"Remove\" text=\"Remove\" tone=\"danger\" {disabled} onclick={()=>status=\"Removed\"} /><UiButton label=\"Close\" variant=\"icon\" tone=\"close\" path={uiIcons.close} {disabled} />"
+    "usage": "<UiButton label=\"Default action\" text=\"Default\" {disabled} onclick={()=>status=\"Default clicked\"} /><UiButton label=\"Save\" text=\"Save\" tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"} /><UiButton label=\"Remove\" text=\"Remove\" tone=\"danger\" {disabled} onclick={()=>status=\"Removed\"} /><UiButton label=\"Flat\" text=\"Flat\" flat {disabled} /><UiButton label=\"Close\" variant=\"icon\" tone=\"close\" path={uiIcons.close} {disabled} />"
   },
   {
     "id": "rachana/UiCheckboxButton",
@@ -165,7 +165,7 @@
     "name": "UiNumberStepper",
     "family": "numbers",
     "importPath": "@karatala/ui-rachana/UiNumberStepper.svelte",
-    "props": "let { value = $bindable(), min, max, label, step = 1, largeStep, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field }: {\n    value?: number; min?: number; max?: number; label: string; step?: number; largeStep?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field;\n  } = $props()",
+    "props": "type Props = Omit<ComponentProps<typeof NumberStepper>, \"translate\">;\n\nlet { value = $bindable(), ...props }: Props = $props()",
     "source": "packages/ui-rachana/src/UiNumberStepper.svelte",
     "usage": "<div class=\"sample\"><UiNumberStepper label=\"Amount\" {value} min={0} max={100} suffix=\"%\" {disabled} onchange={number} /><UiNumberStepper label=\"Custom steps\" value={customStepValue} min={0} max={100} step={0.5} largeStep={5} decimalPlaces={1} {disabled} onchange={next => { customStepValue = next; status = \"Custom value: \" + next; }} /><UiNumberStepper label=\"Drag value\" value={dragValue} min={0} max={100} editable={false} {disabled} onchange={next => { dragValue = next; status = \"Drag value: \" + next; }} /></div>"
   },
@@ -355,9 +355,9 @@
     "name": "Button",
     "family": "buttons",
     "importPath": "@karatala/ui-komandir/Button.svelte",
-    "props": "interface Props extends HTMLButtonAttributes {\n    plain?: boolean;\n    tone?: \"default\" | \"primary\" | \"danger\";\n    /** Accessible name; required for a button without visible text. */\n    label?: string;\n    /** Square icon-only shape with centered contents. */\n    icon?: boolean;\n    /** Transparent icon button surface. */\n    ghost?: boolean;\n  }\n\nlet { type = \"button\", children, class: className = \"\", plain = false, tone = \"default\", label, icon = false, ghost = false, ...attributes }: Props = $props()",
+    "props": "interface Props extends HTMLButtonAttributes {\n    plain?: boolean;\n    tone?: \"default\" | \"primary\" | \"danger\";\n    /** Accessible name; required for a button without visible text. */\n    label?: string;\n    /** Square icon-only shape with centered contents. */\n    icon?: boolean;\n    /** Transparent icon button surface. */\n    ghost?: boolean;\n    /** Turns off the key behavior on hover: the button does not rise and shows no lower edge. */\n    flat?: boolean;\n  }\n\nlet { type = \"button\", children, class: className = \"\", plain = false, tone = \"default\", label, icon = false, ghost = false, flat = false, ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/Button.svelte",
-    "usage": "<Button {disabled} onclick={()=>status=\"Default clicked\"}>Default</Button><Button tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"}>Save</Button><Button tone=\"danger\" {disabled}>Remove</Button><Button icon label=\"Close example\" {disabled} onclick={()=>status=\"Close requested\"}><Icon name=\"sharedControls.remove\" /></Button><Button icon ghost label=\"Ghost close example\" {disabled}><Icon name=\"sharedControls.remove\" /></Button>"
+    "usage": "<Button {disabled} onclick={()=>status=\"Default clicked\"}>Default</Button><Button tone=\"primary\" {disabled} onclick={()=>status=\"Saved\"}>Save</Button><Button tone=\"danger\" {disabled}>Remove</Button><Button flat {disabled}>Flat</Button><Button icon label=\"Close example\" {disabled} onclick={()=>status=\"Close requested\"}><Icon name=\"sharedControls.remove\" /></Button><Button icon ghost label=\"Ghost close example\" {disabled}><Icon name=\"sharedControls.remove\" /></Button>"
   },
   {
     "id": "komandir/CheckButton",
@@ -538,6 +538,16 @@
     "props": "let { text, role = \"alert\", pending = false, link, action, onRetry, onClose }: { text: string; role?: \"alert\" | \"status\"; pending?: boolean; link?: { href: string; label: string; onOpen?(): void }; action?: { label: string; run(): void }; onRetry?(): void; onClose(): void } = $props()",
     "source": "packages/ui-komandir/src/Notification.svelte",
     "usage": "<Button {disabled} onclick={launch}>Show notification</Button>{#if open}<Notification text=\"The sample action is complete.\" role=\"status\" action={{label:\"Undo\",run:()=>status=\"Undo requested\"}} onClose={close} />{/if}"
+  },
+  {
+    "id": "komandir/NumberStepper",
+    "variant": "komandir",
+    "name": "NumberStepper",
+    "family": "numbers",
+    "importPath": "@karatala/ui-komandir/NumberStepper.svelte",
+    "props": "let { value = $bindable(), min, max, label, step = 1, largeStep, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field, translate }: {\n    value?: number; min?: number; max?: number; label: string; step?: number; largeStep?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field; /** Host translation; defaults to the KoMandir UI host. */ translate?: (text: string, values?: Record<string, string | number>) => string;\n  } = $props()",
+    "source": "packages/ui-komandir/src/NumberStepper.svelte",
+    "usage": "<NumberStepper label=\"Size\" min={0} max={100} suffix=\"%\" {disabled} value={stepperValue} onchange={next=>{stepperValue=next; status=`Size ${next}%`;}} /><NumberStepper label=\"Opacity\" min={0} max={1} step={0.05} allowFractionalInput decimalPlaces={2} {disabled} value={0.5} />"
   },
   {
     "id": "komandir/PathLabel",
