@@ -39,9 +39,9 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - ✅ FloatingToolbar (done earlier): centered icons, right click shows the detailed help.
 - ✅ Loading (done earlier): size, inline, tone and kind options. [ ] Replace the separate spinners listed in ui-rachana AGENTS.
 - ✅ ResizeHandle grip (done earlier): short rounded line centered on the handle. [ ] Use it in KoMandir between panels and the sidebar.
-- ✅ Notification: vertical text alignment was fixed in 7566899 (2026-12-12). Checked 2026-12-14: the text and the Undo caption have the same top, bottom and center.
+- ✅ Notification: vertical text alignment was fixed in 7566899 (2026-12-12). Checked 2026-12-14: the text and the Undo caption have the same top, bottom and center. Added tone (neutral, info, success, warning, danger), one stack for several notifications, first line centered on the buttons in multi-line text, and a demo with five notifications. Groups as card stacks, Show all and Collapse, Close all with confirmation in the header, swipe left to close, closing animation, optional timeout.
 - [ ] SwipeAction: compare with the Shravanam swipe and merge.
-- [ ] FavoriteButton: the off state is not visible on this background; no hover background.
+- ✅ FavoriteButton (2026-12-14): no hover background (54187aa). The off star shows as an outline when its row is hovered, focused or selected (d72800a). Hover now keeps the yellow star color and adds a yellow glow instead of turning blue.
 - [ ] SplitButton: it is a visual variant of a segmented button; decide to keep or fold into SegmentedGroup.
 - [ ] CheckMark: confirm it is the mark used in CheckButton and in tables; keep it internal if so.
 - [ ] ComboButton: menu orientation option (vertical, horizontal, grid with rows and columns), fix look and colors, inactive items without background.
