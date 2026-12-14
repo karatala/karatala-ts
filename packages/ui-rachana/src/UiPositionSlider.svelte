@@ -495,8 +495,8 @@
   /* The thumb works like a key, the same for Tab focus and ordinary use: on keyboard focus, mouse hover and while it is held it rises 2 px with a 2 px edge in the text color mixed with grey below it. Only the thumb is marked, so there is no focus outline. */
   .position-slider:focus-visible { outline: none; }
   .position-slider::-webkit-slider-thumb { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
-  .position-slider:not(:disabled):is(:focus-visible, :active)::-webkit-slider-thumb, :global([data-ui-hover="true"]) .position-slider:not(:disabled):hover::-webkit-slider-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
-  .position-slider:not(:disabled):is(:focus-visible, :active)::-moz-range-thumb, :global([data-ui-hover="true"]) .position-slider:not(:disabled):hover::-moz-range-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
+  .position-slider:not(:disabled):is(:focus-visible, :active)::-webkit-slider-thumb, :global([data-ui-hover="true"]) .position-slider:not(:disabled):hover:where([data-ui-hover="true"] *)::-webkit-slider-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
+  .position-slider:not(:disabled):is(:focus-visible, :active)::-moz-range-thumb, :global([data-ui-hover="true"]) .position-slider:not(:disabled):hover:where([data-ui-hover="true"] *)::-moz-range-thumb { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
   @media (prefers-reduced-motion: reduce) { .position-slider::-webkit-slider-thumb { transition: none; } }
   .position-slider:disabled { cursor: default; opacity: .5; }
   .position-slider.has-precision { touch-action: none; }

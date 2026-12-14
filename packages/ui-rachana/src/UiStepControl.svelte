@@ -63,9 +63,9 @@
   /* Arrow pair in a row: the vertical control turned sideways. Each button is 28 x 32 px, and the value lies over the middle in the same small font, so the control is 59 x 32 px like the vertical 32 x 59 px. */
   .is-horizontal.has-arrows { padding-block-start: 0; }
   /* The group is the only surface. Its buttons have no background at rest and get a light background in their text color on mouse hover, with no glow. */
-  .palette-step-control > :global(.ui-button.ui-button.ui-button), .palette-step-control > :global(.ui-button.ui-button.ui-button:is(:hover, :active, :focus)) { background: transparent; }
-  .palette-step-control > :global(.ui-button.ui-button.ui-button:hover:not(:disabled)) { background: color-mix(in srgb, currentColor 16%, transparent); filter: none; text-shadow: none; }
-  :global([data-appearance]) .palette-step-control > :global(.ui-button.ui-button.ui-button:hover:not(:disabled) :is(svg, .ui-raster-icon)) { filter: none; }
+  .palette-step-control > :global(.ui-button.ui-button.ui-button), .palette-step-control > :global(.ui-button.ui-button.ui-button:is(:hover:where([data-ui-hover="true"] *), :active, :focus)) { background: transparent; }
+  .palette-step-control > :global(.ui-button.ui-button.ui-button:hover:where([data-ui-hover="true"] *):not(:disabled)) { background: color-mix(in srgb, currentColor 16%, transparent); filter: none; text-shadow: none; }
+  :global([data-appearance]) .palette-step-control > :global(.ui-button.ui-button.ui-button:hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon)) { filter: none; }
   /* Text actions in a row: compact 20 px buttons with 4 px side padding and a 1 px gap. equal gives every button the width of the widest one. */
   .is-horizontal:not(.has-arrows) { gap: 1px; }
   .is-horizontal:not(.has-arrows) > :global(.ui-button.ui-button) { min-width: 0; height: 20px; min-height: 20px; padding: 0 4px; }
