@@ -43,8 +43,10 @@
   background: var(--karatala-button-accent);
 }
 :root[data-karatala-buttons] .ui-button.ui-button.ui-button:disabled { color: var(--karatala-button-disabled-text); }
-:root[data-karatala-theme="rachana"][data-karatala-buttons] .ui-button.ui-button.ui-button:disabled { opacity: 1; }
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button:disabled:not(.is-plain *, .ui-action-menu *, .ui-shortcut-editor *, .is-table-checkbox, .ui-number-step, .ui-icon-button-ghost, .ui-close-button, .is-close) { background: var(--karatala-button-disabled-surface); }
+:root[data-karatala-theme="rachana"][data-karatala-buttons] .ui-button.ui-button.ui-button:disabled:not(.ui-switch) { opacity: 1; }
+/* A disabled switch has no row fill and looks like the KoMandir one: the whole control, in the normal text color, has opacity .4. */
+:root[data-karatala-buttons] .ui-switch.ui-button.ui-button:disabled { color: var(--karatala-color-text, var(--ui-text)); opacity: .4; }
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button:disabled:not(.ui-switch, .is-plain *, .ui-action-menu *, .ui-shortcut-editor *, .is-table-checkbox, .ui-number-step, .ui-icon-button-ghost, .ui-close-button, .is-close) { background: var(--karatala-button-disabled-surface); }
 :root[data-karatala-buttons] .ui-check-button.ui-button { color: var(--karatala-button-text); background: var(--karatala-button-surface); }
 :root[data-karatala-buttons] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark.is-checked { color: var(--karatala-button-accent); }
 :root[data-karatala-buttons] .ui-number-stepper .ui-button.ui-button.ui-button { background: transparent; border-radius: 0; }
