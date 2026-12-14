@@ -5,6 +5,7 @@
   "license": "GPL-3.0-only",
   "exports": {
     "./rachana.css": "./rachana.css",
-    "./komandir.css": "./komandir.css"
+    "./komandir.css": "./komandir.css",
+    "./buttons.css": "./buttons.css"
   }
 }

@@ -13,7 +13,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - [ ] Common roles for the Rachana-only tokens that both variants need (segment fills, glow).
 - [ ] Applications define the `--karatala-*` roles instead of their own tokens; then remove the old fallbacks.
 - [ ] Theme presets: Rachana, Shravanam, KoMandir, Dark, Light, with color, radius and font-weight values. Move them from the demo trial (`theme-review.css`, `theme-presets.json`) into the package after the user approves the trial look.
-- [ ] Move the approved button rules (rise with edge, glow for buttons without surface, flat buttons, one text color for all enabled buttons) from the demo trial into the package.
+- ✅ Move the approved button rules (rise with edge, glow for buttons without surface, flat buttons, one text color for all enabled buttons) from the demo trial into the package (2026-12-14). The colors are now `@karatala/ui-theme/buttons.css` (opt-in with data-karatala-buttons, roles --karatala-button-*); the rise and the glow were already in the components. The demo maps its theme editor to these roles; computed colors on the button pages are unchanged. [ ] Applications set data-karatala-buttons and import the file in stage 6.
 
 ## Stage 2 - components to merge (answer "merge")
 

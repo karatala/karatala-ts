@@ -69,6 +69,7 @@ export function themePalette(node: HTMLElement, value: { variant: "rachana" | "k
   const root = node.ownerDocument.documentElement;
   const previousTheme = root.getAttribute("data-karatala-theme");
   const previousMode = root.getAttribute("data-theme-preview-mode");
+  const previousButtons = root.getAttribute("data-karatala-buttons");
   const previous = new Map<string, { value: string; priority: string }>();
   function remember(property: string) { if (!previous.has(property)) previous.set(property, { value: root.style.getPropertyValue(property), priority: root.style.getPropertyPriority(property) }); }
   function restore() { for (const [property, original] of previous) { if (original.value) root.style.setProperty(property, original.value, original.priority); else root.style.removeProperty(property); } }
@@ -76,10 +77,11 @@ export function themePalette(node: HTMLElement, value: { variant: "rachana" | "k
     restore();
     root.setAttribute("data-karatala-theme", next.variant);
     root.setAttribute("data-theme-preview-mode", next.mode);
+    root.setAttribute("data-karatala-buttons", "");
     remember("color-scheme");
     root.style.setProperty("color-scheme", next.mode);
     for (const [property, color] of Object.entries(next.colors)) { remember(property); root.style.setProperty(property, color); }
   }
   update(value);
-  return { update, destroy() { restore(); if (previousTheme === null) root.removeAttribute("data-karatala-theme"); else root.setAttribute("data-karatala-theme", previousTheme); if (previousMode === null) root.removeAttribute("data-theme-preview-mode"); else root.setAttribute("data-theme-preview-mode", previousMode); } };
+  return { update, destroy() { restore(); if (previousTheme === null) root.removeAttribute("data-karatala-theme"); else root.setAttribute("data-karatala-theme", previousTheme); if (previousButtons === null) root.removeAttribute("data-karatala-buttons"); else root.setAttribute("data-karatala-buttons", previousButtons); if (previousMode === null) root.removeAttribute("data-theme-preview-mode"); else root.setAttribute("data-theme-preview-mode", previousMode); } };
 }

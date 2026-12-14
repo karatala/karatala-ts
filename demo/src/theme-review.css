@@ -1,4 +1,5 @@
-/* Reviewed demo colors for theme trials and component previews. Application palettes stay with their owners. */
+@import "@karatala/ui-theme/buttons.css";
+/* Reviewed demo colors for theme trials and component previews. Application palettes stay with their owners. The approved button rules are in @karatala/ui-theme/buttons.css; the theme editor sets their roles below. */
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-button[data-tone="primary"]:not(:disabled),
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-segmented > .ui-button[aria-checked="true"]:not(:disabled) {
   color: var(--theme-editor-accent-text, var(--karatala-color-on-accent));
@@ -15,21 +16,15 @@
   background: var(--theme-editor-accent-background, var(--theme-workbench-accent));
 }
 
-
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-button.is-filled:disabled:not(.is-plain *) {
-  background: var(--theme-editor-disabled-background, color-mix(in srgb, var(--ui-segment-surface) 55%, black));
+/* The theme editor drives the package button roles. */
+:root[data-theme-preview-mode] {
+  --karatala-button-text: var(--theme-editor-button-text);
+  --karatala-button-surface: var(--theme-editor-button-background);
+  --karatala-button-accent: var(--theme-editor-accent-background);
+  --karatala-button-on-accent: var(--theme-editor-accent-text);
+  --karatala-button-disabled-text: var(--theme-editor-disabled-text);
+  --karatala-button-disabled-surface: var(--theme-editor-disabled-background);
 }
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark {
-  color: inherit;
-  /* Off: a dim square in the button text color, so it is darker than the white mark of a checked button. */
-  background: color-mix(in srgb, currentColor 45%, transparent);
-}
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark:not(.is-checked) svg { visibility: hidden; }
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark.is-checked {
-  color: var(--ui-accent-fill);
-  background: white;
-}
-
 /* Editable roles exist only in these experimental documents. */
 :root[data-theme-preview-mode] {
   --theme-editor-accent-text: var(--karatala-color-on-accent);
@@ -71,27 +66,9 @@
 }
 /* The reviewed popup colors also win over the Rachana shell-menu surface, so a popup stays darker than its fields. */
 :root[data-theme-preview-mode] .ui-mini-popup.ui-mini-popup.ui-mini-popup { color: var(--theme-editor-popup-text); background: var(--theme-editor-popup-background); }
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger[role="combobox"], .ui-wheel-button .ui-combo-trigger, .ui-dropdown, .is-table-checkbox, .ui-switch):not(.is-plain *, .ui-number-stepper *, .ui-compact-action-group *, .favorite-slot *, .ui-help-button, .floating-toolbar *, .ui-icon-button-ghost, .ui-button-flat:is(:hover, :active), .is-flat:is(:hover, :active), .ui-context-surface *, .ui-action-menu *, .ui-shortcut-editor *, .dialog-header *, .ui-notification:not(.is-neutral) *, .ui-wheel-actions *, .ui-tab *, .scale-presets > .ui-button:not(.is-filled)) {
-  color: var(--theme-editor-button-text);
-  background: var(--theme-editor-button-background);
-}
-/* A flat button lets the package change its background on hover and press, but keeps the reviewed text color. */[data-theme-preview-mode] .ui-button.ui-button.ui-button:is(.ui-button-flat, .is-flat):not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, [aria-pressed="true"], :disabled):is(:hover, :active) { color: var(--theme-editor-button-text); }
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:is([data-tone="primary"], .is-primary),
-:root[data-theme-preview-mode] .ui-segmented > .ui-button[aria-checked="true"],
-:root[data-theme-preview-mode] .ui-segmented-control .ui-button[aria-pressed="true"]:not(.is-plain *),
-:root[data-theme-preview-mode] .ui-checkbox-button:is([aria-pressed="true"], [aria-pressed="mixed"]) {
-  color: var(--theme-editor-accent-text);
-  background: var(--theme-editor-accent-background);
-}
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:disabled { color: var(--theme-editor-disabled-text); }
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] .ui-button.ui-button.ui-button:disabled { opacity: 1; }
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button:disabled:not(.is-plain *, .ui-action-menu *, .ui-shortcut-editor *, .is-table-checkbox, .ui-number-step, .ui-icon-button-ghost, .ui-close-button, .is-close) { background: var(--theme-editor-disabled-background); }
-:root[data-theme-preview-mode] .ui-check-button.ui-button { color: var(--theme-editor-button-text); background: var(--theme-editor-button-background); }
 :root[data-theme-preview-mode] .ui-dropdown-options [data-highlighted]:not([data-disabled]) { color: var(--theme-editor-accent-text); background: var(--theme-editor-accent-background); }
-:root[data-theme-preview-mode] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark.is-checked { color: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] :is(.switch-track.is-checked, .ui-switch[aria-checked="true"] .ui-switch-track) { background: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] .ui-switch { color: var(--theme-editor-panel-text); }
-:root[data-theme-preview-mode] .ui-number-stepper .ui-button.ui-button.ui-button { background: transparent; border-radius: 0; }
 :root[data-theme-preview-mode] .color-picker-form .color-picker-input { --theme-workbench-input: var(--theme-editor-input-background); --theme-workbench-foreground: var(--theme-editor-input-text); --ui-field-surface: var(--theme-editor-input-background); --ui-text: var(--theme-editor-input-text); color: var(--theme-editor-input-text); background: var(--theme-editor-input-background); }
 :root[data-theme-preview-mode] .ui-segmented-group.is-plain { --ui-accent: var(--theme-editor-accent-background); }
 
@@ -99,28 +76,3 @@
 .theme-case.macos15 .ui-check-mark.checked { color: var(--theme-editor-accent-text); }
 .theme-case.macos15 .ui-switch .ui-switch-track > span { background: var(--theme-editor-accent-text); }
 
-/* Step buttons and the wheel use the reviewed button background in every appearance, so they stay visible on light palettes. */
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] :is(.ui-compact-action-group, .ui-wheel-button.is-wheel .ui-combo-trigger) { color: var(--theme-editor-button-text); background: var(--theme-editor-button-background); }
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] :is(.ui-compact-action-group, .ui-wheel-button.is-wheel .ui-combo-trigger) :is(*, .ui-button.ui-button.ui-button) { color: inherit; }
-
-/* Every enabled button uses one text color, the reviewed button text, also on colored fills (primary, selected segments, checked check buttons and danger). The button fill is chosen to contrast with that text. Primary uses the same accent fill as a checked switch. */
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button.ui-button:is([data-tone="primary"], .is-primary):not(:disabled, .is-plain *),
-:root[data-theme-preview-mode] .ui-segmented > .ui-button.ui-button.ui-button.ui-button[aria-checked="true"]:not(:disabled),
-:root[data-theme-preview-mode] .ui-segmented-control .ui-button.ui-button.ui-button.ui-button[aria-pressed="true"]:not(:disabled, .is-plain *) {
-  color: var(--theme-editor-button-text);
-  background: var(--theme-editor-accent-background);
-}
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button.ui-button:is([data-tone="danger"], .is-danger):not(:disabled, .is-plain *) {
-  color: var(--theme-editor-button-text);
-  /* Danger uses the same red as the close cross in popups. */
-  background: var(--ui-close, #ff3b36);
-}
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button.ui-button:is(.ui-check-button, .ui-checkbox-button):not(:disabled) {
-  color: var(--theme-editor-button-text);
-  background: var(--theme-editor-button-background);
-}
-/* A checked check button uses the accent fill, as in Rachana, in every palette. */
-:root[data-theme-preview-mode] .ui-button.ui-button.ui-button.ui-button:is(.ui-check-button, .ui-checkbox-button):is([aria-pressed="true"], [aria-pressed="mixed"]):not(:disabled) { color: var(--theme-editor-button-text); background: var(--theme-editor-accent-background); }
-:root[data-theme-preview-mode] .ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"] .ui-check-mark.checked { color: var(--theme-editor-accent-background); background: white; }
-/* A disabled check button is muted in every state: a checked or mixed mark becomes a square in the disabled text color with the glyph in the disabled fill, so it is not brighter than the disabled unchecked marks around it. */
-:root[data-theme-preview-mode] :is(.ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark.is-checked, .ui-check-button .ui-check-mark.checked):is(:disabled *) { color: var(--theme-editor-disabled-background); background: var(--theme-editor-disabled-text); }
