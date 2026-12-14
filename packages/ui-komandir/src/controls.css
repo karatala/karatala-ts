@@ -148,3 +148,5 @@
 :root input:is([type="checkbox"], [type="radio"]) {
   accent-color: var(--theme-workbench-accent, var(--karatala-color-accent));
 }
+/* Hold-drag over buttons, icons, keys and other controls must not select them. Text fields and plain text keep their selection. */
+:where(button, [role="button"], [role="menuitem"], [role="menuitemcheckbox"], [role="tab"], [role="switch"], [role="slider"], [role="checkbox"], [role="option"], kbd, svg, img) { -webkit-user-select: none; user-select: none; }

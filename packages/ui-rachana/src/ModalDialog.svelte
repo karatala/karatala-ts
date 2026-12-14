@@ -50,7 +50,9 @@
     const frame = requestAnimationFrame(() => {
       if (!modal || !topWindow()) return;
       const requested = node.querySelector<HTMLElement>("[data-dialog-autofocus]");
-      (requested ?? focusable()[0] ?? panel)?.focus({ preventScroll: true });
+      // The first focus goes to the window content, not to the move handle or the header buttons.
+      const items = focusable();
+      (requested ?? items.find(element => element.closest(".modal-content")) ?? items.find(element => !element.classList.contains("dialog-move-handle")) ?? panel)?.focus({ preventScroll: true });
       if (requested instanceof HTMLInputElement && requested.type === "text") requested.select();
     });
     const keyDown = (event: KeyboardEvent) => {

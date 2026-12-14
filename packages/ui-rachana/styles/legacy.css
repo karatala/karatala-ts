@@ -282,6 +282,11 @@
 
 
 .dialog-header, .dialog-move-handle { cursor: move; touch-action: none; user-select: none; }
+/* Keyboard focus on the move handle shows one bottom line, not an outline. */
+.dialog-move-handle:focus { outline: none; }
+.dialog-move-handle:focus-visible { box-shadow: inset 0 -2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
+/* Hold-drag over buttons, icons, keys and other controls must not select them. Text fields and plain text keep their selection. */
+[data-appearance] :where(button, [role="button"], [role="menuitem"], [role="menuitemcheckbox"], [role="tab"], [role="switch"], [role="slider"], [role="checkbox"], [role="option"], kbd, svg, img) { -webkit-user-select: none; user-select: none; }
 
 .dialog-header.is-moving, .dialog-move-handle.is-moving { cursor: grabbing; }
 .dialog-header { display: grid; flex: 0 0 auto; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center; gap: 4px; margin: calc(-1 * var(--dialog-inset)) calc(-1 * var(--dialog-inset)) 0; padding: var(--dialog-inset) var(--dialog-inset) 0; }
