@@ -265,6 +265,9 @@
 .modal-dialog .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled), .modal-dialog .ui-button:focus-visible, .modal-dialog .ui-button[aria-pressed="true"] { color: var(--ui-accent, var(--karatala-color-focus)); background: transparent; outline: 0; text-shadow: var(--ui-hover-glow); }
 .modal-dialog .ui-button.is-primary { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-primary-fill); }
 .modal-dialog .ui-button.modal-close { display: grid; box-sizing: border-box; place-items: center; width: var(--ui-tab-button-height, 26px); min-width: var(--ui-tab-button-height, 26px); height: var(--ui-tab-button-height, 26px); padding: 0; }
+/* The window close cross has no surface: red, transparent in every state, and it glows on mouse hover, as the UiMiniPopup close. */
+.modal-dialog .dialog-title-end .ui-button.ui-button.ui-button.modal-close.modal-close, .modal-dialog .dialog-title-end .ui-button.ui-button.ui-button.modal-close.modal-close:is(:hover, :active, :focus) { color: var(--ui-close, #ff3b36); background: transparent; box-shadow: none; transform: none; }
+.modal-dialog .dialog-title-end .ui-button.ui-button.ui-button.modal-close.modal-close:hover:not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
 .modal-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; justify-content: end; gap: var(--popup-gap, 6px); }
 .modal-dialog > footer.modal-actions { margin-block-start: auto; }
 .ui-confirmation-dialog.modal-dialog { --dialog-min-width: 300px; width: min(300px, calc(100vw - 24px)); height: auto; background: var(--ui-menu-surface, var(--karatala-color-popup)); }

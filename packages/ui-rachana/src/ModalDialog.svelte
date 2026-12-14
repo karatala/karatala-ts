@@ -236,7 +236,7 @@
     <div class="dialog-title-end">
       {@render titleEnd?.()}
       {#if onclose}
-        <UiButton class="modal-close" variant="icon" tone="close" label={translate("Close")} path={uiIcons.close} onclick={close} />
+        <UiButton class="modal-close" variant="icon" tone="close" filled={false} label={translate("Close")} path={uiIcons.close} onclick={close} />
       {/if}
     </div>
   </div>
