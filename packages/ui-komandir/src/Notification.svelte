@@ -130,6 +130,8 @@
   .ui-notification.is-success { --notification-tone: var(--ui-success, #3fb46b); }
   .ui-notification.is-warning { --notification-tone: var(--ui-warning, #e8a33d); }
   .notification-actions { display: flex; gap: 3px; }
+  /* On a colored notification the text buttons are filled with the notification color, like a primary button, so they stand out from the tinted background. The text is white on all of them; the theme picks the fill colors. */
+  .ui-notification:not(.is-neutral) .notification-actions :global(.ui-button.ui-button.ui-button:not(.ui-icon-button)) { color: #fff; background: var(--notification-tone); }
   .notification-actions a { flex: none; align-self: flex-start; white-space: nowrap; text-decoration: none; }
   .notification-actions :global(.notification-spinner) { animation: notification-spin 800ms linear infinite; }
   @keyframes notification-enter { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
