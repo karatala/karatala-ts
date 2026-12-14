@@ -30,7 +30,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - ✅ Keycap (done earlier): one key shape, pulsing recording animation, large option. [ ] Check the press animation for all buttons with a surface and ShortcutHint.
 - ✅ Tooltip (done earlier): right click pins it without flicker, long touch hold shows it and keeps the button's own hold action.
 - ✅ Icon (done earlier): one renderer with theme, file and application icons, plus path and src options.
-- ✅ Shortcut editor (C06, 2026-12-13): new UiShortcutEditor. The red key double-press animation is UiKeycap pulsing; it shows during recording. [ ] Use it in the Rachana and KoMandir settings in stage 6. Original task: Rachana look. No shortcut: show a keycap "+ hotkey". With shortcuts: a pencil icon on the right turns on edit mode, which shows a "+" keycap and a reset icon, and a cross after each shortcut. Confirmation as in KoMandir, without a separate button. Check where the red key double-press animation went.
+- ✅ Shortcut editor (C06, 2026-12-13): new UiShortcutEditor. The red key double-press animation is UiKeycap pulsing; it shows during recording. Stage 6: moved to @karatala/ui as ShortcutEditor (UiShortcutEditor wraps it); ✅ KoMandir settings use it (2026-12-14). Removing the last shortcut keeps edit mode. [ ] Rachana settings. Original task: Rachana look. No shortcut: show a keycap "+ hotkey". With shortcuts: a pencil icon on the right turns on edit mode, which shows a "+" keycap and a reset icon, and a cross after each shortcut. Confirmation as in KoMandir, without a separate button. Check where the red key double-press animation went.
 
 ## Stage 3 - components to fix (answer "edit")
 

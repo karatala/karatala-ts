@@ -10,6 +10,7 @@
     "./CheckMark.svelte": "./src/CheckMark.svelte",
     "./Loading.svelte": "./src/Loading.svelte",
     "./ResizeHandle.svelte": "./src/ResizeHandle.svelte",
+    "./ShortcutEditor.svelte": "./src/ShortcutEditor.svelte",
     "./color-picker.css": "./src/color-picker.css",
     "./color-space.ts": "./src/color-space.ts",
     "./color-sampler.ts": "./src/color-sampler.ts",
