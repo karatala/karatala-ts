@@ -8,7 +8,7 @@
   let position = $state(35);
 </script>
 
-<div class="theme-fields" data-appearance="shared-fields" style="--ui-accent-fill:var(--theme-editor-accent-background)">
+<div class="theme-fields" data-appearance="shared-fields" style="--ui-accent-fill:var(--karatala-color-accent)">
 <div class="theme-row"><UiTextInput aria-label="Sample name" bind:value={text} /><UiNumberStepper label="Amount" value={amount} min={0} max={100} suffix="%" onchange={value => amount = value} /></div>
 <UiTextArea aria-label="Sample note" rows={2} bind:value={note} />
 <div class="theme-row"><span>Position</span><UiPositionSlider label="Position" value={position} max={100} onchange={value => position = value} /></div>

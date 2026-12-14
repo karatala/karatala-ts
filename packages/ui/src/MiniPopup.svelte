@@ -171,7 +171,7 @@
 </Portal>
 
 <style>
-  :global(.ui-mini-popup) { position: fixed; z-index: 1450; display: grid; box-sizing: border-box; width: 320px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); gap: 9px; padding: 8px; overflow: auto; --karatala-color-field: var(--karatala-color-popup-field, color-mix(in srgb, var(--karatala-color-surface), var(--karatala-color-text) 24%)); border: 0; border-radius: var(--karatala-radius-popup, var(--ui-corner-radius, 6px)); color: var(--karatala-color-text); background: var(--karatala-color-surface); box-shadow: var(--ui-popup-shadow); font-size: var(--ui-font-normal); line-height: 1.35; }
+  :global(.ui-mini-popup) { position: fixed; z-index: 1450; display: grid; box-sizing: border-box; width: 320px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); gap: 9px; padding: 8px; overflow: auto; --karatala-color-field: var(--karatala-color-popup-field, color-mix(in srgb, var(--karatala-color-surface), var(--karatala-color-text) 24%)); border: 0; border-radius: var(--karatala-radius-popup, var(--ui-corner-radius, 6px)); color: var(--karatala-color-popup-text, var(--karatala-color-text)); background: var(--karatala-color-popup, var(--karatala-color-surface)); box-shadow: var(--ui-popup-shadow); font-size: var(--ui-font-normal); line-height: 1.35; }
   .mini-popup-heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .mini-popup-heading strong { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: var(--ui-weight-strong, 600); }
   /* The close cross has no surface in any state. It is red and glows on mouse hover. */

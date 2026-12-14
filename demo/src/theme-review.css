@@ -1,80 +1,23 @@
 @import "@karatala/ui-theme/buttons.css";
-/* Reviewed demo colors for theme trials and component previews. Application palettes stay with their owners. The approved button rules are in @karatala/ui-theme/buttons.css; the theme editor sets their roles below. */
-:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-button[data-tone="primary"]:not(:disabled),
-:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-segmented > .ui-button[aria-checked="true"]:not(:disabled) {
-  color: var(--theme-editor-accent-text, var(--karatala-color-on-accent));
-  background: var(--theme-editor-accent-background, var(--karatala-color-accent));
-}
+/* Demo-only rules for the /themes previews. The theme editor (theme-editing.ts) sets the --karatala-* roles directly on the preview root, and the package components read them. Application palettes stay with their owners. */
 
-:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-check-button.ui-button {
-  color: var(--theme-editor-button-text, white);
-  background: var(--theme-editor-button-background, var(--karatala-color-control));
+/* Rachana controls still read their --ui-* tokens first. In the previews these tokens follow the edited roles. The rule is on body, so the roles keep their root values and there is no variable cycle. */
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] body {
+  --ui-text: var(--karatala-color-text);
+  --ui-field-surface: var(--karatala-color-field);
+  --ui-menu-surface: var(--karatala-color-popup);
+  --ui-menu-text: var(--karatala-color-popup-text);
+  --ui-accent-fill: var(--karatala-color-accent);
+  --ui-on-accent: var(--karatala-color-on-accent);
 }
-
-:root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-dropdown-options [data-highlighted]:not([data-disabled]) {
-  color: var(--theme-editor-accent-text, var(--karatala-color-on-accent));
-  background: var(--theme-editor-accent-background, var(--karatala-color-accent));
-}
-
-/* The theme editor drives the package button roles. */
-:root[data-theme-preview-mode] {
-  --karatala-button-text: var(--theme-editor-button-text);
-  --karatala-button-surface: var(--theme-editor-button-background);
-  --karatala-button-accent: var(--theme-editor-accent-background);
-  --karatala-button-on-accent: var(--theme-editor-accent-text);
-  --karatala-button-disabled-text: var(--theme-editor-disabled-text);
-  --karatala-button-disabled-surface: var(--theme-editor-disabled-background);
-}
-/* Editable roles exist only in these experimental documents. */
-:root[data-theme-preview-mode] {
-  --theme-editor-accent-text: var(--karatala-color-on-accent);
-  --theme-editor-accent-background: var(--karatala-color-accent);
-  --theme-editor-input-text: var(--karatala-color-text);
-  --theme-editor-input-background: var(--karatala-color-field);
-  --theme-editor-popup-text: var(--karatala-color-text);
-  --theme-editor-popup-background: var(--karatala-color-popup);
-  --theme-editor-panel-text: var(--karatala-color-text);
-  --theme-editor-panel-background: var(--karatala-color-background);
-  --theme-editor-button-text: var(--karatala-color-text);
-  --theme-editor-button-background: var(--karatala-color-control);
-  --theme-editor-disabled-text: var(--karatala-color-text);
-  --theme-editor-disabled-background: var(--karatala-color-control);
-}
-:root[data-karatala-theme="rachana"] {
-  --theme-editor-button-text: var(--ui-text-muted);
-  --theme-editor-button-background: var(--ui-segment-surface);
-  --theme-editor-disabled-text: var(--ui-text-muted);
-  --theme-editor-disabled-background: color-mix(in srgb, var(--ui-segment-surface) 55%, black);
-}
-:root[data-theme-preview-mode] .theme-case { color: var(--theme-editor-panel-text); background: var(--theme-editor-panel-background); }
-:root[data-theme-preview-mode] :is(.ui-text-input, .ui-text-area, .color-picker-input, .ui-number-stepper) {
-  color: var(--theme-editor-input-text);
-  background: var(--theme-editor-input-background);
-}
-:root[data-theme-preview-mode] .theme-case :is(input, textarea) {
-  --karatala-color-text: var(--theme-editor-input-text);
-  --karatala-color-field: var(--theme-editor-input-background);
-  --ui-text: var(--theme-editor-input-text);
-  --ui-field-surface: var(--theme-editor-input-background);
-}
-:root[data-theme-preview-mode] .ui-number-stepper input { color: var(--theme-editor-input-text); }
-:root[data-theme-preview-mode] :is(.karatala-select-trigger, .karatala-select-menu) {
-  --select-field: var(--theme-editor-input-background);
-  --select-text: var(--theme-editor-input-text);
-  --select-active: var(--theme-editor-accent-background);
-  --select-on-active: var(--theme-editor-accent-text);
-}
-/* The reviewed popup colors also win over the Rachana shell-menu surface, so a popup stays darker than its fields. */
-:root[data-theme-preview-mode] .ui-mini-popup.ui-mini-popup.ui-mini-popup { color: var(--theme-editor-popup-text); background: var(--theme-editor-popup-background); }
-:root[data-theme-preview-mode] .ui-dropdown-options [data-highlighted]:not([data-disabled]) { color: var(--theme-editor-accent-text); background: var(--theme-editor-accent-background); }
-:root[data-theme-preview-mode] .ui-switch[aria-checked="true"] .ui-switch-track { background: var(--theme-editor-accent-background); }
-:root[data-theme-preview-mode] .ui-switch { color: var(--theme-editor-panel-text); }
-:root[data-theme-preview-mode] .color-picker-form .color-picker-input { --karatala-color-field: var(--theme-editor-input-background); --karatala-color-text: var(--theme-editor-input-text); --ui-field-surface: var(--theme-editor-input-background); --ui-text: var(--theme-editor-input-text); color: var(--theme-editor-input-text); background: var(--theme-editor-input-background); }
-:root[data-theme-preview-mode] .ui-segmented-group.is-plain { --ui-accent: var(--theme-editor-accent-background); }
+:root[data-karatala-theme="rachana"][data-theme-preview-mode] :is(input, textarea) { --ui-text: var(--karatala-color-field-text); }
+/* Plain segment groups use the edited accent for their text and focus line. */
+:root[data-theme-preview-mode] .ui-segmented-group.is-plain { --ui-accent: var(--karatala-color-accent); }
+:root[data-theme-preview-mode] .theme-case { color: var(--karatala-color-text); background: var(--karatala-color-background); }
 
 /* Opaque macOS 15 samples keep white marks and switch thumbs in both appearances. */
-.theme-case.macos15 .ui-check-mark.checked { color: var(--theme-editor-accent-text); }
-.theme-case.macos15 .ui-switch .ui-switch-track > span { background: var(--theme-editor-accent-text); }
+.theme-case.macos15 .ui-check-mark.checked { color: var(--karatala-color-on-accent); }
+.theme-case.macos15 .ui-switch .ui-switch-track > span { background: var(--karatala-color-on-accent); }
 
 /* Light palettes use one fixed grey for field lines, focus lines and the raised button edge, the same as the light presets in @karatala/ui-theme/presets.css. */
 :root[data-theme-preview-mode="light"] { --karatala-color-edge: #a6a6a6; }

@@ -52,7 +52,7 @@ This file continues the work of the thread "unified shared UI library". The main
 - [ ] Font weight per preset, only if the user wants different weights.
 - [ ] Check the Keycap press animation for all buttons with a surface and ShortcutHint.
 - ✅ Roles for KoMandir (2026-12-14): `@karatala/ui` components read only `--karatala-*`, and KoMandir defines the roles with komandir.css (plan line 14).
-- [ ] Remove the component color overrides in `demo/src/theme-review.css` (plan line 17): the theme editor must set the `--karatala-*` roles directly instead of `--theme-editor-*`, so the overrides are not needed.
+- ✅ Remove the component color overrides in `demo/src/theme-review.css` (plan line 17), done 2026-12-14: the theme editor must set the `--karatala-*` roles directly instead of `--theme-editor-*`, so the overrides are not needed.
 - [ ] Compact action rows in the Rachana UiContextMenu: only when an application needs them.
 
 ### Needs the Rachana or Shravanam repositories (not in this workspace)

@@ -108,7 +108,7 @@
 .ui-dropdown, .ui-dropdown-options {
   --select-radius-field: var(--ui-corner-radius, 6px);
   --select-radius-menu: var(--ui-corner-radius, 6px);
-  --select-text: var(--karatala-color-text);
+  --select-text: var(--karatala-color-field-text, var(--karatala-color-text));
   --select-field: var(--karatala-color-field);
   --select-active: var(--karatala-color-accent);
   --select-on-active: var(--karatala-color-on-accent, var(--karatala-color-background));
@@ -128,7 +128,7 @@
   border-bottom: 2px solid transparent;
   outline: none;
   border-radius: var(--karatala-radius-field, var(--ui-corner-radius, 6px));
-  color: var(--karatala-color-text);
+  color: var(--karatala-color-field-text, var(--karatala-color-text));
   background: var(--karatala-color-field);
 }
 

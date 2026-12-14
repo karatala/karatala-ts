@@ -124,5 +124,5 @@
 .color-picker-form .ui-choice { min-width: 0; max-width: 100%; overflow-x: auto; align-self: start; }
 .color-picker-form .ui-choice > .ui-button { flex: 1 0 auto; white-space: nowrap; }
 
-.color-picker-form .color-picker-input { box-sizing: border-box; min-width: 0; min-height: 26px; padding: 4px 7px; color: var(--karatala-color-text); background: var(--karatala-color-field); border: 0; border-bottom: 2px solid transparent; border-radius: var(--karatala-radius-field, 4px); outline: none; }
+.color-picker-form .color-picker-input { box-sizing: border-box; min-width: 0; min-height: 26px; padding: 4px 7px; color: var(--karatala-color-field-text, var(--karatala-color-text)); background: var(--karatala-color-field); border: 0; border-bottom: 2px solid transparent; border-radius: var(--karatala-radius-field, 4px); outline: none; }
 .color-picker-form .color-picker-input:focus-visible { border-bottom-color: var(--karatala-color-accent); outline: none; }
