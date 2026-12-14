@@ -21,6 +21,8 @@
   import Icon from "@karatala/ui-komandir/Icon.svelte";
   import IconPicker from "@karatala/ui-komandir/IconPicker.svelte";
   import Keycap from "@karatala/ui-komandir/Keycap.svelte";
+import Loading from "@karatala/ui-komandir/Loading.svelte";
+import ResizeHandle from "@karatala/ui-komandir/ResizeHandle.svelte";
   import MessageBar from "@karatala/ui-komandir/MessageBar.svelte";
   import MiniPopup from "@karatala/ui-komandir/MiniPopup.svelte";
   import Notification from "@karatala/ui-komandir/Notification.svelte";
@@ -80,7 +82,10 @@
   {:else if name==="HelpButton"}<HelpButton message="A real pinned help tooltip. First Escape closes help." />
   {:else if name==="Tooltip"}<Button title="Save the memory sample" data-shortcut-command="sample.save" {disabled} onclick={()=>status="Save clicked"}>Hover or focus to assign shortcut</Button>
   {:else if name==="NumberStepper"}<NumberStepper label="Size" min={0} max={100} suffix="%" {disabled} value={stepperValue} onchange={next=>{stepperValue=next; status=`Size ${next}%`;}} /><NumberStepper label="Opacity" min={0} max={1} step={0.05} allowFractionalInput decimalPlaces={2} {disabled} value={0.5} />
-  {:else if name==="Keycap"}<Keycap text="Ctrl" pulsing={keycapPulsing} /><Keycap text="Enter" tone="gray" /><Keycap text="Esc" tone="red" /><Keycap text="Ctrl" large pulsing={keycapPulsing} /><Keycap text="F5" tone="red" large /><Switch label="Animate" checked={keycapPulsing} onChange={next => keycapPulsing = next} />
+  
+{:else if name==="Loading"}<Loading label="Loading sample" /><span>Inline <Loading label="Loading inline" size={14} inline /> dots <Loading label="Loading dots" size={14} inline tone="muted" kind="dots" /></span>
+{:else if name==="ResizeHandle"}<div style="display:flex;height:80px"><div style:width={width+"px"} style="background:var(--karatala-color-control,#333)">Panel {width}px</div><ResizeHandle label="Resize panel" value={width} minimum={80} maximum={320} onchange={(next)=>width=next} onreset={()=>width=180} /><div style="flex:1"></div></div><div style="display:flex;height:80px"><div style:width={width+"px"}>With grip</div><ResizeHandle label="Resize panel with grip" grip value={width} minimum={80} maximum={320} onchange={(next)=>width=next} /></div>
+{:else if name==="Keycap"}<Keycap text="Ctrl" pulsing={keycapPulsing} /><Keycap text="Enter" tone="gray" /><Keycap text="Esc" tone="red" /><Keycap text="Ctrl" large pulsing={keycapPulsing} /><Keycap text="F5" tone="red" large /><Switch label="Animate" checked={keycapPulsing} onChange={next => keycapPulsing = next} />
   {:else if name==="ShortcutHint"}<ShortcutHint bindings={[{ctrl:true,key:"s"},{meta:true,key:"s"}]} />
   {:else if name==="Icon"}
     <Icon name="sharedControls.check" />

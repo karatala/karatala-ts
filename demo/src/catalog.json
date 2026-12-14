@@ -145,7 +145,7 @@
     "name": "UiLoading",
     "family": "layout",
     "importPath": "@karatala/ui-rachana/UiLoading.svelte",
-    "props": "let { label, size = 28, inline = false, tone = \"accent\", kind = \"spin\", class: className = \"\" }: { label: string; size?: number; inline?: boolean; tone?: \"accent\" | \"current\" | \"muted\"; kind?: \"spin\" | \"dots\"; class?: string } = $props()",
+    "props": "",
     "source": "packages/ui-rachana/src/UiLoading.svelte",
     "usage": "<div class=\"loading-variants\"><UiLoading label=\"Loading sample\" /><UiLoading label=\"Loading dots\" kind=\"dots\" /><span>Inline <UiLoading label=\"Loading inline\" size={14} inline /> current <UiLoading label=\"Loading current color\" size={14} inline tone=\"current\" /> muted <UiLoading label=\"Loading muted\" size={14} inline tone=\"muted\" kind=\"dots\" /></span></div>"
   },
@@ -205,7 +205,7 @@
     "name": "UiResizeHandle",
     "family": "layout",
     "importPath": "@karatala/ui-rachana/UiResizeHandle.svelte",
-    "props": "let {\n    label,\n    value,\n    minimum,\n    maximum,\n    increaseDirection = 1,\n    orientation = \"horizontal\",\n    shadow = false,\n    grip = false,\n    fromParentEdge = false,\n    unitsPerPixel = 1,\n    keyboardStep = 8,\n    cancelBehavior = \"restore\",\n    class: className = \"\",\n    onstart,\n    onchange,\n    oncommit,\n    onreset,\n  }: {\n    label: string;\n    value: number;\n    minimum: number;\n    maximum: number;\n    increaseDirection?: 1 | -1;\n    orientation?: \"horizontal\" | \"vertical\";\n    shadow?: boolean;\n    /** Shows a short rounded line in the center, like the Rachana sidebar and bottom panel grips. */\n    grip?: boolean;\n    fromParentEdge?: boolean;\n    unitsPerPixel?: number;\n    keyboardStep?: number;\n    cancelBehavior?: \"restore\" | \"keep\";\n    class?: string;\n    onstart?: () => void;\n    onchange: (value: number) => void;\n    oncommit?: (value: number) => void;\n    onreset?: (event: MouseEvent) => void;\n  } = $props()",
+    "props": "",
     "source": "packages/ui-rachana/src/UiResizeHandle.svelte",
     "usage": "<div class=\"resize-stage\" style:width={value+80+\"px\"}><span>Resizable panel</span><UiResizeHandle label=\"Resize panel\" {value} minimum={0} maximum={150} onchange={number} onreset={()=>number(75)} /></div><div class=\"resize-stage\" style:width={value+80+\"px\"}><span>With grip</span><UiResizeHandle label=\"Resize panel with grip\" grip {value} minimum={0} maximum={150} onchange={number} onreset={()=>number(75)} /></div>"
   },
@@ -520,6 +520,16 @@
     "usage": "<Keycap text=\"Ctrl\" pulsing={keycapPulsing} /><Keycap text=\"Enter\" tone=\"gray\" /><Keycap text=\"Esc\" tone=\"red\" /><Keycap text=\"Ctrl\" large pulsing={keycapPulsing} /><Keycap text=\"F5\" tone=\"red\" large /><Switch label=\"Animate\" checked={keycapPulsing} onChange={next => keycapPulsing = next} />"
   },
   {
+    "id": "komandir/Loading",
+    "variant": "komandir",
+    "name": "Loading",
+    "family": "layout",
+    "importPath": "@karatala/ui-komandir/Loading.svelte",
+    "props": "let { label, size = 28, inline = false, tone = \"accent\", kind = \"spin\", class: className = \"\" }: { label: string; size?: number; inline?: boolean; tone?: \"accent\" | \"current\" | \"muted\"; kind?: \"spin\" | \"dots\"; class?: string } = $props()",
+    "source": "packages/ui-komandir/src/Loading.svelte",
+    "usage": "<Loading label=\"Loading sample\" /><span>Inline <Loading label=\"Loading inline\" size={14} inline /> dots <Loading label=\"Loading dots\" size={14} inline tone=\"muted\" kind=\"dots\" /></span>"
+  },
+  {
     "id": "komandir/MessageBar",
     "variant": "komandir",
     "name": "MessageBar",
@@ -568,6 +578,16 @@
     "props": "let { value, children }: { value: string; children?: Snippet<[string]> } = $props()",
     "source": "packages/ui-komandir/src/PathLabel.svelte",
     "usage": "<div style=\"width:240px;max-width:100%\"><PathLabel value=\"/Documents/Projects/Archive/Long folder/recording.wav\" /></div>"
+  },
+  {
+    "id": "komandir/ResizeHandle",
+    "variant": "komandir",
+    "name": "ResizeHandle",
+    "family": "layout",
+    "importPath": "@karatala/ui-komandir/ResizeHandle.svelte",
+    "props": "let {\n    label,\n    value,\n    minimum,\n    maximum,\n    increaseDirection = 1,\n    orientation = \"horizontal\",\n    shadow = false,\n    grip = false,\n    fromParentEdge = false,\n    unitsPerPixel = 1,\n    keyboardStep = 8,\n    cancelBehavior = \"restore\",\n    class: className = \"\",\n    onstart,\n    onchange,\n    oncommit,\n    onreset,\n  }: {\n    label: string;\n    value: number;\n    minimum: number;\n    maximum: number;\n    increaseDirection?: 1 | -1;\n    orientation?: \"horizontal\" | \"vertical\";\n    shadow?: boolean;\n    /** Shows a short rounded line in the center, like the Rachana sidebar and bottom panel grips. */\n    grip?: boolean;\n    fromParentEdge?: boolean;\n    unitsPerPixel?: number;\n    keyboardStep?: number;\n    cancelBehavior?: \"restore\" | \"keep\";\n    class?: string;\n    onstart?: () => void;\n    onchange: (value: number) => void;\n    oncommit?: (value: number) => void;\n    onreset?: (event: MouseEvent) => void;\n  } = $props()",
+    "source": "packages/ui-komandir/src/ResizeHandle.svelte",
+    "usage": "<div style=\"display:flex;height:80px\"><div style:width={width+\"px\"} style=\"background:var(--karatala-color-control,#333)\">Panel {width}px</div><ResizeHandle label=\"Resize panel\" value={width} minimum={80} maximum={320} onchange={(next)=>width=next} onreset={()=>width=180} /><div style=\"flex:1\"></div></div><div style=\"display:flex;height:80px\"><div style:width={width+\"px\"}>With grip</div><ResizeHandle label=\"Resize panel with grip\" grip value={width} minimum={80} maximum={320} onchange={(next)=>width=next} /></div>"
   },
   {
     "id": "komandir/RowSweepHandle",
