@@ -42,6 +42,15 @@
   } = $props();
   let drag = $state.raw<{ pointerId: number; target: HTMLElement; startPosition: number; startValue: number; value: number } | null>(null);
   onDestroy(clearGesture);
+  let element = $state<HTMLDivElement>();
+  // Window listeners are added from the element, so the handle also works in hosts that bundle Svelte without <svelte:window> support for this file.
+  $effect(() => {
+    const view = element?.ownerDocument.defaultView;
+    if (!view) return;
+    view.addEventListener("keydown", cancelKey, true);
+    view.addEventListener("blur", cancelInteraction);
+    return () => { view.removeEventListener("keydown", cancelKey, true); view.removeEventListener("blur", cancelInteraction); };
+  });
 
   function clearGesture() {
     const gesture = drag;
@@ -136,9 +145,9 @@
   }
 </script>
 
-<svelte:window onkeydowncapture={cancelKey} onblur={cancelInteraction} />
 
-<div
+
+<div bind:this={element}
   class={`ui-resize-handle ${className}`}
   class:is-resizing={drag !== null}
   class:is-vertical={orientation === "vertical"}
