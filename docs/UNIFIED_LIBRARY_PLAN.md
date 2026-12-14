@@ -25,7 +25,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - ✅ SegmentedControl, SegmentedButton, SegmentedGroup (2026-12-13): the guide explains each one (docs/UI_GUIDE.md, Segment controls). UiSegmentedGroup has a gap option. It cannot be the base of UiSegmentedControl without moving the swipe action and grid onto it; that is left as it is.
 - ✅ ContextMenu look (2026-12-13): UiContextMenu rows, spacing, hover, keyboard row, disabled and danger rows match KoMandir.
 - [ ] ContextMenu features: UiContextMenu has only flat actions; KoMandir also has a heading, separators, submenus (ContextSubmenu) and rows of compact actions (ContextAction). Merge them into one menu in stage 6, with the KoMandir component as the base.
-- [ ] TabSurface: Rachana has no tab surface of its own; use the KoMandir one.
+- ✅ TabSurface (2026-12-14): the KoMandir TabSurface is the shared one (2 KoMandir uses). Rachana has none, nothing to merge.
 - ✅ HelpButton (done earlier): UiHelp shows the KoMandir circled i with no surface.
 - ✅ Keycap (done earlier): one key shape, pulsing recording animation, large option. [ ] Check the press animation for all buttons with a surface and ShortcutHint.
 - ✅ Tooltip (done earlier): right click pins it without flicker, long touch hold shows it and keeps the button's own hold action.
@@ -58,12 +58,12 @@ For each one, first show the user where it is used and what replaces it. Remove 
 
 - ✅ Dialog: removed on 2026-12-12, no application used it.
 - ✅ Popover (2026-12-14): already done. The application no longer imports it (quick jump uses MiniPopup since f38714c4). Popover stays internal in `src/internal/` as the base of MiniPopup, ContextMenu, ConfirmPopover and Tooltip. Was: 1 use in KoMandir (`FileManagerJump`); replace with MiniPopup.
-- [ ] Portal: no direct import in KoMandir `src`; it is used inside the package overlays.
-- [ ] MessageBar: about 29 uses in KoMandir; propose the replacement (Notification or the reserved status area).
-- [ ] TextEditor: compare with the Shravanam code editor and the KoMandir formatted code viewer; they may be different tools.
-- ✅ IconButton: removed from the package; Button with icon replaces it. [ ] Check that no KoMandir file still imports it.
-- ✅ PickerFilter check button: compact order is mark, text, then icon. [ ] Remove the component if no application uses it.
-- [ ] TimelineMarkerName: replace with MiniPopup.
+- ✅ Portal (2026-12-14): no application imports it. It stays an inner helper of the package overlays.
+- [ ] MessageBar (proposal 2026-12-14, waits for the user): it is only a text line with role alert or status (29 KoMandir files, mostly form and dialog errors). Proposal: keep it as the fixed reserved status area under a form, because the repository rule allows a fixed-size status area; use Notification only for short messages that are not tied to one form.
+- ✅ TextEditor (2026-12-14): different tools. The shared TextEditor is a Monaco code editor (KoMandir). Shravanam has its own local TextEditor.svelte (8 files) and does not use the shared one. Keep both; no merge.
+- ✅ IconButton: removed from the package; Button with icon replaces it. ✅ Checked 2026-12-14: no KoMandir source file imports it.
+- ✅ PickerFilter check button: compact order is mark, text, then icon. Checked 2026-12-14: only the Rachana review page FileUiPlayground.svelte uses UiPickerFilter. [ ] In stage 6, remove that demo use and move the component to `.deleted`.
+- ✅ TimelineMarkerName (2026-12-14): it is not a popup but a label with a text field, and Rachana already shows it inside a popup (TimelineRuler, ArrangerWorkspace). [ ] In stage 6, replace it with UiField and UiTextInput in those 2 Rachana files, then remove it.
 
 ## Stage 5 - kept as they are
 
