@@ -57,7 +57,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 For each one, first show the user where it is used and what replaces it. Remove only after that.
 
 - ✅ Dialog: removed on 2026-12-12, no application used it.
-- [ ] Popover: 1 use in KoMandir (`FileManagerJump`); replace with MiniPopup.
+- ✅ Popover (2026-12-14): already done. The application no longer imports it (quick jump uses MiniPopup since f38714c4). Popover stays internal in `src/internal/` as the base of MiniPopup, ContextMenu, ConfirmPopover and Tooltip. Was: 1 use in KoMandir (`FileManagerJump`); replace with MiniPopup.
 - [ ] Portal: no direct import in KoMandir `src`; it is used inside the package overlays.
 - [ ] MessageBar: about 29 uses in KoMandir; propose the replacement (Notification or the reserved status area).
 - [ ] TextEditor: compare with the Shravanam code editor and the KoMandir formatted code viewer; they may be different tools.
