@@ -50,7 +50,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - ✅ ValueControl (2026-12-14): Rachana uses it in TrackMixer (track volume and pan dials, focus attenuation dial, master volume slider) and in FxMacroControl. The example was empty because its slider and dial sizes were only in the Rachana application stylesheet (themes/layout.css). They are now copied into the package.
 - ✅ ZoomSelect: inactive preset buttons have no background (2026-12-13).
 - ✅ ColumnHeader: the resize line is 2 px on the column edge and no longer covers the next column (2026-12-13).
-- [ ] FileDate, PathLabel: keep shared if more than one application can use them (KoMandir uses FileDate in about 7 files and PathLabel in about 15).
+- ✅ FileDate, PathLabel (2026-12-14): kept shared in ui-komandir, no code change. Keep shared if more than one application can use them (KoMandir uses FileDate in about 7 files and PathLabel in about 15).
 
 ## Stage 4 - components to remove (answer "drop")
 
