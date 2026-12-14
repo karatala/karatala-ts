@@ -58,7 +58,7 @@
   const hasCaption = $derived(variant !== "icon" && !!(text || children && !path && !iconUrl));
   const hasFill = $derived(variant === "unstyled" ? false : filled ?? (tone !== "close" && (hasCaption || tone !== "default")));
   const classes = $derived(`${variant === "unstyled" ? "" : "ui-button"} is-${variant} is-${tone} is-${shape} ${variant === "icon" ? "ui-icon-button" : ""} ${!hasFill ? "ui-button-ghost" : ""} ${tone === "close" ? "ui-close-button" : ""} ${hasFill ? "is-filled" : ""} ${flat ? "ui-button-flat is-flat" : ""} ${className}`);
-  const controlSize = $derived(typeof size === "number" && Number.isFinite(size) ? Math.max(20, Math.min(64, size)) : shape === "circle" ? 32 : undefined);
+  const controlSize = $derived(typeof size === "number" && Number.isFinite(size) ? Math.max(20, Math.min(64, size)) : undefined);
   const glyphSize = $derived(typeof iconSize === "number" && Number.isFinite(iconSize) ? Math.max(12, Math.min(48, iconSize)) : undefined);
   const controlWidth = $derived(typeof width === "number" && Number.isFinite(width) ? Math.max(variant === "icon" ? controlSize ?? 26 : 20, Math.min(640, width)) : controlSize);
   const dimensions = $derived(`${style ?? ""};${controlWidth ? `width:${controlWidth}px;min-width:${controlWidth}px;` : ""}${controlSize ? `height:${controlSize}px;min-height:${controlSize}px;--ui-tab-button-height:${controlSize}px;` : ""}${glyphSize ? `--ui-button-icon-size:${glyphSize}px;` : ""}`);

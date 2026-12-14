@@ -53,4 +53,4 @@
 
 - Tooltip reads the common Button data-ui-tooltip caption, with explicit data-tooltip taking priority. It still accepts native titles and labelled buttons. Do not lose explicit tooltip text when a caller changes to the common Button.
 
-- Keep common button defaults at low CSS specificity. Rachana composite geometry and native ui-button surfaces still use styles/legacy.css; do not remove that foundation while those consumers remain. Check actual application entry points and declared exports together with the catalog before a shared API change is complete.
+- Keep common button defaults at low CSS specificity. Set inline dimensions only when size or width is explicit; shape="circle" sets the shape without forcing a size. Rachana composite geometry and native ui-button surfaces still use styles/legacy.css; do not remove that foundation while those consumers remain. Check actual application entry points and declared exports together with the catalog before a shared API change is complete.

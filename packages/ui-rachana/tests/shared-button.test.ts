@@ -51,3 +51,16 @@ test("icon buttons retain explicit sizes and keep their width at least their hei
     expect(button.querySelector("svg")?.style.getPropertyValue("--app-icon-size")).toBe("24px");
   } finally { await unmount(component); root.remove(); }
 });
+
+test("circular buttons retain the consumer CSS dimensions when size is omitted", async () => {
+  const root = window.document.createElement("div"); window.document.body.append(root);
+  const style = window.document.createElement("style");
+  style.textContent = ".transport-bar .play-button { width: 50px; min-width: 50px; height: 50px; }";
+  root.append(style); root.className = "transport-bar";
+  const component = mount(Button, { target: root, props: { label: "Play", variant: "icon", shape: "circle", class: "play-button" } }); flushSync();
+  try {
+    const button = root.querySelector<HTMLButtonElement>("button")!;
+    expect(window.getComputedStyle(button).width).toBe("50px");
+    expect(window.getComputedStyle(button).height).toBe("50px");
+  } finally { await unmount(component); root.remove(); }
+});
