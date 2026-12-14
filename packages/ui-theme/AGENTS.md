@@ -26,3 +26,4 @@
 
 - No child scopes.
 - buttons.css owns the approved button colors (one text color for all enabled buttons, accent, danger, disabled, flat and check button rules). It is opt-in: an application sets data-karatala-buttons on the root element and can set the --karatala-button-* roles (text, surface, accent, on-accent, disabled-text, disabled-surface). The role defaults have zero specificity. The rise with an edge and the glow of buttons without a surface stay in the button components.
+- presets.json holds the approved theme presets (rachana original, light, shravanam; komandir komandir, dark, light): 12 colors and 6 corner radii each. The demo theme editor reads it. presets.css applies one preset with data-karatala-preset="<variant>-<palette>" to the roles the package already has (accent, button roles, radii). When presets.json changes, update presets.css to match.

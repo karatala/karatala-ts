@@ -6,6 +6,8 @@
   "exports": {
     "./rachana.css": "./rachana.css",
     "./komandir.css": "./komandir.css",
-    "./buttons.css": "./buttons.css"
+    "./buttons.css": "./buttons.css",
+    "./presets.css": "./presets.css",
+    "./presets.json": "./presets.json"
   }
 }

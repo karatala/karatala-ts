@@ -1,4 +1,4 @@
-import savedPresets from "./theme-presets.json";
+import savedPresets from "@karatala/ui-theme/presets.json";
 
 export const colorRoles = [{ key: "accent", label: "Accent" }, { key: "disabled", label: "Disabled" }, { key: "input", label: "Input" }, { key: "popup", label: "Popup" }, { key: "panel", label: "Panel" }, { key: "button", label: "Button" }] as const;
 export const colorParts = ["text", "background"] as const;
