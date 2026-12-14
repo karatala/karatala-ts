@@ -50,7 +50,7 @@ export const komandirMacos15Palettes: Record<"dark" | "light", Record<string, st
     "--theme-workbench-input": "#1e1e1e", "--theme-workbench-border": "#555555",
     "--theme-workbench-accent": "#0a84ff", "--karatala-color-on-accent": "#ffffff",
     "--karatala-color-popup-field": "#1e1e1e",
-    "--theme-list-selectionBackground": "#0058d0", "--theme-list-selectionForeground": "#ffffff",
+    "--theme-list-selection-background": "#0058d0", "--theme-list-selection-foreground": "#ffffff",
     "--delete": "#ff453a",
   },
   light: {
@@ -60,7 +60,7 @@ export const komandirMacos15Palettes: Record<"dark" | "light", Record<string, st
     "--theme-workbench-input": "#ffffff", "--theme-workbench-border": "#c7c7c7",
     "--theme-workbench-accent": "#007aff", "--karatala-color-on-accent": "#ffffff",
     "--karatala-color-popup-field": "#ffffff",
-    "--theme-list-selectionBackground": "#0063e1", "--theme-list-selectionForeground": "#ffffff",
+    "--theme-list-selection-background": "#0063e1", "--theme-list-selection-foreground": "#ffffff",
     "--delete": "#ff3b30",
   },
 };

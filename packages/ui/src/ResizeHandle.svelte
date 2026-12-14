@@ -177,7 +177,7 @@
   .ui-resize-handle.has-grip { display: flex; align-items: center; justify-content: center; overflow: visible; color: var(--ui-text-muted, var(--karatala-color-muted)); }
   .ui-resize-grip { display: block; flex: 0 0 auto; width: 4px; height: 22px; border-radius: 999px; background: currentColor; pointer-events: none; }
   .ui-resize-handle.is-vertical .ui-resize-grip { width: 22px; height: 4px; }
-  .ui-resize-handle.has-grip:is(:hover, :focus-visible, .is-resizing) { color: var(--ui-accent-fill, var(--karatala-color-accent, var(--theme-workbench-accent))); }
+  .ui-resize-handle.has-grip:is(:hover, :focus-visible, .is-resizing) { color: var(--ui-accent-fill, var(--karatala-color-accent)); }
   /* While pressed or dragged the grip gets thicker. */
   .ui-resize-grip { transition: width 80ms ease-out, height 80ms ease-out; }
   .ui-resize-handle.has-grip:is(:active, .is-resizing) .ui-resize-grip { width: 6px; }

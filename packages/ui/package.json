@@ -25,6 +25,7 @@
     "./ContextSubmenu.svelte": "./src/ContextSubmenu.svelte",
     "./control-number.ts": "./src/control-number.ts",
     "./escape-priority.ts": "./src/escape-priority.ts",
+    "./menu-keyboard.ts": "./src/menu-keyboard.ts",
     "./NumberStepper.svelte": "./src/NumberStepper.svelte",
     "./controls.css": "./src/controls.css",
     "./select-presentation.css": "./src/select-presentation.css",

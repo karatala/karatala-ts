@@ -9,8 +9,8 @@
   min-height: 0;
   padding: 3px 2px 0;
   border-radius: var(--ui-corner-radius, 6px) var(--ui-corner-radius, 6px) 0 0;
-  color: var(--ui-tab-foreground, var(--theme-tabs-foreground));
-  background: var(--ui-tab-background, var(--theme-tabs-background));
+  color: var(--ui-tab-foreground, var(--karatala-color-tab-text));
+  background: var(--ui-tab-background, var(--karatala-color-tab));
 }
 
 /* A top border on a full-size overlay follows the tab corners, like the address header below. */
@@ -24,11 +24,11 @@
 }
 
 .ui-tab.accented::before {
-  border-top-color: var(--theme-workbench-accent, var(--karatala-color-accent));
+  border-top-color: var(--karatala-color-accent);
 }
 
 .ui-tab:is(:hover, :focus-within) {
-  background-image: linear-gradient(to bottom, var(--theme-workbench-hover, var(--karatala-color-control-hover)), transparent);
+  background-image: linear-gradient(to bottom, var(--karatala-color-control-hover), transparent);
 }
 
 .ui-tab > button {
@@ -100,8 +100,8 @@
 }
 
 .ui-tab-content-header {
-  border-top: 3px solid var(--ui-tab-edge, var(--theme-workbench-accent, var(--karatala-color-accent)));
+  border-top: 3px solid var(--ui-tab-edge, var(--karatala-color-accent));
   border-radius: var(--ui-corner-radius, 6px);
-  color: var(--ui-tab-content-foreground, var(--theme-workbench-foreground, var(--karatala-color-text)));
-  background: var(--ui-tab-content-background, var(--theme-workbench-surface, var(--karatala-color-surface)));
+  color: var(--ui-tab-content-foreground, var(--karatala-color-text));
+  background: var(--ui-tab-content-background, var(--karatala-color-surface));
 }

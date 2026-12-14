@@ -6,13 +6,14 @@ export function portal(node: HTMLElement, target: string): { destroy(): void } {
   return { destroy: () => { portalOwners.delete(node); node.remove(); } };
 }
 
+// Follows two kinds of portal links: this package's Portal (owner kept in a map) and the Rachana portal, which marks a popup with data-ui-popup-owner="<id of the popup that opened it>".
 export function popupContains(root: HTMLElement | null, target: Node): boolean {
   if (!root) return false;
   if (root.contains(target)) return true;
   let current = target instanceof Element ? target : target.parentElement;
   while (current) {
-    const host = current.closest<HTMLElement>("[data-ui-portal]");
-    const owner = host ? portalOwners.get(host) : null;
+    const host = current.closest<HTMLElement>("[data-ui-portal], [data-ui-popup-owner]");
+    const owner = !host ? null : host.dataset.uiPopupOwner ? host.ownerDocument.getElementById(host.dataset.uiPopupOwner) : portalOwners.get(host);
     if (!owner) return false;
     if (root.contains(owner)) return true;
     current = owner;

@@ -8,7 +8,7 @@ import ColorPicker from "@karatala/ui/ColorPicker.svelte";
 import WindowDialog from "@karatala/ui/WindowDialog.svelte";
 ```
 
-Svelte 5 is the required peer runtime. TextEditor also uses the optional Monaco peer supplied by its host; other controls do not import Monaco. CSS keeps existing --theme-workbench-*, --theme-list-* and --ui-* roles. Imported controls.css retains its original global field selectors; use the source application's theme adapter when reconnecting it. There are no install/build hooks, requests on import or native dependencies.
+Svelte 5 is the required peer runtime. TextEditor also uses the optional Monaco peer supplied by its host; other controls do not import Monaco. Colors come only from the --karatala-color-* roles of @karatala/ui-theme (the host loads komandir.css or defines the roles). Controls that Rachana wraps (Switch, NumberStepper, ResizeHandle, ShortcutEditor) read the Rachana --ui-* token first. Sizes and fonts keep the --ui-* settings. Imported controls.css retains its original global field selectors; use the source application's theme adapter when reconnecting it. There are no install/build hooks, requests on import or native dependencies.
 
 ## Common color editor
 

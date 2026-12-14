@@ -3,17 +3,17 @@
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-button[data-tone="primary"]:not(:disabled),
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-segmented > .ui-button[aria-checked="true"]:not(:disabled) {
   color: var(--theme-editor-accent-text, var(--karatala-color-on-accent));
-  background: var(--theme-editor-accent-background, var(--theme-workbench-accent));
+  background: var(--theme-editor-accent-background, var(--karatala-color-accent));
 }
 
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-check-button.ui-button {
   color: var(--theme-editor-button-text, white);
-  background: var(--theme-editor-button-background, var(--theme-workbench-raised));
+  background: var(--theme-editor-button-background, var(--karatala-color-control));
 }
 
 :root[data-karatala-theme="komandir"][data-theme-preview-mode="dark"] .ui-dropdown-options [data-highlighted]:not([data-disabled]) {
   color: var(--theme-editor-accent-text, var(--karatala-color-on-accent));
-  background: var(--theme-editor-accent-background, var(--theme-workbench-accent));
+  background: var(--theme-editor-accent-background, var(--karatala-color-accent));
 }
 
 /* The theme editor drives the package button roles. */
@@ -52,8 +52,8 @@
   background: var(--theme-editor-input-background);
 }
 :root[data-theme-preview-mode] .theme-case :is(input, textarea) {
-  --theme-workbench-foreground: var(--theme-editor-input-text);
-  --theme-workbench-input: var(--theme-editor-input-background);
+  --karatala-color-text: var(--theme-editor-input-text);
+  --karatala-color-field: var(--theme-editor-input-background);
   --ui-text: var(--theme-editor-input-text);
   --ui-field-surface: var(--theme-editor-input-background);
 }
@@ -69,7 +69,7 @@
 :root[data-theme-preview-mode] .ui-dropdown-options [data-highlighted]:not([data-disabled]) { color: var(--theme-editor-accent-text); background: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] .ui-switch[aria-checked="true"] .ui-switch-track { background: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] .ui-switch { color: var(--theme-editor-panel-text); }
-:root[data-theme-preview-mode] .color-picker-form .color-picker-input { --theme-workbench-input: var(--theme-editor-input-background); --theme-workbench-foreground: var(--theme-editor-input-text); --ui-field-surface: var(--theme-editor-input-background); --ui-text: var(--theme-editor-input-text); color: var(--theme-editor-input-text); background: var(--theme-editor-input-background); }
+:root[data-theme-preview-mode] .color-picker-form .color-picker-input { --karatala-color-field: var(--theme-editor-input-background); --karatala-color-text: var(--theme-editor-input-text); --ui-field-surface: var(--theme-editor-input-background); --ui-text: var(--theme-editor-input-text); color: var(--theme-editor-input-text); background: var(--theme-editor-input-background); }
 :root[data-theme-preview-mode] .ui-segmented-group.is-plain { --ui-accent: var(--theme-editor-accent-background); }
 
 /* Opaque macOS 15 samples keep white marks and switch thumbs in both appearances. */

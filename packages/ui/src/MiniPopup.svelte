@@ -1,22 +1,74 @@
+<script lang="ts" module>
+  /** Why the popup asks to close: Escape, the header close cross, a press outside or the window losing focus. */
+  export type MiniPopupCloseReason = "escape" | "button" | "outside" | "blur";
+</script>
+
 <script lang="ts">
   import { onMount, tick, type Snippet } from "svelte";
   import Portal from "./internal/Portal.svelte";
   import { popupContains } from "./portal.ts";
   import Popover from "./internal/Popover.svelte";
-  import Button from "./Button.svelte";
+  import ButtonBody from "./internal/Button.svelte";
   import Icon from "./Icon.svelte";
   import { useKomandirUiHost } from "./host";
   import { dragPopup } from "./internal/popup-drag.ts";
+  import { focusMenuItem } from "./menu-keyboard.ts";
+  import { hasEscapePriorityOwner } from "./escape-priority.ts";
   const { message } = useKomandirUiHost();
 
-  let { title, trigger, side = "bottom", align = "start", pending = false, draggable = false, showHeader = true, initialFocus, class: className = "", children, onClose, onFocusReturn }: { title: string; trigger: HTMLElement | null; side?: "bottom" | "right"; align?: "start" | "center"; pending?: boolean; draggable?: boolean; showHeader?: boolean; initialFocus?: string; class?: string; children: Snippet; onClose(): boolean | void; onFocusReturn(): void } = $props();
-  const popupId = $props.id();
+  // One anchored popup for KoMandir and Rachana (UiMiniPopup wraps it). The caller mounts it while it is open.
+  let { id, title, trigger, anchorPoint, side = "bottom", align = "start", sideOffset = 6, viewportPadding = 12, width, pending = false, draggable = false, showHeader = true, initialFocus, portalTarget = "body", translate, class: className = "", children, onClose, onFocusReturn, ...dataAttributes }: {
+    /** Element id of the popup; a generated id by default. */
+    id?: string;
+    /** Names the dialog; the header shows it when showHeader is true. */
+    title: string;
+    /** The element the popup is placed next to. It also receives the pointer press that toggles the popup, so that press is not an outside press. */
+    trigger: HTMLElement | null;
+    /** A point in viewport pixels to place the popup at instead of the trigger box (for example a context click). */
+    anchorPoint?: { x: number; y: number };
+    side?: "top" | "bottom" | "left" | "right";
+    align?: "start" | "center" | "end";
+    /** Gap between the anchor and the popup in px. */
+    sideOffset?: number;
+    /** Free space kept to the window edges in px. */
+    viewportPadding?: number;
+    /** Popup width in px; without it the stylesheet width (320 px) applies. */
+    width?: number;
+    pending?: boolean;
+    draggable?: boolean;
+    showHeader?: boolean;
+    initialFocus?: string;
+    /** CSS selector of the element that holds the popup, the document body by default. */
+    portalTarget?: string;
+    /** Translation for the header texts; the KoMandir host message by default. */
+    translate?: (text: string) => string;
+    class?: string;
+    children: Snippet;
+    /** Return false to keep the popup open. */
+    onClose(reason: MiniPopupCloseReason): boolean | void;
+    onFocusReturn(): void;
+    [key: `data-${string}`]: string | undefined;
+  } = $props();
+  const text = (value: string) => translate?.(value) ?? message(value);
+  const generatedId = $props.id();
+  // svelte-ignore state_referenced_locally
+  const popupId = id ?? generatedId;
+  const actionSelector = 'button:not(:disabled, [tabindex="-1"], [role="slider"], [role="combobox"], [aria-haspopup="listbox"])';
   let left = $state(0);
   let top = $state(0);
   let placed = $state(false);
   let restoreFocus = true;
 
-  function close(): boolean { return !pending && onClose() !== false; }
+  function close(reason: MiniPopupCloseReason): boolean { return !pending && onClose(reason) !== false; }
+  function escape(): boolean | void {
+    // A shortcut recorder, a pinned tooltip or a Rachana popup opened from this one owns Escape first.
+    if (pending || hasEscapePriorityOwner(document) || document.querySelector(`[data-ui-popup-owner="${popupId}"]`)) return false;
+    close("escape");
+  }
+  function keyDown(event: KeyboardEvent) {
+    const root = event.currentTarget as HTMLElement;
+    if (event.target instanceof HTMLElement && event.target.matches(actionSelector) && event.target.closest("[data-application-menu]") === root) focusMenuItem(event, root, actionSelector);
+  }
   onMount(() => {
     let removed = false;
     let dispose: (() => void) | undefined;
@@ -26,21 +78,28 @@
   function attachPopup(): () => void {
     const root = document.getElementById(popupId)!;
     const place = () => {
-      if (!trigger?.isConnected) { close(); return; }
+      if (!trigger?.isConnected) { close("outside"); return; }
       const scale = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
       const viewport = window.visualViewport;
-      const leftEdge = (viewport?.offsetLeft ?? 0) + 12;
-      const topEdge = (viewport?.offsetTop ?? 0) + 12;
-      const rightEdge = leftEdge + (viewport?.width ?? innerWidth) - 24;
-      const bottomEdge = topEdge + (viewport?.height ?? innerHeight) - 24;
+      const leftEdge = (viewport?.offsetLeft ?? 0) + viewportPadding;
+      const topEdge = (viewport?.offsetTop ?? 0) + viewportPadding;
+      const rightEdge = leftEdge + (viewport?.width ?? innerWidth) - viewportPadding * 2;
+      const bottomEdge = topEdge + (viewport?.height ?? innerHeight) - viewportPadding * 2;
       root.style.maxWidth = `${Math.max(0, rightEdge - leftEdge) / scale}px`;
       root.style.maxHeight = `${Math.max(0, bottomEdge - topEdge) / scale}px`;
-      const anchor = trigger.getBoundingClientRect();
+      const anchor = anchorPoint ? { left: anchorPoint.x, right: anchorPoint.x, top: anchorPoint.y, bottom: anchorPoint.y } : trigger.getBoundingClientRect();
       const bounds = root.getBoundingClientRect();
-      const gap = 6 * scale;
-      const flip = side === "right" ? rightEdge - anchor.right < bounds.width + gap && anchor.left - leftEdge > rightEdge - anchor.right : bottomEdge - anchor.bottom < bounds.height + gap && anchor.top - topEdge > bottomEdge - anchor.bottom;
-      const desiredLeft = side === "right" ? flip ? anchor.left - bounds.width - gap : anchor.right + gap : align === "center" ? anchor.left + (anchor.width - bounds.width) / 2 : anchor.left;
-      const desiredTop = side === "bottom" ? flip ? anchor.top - bounds.height - gap : anchor.bottom + gap : anchor.top;
+      const gap = sideOffset * scale;
+      const vertical = side === "top" || side === "bottom";
+      // The popup goes to the other side only when its own side has too little room and the other side has more.
+      const preferredSpace = side === "top" ? anchor.top - topEdge : side === "bottom" ? bottomEdge - anchor.bottom : side === "left" ? anchor.left - leftEdge : rightEdge - anchor.right;
+      const oppositeSpace = side === "top" ? bottomEdge - anchor.bottom : side === "bottom" ? anchor.top - topEdge : side === "left" ? rightEdge - anchor.right : anchor.left - leftEdge;
+      const flip = preferredSpace < (vertical ? bounds.height : bounds.width) + gap && oppositeSpace > preferredSpace;
+      const before = (side === "top" || side === "left") !== flip;
+      const crossLeft = align === "start" ? anchor.left : align === "end" ? anchor.right - bounds.width : (anchor.left + anchor.right - bounds.width) / 2;
+      const crossTop = align === "start" ? anchor.top : align === "end" ? anchor.bottom - bounds.height : (anchor.top + anchor.bottom - bounds.height) / 2;
+      const desiredLeft = vertical ? crossLeft : before ? anchor.left - bounds.width - gap : anchor.right + gap;
+      const desiredTop = vertical ? before ? anchor.top - bounds.height - gap : anchor.bottom + gap : crossTop;
       left = Math.max(leftEdge, Math.min(desiredLeft, rightEdge - bounds.width)) / scale;
       top = Math.max(topEdge, Math.min(desiredTop, bottomEdge - bounds.height)) / scale;
       placed = true;
@@ -51,17 +110,20 @@
     const frame = requestAnimationFrame(async () => {
       place();
       await tick();
-      if (!root.isConnected || document.activeElement !== trigger && document.activeElement !== document.body) return;
-      const field = (initialFocus ? root.querySelector<HTMLElement>(initialFocus) : null) ?? root.querySelector<HTMLElement>("input:not(:disabled), select:not(:disabled), textarea:not(:disabled)");
-      (field ?? root).focus({ preventScroll: true });
+      const active = document.activeElement;
+      if (!root.isConnected || active !== trigger && active !== document.body) return;
+      // On every opening the first enabled field takes focus and its text is selected. Without a field, a keyboard opening (focus still on the trigger) focuses the first action; a pointer opening focuses the popup.
+      const field = (initialFocus ? root.querySelector<HTMLElement>(initialFocus) : null) ?? root.querySelector<HTMLElement>("input:not(:disabled):not([readonly]), select:not(:disabled), textarea:not(:disabled)");
+      const action = field || active !== trigger ? null : root.querySelector<HTMLElement>(actionSelector);
+      (field ?? action ?? root).focus({ preventScroll: true });
       if (field instanceof HTMLInputElement) field.select();
     });
     const outside = (event: PointerEvent) => {
-      if (pending || !(event.target instanceof Node) || popupContains(root, event.target) || trigger?.contains(event.target)) return;
+      if (pending || !(event.target instanceof Node) || popupContains(root, event.target) || !anchorPoint && trigger?.contains(event.target)) return;
       // A popup that refuses to close (for example a changed color draft) stays open, but the outside press still reaches its target, so outside fields, buttons and lists keep working.
-      if (close()) restoreFocus = false;
+      if (close("outside")) restoreFocus = false;
     };
-    const blur = () => { if (!pending && close()) restoreFocus = false; };
+    const blur = () => { if (!pending && close("blur")) restoreFocus = false; };
     const viewport = window.visualViewport;
     document.addEventListener("pointerdown", outside, true);
     window.addEventListener("scroll", place, true);
@@ -82,8 +144,9 @@
   }
 </script>
 
-<Portal to="body">
+<Portal to={portalTarget}>
   <Popover
+    {...dataAttributes}
     id={popupId}
     class={`ui-mini-popup ${className}`}
     aria-labelledby={showHeader ? `${popupId}-title` : undefined}
@@ -91,22 +154,27 @@
     aria-busy={pending}
     tabindex={-1}
     autoFocus={false}
-    style={`left:${left}px;top:${top}px;visibility:${placed ? "visible" : "hidden"}`}
-    onClose={() => { close(); }}
+    data-application-menu=""
+    data-ui-popup=""
+    style={`left:${left}px;top:${top}px;visibility:${placed ? "visible" : "hidden"}${width === undefined ? "" : `;width:${width}px`}`}
+    onkeydown={keyDown}
+    onClose={escape}
     onFocusReturn={() => { if (restoreFocus && document.activeElement === document.body) onFocusReturn(); }}>
-    {#if showHeader}<header class="mini-popup-heading" use:dragPopup={draggable} role={draggable ? "group" : undefined} aria-label={draggable ? message("Move popup") : undefined}>
+    {#if showHeader}<header class="mini-popup-heading" use:dragPopup={draggable} role={draggable ? "group" : undefined} aria-label={draggable ? text("Move popup") : undefined}>
       <strong id={`${popupId}-title`}>{title}</strong>
-      <Button icon class="mini-popup-close ui-close-button" label={message("Close")} disabled={pending} onclick={close}>
+      <ButtonBody class="ui-icon-button mini-popup-close ui-close-button" aria-label={text("Close")} disabled={pending} onclick={() => close("button")}>
         <Icon name="sharedControls.remove" size={16} />
-      </Button>
+      </ButtonBody>
     </header>{/if}
     {@render children()}
   </Popover>
 </Portal>
 
 <style>
-  :global(.ui-mini-popup) { position: fixed; z-index: 1450; display: grid; box-sizing: border-box; width: 320px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); gap: 9px; padding: 8px; overflow: auto; --theme-workbench-input: var(--karatala-color-popup-field, color-mix(in srgb, var(--theme-workbench-surface, var(--karatala-color-surface)), var(--theme-workbench-foreground, var(--karatala-color-text)) 24%)); --karatala-color-field: var(--theme-workbench-input); border: 0; border-radius: var(--karatala-radius-popup, var(--ui-corner-radius, 6px)); color: var(--theme-workbench-foreground, var(--karatala-color-text)); background: var(--theme-workbench-surface, var(--karatala-color-surface)); box-shadow: var(--ui-popup-shadow); font-size: var(--ui-font-normal); line-height: 1.35; }
+  :global(.ui-mini-popup) { position: fixed; z-index: 1450; display: grid; box-sizing: border-box; width: 320px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); gap: 9px; padding: 8px; overflow: auto; --karatala-color-field: var(--karatala-color-popup-field, color-mix(in srgb, var(--karatala-color-surface), var(--karatala-color-text) 24%)); border: 0; border-radius: var(--karatala-radius-popup, var(--ui-corner-radius, 6px)); color: var(--karatala-color-text); background: var(--karatala-color-surface); box-shadow: var(--ui-popup-shadow); font-size: var(--ui-font-normal); line-height: 1.35; }
   .mini-popup-heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .mini-popup-heading strong { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: var(--ui-weight-strong); }
-  .mini-popup-heading :global(.mini-popup-close.ui-button) { width: 24px; min-width: 24px; min-height: 24px; padding: 2px; background: transparent; }
+  .mini-popup-heading strong { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: var(--ui-weight-strong, 600); }
+  /* The close cross has no surface in any state. It is red and glows on mouse hover. */
+  .mini-popup-heading :global(.ui-button.ui-button.ui-button.mini-popup-close), .mini-popup-heading :global(.ui-button.ui-button.ui-button.mini-popup-close:is(:hover, :active, :focus)) { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; box-sizing: border-box; width: 24px; min-width: 24px; height: 24px; min-height: 24px; padding: 2px; border: 0; color: var(--ui-close, var(--delete, #ff3b36)); background: transparent; box-shadow: none; transform: none; cursor: pointer; }
+  .mini-popup-heading :global(.ui-button.ui-button.ui-button.mini-popup-close:hover:not(:disabled)) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
 </style>

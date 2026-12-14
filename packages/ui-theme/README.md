@@ -9,7 +9,7 @@ document.documentElement.dataset.karatalaTheme = "rachana";
 
 KoMandir uses komandir.css and data-karatala-theme="komandir". Shravanam uses rachana.css with its existing Rachana control tokens. Install the selected adapter on the document root, together with the existing control styles and application palette. Each detached window or iframe owns its document theme. A subtree override does not recompute an alias inherited from its ancestor; restate the aliases at that boundary or use a separate themed document. Existing controls also portal to their document.
 
-New shared presentation can use background: var(--karatala-color-background) and color: var(--karatala-color-text). KoMandir and Rachana controls read their original token first and the --karatala-color-* role as the fallback, for example var(--ui-text, var(--karatala-color-text)). So a subtree that overrides an original token still works, and a theme that defines only the roles also works. When the applications stop defining the original tokens, the roles take over. A component that changes a source token locally (for example a popup field) restates the matching alias at that boundary. Change the application's source values to recolor both; setting an alias alone changes only presentation that reads it. Do not define a source token in terms of its own alias because that creates a variable cycle.
+New shared presentation can use background: var(--karatala-color-background) and color: var(--karatala-color-text). @karatala/ui components read only the --karatala-color-* roles (2026-12-14); the KoMandir application loads komandir.css and sets data-karatala-theme="komandir". A subtree that needs other colors overrides the role itself, for example --karatala-color-field. Rachana controls and the few shared controls that Rachana wraps (Switch, NumberStepper, ResizeHandle, ShortcutEditor) still read the --ui-* token first and the role as the fallback, for example var(--ui-text, var(--karatala-color-text)), until the Rachana applications define the roles. A component that changes a source token locally (for example a popup field) restates the matching alias at that boundary. Change the application's source values to recolor both; setting an alias alone changes only presentation that reads it. Do not define a source token in terms of its own alias because that creates a variable cycle.
 
 | Role suffix after --karatala-color- | Rachana source | KoMandir source |
 | --- | --- | --- |
@@ -25,8 +25,13 @@ New shared presentation can use background: var(--karatala-color-background) and
 | accent | --ui-accent-fill | --theme-workbench-accent |
 | on-accent | --ui-on-accent | --theme-workbench-background |
 | focus | --ui-accent | --theme-workbench-accent |
-| selection | --ui-table-selected-surface, then system Highlight | --theme-list-selectionBackground |
-| on-selection | --ui-table-selected-text, then system HighlightText | --theme-list-selectionForeground |
+| selection | --ui-table-selected-surface, then system Highlight | --theme-list-selection-background |
+| on-selection | --ui-table-selected-text, then system HighlightText | --theme-list-selection-foreground |
+| table, table-text | not mapped | --theme-list-background, --theme-list-foreground |
+| table-header, table-header-text | not mapped | --theme-list-header-background, --theme-list-header-foreground |
+| table-grid, table-hover, table-cursor | not mapped | --theme-list-grid, --theme-list-hover-background, --theme-list-cursor |
+| tab, tab-text | not mapped | --theme-tabs-background, --theme-tabs-foreground |
+| editor | not mapped | --theme-editor-background |
 
 Popup shells use popup-field locally to separate editable fields from their background. They restate the field alias at that boundary. This derived color never reads field, so the local mapping has no variable cycle. Windows with a different shell background derive the same 24% mix from that background.
 
@@ -38,12 +43,12 @@ Corners are style settings, separate from color roles. The adapters supply the f
 
 | Property | Rachana | KoMandir |
 | --- | --- | --- |
-| --karatala-radius-control | 5px | 6px |
-| --karatala-radius-field | 4px | 6px |
-| --karatala-radius-popup | 6px | 6px |
-| --karatala-radius-menu | 4px | 6px |
+| --karatala-radius-control | 5px | --ui-corner-radius, then 6px |
+| --karatala-radius-field | 4px | --ui-corner-radius, then 6px |
+| --karatala-radius-popup | 6px | --ui-corner-radius, then 6px |
+| --karatala-radius-menu | 4px | --ui-corner-radius, then 6px |
 | --karatala-radius-option | 2px | 2px |
-| --karatala-radius-mark | 4px | 3px |
+| --karatala-radius-mark | 4px | 3px, or less when --ui-corner-radius is less |
 
 Prepared buttons, segments, text/multiline/number fields, selects, checkbox marks, MiniPopup shells and the common color editor consume these roles. Set 0px for square corners. Functional circles and joined internal segment edges keep their geometry. Other specialized source shapes are not a reason to add feature-specific radius overrides.
 
@@ -51,6 +56,6 @@ UiSelect and Dropdown share select-presentation.css from ui-komandir, derived fr
 
 Disabled opacity, active/hover derivation, danger/notice colors, keycaps, icon artwork and popup shadows remain with their existing style owners. Notation, playback, track colors, file comparison status and syntax colors remain application roles. Do not use a generic accent to replace those meanings.
 
-This first adapter is available to consumers but is not yet connected to their application roots. The shared demo owns memory examples; application plans own later connection and device acceptance. See ../../docs/UI_GUIDE.md and ../../docs/THEME_STATUS.md.
+KoMandir connects komandir.css to its application root (2026-12-14). The Rachana applications are not connected yet. The shared demo owns memory examples; application plans own later connection and device acceptance. See ../../docs/UI_GUIDE.md and ../../docs/THEME_STATUS.md.
 
 Color aliases do not isolate the legacy global selectors. Select the host's prepared control/style variant; do not load both complete variant stylesheets into one document without reviewing their collisions. Family and theme comparisons use independent iframe documents.

@@ -122,6 +122,6 @@
   .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:is(.shortcut-remove, .shortcut-reset)) { color: var(--ui-close, var(--delete, #ff3b36)); }
   /* The visible chip starts 4 px below the keys and has a larger bottom padding for the key edge, so the cross moves down to sit in the middle of the visible chip. */
   .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action.shortcut-remove) { position: relative; top: 5px; }
-  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action.shortcut-edit[aria-pressed="true"]) { color: var(--theme-workbench-accent, var(--ui-accent, var(--karatala-color-focus))); }
+  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action.shortcut-edit[aria-pressed="true"]) { color: var(--ui-accent, var(--karatala-color-focus)); }
   .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:hover:not(:disabled)) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
 </style>

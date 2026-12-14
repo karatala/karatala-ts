@@ -1,2 +1,2 @@
 .ui-popup-drag-handle { cursor: move; touch-action: none; user-select: none; }
-.ui-popup-drag-handle:focus-visible { outline: none; box-shadow: inset 0 -2px var(--theme-workbench-accent, var(--ui-accent)); }
+.ui-popup-drag-handle:focus-visible { outline: none; box-shadow: inset 0 -2px var(--karatala-color-focus, var(--ui-accent)); }

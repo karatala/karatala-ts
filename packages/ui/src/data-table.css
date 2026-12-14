@@ -2,8 +2,8 @@
   display: grid;
   grid-template-columns: var(--table-columns);
   min-width: var(--table-min-width);
-  color: var(--theme-list-foreground);
-  background: var(--theme-list-background);
+  color: var(--karatala-color-table-text);
+  background: var(--karatala-color-table);
   font-size: var(--ui-font-normal);
   line-height: calc(var(--ui-font-normal) + 4px);
   font-variant-numeric: tabular-nums;
@@ -40,8 +40,8 @@
   z-index: 2;
   top: 0;
   height: calc(var(--ui-row-height) + 2px);
-  border-bottom: 1px solid color-mix(in srgb, var(--theme-list-grid) 35%, transparent);
-  color: var(--theme-list-header-foreground);
-  background: var(--theme-list-header-background);
+  border-bottom: 1px solid color-mix(in srgb, var(--karatala-color-table-grid) 35%, transparent);
+  color: var(--karatala-color-table-header-text);
+  background: var(--karatala-color-table-header);
   font-weight: var(--ui-weight-normal);
 }

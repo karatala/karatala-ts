@@ -27,5 +27,5 @@
 <style>
   .shortcut-hint { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; padding-bottom: 4px; font-size: var(--ui-font-small); }
   .shortcut-chord { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
-  .shortcut-separator { color: var(--theme-workbench-muted, var(--karatala-color-muted)); }
+  .shortcut-separator { color: var(--karatala-color-muted); }
 </style>

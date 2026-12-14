@@ -5,11 +5,11 @@
   font-family: var(--ui-font-family);
   font-size: var(--ui-font-normal);
   line-height: calc(var(--ui-font-normal) + 4px);
-  background: var(--ui-table-row-background, var(--theme-list-background));
+  background: var(--ui-table-row-background, var(--karatala-color-table));
 }
 
 .ui-table-row:hover {
-  background: var(--theme-list-hover-background);
+  background: var(--karatala-color-table-hover);
 }
 
 .ui-table-row:is(.active, .selected) {
@@ -19,8 +19,8 @@
 
 .ui-table-row.selected,
 .ui-table-row.selected:hover {
-  color: var(--theme-list-selection-foreground);
-  background: var(--theme-list-selection-background);
+  color: var(--karatala-color-on-selection);
+  background: var(--karatala-color-selection);
 }
 
 .ui-table-row.selected .ui-table-entry-icon {
@@ -42,7 +42,7 @@
   position: absolute;
   inset: 0;
   border-radius: var(--ui-corner-radius, 6px);
-  outline: 1px solid var(--theme-list-cursor);
+  outline: 1px solid var(--karatala-color-table-cursor);
   outline-offset: -1px;
   pointer-events: none;
 }

@@ -113,9 +113,9 @@
 <style>
   :global(.ui-notification-stack) { position: fixed; top: 48px; right: 16px; z-index: 2400; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; max-height: calc(100dvh - 64px); overflow: hidden auto; pointer-events: none; }
   :global(.ui-notification-group) { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: min(440px, calc(100vw - 32px)); }
-  .ui-notification-group-header { display: flex; align-items: center; gap: 4px; min-height: 22px; padding-inline: 4px; color: var(--theme-workbench-muted, var(--karatala-color-muted)); font-size: var(--ui-font-small); pointer-events: auto; }
+  .ui-notification-group-header { display: flex; align-items: center; gap: 4px; min-height: 22px; padding-inline: 4px; color: var(--karatala-color-muted); font-size: var(--ui-font-small); pointer-events: auto; }
   .ui-notification-group-header > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ui-notification { --notification-tone: var(--delete, #ff3b36); --notification-surface: color-mix(in srgb, var(--notification-tone) 20%, var(--theme-workbench-surface, var(--karatala-color-surface))); position: relative; pointer-events: auto; touch-action: pan-y; display: flex; align-items: flex-start; gap: 8px; box-sizing: border-box; flex: none; padding: 10px; border-radius: var(--ui-corner-radius, 6px); color: var(--theme-workbench-foreground, var(--karatala-color-text)); background: var(--notification-surface); box-shadow: var(--ui-popup-shadow); font-size: var(--ui-font-normal); line-height: 1.5; transition: transform 160ms ease-out, opacity 160ms ease-out, margin 160ms ease-out; animation: notification-enter 180ms ease-out; }
+  .ui-notification { --notification-tone: var(--delete, #ff3b36); --notification-surface: color-mix(in srgb, var(--notification-tone) 20%, var(--karatala-color-surface)); position: relative; pointer-events: auto; touch-action: pan-y; display: flex; align-items: flex-start; gap: 8px; box-sizing: border-box; flex: none; padding: 10px; border-radius: var(--ui-corner-radius, 6px); color: var(--karatala-color-text); background: var(--notification-surface); box-shadow: var(--ui-popup-shadow); font-size: var(--ui-font-normal); line-height: 1.5; transition: transform 160ms ease-out, opacity 160ms ease-out, margin 160ms ease-out; animation: notification-enter 180ms ease-out; }
   .ui-notification.is-dragging { transition: none; }
   .ui-notification.is-hidden { display: none; }
   /* A collapsed group shows its newest card. The cards behind it show as thin rounded top edges above it, each narrower than the one in front. A click on the card opens the group. */
@@ -125,7 +125,7 @@
   .ui-notification.is-stacked.has-three::after { left: 20px; right: 20px; top: -12px; filter: brightness(.75); }
   /* The block padding centers the first text line on the 26 px buttons, also when the text has more lines. */
   .ui-notification p { flex: 1; display: flex; align-items: center; min-width: 0; min-height: var(--notification-action-height, 26px); max-height: 30dvh; box-sizing: border-box; padding-block: calc((var(--notification-action-height, 26px) - 1lh) / 2); margin: 0; overflow: auto; overflow-wrap: anywhere; }
-  .ui-notification.is-neutral { --notification-surface: var(--theme-workbench-surface, var(--karatala-color-surface)); }
+  .ui-notification.is-neutral { --notification-surface: var(--karatala-color-surface); }
   .ui-notification.is-info { --notification-tone: var(--ui-info, #3d8bff); }
   .ui-notification.is-success { --notification-tone: var(--ui-success, #3fb46b); }
   .ui-notification.is-warning { --notification-tone: var(--ui-warning, #e8a33d); }

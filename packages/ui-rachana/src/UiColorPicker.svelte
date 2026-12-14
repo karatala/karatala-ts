@@ -49,13 +49,13 @@
 <style>
   .picker-content { display: flex; flex-direction: column; min-height: 0; }
   :global(.rachana-color-picker) {
-    --theme-workbench-background: var(--ui-surface);
-    --theme-workbench-surface: var(--ui-menu-surface);
-    --theme-workbench-foreground: var(--ui-text);
-    --theme-workbench-muted: var(--ui-text-muted);
-    --theme-workbench-raised: var(--ui-segment-surface);
-    --theme-workbench-hover: var(--ui-segment-hover);
-    --theme-workbench-accent: var(--ui-accent-fill);
+    --karatala-color-background: var(--ui-surface);
+    --karatala-color-surface: var(--ui-menu-surface);
+    --karatala-color-text: var(--ui-text);
+    --karatala-color-muted: var(--ui-text-muted);
+    --karatala-color-control: var(--ui-segment-surface);
+    --karatala-color-control-hover: var(--ui-segment-hover);
+    --karatala-color-accent: var(--ui-accent-fill);
     --ui-font-normal: 12px;
     --ui-font-small: 11px;
   }

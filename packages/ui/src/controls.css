@@ -5,8 +5,8 @@
   padding: 3px 8px;
   border: 0;
   border-radius: var(--karatala-radius-control, var(--ui-corner-radius, 6px));
-  color: var(--theme-workbench-foreground, var(--karatala-color-text));
-  background: var(--theme-workbench-raised, var(--karatala-color-control));
+  color: var(--karatala-color-text);
+  background: var(--karatala-color-control);
   box-shadow: none;
   text-shadow: none;
   cursor: pointer;
@@ -23,34 +23,34 @@
 @media (prefers-reduced-motion: reduce) { .ui-button.ui-button.ui-button:not(.ui-icon-button-ghost) { transition: none; } }
 
 .ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *):hover:not(:disabled) {
-  color: var(--theme-workbench-foreground, var(--karatala-color-text));
-  background: var(--theme-workbench-hover, var(--karatala-color-control-hover));
+  color: var(--karatala-color-text);
+  background: var(--karatala-color-control-hover);
 }
 
 .ui-button.ui-button.ui-button:is([aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"], .active) {
-  color: var(--theme-workbench-accent, var(--karatala-color-accent));
-  background: color-mix(in srgb, var(--theme-workbench-accent, var(--karatala-color-accent)) 16%, var(--theme-workbench-raised, var(--karatala-color-control)));
+  color: var(--karatala-color-accent);
+  background: color-mix(in srgb, var(--karatala-color-accent) 16%, var(--karatala-color-control));
 }
 
 .ui-button.ui-button.ui-button[data-tone="primary"] {
-  color: var(--theme-workbench-background, var(--karatala-color-background));
-  background: var(--theme-workbench-accent, var(--karatala-color-accent));
+  color: var(--karatala-color-background);
+  background: var(--karatala-color-accent);
   font-weight: var(--ui-weight-strong);
 }
 
 .ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *)[data-tone="primary"]:hover:not(:disabled) {
-  color: var(--theme-workbench-background, var(--karatala-color-background));
-  background: color-mix(in srgb, var(--theme-workbench-accent, var(--karatala-color-accent)) 85%, var(--theme-workbench-foreground, var(--karatala-color-text)));
+  color: var(--karatala-color-background);
+  background: color-mix(in srgb, var(--karatala-color-accent) 85%, var(--karatala-color-text));
 }
 
 .ui-button.ui-button.ui-button[data-tone="danger"] {
   color: var(--delete);
-  background: color-mix(in srgb, var(--delete) 12%, var(--theme-workbench-raised, var(--karatala-color-control)));
+  background: color-mix(in srgb, var(--delete) 12%, var(--karatala-color-control));
 }
 
 .ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *)[data-tone="danger"]:hover:not(:disabled) {
   color: var(--delete);
-  background: color-mix(in srgb, var(--delete) 20%, var(--theme-workbench-raised, var(--karatala-color-control)));
+  background: color-mix(in srgb, var(--delete) 20%, var(--karatala-color-control));
 }
 
 /* Keyboard focus has no outline. A button that rises on mouse hover rises the same way on keyboard focus: up 2 px with the 2 px edge below, and flat again while pressed. Segments, swatches, ghost, close and flat buttons and tab buttons stay in place and show a 2 px bottom line in the edge color, which follows the corner radius. Menu rows show their accent fill instead. The number stepper, switch and select field draw their own focus mark. */
@@ -74,7 +74,7 @@
 .ui-button.ui-button.ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .mini-popup-close):hover:not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
 .ui-button.ui-icon-button.ui-help-button,
 .ui-button.ui-icon-button.ui-help-button:hover:not(:disabled) { background: transparent; }
-.ui-help-button:hover:not(:disabled) { color: var(--theme-workbench-accent, var(--karatala-color-accent)); }
+.ui-help-button:hover:not(:disabled) { color: var(--karatala-color-accent); }
 
 .ui-segmented {
   display: inline-flex;
@@ -96,7 +96,7 @@
 .ui-choice { min-width: 0; max-width: 100%; overflow-x: auto; align-self: start; }
 .ui-choice > .ui-button { flex: 1 0 auto; white-space: nowrap; }
 .ui-choice-field { display: grid; gap: 4px; min-width: 0; }
-.ui-choice-field > span { color: var(--theme-workbench-muted, var(--karatala-color-muted)); font-size: var(--ui-font-small); }
+.ui-choice-field > span { color: var(--karatala-color-muted); font-size: var(--ui-font-small); }
 /* SplitButton uses the .ui-segmented group, so the corners and the 1 px gap match SegmentedControl. */
 .ui-split-button .ui-button.ui-split-menu {
   width: 20px;
@@ -108,12 +108,12 @@
 .ui-dropdown, .ui-dropdown-options {
   --select-radius-field: var(--ui-corner-radius, 6px);
   --select-radius-menu: var(--ui-corner-radius, 6px);
-  --select-text: var(--theme-workbench-foreground, var(--karatala-color-text));
-  --select-field: var(--theme-workbench-input, var(--karatala-color-field));
-  --select-active: var(--theme-workbench-accent, var(--karatala-color-accent));
-  --select-on-active: var(--karatala-color-on-accent, var(--theme-workbench-background, var(--karatala-color-background)));
-  --select-hover: var(--theme-workbench-hover, var(--karatala-color-control-hover));
-  --select-hover-text: var(--theme-workbench-foreground, var(--karatala-color-text));
+  --select-text: var(--karatala-color-text);
+  --select-field: var(--karatala-color-field);
+  --select-active: var(--karatala-color-accent);
+  --select-on-active: var(--karatala-color-on-accent, var(--karatala-color-background));
+  --select-hover: var(--karatala-color-control-hover);
+  --select-hover-text: var(--karatala-color-text);
 }
 .ui-dropdown-options {
   position: relative; z-index: 2100; min-width: var(--ui-dropdown-anchor-width); max-width: var(--ui-dropdown-available-width);
@@ -128,8 +128,8 @@
   border-bottom: 2px solid transparent;
   outline: none;
   border-radius: var(--karatala-radius-field, var(--ui-corner-radius, 6px));
-  color: var(--theme-workbench-foreground, var(--karatala-color-text));
-  background: var(--theme-workbench-input, var(--karatala-color-field));
+  color: var(--karatala-color-text);
+  background: var(--karatala-color-field);
 }
 
 :root :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea):not(.monaco-editor *):focus-visible {
@@ -138,11 +138,11 @@
 }
 
 :root :is(input, select, textarea)[aria-invalid="true"] {
-  background: color-mix(in srgb, var(--delete) 12%, var(--theme-workbench-input, var(--karatala-color-field)));
+  background: color-mix(in srgb, var(--delete) 12%, var(--karatala-color-field));
 }
 
 :root input:is([type="checkbox"], [type="radio"]) {
-  accent-color: var(--theme-workbench-accent, var(--karatala-color-accent));
+  accent-color: var(--karatala-color-accent);
 }
 /* Hold-drag over buttons, icons, keys and other controls must not select them. Text fields and plain text keep their selection. */
 :where(button, [role="button"], [role="menuitem"], [role="menuitemcheckbox"], [role="tab"], [role="switch"], [role="slider"], [role="checkbox"], [role="option"], kbd, svg, img) { -webkit-user-select: none; user-select: none; }

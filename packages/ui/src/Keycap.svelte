@@ -6,9 +6,9 @@
 <kbd class="ui-keycap" class:gray={tone === "gray"} class:red={tone === "red"} class:pulsing class:large>{text}</kbd>
 
 <style>
-  .ui-keycap { --keycap-surface: var(--theme-workbench-foreground, var(--karatala-color-text)); --keycap-text: var(--theme-workbench-background, var(--karatala-color-background)); --keycap-edge: color-mix(in srgb, var(--keycap-surface) 55%, #000); display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center; min-width: 18px; height: 19px; padding: 1px 4px; border: 0; border-radius: 3px; color: var(--keycap-text); background: var(--keycap-surface); box-shadow: 0 4px 0 var(--keycap-edge); font: inherit; font-size: var(--ui-font-small, 11px); font-weight: var(--ui-weight-strong); line-height: 1.2; text-shadow: none; }
+  .ui-keycap { --keycap-surface: var(--karatala-color-text); --keycap-text: var(--karatala-color-background); --keycap-edge: color-mix(in srgb, var(--keycap-surface) 55%, #000); display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center; min-width: 18px; height: 19px; padding: 1px 4px; border: 0; border-radius: 3px; color: var(--keycap-text); background: var(--keycap-surface); box-shadow: 0 4px 0 var(--keycap-edge); font: inherit; font-size: var(--ui-font-small, 11px); font-weight: var(--ui-weight-strong); line-height: 1.2; text-shadow: none; }
   .large { min-width: 22px; height: 22px; font-size: var(--ui-font-normal, 12px); }
-  .gray { --keycap-surface: color-mix(in srgb, var(--theme-workbench-foreground, var(--karatala-color-text)) 72%, var(--theme-workbench-background, var(--karatala-color-background))); }
+  .gray { --keycap-surface: color-mix(in srgb, var(--karatala-color-text) 72%, var(--karatala-color-background)); }
   .red { --keycap-surface: var(--delete); --keycap-text: #fff; }
   .pulsing { animation: keycap-press 3.6s ease-in-out infinite; }
   @keyframes keycap-press {

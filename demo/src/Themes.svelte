@@ -29,8 +29,8 @@
   .theme-cell { min-width: 0; }
   h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
   :global(:root:has(.theme-grid)) {
-    --theme-workbench-background: #15181e; --theme-workbench-surface: #252b35; --theme-workbench-foreground: #e6e9ef; --theme-workbench-muted: #aab3c3;
-    --theme-workbench-raised: #353d4a; --theme-workbench-hover: #414c5d; --theme-workbench-input: #11151b; --theme-workbench-accent: #58a6ff;
+    --karatala-color-background: #15181e; --karatala-color-surface: #252b35; --karatala-color-popup: #252b35; --karatala-color-text: #e6e9ef; --karatala-color-muted: #aab3c3;
+    --karatala-color-control: #353d4a; --karatala-color-control-hover: #414c5d; --karatala-color-field: #11151b; --karatala-color-accent: #58a6ff; --karatala-color-focus: #58a6ff; --karatala-color-on-accent: #15181e;
     --ui-text: #e6e9ef; --ui-text-muted: #aab3c3; --ui-segment-surface: #353d4a; --ui-field-surface: #11151b; --ui-accent: #58a6ff;
   }
   @media (max-width: 760px) { .theme-grid { display: block; } section { display: block; } }

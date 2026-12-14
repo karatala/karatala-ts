@@ -38,7 +38,7 @@
 </header>
 
 <style>
-  .window-heading { display: flex; flex: 0 0 34px; align-items: center; gap: 3px; padding: 3px 5px; background: var(--theme-workbench-background, var(--karatala-color-background)); }
+  .window-heading { display: flex; flex: 0 0 34px; align-items: center; gap: 3px; padding: 3px 5px; background: var(--karatala-color-background); }
   .window-heading.has-center { display: grid; grid-template-columns: minmax(84px, 1fr) min(360px, 45%) minmax(84px, 1fr); column-gap: 0; }
   .window-heading-start { display: flex; align-items: center; gap: 3px; min-width: 0; }
   .window-heading-center { min-width: 0; }

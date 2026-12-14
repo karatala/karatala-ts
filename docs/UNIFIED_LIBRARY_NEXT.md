@@ -42,7 +42,7 @@ This file continues the work of the thread "unified shared UI library". The main
 
 ### Waiting for the user's answer
 
-- [ ] MiniPopup merge (plan line 24). Proposal sent to the user: the shared `MiniPopup` gets the Rachana placement (4 sides, start/center/end alignment, side offset, anchor point, width) and arrow-key navigation between buttons; KoMandir calls (10 places) stay almost the same; `UiMiniPopup` becomes a wrapper that keeps the open state and draws the trigger. Start only after the user agrees.
+- ✅ MiniPopup merge (plan line 24), done 2026-12-14 after the user agreed. Proposal was: the shared `MiniPopup` gets the Rachana placement (4 sides, start/center/end alignment, side offset, anchor point, width) and arrow-key navigation between buttons; KoMandir calls (10 places) stay almost the same; `UiMiniPopup` becomes a wrapper that keeps the open state and draws the trigger. Start only after the user agrees.
 - [ ] ComboButton look and colors: wait for the user's notes.
 - [ ] TextInput and TextArea: compare with what the other applications use.
 - [ ] WindowDialog: both versions kept for now.
@@ -51,7 +51,8 @@ This file continues the work of the thread "unified shared UI library". The main
 
 - [ ] Font weight per preset, only if the user wants different weights.
 - [ ] Check the Keycap press animation for all buttons with a surface and ShortcutHint.
-- [ ] Roles: components read only `--karatala-*`; KoMandir defines the roles; remove the old fallbacks and the overrides in `demo/src/theme-review.css` (plan lines 10, 14, 17).
+- ✅ Roles for KoMandir (2026-12-14): `@karatala/ui` components read only `--karatala-*`, and KoMandir defines the roles with komandir.css (plan line 14).
+- [ ] Remove the component color overrides in `demo/src/theme-review.css` (plan line 17): the theme editor must set the `--karatala-*` roles directly instead of `--theme-editor-*`, so the overrides are not needed.
 - [ ] Compact action rows in the Rachana UiContextMenu: only when an application needs them.
 
 ### Needs the Rachana or Shravanam repositories (not in this workspace)

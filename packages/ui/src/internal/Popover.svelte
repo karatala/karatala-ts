@@ -3,10 +3,12 @@
   import type { HTMLAttributes } from "svelte/elements";
   import { registerOverlay, returnFocus } from "../overlay-focus.ts";
 
-  interface Props extends Pick<HTMLAttributes<HTMLDivElement>, "class" | "style" | "tabindex" | "aria-label" | "aria-labelledby" | "aria-busy" | "onpointerdown" | "oncontextmenu"> {
+  interface Props extends Pick<HTMLAttributes<HTMLDivElement>, "class" | "style" | "tabindex" | "aria-label" | "aria-labelledby" | "aria-busy" | "onpointerdown" | "oncontextmenu" | "onkeydown"> {
     id?: string;
     children: Snippet;
-    onClose(): void;
+    [key: `data-${string}`]: string | boolean | undefined;
+    /** Called on Escape. Return false to keep the popup open and let the key pass. */
+    onClose(): boolean | void;
     onFocusReturn(): void;
     autoFocus?: boolean;
   }
