@@ -11,7 +11,7 @@ New features use a listed control and its existing props, size, spacing, icon sc
 | Task | Start with | Keep explicit |
 | --- | --- | --- |
 | Action or icon action | UiButton; Button (`icon` for icon-only) | Accessible label, disabled state, command callback |
-| Boolean or mixed choice | UiCheckboxButton, UiSwitch; CheckButton/CheckMark, Switch | Mixed state, caption and application value |
+| Boolean or mixed choice | UiCheckboxButton, UiSwitch; CheckButton, RowSweepHandle, Switch | Mixed state, caption and application value |
 | Bounded number | NumberStepper (KoMandir) or UiNumberStepper (Rachana) | One shared field: min/max/step, commit timing and suffix after the number inside the control |
 | Text, search, time or multiline value | UiTextInput, UiTextArea, UiField | Form label, native attributes, draft and validation owner |
 | Document, subtitle or script editor | KoMandir TextEditor | Plain strings, lazy local Monaco engine/worker/theme, draft history, validation and persistence owned by the host |

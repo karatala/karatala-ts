@@ -7,7 +7,6 @@
   "exports": {
     "./Button.svelte": "./src/Button.svelte",
     "./CheckButton.svelte": "./src/CheckButton.svelte",
-    "./CheckMark.svelte": "./src/CheckMark.svelte",
     "./Loading.svelte": "./src/Loading.svelte",
     "./ResizeHandle.svelte": "./src/ResizeHandle.svelte",
     "./ShortcutEditor.svelte": "./src/ShortcutEditor.svelte",

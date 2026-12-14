@@ -1,7 +1,7 @@
 <script lang="ts">
   import { useKomandirUiHost } from "./host";
   const { message } = useKomandirUiHost();
-  import CheckMark from "./CheckMark.svelte";
+  import CheckMark from "./internal/CheckMark.svelte";
 
   let { label, pressed, onclick }: { label: string; pressed: boolean; onclick(): void } = $props();
 </script>

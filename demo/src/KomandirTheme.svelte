@@ -12,7 +12,7 @@
   import MiniPopup from "@karatala/ui/MiniPopup.svelte";
   import Switch from "@karatala/ui/Switch.svelte";
   import Icon from "@karatala/ui/Icon.svelte";
-  import CheckMark from "@karatala/ui/CheckMark.svelte";
+  import RowSweepHandle from "@karatala/ui/RowSweepHandle.svelte";
   import ThemeFields from "./ThemeFields.svelte";
   import { browserColorSampler } from "@karatala/ui/color-sampler.ts";
   import { themeEditing } from "./theme-editing";
@@ -48,7 +48,7 @@
   <ThemeFields bind:text bind:amount />
   <div class="theme-row"><SegmentedControl label="Scope" value={choice} {options} onChange={next => choice = next} /><Button onclick={event => { trigger = event.currentTarget; open = true; }}>Open popup</Button>{#if open}<MiniPopup title="Palette popup" {trigger} onClose={() => open = false} onFocusReturn={() => trigger?.focus()}><p>Popup uses this document's palette.</p><UiTextInput aria-label="Popup sample name" bind:value={text} style={fieldStyle} /><Button onclick={() => open = false}>Close</Button></MiniPopup>{/if}</div>
   <section class="theme-popup-sample ui-mini-popup" aria-label="Always visible popup"><h4>Popup - always visible</h4><p>Text and field colors can be edited above.</p><UiTextInput aria-label="Pinned popup name" bind:value={text} style={fieldStyle} /><Dropdown label="Pinned popup scope" value={choice} {options} onChange={next => choice = next} /><div class="theme-row"><Button tone="primary" onclick={() => status = "Popup save requested"}>Save</Button><Button onclick={() => status = "Popup cancel requested"}>Cancel</Button><Button disabled>Unavailable</Button></div></section>
-  <section class="theme-specific" aria-label="KoMandir specific controls"><h4>KoMandir specifics</h4><span>CheckMark</span><CheckMark {checked} /></section>
+  <section class="theme-specific" aria-label="KoMandir specific controls"><h4>KoMandir specifics</h4><span>RowSweepHandle</span><RowSweepHandle label="Mark row" pressed={checked} onclick={() => checked = !checked} /></section>
   <output class="theme-status" aria-label="Theme example result">{status}</output>
   {#if !compact}<ThemeSwatches />{/if}
 </div>

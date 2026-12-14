@@ -17,7 +17,8 @@ function family(name: string): string {
 }
 const catalog = [];
 for (const variant of ["rachana", "komandir"]) {
-  const directory = `packages/ui-${variant}/src`;
+  const packageName = variant === "rachana" ? "ui-rachana" : "ui";
+  const directory = `packages/${packageName}/src`;
   const demo = (await readFile(resolve(root, `demo/src/${variant === "rachana" ? "Rachana" : "Komandir"}Demos.svelte`), "utf8")).replaceAll("\r\n", "\n");
   const branches = [...demo.matchAll(/(?:\{#if|\{:else if) name\s*===?\s*[^\n]+/g)];
   for (const filename of (await readdir(resolve(root, directory))).filter(filename => filename.endsWith(".svelte")).sort()) {
@@ -33,7 +34,7 @@ for (const variant of ["rachana", "komandir"]) {
     const start = branch.index! + branch[0].indexOf("}") + 1;
     const next = branches.find(branch => branch.index! > start);
     const end = next?.index ?? demo.indexOf("\n  {/if}", start);
-    catalog.push({ id: `${variant}/${name}`, variant, name, family: family(name), importPath: `@karatala/ui-${variant}/${filename}`, props, source, usage: demo.slice(start, end).trim() });
+    catalog.push({ id: `${variant}/${name}`, variant, name, family: family(name), importPath: `@karatala/${packageName}/${filename}`, props, source, usage: demo.slice(start, end).trim() });
   }
 }
 catalog.push({ id: "bootstrap/StartupScreen", variant: "bootstrap", name: "StartupScreen", family: "startup", importPath: "@karatala/ui-bootstrap", source: "packages/ui-bootstrap/src/index.ts + markup.ts + styles.css", props: "startupMarkup({ title, logoUrl, labels? }): string\nconnectStartup(root, { labels?, actions: { copy(text): Promise<void>, reload(): void, window?: { minimize(), maximize(), close() } } })\nController: setStatus(message), showError(message), complete(), dispose()", usage: 'import { startupMarkup, connectStartup } from "@karatala/ui-bootstrap";\nimport "@karatala/ui-bootstrap/styles.css";\n\ndocument.body.insertAdjacentHTML("beforeend", startupMarkup({ title: "Example", logoUrl: "./icon.svg" }));\nconst startup = connectStartup(document.getElementById("startup")!, {\n  actions: { copy: text => navigator.clipboard.writeText(text), reload: () => location.reload() },\n});\n// Mount succeeded: startup.complete(). Failure: startup.showError(displayMessage).' });

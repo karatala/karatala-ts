@@ -2,8 +2,8 @@
   import type { HTMLButtonAttributes } from "svelte/elements";
   import { tick } from "svelte";
   import "./switch.css";
-  type Props = Omit<HTMLButtonAttributes, "type" | "role" | "aria-checked" | "onclick" | "children"> & { checked: boolean; label: string; description?: string; compact?: boolean; onChange(checked: boolean): void };
-  let { checked, label, description, compact = false, class: className = "", title, onChange, ...attributes }: Props = $props();
+  type Props = Omit<HTMLButtonAttributes, "type" | "role" | "aria-checked" | "onclick" | "children"> & { checked: boolean; label: string; /** Visible text; defaults to label. */ text?: string; description?: string; compact?: boolean; onChange(checked: boolean): void };
+  let { checked, label, text, description, compact = false, class: className = "", title, onChange, ...attributes }: Props = $props();
   const controlId = $props.id();
 </script>
 
@@ -24,7 +24,7 @@
   }}>
   {#if !compact}
     <span class="ui-switch-copy">
-      <span>{label}</span>
+      <span>{text ?? label}</span>
       {#if description}
         <small id={`${controlId}-description`}>{description}</small>
       {/if}

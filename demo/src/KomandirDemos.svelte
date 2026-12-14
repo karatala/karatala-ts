@@ -6,7 +6,6 @@
   import palettes from "./palettes.json";
   import Button from "@karatala/ui/Button.svelte";
   import CheckButton from "@karatala/ui/CheckButton.svelte";
-  import CheckMark from "@karatala/ui/CheckMark.svelte";
   import ColorPicker from "@karatala/ui/ColorPicker.svelte";
   import { browserColorSampler } from "@karatala/ui/color-sampler.ts";
   import ColumnHeader from "@karatala/ui/ColumnHeader.svelte";
@@ -31,6 +30,7 @@ import ResizeHandle from "@karatala/ui/ResizeHandle.svelte";
   import RowSweepHandle from "@karatala/ui/RowSweepHandle.svelte";
   import SegmentedControl from "@karatala/ui/SegmentedControl.svelte";
   import ShortcutHint from "@karatala/ui/ShortcutHint.svelte";
+  import ShortcutEditor from "@karatala/ui/ShortcutEditor.svelte";
   import SplitButton from "@karatala/ui/SplitButton.svelte";
   import SvgIcon from "@karatala/ui/SvgIcon.svelte";
   import Switch from "@karatala/ui/Switch.svelte";
@@ -43,6 +43,7 @@ import ResizeHandle from "@karatala/ui/ResizeHandle.svelte";
   let { name }: { name: string } = $props();
   let value=$state("all"); let color=$state("#4e7aff"); let checked=$state(false); const demoTabs=["Documents","Downloads","Projects"]; let demoTab=$state("Documents"); let disabled=$state(false); let open=$state(false); let status=$state("Ready"); let width=$state(180); let ascending=$state(true); let trigger=$state<HTMLElement|null>(null);
   let bindings=$state({"sample.save":[{ctrl:true,key:"s"}]});
+  let saveShortcuts=$state<{ctrl?:boolean;meta?:boolean;key:string}[]>([{ctrl:true,key:"s"}]);
   let iconValue=$state<string>(); let keycapPulsing=$state(true); let stepperValue=$state(75);
   let editorText=$state("A local, editable document.\nNo files or network are used by this example.");
   let editorReadOnly=$state(false);
@@ -72,7 +73,7 @@ import ResizeHandle from "@karatala/ui/ResizeHandle.svelte";
   {#if name==="TextEditor"}<div class="preview-tools"><Button disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||"text";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</Button><CheckButton label="Read only" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style="width:100%;height:320px"><TextEditor bind:this={textEditor} label="Example document" language="markdown" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status="Cannot start the local editor"} /></div>
   {:else if name==="Button"}<Button {disabled} onclick={()=>status="Default clicked"}>Default</Button><Button tone="primary" {disabled} onclick={()=>status="Saved"}>Save</Button><Button tone="danger" {disabled}>Remove</Button><Button flat {disabled}>Flat</Button><Button icon label="Close example" {disabled} onclick={()=>status="Close requested"}><Icon name="sharedControls.remove" /></Button><Button icon ghost label="Ghost close example" {disabled}><Icon name="sharedControls.remove" /></Button>
     {:else if name==="CheckButton"}<CheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} />
-  {:else if name==="CheckMark"}<CheckMark checked={false} /><CheckMark checked /><CheckMark checked size={14} />
+  
   {:else if name==="Switch"}<Switch label="Automatic mode" {checked} {disabled} onChange={next=>checked=next} /><Switch label="Automatic mode without text" compact {checked} {disabled} onChange={next=>checked=next} />
   {:else if name==="ColorPicker"}<ColorPicker label="Item color" value={color} colorSampler={browserColorSampler()} draggable onChange={next=>{color=next;status="Committed color: "+next;}} />
   {:else if name==="Dropdown"}<div style="width:240px;max-width:100%"><Dropdown label="File scope" {value} {options} {disabled} onChange={select} /></div>
@@ -85,7 +86,8 @@ import ResizeHandle from "@karatala/ui/ResizeHandle.svelte";
   
 {:else if name==="Loading"}<Loading label="Loading sample" /><span>Inline <Loading label="Loading inline" size={14} inline /> dots <Loading label="Loading dots" size={14} inline tone="muted" kind="dots" /></span>
 {:else if name==="ResizeHandle"}<div style="display:flex;height:80px"><div style:width={width+"px"} style="background:var(--karatala-color-control,#333)">Panel {width}px</div><ResizeHandle label="Resize panel" value={width} minimum={80} maximum={320} onchange={(next)=>width=next} onreset={()=>width=180} /><div style="flex:1"></div></div><div style="display:flex;height:80px"><div style:width={width+"px"}>With grip</div><ResizeHandle label="Resize panel with grip" grip value={width} minimum={80} maximum={320} onchange={(next)=>width=next} /></div>
-{:else if name==="Keycap"}<Keycap text="Ctrl" pulsing={keycapPulsing} /><Keycap text="Enter" tone="gray" /><Keycap text="Esc" tone="red" /><Keycap text="Ctrl" large pulsing={keycapPulsing} /><Keycap text="F5" tone="red" large /><Switch label="Animate" checked={keycapPulsing} onChange={next => keycapPulsing = next} />
+{:else if name==="ShortcutEditor"}<ShortcutEditor label="Save" bindings={saveShortcuts} defaults={[{ctrl:true,key:"s"}]} {disabled} onchange={next=>{saveShortcuts=next;status="Save: "+next.length+" shortcut(s)";}} /><span class="status">{status}</span>
+  {:else if name==="Keycap"}<Keycap text="Ctrl" pulsing={keycapPulsing} /><Keycap text="Enter" tone="gray" /><Keycap text="Esc" tone="red" /><Keycap text="Ctrl" large pulsing={keycapPulsing} /><Keycap text="F5" tone="red" large /><Switch label="Animate" checked={keycapPulsing} onChange={next => keycapPulsing = next} />
   {:else if name==="ShortcutHint"}<ShortcutHint bindings={[{ctrl:true,key:"s"},{meta:true,key:"s"}]} />
   {:else if name==="Icon"}
     <Icon name="sharedControls.check" />

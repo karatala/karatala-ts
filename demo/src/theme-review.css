@@ -67,7 +67,7 @@
 /* The reviewed popup colors also win over the Rachana shell-menu surface, so a popup stays darker than its fields. */
 :root[data-theme-preview-mode] .ui-mini-popup.ui-mini-popup.ui-mini-popup { color: var(--theme-editor-popup-text); background: var(--theme-editor-popup-background); }
 :root[data-theme-preview-mode] .ui-dropdown-options [data-highlighted]:not([data-disabled]) { color: var(--theme-editor-accent-text); background: var(--theme-editor-accent-background); }
-:root[data-theme-preview-mode] :is(.switch-track.is-checked, .ui-switch[aria-checked="true"] .ui-switch-track) { background: var(--theme-editor-accent-background); }
+:root[data-theme-preview-mode] .ui-switch[aria-checked="true"] .ui-switch-track { background: var(--theme-editor-accent-background); }
 :root[data-theme-preview-mode] .ui-switch { color: var(--theme-editor-panel-text); }
 :root[data-theme-preview-mode] .color-picker-form .color-picker-input { --theme-workbench-input: var(--theme-editor-input-background); --theme-workbench-foreground: var(--theme-editor-input-text); --ui-field-surface: var(--theme-editor-input-background); --ui-text: var(--theme-editor-input-text); color: var(--theme-editor-input-text); background: var(--theme-editor-input-background); }
 :root[data-theme-preview-mode] .ui-segmented-group.is-plain { --ui-accent: var(--theme-editor-accent-background); }

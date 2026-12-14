@@ -77,7 +77,7 @@
     "importPath": "@karatala/ui-rachana/UiContextMenu.svelte",
     "props": "let { children, label, onopen, onselect, actionsFor, holdOnMouse = false, holdOnControls = true, class: className = \"shell-menu\" }: { children: Snippet; label: string; holdOnMouse?: boolean; holdOnControls?: boolean; onopen?: () => void; onselect?: () => void; actionsFor?: (target: Element, clientX?: number) => ContextMenuAction[]; class?: string } = $props()",
     "source": "packages/ui-rachana/src/UiContextMenu.svelte",
-    "usage": "<UiContextMenu label=\"Sample actions\" actionsFor={()=>[{label:\"Open\",path:uiIcons.arrowRight,run:()=>status=\"Open requested\"},{label:\"Copy\",run:()=>status=\"Copy requested\"},{label:\"Disabled action\",disabled:true,run:()=>{}},{label:\"Delete\",path:uiIcons.close,danger:true,run:()=>status=\"Delete requested\"}]}><UiButton label=\"Context menu target\" text=\"Right-click or Shift+F10\" {disabled} /></UiContextMenu>"
+    "usage": "<UiContextMenu label=\"Sample actions\" actionsFor={()=>[{label:\"Open\",path:uiIcons.arrowRight,run:()=>status=\"Open requested\"},{label:\"Copy\",run:()=>status=\"Copy requested\"},{label:\"Disabled action\",disabled:true,run:()=>{}},{label:\"Delete\",path:uiIcons.close,danger:true,run:()=>status=\"Delete requested\"}]}><UiButton label=\"Context menu target\" text=\"Right-click or Shift+F10\" {disabled} /></UiContextMenu><UiContextMenu label=\"Grouped actions\" actionsFor={()=>[{heading:\"Track 1\"},{label:\"Rename\",run:()=>status=\"Rename requested\"},{label:\"Move to\",children:[{label:\"Top\",run:()=>status=\"Move to top\"},{label:\"Bottom\",run:()=>status=\"Move to bottom\"}]},{separator:true},{label:\"Delete\",path:uiIcons.close,danger:true,run:()=>status=\"Delete requested\"}]}><UiButton label=\"Grouped menu target\" text=\"Heading, separator and submenu\" {disabled} /></UiContextMenu>"
   },
   {
     "id": "rachana/UiFavoriteButton",
@@ -255,7 +255,7 @@
     "name": "UiShortcutEditor",
     "family": "help",
     "importPath": "@karatala/ui-rachana/UiShortcutEditor.svelte",
-    "props": "let { label, bindings, defaults, disabled = false, onchange }: { label: string; bindings: readonly KeyboardShortcut[]; defaults?: readonly KeyboardShortcut[]; disabled?: boolean; onchange(bindings: KeyboardShortcut[]): void } = $props()",
+    "props": "",
     "source": "packages/ui-rachana/src/UiShortcutEditor.svelte",
     "usage": "<div style=\"display:grid;gap:12px\"><UiShortcutEditor label=\"Save\" bindings={shortcutBindings} defaults={[{ ctrl: true, key: \"s\" }, { meta: true, key: \"s\" }]} {disabled} onchange={next => { shortcutBindings = next; status = \"Save: \" + next.length + \" shortcut(s)\"; }} /><UiShortcutEditor label=\"Unassigned command\" bindings={emptyBindings} {disabled} onchange={next => { emptyBindings = next; status = \"Unassigned: \" + next.length + \" shortcut(s)\"; }} /></div>"
   },
@@ -378,16 +378,6 @@
     "props": "let { checked, label, title, disabled = false, dense = false, fill = false, onChange }: { checked: boolean; label: string; title?: string; disabled?: boolean; dense?: boolean; fill?: boolean; onChange(checked: boolean): void } = $props()",
     "source": "packages/ui/src/CheckButton.svelte",
     "usage": "<CheckButton label=\"Include folders\" {checked} {disabled} onChange={next=>checked=next} />"
-  },
-  {
-    "id": "komandir/CheckMark",
-    "variant": "komandir",
-    "name": "CheckMark",
-    "family": "checks",
-    "importPath": "@karatala/ui/CheckMark.svelte",
-    "props": "let { checked, size = 18 }: { checked: boolean; size?: 14 | 16 | 18 } = $props()",
-    "source": "packages/ui/src/CheckMark.svelte",
-    "usage": "<CheckMark checked={false} /><CheckMark checked /><CheckMark checked size={14} />"
   },
   {
     "id": "komandir/ColorPicker",
@@ -610,6 +600,16 @@
     "usage": "<SegmentedControl label=\"File scope\" {value} {options} {disabled} onChange={select} />"
   },
   {
+    "id": "komandir/ShortcutEditor",
+    "variant": "komandir",
+    "name": "ShortcutEditor",
+    "family": "help",
+    "importPath": "@karatala/ui/ShortcutEditor.svelte",
+    "props": "let { label, bindings, defaults, disabled = false, conflict = false, onchange, translate }: {\n    label: string; bindings: readonly KeyboardShortcut[]; defaults?: readonly KeyboardShortcut[]; disabled?: boolean;\n    /** Marks the shortcuts red when the application found a conflict with another command. */ conflict?: boolean;\n    onchange(bindings: KeyboardShortcut[]): void;\n    /** Host translation; defaults to the KoMandir UI host. */ translate?: (text: string, values?: Record<string, string | number>) => string;\n  } = $props()",
+    "source": "packages/ui/src/ShortcutEditor.svelte",
+    "usage": "<ShortcutEditor label=\"Save\" bindings={saveShortcuts} defaults={[{ctrl:true,key:\"s\"}]} {disabled} onchange={next=>{saveShortcuts=next;status=\"Save: \"+next.length+\" shortcut(s)\";}} /><span class=\"status\">{status}</span>"
+  },
+  {
     "id": "komandir/ShortcutHint",
     "variant": "komandir",
     "name": "ShortcutHint",
@@ -645,7 +645,7 @@
     "name": "Switch",
     "family": "checks",
     "importPath": "@karatala/ui/Switch.svelte",
-    "props": "type Props = Omit<HTMLButtonAttributes, \"type\" | \"role\" | \"aria-checked\" | \"onclick\" | \"children\"> & { checked: boolean; label: string; description?: string; compact?: boolean; onChange(checked: boolean): void };\n\nlet { checked, label, description, compact = false, class: className = \"\", title, onChange, ...attributes }: Props = $props()",
+    "props": "type Props = Omit<HTMLButtonAttributes, \"type\" | \"role\" | \"aria-checked\" | \"onclick\" | \"children\"> & { checked: boolean; label: string; /** Visible text; defaults to label. */ text?: string; description?: string; compact?: boolean; onChange(checked: boolean): void };\n\nlet { checked, label, text, description, compact = false, class: className = \"\", title, onChange, ...attributes }: Props = $props()",
     "source": "packages/ui/src/Switch.svelte",
     "usage": "<Switch label=\"Automatic mode\" {checked} {disabled} onChange={next=>checked=next} /><Switch label=\"Automatic mode without text\" compact {checked} {disabled} onChange={next=>checked=next} />"
   },
