@@ -1,0 +1,62 @@
+# Unified library: next steps (handoff 2026-12-14)
+
+This file continues the work of the thread "unified shared UI library". The main plan is `docs/UNIFIED_LIBRARY_PLAN.md`. This file holds the working context that the plan does not hold.
+
+## Goal
+
+- One shared UI library: `@karatala/ui` (folder `packages/ui`). `@karatala/ui-rachana` components become thin wrappers that import `@karatala/ui/X.svelte`.
+- One implementation per control. No "crutch" exception rules.
+- The user wants work in big batches, with a short commit message in simple English for each commit.
+
+## Working folders and tools
+
+- KoMandir app repo: `T:\1tb bak\programs\bun\folder-sync`, branch `dev`.
+- Shared repo (submodule, karatala-ts): `folder-sync\vendor\shared`. Commits stay local. Never push.
+- Demo: http://127.0.0.1:3212 (the user's own process). Theme pages: `/theme-preview/rachana`, `/theme-preview/komandir`. After a change of package exports, touch `demo/vite.config.ts` to restart Vite.
+- KoMandir dev server: http://127.0.0.1:3210. Start: `$env:FOLDER_SYNC_OPEN_BROWSER='false'; bun run dev` (background).
+- KoMandir uses an installed copy of the shared package. After a shared change:
+  1. `bun install --ignore-scripts --force` in `folder-sync`.
+  2. Restart the dev server. After stop, check that nothing listens on port 3210 (`netstat -ano | Select-String ':3210 .*LISTEN'`). Old bun watch processes can survive the stop; find them with `Get-CimInstance Win32_Process` (command line contains `server.ts`) and stop only your own ones.
+  3. Reload the page.
+- Checks: `bun run check:demo` in `vendor/shared`; `bun run typecheck` in `folder-sync` (3 old warnings are expected).
+- Demo catalog: `bun scripts/update-catalog.ts` in `vendor/shared`. Each component in `packages/ui/src` and `packages/ui-rachana/src` needs a live example branch in `KomandirDemos.svelte` or `RachanaDemos.svelte`.
+- Browser checks: `:focus-visible` needs real Tab key presses, not `focus()` from JS.
+
+## Rules learned in this thread
+
+- Visual changes are committed only after the user says "ok" (or a clear thanks/continue). Non-visual changes may be committed at once.
+- Never commit `vendor/shared/docs/ui-decisions.json` and the parent repo `.vscode/tasks.json` (user files).
+- A native checkbox is allowed only inside CheckButton or a table cell (RowSweepHandle).
+- Font sizes: only `var(--ui-font-normal, 12px)` and `var(--ui-font-small, 11px)`.
+- No decorative borders or shadows. Do not delete files; move them to `T:\1tb bak\programs\bun\.deleted\`.
+- Focus look (now in package components): buttons have no outline. A button with a surface rises 2px with the edge color `--karatala-color-edge`. Other buttons, fields, select trigger and stepper show a 2px bottom line in the edge color.
+
+## Done in this thread (latest commits)
+
+- Shared `a418c45`: focus styles moved from the demo trial into components; menu rows use primary fill; ShortcutEditor replaces a shortcut on click; NumberStepper updates a bound value and clears an empty optional field.
+- Shared `cc1be72`: NumberStepper shows value and native placeholder in field mode.
+- Shared `3a44601`: Rachana UiSwitch wraps shared Switch; CheckMark is internal (`packages/ui/src/internal`); catalog script uses `packages/ui`; ShortcutEditor demo example.
+- App `185bc28f`, `6b43adda`, `d1279ed4`, `7922f190`: shared pins, stepper translations, file color rule fields use NumberStepper, review page row mark uses RowSweepHandle, file color icon effect flags use CheckButton.
+
+## Next steps
+
+### Waiting for the user's answer
+
+- [ ] MiniPopup merge (plan line 24). Proposal sent to the user: the shared `MiniPopup` gets the Rachana placement (4 sides, start/center/end alignment, side offset, anchor point, width) and arrow-key navigation between buttons; KoMandir calls (10 places) stay almost the same; `UiMiniPopup` becomes a wrapper that keeps the open state and draws the trigger. Start only after the user agrees.
+- [ ] ComboButton look and colors: wait for the user's notes.
+- [ ] TextInput and TextArea: compare with what the other applications use.
+- [ ] WindowDialog: both versions kept for now.
+
+### Can be done in this workspace
+
+- [ ] Font weight per preset, only if the user wants different weights.
+- [ ] Check the Keycap press animation for all buttons with a surface and ShortcutHint.
+- [ ] Roles: components read only `--karatala-*`; KoMandir defines the roles; remove the old fallbacks and the overrides in `demo/src/theme-review.css` (plan lines 10, 14, 17).
+- [ ] Compact action rows in the Rachana UiContextMenu: only when an application needs them.
+
+### Needs the Rachana or Shravanam repositories (not in this workspace)
+
+- [ ] Rachana settings use ShortcutEditor.
+- [ ] Remove the UiPickerFilter demo use and move the component to `.deleted`.
+- [ ] Replace TimelineMarkerName with UiField and UiTextInput in TimelineRuler and ArrangerWorkspace.
+- [ ] Move KoMandir, Rachana and Shravanam imports to `@karatala/ui`, one application at a time, with the user's delivery decision for each pin.
