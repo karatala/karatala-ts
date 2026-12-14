@@ -168,7 +168,7 @@
   <Button tabindex={-1} class="ui-number-step" aria-label={message("Decrease {value1}", { value1: label })} disabled={locked || displayed <= lower} onclick={() => stepValue(-1)}>−</Button>
   {#if field || editable && !mobile}
     <div class="stepper-center">
-      <input bind:this={input} {...field} class="ui-number-stepper-input" data-hold-action type="number" value={draft !== null || placeholder === undefined ? displayedText : ""} {placeholder} {disabled} {min} {max} step={allowFractionalInput ? "any" : step} aria-label={label} onpointerdown={dragStart} onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={cancelDrag} onlostpointercapture={cancelDrag} oninput={edit} onchange={change} />
+      <input bind:this={input} {...field} class="ui-number-stepper-input" data-hold-action type="number" value={draft !== null || placeholder === undefined || field ? displayedText : ""} {placeholder} {disabled} {min} {max} step={allowFractionalInput ? "any" : step} aria-label={label} onpointerdown={dragStart} onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={cancelDrag} onlostpointercapture={cancelDrag} oninput={edit} onchange={change} />
     </div>
     {@render unit()}
   {:else}

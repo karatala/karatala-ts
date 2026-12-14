@@ -78,4 +78,4 @@ For each one, first show the user where it is used and what replaces it. Remove 
 ## Stage 6 - consumers
 
 - [ ] Move KoMandir, Rachana and Shravanam imports to `@karatala/ui`, one application at a time, with the user's delivery decision for each pin.
-- ✅ KoMandir number inputs use NumberStepper (2026-12-14), 21 of 29. [ ] Three optional fields in the file color rules (empty means "Any") need a way to clear the value; the review page Playground keeps its 2 native inputs.
+- ✅ KoMandir number inputs use NumberStepper (2026-12-14), 21 of 29. ✅ The three optional fields in the file color rules (empty means "Any") use NumberStepper too (2026-12-14): in field mode it shows the value and the native placeholder when empty, and with bind:value only an emptied field clears the value; the review page Playground keeps its 2 native inputs.
