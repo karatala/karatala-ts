@@ -297,6 +297,11 @@
 .modal-dialog .dialog-title-end .ui-button { flex: 0 0 auto; }
 .modal-dialog .dialog-header .ui-button { height: var(--ui-tab-button-height, 26px); min-height: var(--ui-tab-button-height, 26px); }
 .modal-dialog .dialog-header .ui-button.is-icon { box-sizing: border-box; width: var(--ui-tab-button-height, 26px); min-width: var(--ui-tab-button-height, 26px); }
+.dialog-header.is-title-start { grid-template-columns: max-content minmax(0, 1fr) max-content; }
+.dialog-header.is-title-start .modal-title { text-align: start; }
+/* Header buttons are icons without a surface: transparent in every state, no rise, and they glow on mouse hover. */
+.modal-dialog .dialog-header .ui-button.ui-button.ui-button.is-icon:not(.is-active), .modal-dialog .dialog-header .ui-button.ui-button.ui-button.is-icon:not(.is-active):is(:hover, :active, :focus) { background: transparent; box-shadow: none; transform: none; }
+.modal-dialog .dialog-header .ui-button.ui-button.ui-button.is-icon:hover:not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
 .dialog-resize-handle { position: absolute; z-index: 3; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; touch-action: none; background: transparent; }
 .dialog-resize-handle:is(:hover:where([data-ui-hover="true"] *), :focus-visible, .is-resizing) { background: var(--resize-highlight, var(--ui-accent, var(--karatala-color-focus))); }
 .settings-page .setting-toggle > .ui-switch.ui-button { width: auto; }

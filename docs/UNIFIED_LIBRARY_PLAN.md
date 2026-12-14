@@ -34,7 +34,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 
 ## Stage 3 - components to fix (answer "edit")
 
-- [ ] WindowTitleBar: button styles, optional header buttons such as help, title position. Rachana has many window popups with complex headers.
+- ✅ WindowTitleBar (2026-12-14): one header layout in WindowTitleBar and ModalDialog (start buttons, title, end buttons, close last), titleAlign start or center, red close cross without surface, header icon buttons without surface that glow on hover. [ ] Move the KoMandir window close buttons to the onclose option in stage 6.
 - ✅ Field (answered earlier): UiField has label left, label above and no visible label. [ ] TextInput, TextArea: compare with what the other applications use.
 - ✅ FloatingToolbar (done earlier): centered icons, right click shows the detailed help.
 - ✅ Loading (done earlier): size, inline, tone and kind options. [ ] Replace the separate spinners listed in ui-rachana AGENTS.

@@ -9,7 +9,7 @@
   import { useWindowLayouts } from "./host";
   import { fitDialogGeometry, logicalDialogWorkarea, type DialogWorkarea } from "./dialog-layout";
 
-  let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, modal = true, stretchContent = false, translate: translateLabel, class: className = "" }: {
+  let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, titleAlign = "center", modal = true, stretchContent = false, translate: translateLabel, class: className = "" }: {
     title: string;
     layoutKey: string;
     onclose?: () => void;
@@ -19,6 +19,8 @@
     titleStart?: Snippet;
     titleEnd?: Snippet;
     showTitle?: boolean;
+    /** Title position in the header: "center" (default) or "start" after the start buttons. */
+    titleAlign?: "start" | "center";
     modal?: boolean;
     stretchContent?: boolean;
     class?: string;
@@ -216,6 +218,7 @@
 {#snippet windowContent()}
   <div
     class="dialog-header"
+    class:is-title-start={titleAlign === "start"}
     class:is-moving={gesture !== null && !gesture.resize}
     role="presentation"
     onpointerdown={event => startGesture(event)}
