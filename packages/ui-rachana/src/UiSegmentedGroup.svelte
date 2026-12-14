@@ -15,5 +15,8 @@
   .ui-segmented-group > :global(.ui-button:not(.is-fill-width)) { flex: 0 0 auto !important; }
   .ui-segmented-group > :global(.ui-segmented-control) { flex: 1 1 auto; border-radius: 0; background: transparent; }
   .ui-segmented-group :global(.ui-button), .ui-segmented-group :global(.ui-text-input) { border-radius: 0 !important; }
+  /* The group does not clip raised segments, so the outer segments carry the group corners themselves. Plain groups have no surface and keep square segments. */
+  .ui-segmented-group:not(.is-plain) > :global(:is(.ui-button, .ui-text-input, .ui-segmented-control):first-child) { border-start-start-radius: var(--karatala-radius-control, 4px) !important; border-end-start-radius: var(--karatala-radius-control, 4px) !important; }
+  .ui-segmented-group:not(.is-plain) > :global(:is(.ui-button, .ui-text-input, .ui-segmented-control):last-child) { border-start-end-radius: var(--karatala-radius-control, 4px) !important; border-end-end-radius: var(--karatala-radius-control, 4px) !important; }
   .ui-segmented-group :global(.ui-button.is-icon:not(.is-fill-width)) { box-sizing: border-box; flex: 0 0 auto !important; width: var(--ui-tab-button-height, 26px); min-width: var(--ui-tab-button-height, 26px); max-width: var(--ui-tab-button-height, 26px); padding: 3px; }
 </style>
