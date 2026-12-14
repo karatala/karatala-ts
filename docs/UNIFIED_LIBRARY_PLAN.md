@@ -17,7 +17,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 
 ## Stage 2 - components to merge (answer "merge")
 
-- [ ] Button: one button. The two large Rachana buttons: find where they are used, then keep them as a size option or drop them.
+- ✅ Button (2026-12-14): the two large Rachana buttons were only demo examples of the UiButton size, width and iconSize options (32 px close, 40 px rectangular action). They are not separate buttons. Shravanam uses these sizes: Player back and forward (32 px), RecordingCard and LibraryAddPopup round primary buttons (36 px), and UiSwipeAction actions (44 px). Keep size as an option of the one button.
 - ✅ CheckButton (done earlier, see ui-rachana AGENTS): equal gap on 3 sides, dense 16 px mark, fill option, square icon-only, table cell without outer surface and with a contrast mark, shared check line. KoMandir CheckButton uses the same gap, line and accent colors. Left: one component after the rename.
 - ✅ Switch: one middle style (2026-12-13). Both use the same grey track (muted 40% over control), the same hover, and the track rises with an edge on Tab focus instead of a ring. Text is optional in both (UiSwitch text="", Switch compact). [ ] One component after the rename.
 - ✅ MiniPopup: UiMiniPopup is the base (2026-12-13). It has the KoMandir focus rule (first field focused and selected on every opening), closes on the same trigger, and has an optional title header with a close cross. No bottom close button. [ ] Replace KoMandir MiniPopup with it in stage 6.
