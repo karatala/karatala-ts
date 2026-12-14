@@ -127,6 +127,15 @@
     if (gesture.target.hasPointerCapture(gesture.pointerId)) gesture.target.releasePointerCapture(gesture.pointerId);
   }
   function cancelInteraction() { cancelDrag(); cancel(); }
+  // Window listeners are added from the element, so the stepper also works in hosts that bundle Svelte without <svelte:window> support for this file.
+  $effect(() => {
+    const view = control?.ownerDocument.defaultView;
+    if (!view) return;
+    view.addEventListener("pointerdown", outside, true);
+    view.addEventListener("keydown", keyDown, true);
+    view.addEventListener("blur", cancelInteraction);
+    return () => { view.removeEventListener("pointerdown", outside, true); view.removeEventListener("keydown", keyDown, true); view.removeEventListener("blur", cancelInteraction); };
+  });
   function edit(event: Event & { currentTarget: HTMLInputElement }) {
     if (field?.oninput) field.oninput(event);
     else if (field && !field.onchange) {
@@ -146,7 +155,6 @@
   }
 </script>
 
-<svelte:window onpointerdowncapture={outside} onkeydowncapture={keyDown} onblur={cancelInteraction} />
 
 {#snippet unit()}
   {#if suffixText}
