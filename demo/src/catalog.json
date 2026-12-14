@@ -77,7 +77,7 @@
     "importPath": "@karatala/ui-rachana/UiContextMenu.svelte",
     "props": "let { children, label, onopen, onselect, actionsFor, holdOnMouse = false, holdOnControls = true, class: className = \"shell-menu\" }: { children: Snippet; label: string; holdOnMouse?: boolean; holdOnControls?: boolean; onopen?: () => void; onselect?: () => void; actionsFor?: (target: Element, clientX?: number) => ContextMenuAction[]; class?: string } = $props()",
     "source": "packages/ui-rachana/src/UiContextMenu.svelte",
-    "usage": "<UiContextMenu label=\"Sample actions\" actionsFor={()=>[{label:\"Open\",run:()=>status=\"Open requested\"},{label:\"Copy\",run:()=>status=\"Copy requested\"}]}><UiButton label=\"Context menu target\" text=\"Right-click or Shift+F10\" {disabled} /></UiContextMenu>"
+    "usage": "<UiContextMenu label=\"Sample actions\" actionsFor={()=>[{label:\"Open\",path:uiIcons.arrowRight,run:()=>status=\"Open requested\"},{label:\"Copy\",run:()=>status=\"Copy requested\"},{label:\"Disabled action\",disabled:true,run:()=>{}},{label:\"Delete\",path:uiIcons.close,danger:true,run:()=>status=\"Delete requested\"}]}><UiButton label=\"Context menu target\" text=\"Right-click or Shift+F10\" {disabled} /></UiContextMenu>"
   },
   {
     "id": "rachana/UiFavoriteButton",
@@ -155,9 +155,9 @@
     "name": "UiMiniPopup",
     "family": "windows",
     "importPath": "@karatala/ui-rachana/UiMiniPopup.svelte",
-    "props": "let { children, trigger, anchorElement, anchorPoint, label, initialFocus, restoreFocus = true, open = $bindable(false), onbeforeclose, onopenchange, class: className = \"\", width = 288, align = \"end\", side = \"bottom\", sideOffset = 6, viewportPadding = 12 }: {\n    children: Snippet;\n    trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; \"aria-haspopup\": \"dialog\"; \"aria-expanded\": boolean; \"aria-controls\": string | undefined }]>;\n    anchorElement?: HTMLElement;\n    anchorPoint?: { x: number; y: number };\n    label?: string;\n    initialFocus?: string;\n    restoreFocus?: boolean;\n    open?: boolean;\n    onbeforeclose?: () => boolean;\n    onopenchange?: (open: boolean, returnFocus?: boolean) => void;\n    class?: string;\n    width?: number;\n    align?: \"start\" | \"center\" | \"end\";\n    side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n    sideOffset?: number;\n    viewportPadding?: number;\n  } = $props()",
+    "props": "let { children, trigger, anchorElement, anchorPoint, label, title, initialFocus, restoreFocus = true, pending = false, open = $bindable(false), onbeforeclose, onopenchange, class: className = \"\", width = 288, align = \"end\", side = \"bottom\", sideOffset = 6, viewportPadding = 12 }: {\n    children: Snippet;\n    trigger?: Snippet<[{ onclick: (event: MouseEvent) => void; \"aria-haspopup\": \"dialog\"; \"aria-expanded\": boolean; \"aria-controls\": string | undefined }]>;\n    anchorElement?: HTMLElement;\n    anchorPoint?: { x: number; y: number };\n    label?: string;\n    /** Optional visible title; a header with the title and a close button is shown inside the popup. */\n    title?: string;\n    initialFocus?: string;\n    restoreFocus?: boolean;\n    /** While true (for example during color sampling) outside presses, window blur and Escape do not close the popup. */\n    pending?: boolean;\n    open?: boolean;\n    onbeforeclose?: () => boolean;\n    onopenchange?: (open: boolean, returnFocus?: boolean) => void;\n    class?: string;\n    width?: number;\n    align?: \"start\" | \"center\" | \"end\";\n    side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n    sideOffset?: number;\n    viewportPadding?: number;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiMiniPopup.svelte",
-    "usage": "<UiMiniPopup bind:open label=\"Memory popup\">{#snippet trigger(attributes)}<UiButton {...attributes} label=\"Open popup\" text=\"Open popup\" {disabled} />{/snippet}<UiTextInput aria-label=\"Popup text\" bind:value={text} /><UiColorPicker label=\"Popup item color\" value={text.startsWith(\"#\") ? text : \"#4e7aff\"} onchange={next => { text = next; status = \"Committed color: \" + next; }} /><UiButton label=\"Close popup\" text=\"Close\" onclick={()=>open=false} /></UiMiniPopup>"
+    "usage": "<UiMiniPopup bind:open label=\"Memory popup\">{#snippet trigger(attributes)}<UiButton {...attributes} label=\"Open popup\" text=\"Open popup\" {disabled} />{/snippet}<UiTextInput aria-label=\"Popup text\" bind:value={text} /><UiColorPicker label=\"Popup item color\" value={text.startsWith(\"#\") ? text : \"#4e7aff\"} onchange={next => { text = next; status = \"Committed color: \" + next; }} /></UiMiniPopup><UiMiniPopup title=\"Popup with title\" width={240}>{#snippet trigger(attributes)}<UiButton {...attributes} label=\"Open titled popup\" text=\"Open titled popup\" {disabled} />{/snippet}<UiTextInput aria-label=\"Titled popup text\" bind:value={text} /></UiMiniPopup>"
   },
   {
     "id": "rachana/UiNumberStepper",
@@ -235,7 +235,7 @@
     "name": "UiSegmentedGroup",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiSegmentedGroup.svelte",
-    "props": "let { label, children, appearance = \"default\", class: className = \"\" }: { label: string; children: Snippet; appearance?: \"default\" | \"plain\" | \"primary\"; class?: string } = $props()",
+    "props": "let { label, children, appearance = \"default\", gap, class: className = \"\" }: { label: string; children: Snippet; appearance?: \"default\" | \"plain\" | \"primary\"; gap?: number; class?: string } = $props()",
     "source": "packages/ui-rachana/src/UiSegmentedGroup.svelte",
     "usage": "<UiSegmentedGroup label=\"Actions\"><UiButton label=\"Add\" text=\"Add\" {disabled} /><UiButton label=\"Remove\" text=\"Remove\" {disabled} /></UiSegmentedGroup><UiSegmentedGroup label=\"Plain pages\" appearance=\"plain\">{#each options as option}<UiSegmentedButton label={option.label} text={option.label} active={choice===option.value} {disabled} onclick={()=>select(option.value)} />{/each}</UiSegmentedGroup><UiSegmentedGroup label=\"Primary action and options\" appearance=\"primary\"><UiButton label=\"Primary action\" text=\"Action\" tone=\"primary\" size={40} width={112} {disabled} onclick={()=>status=\"Primary action\"} /><UiButton label=\"Primary options\" variant=\"icon\" path={uiIcons.arrowDown} tone=\"primary\" size={40} {disabled} onclick={()=>status=\"Primary options\"} /></UiSegmentedGroup>"
   },
@@ -248,6 +248,16 @@
     "props": "let { label, value = $bindable(), disabled = false, toolbar = false, class: className = \"\", onchange, children }: {\n    label: string;\n    value: string | number | boolean;\n    disabled?: boolean;\n    toolbar?: boolean;\n    class?: string;\n    onchange?: (event: Event & { currentTarget: HTMLSelectElement }) => void;\n    children: Snippet;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiSelect.svelte",
     "usage": "<UiSelect label=\"File scope\" bind:value={choice} {disabled} onchange={()=>status=\"Selected: \"+choice}>{#each options as option}<option value={option.value}>{option.label}</option>{/each}<option disabled>Unavailable</option></UiSelect>"
+  },
+  {
+    "id": "rachana/UiShortcutEditor",
+    "variant": "rachana",
+    "name": "UiShortcutEditor",
+    "family": "help",
+    "importPath": "@karatala/ui-rachana/UiShortcutEditor.svelte",
+    "props": "let { label, bindings, defaults, disabled = false, onchange }: { label: string; bindings: readonly KeyboardShortcut[]; defaults?: readonly KeyboardShortcut[]; disabled?: boolean; onchange(bindings: KeyboardShortcut[]): void } = $props()",
+    "source": "packages/ui-rachana/src/UiShortcutEditor.svelte",
+    "usage": "<div style=\"display:grid;gap:12px\"><UiShortcutEditor label=\"Save\" bindings={shortcutBindings} defaults={[{ ctrl: true, key: \"s\" }]} {disabled} onchange={next => { shortcutBindings = next; status = \"Save: \" + next.length + \" shortcut(s)\"; }} /><UiShortcutEditor label=\"Unassigned command\" bindings={emptyBindings} {disabled} onchange={next => { emptyBindings = next; status = \"Unassigned: \" + next.length + \" shortcut(s)\"; }} /></div>"
   },
   {
     "id": "rachana/UiShortcutHint",
@@ -265,9 +275,9 @@
     "name": "UiStepControl",
     "family": "numbers",
     "importPath": "@karatala/ui-rachana/UiStepControl.svelte",
-    "props": "let { label, caption, orientation = \"vertical\", ...actions }: { label: string; caption?: string; orientation?: \"vertical\" | \"horizontal\" } & (ArrowPair | { children: Snippet }) = $props()",
+    "props": "let { label, caption, orientation = \"vertical\", equal = false, ...actions }: { label: string; caption?: string; orientation?: \"vertical\" | \"horizontal\"; equal?: boolean } & (ArrowPair | { children: Snippet }) = $props()",
     "source": "packages/ui-rachana/src/UiStepControl.svelte",
-    "usage": "<UiStepControl label=\"Step value\" caption={String(value)} upLabel=\"Increase\" downLabel=\"Decrease\" {disabled} onup={()=>number(value+1)} ondown={()=>number(value-1)} /><UiStepControl label=\"Horizontal actions\" orientation=\"horizontal\" caption=\"Actions\"><UiButton label=\"First action\" text=\"First\" {disabled} onclick={()=>status=\"First action\"} /><UiButton label=\"Second action\" text=\"Second\" {disabled} onclick={()=>status=\"Second action\"} /></UiStepControl>"
+    "usage": "<UiStepControl label=\"Step value\" caption={String(value)} upLabel=\"Increase\" downLabel=\"Decrease\" {disabled} onup={()=>number(value+1)} ondown={()=>number(value-1)} /><UiStepControl label=\"Horizontal step value\" orientation=\"horizontal\" caption={String(value)} upLabel=\"Increase\" downLabel=\"Decrease\" {disabled} onup={()=>number(value+1)} ondown={()=>number(value-1)} /><UiStepControl label=\"Horizontal actions\" orientation=\"horizontal\" caption=\"Actions\" equal><UiButton label=\"First action\" text=\"First\" {disabled} onclick={()=>status=\"First action\"} /><UiButton label=\"Second action\" text=\"Second\" {disabled} onclick={()=>status=\"Second action\"} /></UiStepControl>"
   },
   {
     "id": "rachana/UiSwipeAction",
@@ -287,7 +297,7 @@
     "importPath": "@karatala/ui-rachana/UiSwitch.svelte",
     "props": "let { checked, label, text = label, title, disabled = false, onchange }: { checked: boolean; label: string; text?: string; title?: string; disabled?: boolean; onchange: (checked: boolean) => void } = $props()",
     "source": "packages/ui-rachana/src/UiSwitch.svelte",
-    "usage": "<UiSwitch label=\"Automatic mode\" {checked} {disabled} onchange={next=>checked=next} />"
+    "usage": "<UiSwitch label=\"Automatic mode\" {checked} {disabled} onchange={next=>checked=next} /><UiSwitch label=\"Automatic mode without text\" text=\"\" {checked} {disabled} onchange={next=>checked=next} />"
   },
   {
     "id": "rachana/UiTextArea",
@@ -397,7 +407,7 @@
     "importPath": "@karatala/ui-komandir/ColumnHeader.svelte",
     "props": "let { label, accessibleLabel, sorted, onSort, onResize, width = null, minimum = 40, resizeFromStart = false, onReset, onAutoSize }: { label: string; accessibleLabel?: string; sorted?: \"ascending\" | \"descending\"; onSort(): void; onResize?(width: number): void; width?: number | null; minimum?: number; resizeFromStart?: boolean; onReset?(): void; onAutoSize?(): void } = $props()",
     "source": "packages/ui-komandir/src/ColumnHeader.svelte",
-    "usage": "<DataTable role=\"table\" aria-label=\"Sample records\" style={\"--table-columns:\"+width+\"px 70px;--table-min-width:220px\"}><div class=\"ui-table-header\" role=\"row\"><ColumnHeader label=\"Name\" sorted={ascending?\"ascending\":\"descending\"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><span role=\"columnheader\">Size</span></div>{#each [{name:\"Alpha.txt\",size:10},{name:\"Beta.txt\",size:20}] as row,idx}<TableRow active={idx===1} selected={idx===0}><span role=\"cell\">{row.name}</span><span role=\"cell\">{row.size}</span></TableRow>{/each}</DataTable>"
+    "usage": "<DataTable role=\"table\" aria-label=\"Sample records\" style={\"--table-columns:\"+width+\"px 70px;--table-min-width:220px\"}><div class=\"ui-table-header\" role=\"row\"><ColumnHeader label=\"Name\" sorted={ascending?\"ascending\":\"descending\"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><ColumnHeader label=\"Size\" onSort={()=>status=\"Sort by size\"} /></div>{#each [{name:\"Alpha.txt\",size:10},{name:\"Beta.txt\",size:20}] as row,idx}<TableRow active={idx===1} selected={idx===0}><span role=\"cell\">{row.name}</span><span role=\"cell\">{row.size}</span></TableRow>{/each}</DataTable>"
   },
   {
     "id": "komandir/ConfirmPopover",
@@ -447,7 +457,7 @@
     "importPath": "@karatala/ui-komandir/DataTable.svelte",
     "props": "interface Props extends HTMLAttributes<HTMLDivElement> {\n    element?: HTMLDivElement | null;\n  }\n\nlet { element = $bindable(null), children, class: className = \"\", role = \"presentation\", ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/DataTable.svelte",
-    "usage": "<DataTable role=\"table\" aria-label=\"Sample records\" style={\"--table-columns:\"+width+\"px 70px;--table-min-width:220px\"}><div class=\"ui-table-header\" role=\"row\"><ColumnHeader label=\"Name\" sorted={ascending?\"ascending\":\"descending\"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><span role=\"columnheader\">Size</span></div>{#each [{name:\"Alpha.txt\",size:10},{name:\"Beta.txt\",size:20}] as row,idx}<TableRow active={idx===1} selected={idx===0}><span role=\"cell\">{row.name}</span><span role=\"cell\">{row.size}</span></TableRow>{/each}</DataTable>"
+    "usage": "<DataTable role=\"table\" aria-label=\"Sample records\" style={\"--table-columns:\"+width+\"px 70px;--table-min-width:220px\"}><div class=\"ui-table-header\" role=\"row\"><ColumnHeader label=\"Name\" sorted={ascending?\"ascending\":\"descending\"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><ColumnHeader label=\"Size\" onSort={()=>status=\"Sort by size\"} /></div>{#each [{name:\"Alpha.txt\",size:10},{name:\"Beta.txt\",size:20}] as row,idx}<TableRow active={idx===1} selected={idx===0}><span role=\"cell\">{row.name}</span><span role=\"cell\">{row.size}</span></TableRow>{/each}</DataTable>"
   },
   {
     "id": "komandir/Dropdown",
@@ -617,7 +627,7 @@
     "importPath": "@karatala/ui-komandir/Switch.svelte",
     "props": "type Props = Omit<HTMLButtonAttributes, \"type\" | \"role\" | \"aria-checked\" | \"onclick\" | \"children\"> & { checked: boolean; label: string; description?: string; compact?: boolean; onChange(checked: boolean): void };\n\nlet { checked, label, description, compact = false, class: className = \"\", title, onChange, ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/Switch.svelte",
-    "usage": "<Switch label=\"Automatic mode\" {checked} {disabled} onChange={next=>checked=next} />"
+    "usage": "<Switch label=\"Automatic mode\" {checked} {disabled} onChange={next=>checked=next} /><Switch label=\"Automatic mode without text\" compact {checked} {disabled} onChange={next=>checked=next} />"
   },
   {
     "id": "komandir/TabSurface",
@@ -637,7 +647,7 @@
     "importPath": "@karatala/ui-komandir/TableRow.svelte",
     "props": "interface Props extends HTMLAttributes<HTMLDivElement> {\n    active?: boolean;\n    selected?: boolean;\n  }\n\nlet { active = false, selected = false, children, class: className = \"\", role = \"row\", ...attributes }: Props = $props()",
     "source": "packages/ui-komandir/src/TableRow.svelte",
-    "usage": "<DataTable role=\"table\" aria-label=\"Sample records\" style={\"--table-columns:\"+width+\"px 70px;--table-min-width:220px\"}><div class=\"ui-table-header\" role=\"row\"><ColumnHeader label=\"Name\" sorted={ascending?\"ascending\":\"descending\"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><span role=\"columnheader\">Size</span></div>{#each [{name:\"Alpha.txt\",size:10},{name:\"Beta.txt\",size:20}] as row,idx}<TableRow active={idx===1} selected={idx===0}><span role=\"cell\">{row.name}</span><span role=\"cell\">{row.size}</span></TableRow>{/each}</DataTable>"
+    "usage": "<DataTable role=\"table\" aria-label=\"Sample records\" style={\"--table-columns:\"+width+\"px 70px;--table-min-width:220px\"}><div class=\"ui-table-header\" role=\"row\"><ColumnHeader label=\"Name\" sorted={ascending?\"ascending\":\"descending\"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><ColumnHeader label=\"Size\" onSort={()=>status=\"Sort by size\"} /></div>{#each [{name:\"Alpha.txt\",size:10},{name:\"Beta.txt\",size:20}] as row,idx}<TableRow active={idx===1} selected={idx===0}><span role=\"cell\">{row.name}</span><span role=\"cell\">{row.size}</span></TableRow>{/each}</DataTable>"
   },
   {
     "id": "komandir/TextEditor",

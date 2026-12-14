@@ -49,6 +49,7 @@
     "./UiSegmentedGroup.svelte": "./src/UiSegmentedGroup.svelte",
     "./UiSelect.svelte": "./src/UiSelect.svelte",
     "./UiShortcutHint.svelte": "./src/UiShortcutHint.svelte",
+    "./UiShortcutEditor.svelte": "./src/UiShortcutEditor.svelte",
     "./UiStepControl.svelte": "./src/UiStepControl.svelte",
     "./UiSwitch.svelte": "./src/UiSwitch.svelte",
     "./UiSwipeAction.svelte": "./src/UiSwipeAction.svelte",

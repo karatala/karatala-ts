@@ -31,6 +31,10 @@
   import UiSegmentedGroup from "@karatala/ui-rachana/UiSegmentedGroup.svelte";
   import UiSelect from "@karatala/ui-rachana/UiSelect.svelte";
   import UiShortcutHint from "@karatala/ui-rachana/UiShortcutHint.svelte";
+  import UiShortcutEditor from "@karatala/ui-rachana/UiShortcutEditor.svelte";
+  type DemoShortcut = { key: string; ctrl?: boolean; alt?: boolean; shift?: boolean; meta?: boolean; code?: string };
+  let shortcutBindings = $state<DemoShortcut[]>([{ ctrl: true, key: "s" }, { meta: true, key: "s" }]);
+  let emptyBindings = $state<DemoShortcut[]>([]);
   import UiStepControl from "@karatala/ui-rachana/UiStepControl.svelte";
   import UiSwitch from "@karatala/ui-rachana/UiSwitch.svelte";
   import UiSwipeAction from "@karatala/ui-rachana/UiSwipeAction.svelte";
@@ -55,7 +59,7 @@
   function select(next:string){choice=next;status="Selected: "+next;}
 </script>
 <div class="app-shell preview-host" data-appearance="rachana-dark">
-  {#if ["UiButton","UiTextInput","UiTextArea","UiField","UiCheckboxButton","UiSwitch","UiSwipeAction","UiNumberStepper","UiParameterTile","UiStepControl","UiValueControl","UiPositionSlider","UiSelect","UiComboButton","UiWheelButton","UiZoomSelect","UiSegmentedControl","UiSegmentedButton","UiSegmentedGroup","UiContextMenu","UiMiniPopup","ModalDialog"].includes(name)}<div class="preview-tools"><UiCheckboxButton compact label="Disabled" checked={disabled} onchange={next=>disabled=next} /></div>{/if}
+  {#if ["UiShortcutEditor","UiButton","UiTextInput","UiTextArea","UiField","UiCheckboxButton","UiSwitch","UiSwipeAction","UiNumberStepper","UiParameterTile","UiStepControl","UiValueControl","UiPositionSlider","UiSelect","UiComboButton","UiWheelButton","UiZoomSelect","UiSegmentedControl","UiSegmentedButton","UiSegmentedGroup","UiContextMenu","UiMiniPopup","ModalDialog"].includes(name)}<div class="preview-tools"><UiCheckboxButton compact label="Disabled" checked={disabled} onchange={next=>disabled=next} /></div>{/if}
   <div class="sample">
   {#if name === "UiButton"}
     <UiButton label="Default action" text="Default" {disabled} onclick={()=>status="Default clicked"} /><UiButton label="Save" text="Save" tone="primary" {disabled} onclick={()=>status="Saved"} /><UiButton label="Remove" text="Remove" tone="danger" {disabled} onclick={()=>status="Removed"} /><UiButton label="Flat" text="Flat" flat {disabled} /><UiButton label="Close" variant="icon" tone="close" path={uiIcons.close} {disabled} />
@@ -90,6 +94,7 @@
   {:else if name === "UiTooltip"}<UiButton label="Tooltip example" text="Hover or focus" title="A real delayed tooltip" />
   {:else if name === "UiKeycap"}<UiKeycap text="Ctrl" pulsing={keycapPulsing} /><UiKeycap text="Enter" tone="gray" /><UiKeycap text="Esc" tone="red" /><UiKeycap text="Ctrl" large pulsing={keycapPulsing} /><UiKeycap text="F5" tone="red" large /><UiSwitch label="Animate" checked={keycapPulsing} onchange={(next) => keycapPulsing = next} />
   {:else if name === "UiShortcutHint"}<UiShortcutHint value="Save: Ctrl+S / Meta+S" />
+  {:else if name === "UiShortcutEditor"}<div style="display:grid;gap:12px"><UiShortcutEditor label="Save" bindings={shortcutBindings} defaults={[{ ctrl: true, key: "s" }, { meta: true, key: "s" }]} {disabled} onchange={next => { shortcutBindings = next; status = "Save: " + next.length + " shortcut(s)"; }} /><UiShortcutEditor label="Unassigned command" bindings={emptyBindings} {disabled} onchange={next => { emptyBindings = next; status = "Unassigned: " + next.length + " shortcut(s)"; }} /></div>
   {:else if name === "UiContextMenu"}<UiContextMenu label="Sample actions" actionsFor={()=>[{label:"Open",path:uiIcons.arrowRight,run:()=>status="Open requested"},{label:"Copy",run:()=>status="Copy requested"},{label:"Disabled action",disabled:true,run:()=>{}},{label:"Delete",path:uiIcons.close,danger:true,run:()=>status="Delete requested"}]}><UiButton label="Context menu target" text="Right-click or Shift+F10" {disabled} /></UiContextMenu>
   {:else if name === "UiMiniPopup"}<UiMiniPopup bind:open label="Memory popup">{#snippet trigger(attributes)}<UiButton {...attributes} label="Open popup" text="Open popup" {disabled} />{/snippet}<UiTextInput aria-label="Popup text" bind:value={text} /><UiColorPicker label="Popup item color" value={text.startsWith("#") ? text : "#4e7aff"} onchange={next => { text = next; status = "Committed color: " + next; }} /></UiMiniPopup><UiMiniPopup title="Popup with title" width={240}>{#snippet trigger(attributes)}<UiButton {...attributes} label="Open titled popup" text="Open titled popup" {disabled} />{/snippet}<UiTextInput aria-label="Titled popup text" bind:value={text} /></UiMiniPopup>
   {:else if name === "ModalDialog"}<UiButton label="Open window" text="Open window" {disabled} onclick={()=>open=true} />{#if open}<ModalDialog title="Memory window" layoutKey="demo" onclose={()=>open=false}>{#snippet titleEnd()}<UiHelp label="Window help" sections={[{title:"Help",text:"First Escape closes help, second closes this window."}]} />{/snippet}<UiTextInput aria-label="Window text" bind:value={text} />{#snippet actions()}<UiButton label="Save window" text="Save" onclick={()=>{status="Saved: "+text;open=false;}} /><UiButton label="Cancel window" text="Cancel" onclick={()=>open=false} />{/snippet}</ModalDialog>{/if}
