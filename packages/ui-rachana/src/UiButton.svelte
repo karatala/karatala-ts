@@ -101,14 +101,14 @@
   :global([data-appearance] .ui-button.ui-button.ui-button.is-icon.is-filled:not(.is-primary, [aria-pressed="true"], [aria-expanded="true"]):hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon)) { opacity: .58; }
   :global([data-appearance] .ui-button.ui-button.ui-button.is-close.is-filled:hover:where([data-ui-hover="true"] *):not(:disabled)) { color: var(--ui-close); }
   /* A close button with a fill follows the flat rules: it does not rise or glow; only its background changes on hover and press. */
-  :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-close.is-filled:hover:where([data-ui-hover="true"] *):not(:disabled)) { background: var(--ui-segment-hover); text-shadow: none; }
+  :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-close.is-filled:hover:where([data-ui-hover="true"] *):not(:disabled)) { background: var(--ui-segment-hover, var(--karatala-color-segment-hover)); text-shadow: none; }
   :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-close.is-filled:hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon)) { opacity: 1; filter: none; }
-  :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-close.is-filled:active:not(:disabled)) { background: color-mix(in srgb, var(--ui-segment-hover) 70%, #000); }
+  :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-close.is-filled:active:not(:disabled)) { background: color-mix(in srgb, var(--ui-segment-hover, var(--karatala-color-segment-hover)) 70%, #000); }
   /* A flat button keeps its text color and changes only its background: on hover (also when it is on) and darker while pressed. */
-  :global([data-appearance] .ui-button.ui-button.ui-button.is-flat.is-filled:not(.is-primary, .is-danger):hover:where([data-ui-hover="true"] *):not(:disabled)) { background: var(--ui-segment-hover); }
+  :global([data-appearance] .ui-button.ui-button.ui-button.is-flat.is-filled:not(.is-primary, .is-danger):hover:where([data-ui-hover="true"] *):not(:disabled)) { background: var(--ui-segment-hover, var(--karatala-color-segment-hover)); }
   :global([data-appearance] .ui-button.ui-button.ui-button.is-flat.is-danger:hover:where([data-ui-hover="true"] *):not(:disabled)) { background: color-mix(in srgb, var(--ui-danger-fill) 82%, #fff); }
-  :global([data-appearance] .ui-button.ui-button.ui-button.is-flat.is-filled:not(.is-primary, .is-danger)[aria-pressed="true"]:hover:where([data-ui-hover="true"] *):not(:disabled)) { background: color-mix(in srgb, var(--ui-accent, var(--karatala-color-focus)) 30%, var(--ui-segment-surface)); }
-  :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-flat:is(.is-filled, .is-active):active:not(:disabled)) { background: color-mix(in srgb, var(--ui-segment-hover) 70%, #000); }
+  :global([data-appearance] .ui-button.ui-button.ui-button.is-flat.is-filled:not(.is-primary, .is-danger)[aria-pressed="true"]:hover:where([data-ui-hover="true"] *):not(:disabled)) { background: color-mix(in srgb, var(--ui-accent, var(--karatala-color-focus)) 30%, var(--ui-segment-surface, var(--karatala-color-segment))); }
+  :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-flat:is(.is-filled, .is-active):active:not(:disabled)) { background: color-mix(in srgb, var(--ui-segment-hover, var(--karatala-color-segment-hover)) 70%, #000); }
   :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-flat.is-primary:active:not(:disabled)) { background: color-mix(in srgb, var(--ui-primary-fill) 75%, #000); }
   :global([data-appearance] .ui-button.ui-button.ui-button.ui-button.is-flat.is-danger:active:not(:disabled)) { background: color-mix(in srgb, var(--ui-danger-fill) 75%, #000); }
   @media (prefers-reduced-motion: reduce) { :global(.ui-button:is(.is-filled, .is-active)) { transition: none; } }

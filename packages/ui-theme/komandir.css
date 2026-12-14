@@ -20,4 +20,11 @@
   --karatala-color-focus: var(--theme-workbench-accent);
   --karatala-color-selection: var(--theme-list-selectionBackground);
   --karatala-color-on-selection: var(--theme-list-selectionForeground);
+  --karatala-color-segment: var(--theme-workbench-raised);
+  --karatala-color-segment-hover: var(--theme-workbench-hover);
+  --karatala-color-segment-active: var(--theme-workbench-accent);
+  --karatala-color-segment-active-hover: color-mix(in srgb, var(--theme-workbench-accent), white 12%);
+  --karatala-glow-strength: 1.8;
+  --karatala-font-weight-normal: 400;
+  --karatala-font-weight-strong: 600;
 }

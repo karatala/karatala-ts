@@ -20,4 +20,11 @@
   --karatala-color-focus: var(--ui-accent);
   --karatala-color-selection: var(--ui-table-selected-surface, Highlight);
   --karatala-color-on-selection: var(--ui-table-selected-text, HighlightText);
+  --karatala-color-segment: var(--ui-segment-surface);
+  --karatala-color-segment-hover: var(--ui-segment-hover);
+  --karatala-color-segment-active: var(--ui-segment-active);
+  --karatala-color-segment-active-hover: var(--ui-segment-active-hover);
+  --karatala-glow-strength: var(--ui-glow-strength);
+  --karatala-font-weight-normal: 400;
+  --karatala-font-weight-strong: 600;
 }
