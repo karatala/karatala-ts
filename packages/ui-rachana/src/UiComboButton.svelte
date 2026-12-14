@@ -57,6 +57,8 @@
   let menu = $state<HTMLDivElement>()!;
   let open = $state(false);
   let selected = $state<string | null>(null);
+  // The pointer handler prevents the default press, so the browser does not set :active. This flag gives the trigger the button press look.
+  let pressed = $state(false);
   let session: { pointerId: number; target: HTMLElement; startX: number; startY: number; moved: boolean; threshold: number; wasOpen: boolean } | null = null;
   let menuLeft = $state(0);
   let menuTop = $state(0);
@@ -149,7 +151,7 @@
   function close() {
     clearTimeout(holdTimer);
     const gesture = session;
-    session = null;
+    session = null; pressed = false;
     open = false;
     selected = null;
     if (gesture?.target.hasPointerCapture(gesture.pointerId)) gesture.target.releasePointerCapture(gesture.pointerId);
@@ -164,6 +166,7 @@
       menuLeft = bounds.left + bounds.width / 2;
       menuTop = bounds.top + bounds.height / 2;
     }
+    pressed = true;
     session = { pointerId: event.pointerId, target, startX: event.clientX, startY: event.clientY, moved: false, threshold: event.pointerType === "touch" ? 10 : 4, wasOpen: open };
     if (!open) {
       holdTimer = setTimeout(showMenu, 250);
@@ -190,7 +193,7 @@
     const wasOpen = session.wasOpen;
     const moved = session.moved;
     clearTimeout(holdTimer);
-    session = null;
+    session = null; pressed = false;
     if (target.hasPointerCapture(event.pointerId)) target.releasePointerCapture(event.pointerId);
     if (nextValue !== null || moved || wasOpen) close();
     else if (!open) openFromTrigger();
@@ -290,7 +293,7 @@
     <span class="ui-combo-caption">{caption}</span>
   {/if}
   <UiButton
-    class={`ui-combo-trigger ${triggerRole === "combobox" ? "karatala-select-trigger" : ""}`}
+    class={`ui-combo-trigger ${triggerRole === "combobox" ? "karatala-select-trigger" : ""} ${pressed ? "is-pressed" : ""}`}
     role={triggerRole}
     {toolbar}
     variant={!wheel && !caption && (currentOption?.iconUrl || currentOption?.path) ? "icon" : "text"}
@@ -335,11 +338,11 @@
       {#if !(currentOption?.iconUrl && compactCaption)}
         <span class="ui-combo-value">{centerText ?? currentOption?.label ?? value}</span>
       {/if}
-      <span aria-hidden="true">▾</span>
+      <span class="ui-combo-chevron" aria-hidden="true"><DropdownChevron /></span>
     {:else if triggerRole === "combobox"}
       <DropdownChevron />
     {:else if !wheel}
-      <span class="ui-combo-chevron" aria-hidden="true">▾</span>
+      <span class="ui-combo-chevron" aria-hidden="true"><DropdownChevron /></span>
     {:else if wheel}
       {#if (currentOption?.iconUrl || currentOption?.path) && centerText === undefined}
         <UiIcon path={currentOption.path} src={currentOption.iconUrl} size={currentOption.iconUrl ? 26 : 18}></UiIcon>
