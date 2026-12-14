@@ -40,14 +40,14 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - ✅ Loading (done earlier): size, inline, tone and kind options. [ ] Replace the separate spinners listed in ui-rachana AGENTS.
 - ✅ ResizeHandle grip (done earlier): short rounded line centered on the handle. [ ] Use it in KoMandir between panels and the sidebar.
 - ✅ Notification: vertical text alignment was fixed in 7566899 (2026-12-12). Checked 2026-12-14: the text and the Undo caption have the same top, bottom and center. Added tone (neutral, info, success, warning, danger), one stack for several notifications, first line centered on the buttons in multi-line text, and a demo with five notifications. Groups as card stacks, Show all and Collapse, Close all with confirmation in the header, swipe left to close, closing animation, optional timeout.
-- [ ] SwipeAction: compare with the Shravanam swipe and merge.
+- ✅ SwipeAction (2026-12-14): already one component. Shravanam uses the shared UiSwipeAction in RecordingCard and PlaybackQueueSheet; its card-swipes.ts only chooses which actions each swipe direction has, and CardSwipeSettings lets the user set them.
 - ✅ FavoriteButton (2026-12-14): no hover background (54187aa). The off star shows as an outline when its row is hovered, focused or selected (d72800a). Hover now keeps the yellow star color and adds a yellow glow instead of turning blue.
 - [ ] SplitButton: it is a visual variant of a segmented button; decide to keep or fold into SegmentedGroup.
 - ✅ CheckMark (2026-12-14): confirmed. It is the mark inside CheckButton and inside RowSweepHandle (the table row check), and it uses the same stroked check as UiCheckboxButton. The only other user is the KoMandir review page src/ui-review/Playground.svelte. [ ] In stage 6, change that page to CheckButton and then move CheckMark to the package internal folder.
 - [ ] ComboButton: menu orientation option (vertical, horizontal, grid with rows and columns), fix look and colors, inactive items without background.
 - ✅ StepControl: horizontal arrow mode has decrease left, the value (caption) in the middle in the normal font, increase right, with left and right arrows; the whole control is the vertical one turned sideways: 59 x 32 px, buttons 28 x 32 px, the value over the middle (2026-12-13). Vertical mode is unchanged.
 - ✅ PositionSlider and StepControl: the Tab focus marks are now in the components and also show during ordinary use (2026-12-13). The slider thumb rises with an edge on focus, hover and hold; the step group shows one bottom line while a button has focus or is pressed.
-- [ ] ValueControl: the example is empty; find where it is used in the original.
+- ✅ ValueControl (2026-12-14): Rachana uses it in TrackMixer (track volume and pan dials, focus attenuation dial, master volume slider) and in FxMacroControl. The example was empty because its slider and dial sizes were only in the Rachana application stylesheet (themes/layout.css). They are now copied into the package.
 - ✅ ZoomSelect: inactive preset buttons have no background (2026-12-13).
 - ✅ ColumnHeader: the resize line is 2 px on the column edge and no longer covers the next column (2026-12-13).
 - [ ] FileDate, PathLabel: keep shared if more than one application can use them (KoMandir uses FileDate in about 7 files and PathLabel in about 15).
