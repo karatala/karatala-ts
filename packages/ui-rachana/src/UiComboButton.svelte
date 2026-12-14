@@ -18,6 +18,8 @@
     caption,
     compactCaption = false,
     menuStyle = "grid",
+    columns,
+    rows,
     iconUrl,
     path,
     loop = false,
@@ -36,6 +38,10 @@
     caption?: string;
     compactCaption?: boolean;
     menuStyle?: "grid" | "list";
+    /** Grid menu only: a fixed number of columns. columns={options.length} gives one row, columns={1} one column. */
+    columns?: number;
+    /** Grid menu only: a fixed number of rows; the columns follow from the option count. columns wins when both are set. */
+    rows?: number;
     iconUrl?: string;
     path?: string;
     loop?: boolean;
@@ -86,7 +92,8 @@
     const padding = (menuStyle === "list" ? 3 : 6) * scale;
     const cell = measureComboMenuItems(menu, itemSize, Math.max(0, viewportWidth - 16) / scale);
     const layout = chooseComboMenuLayout(triggerBounds, { left: leftEdge, top: topEdge, right: rightEdge, bottom: bottomEdge }, options.length, cell.width * scale, gap, padding, cell.height * scale);
-    menuColumns = menuStyle === "list" ? 1 : layout.columns;
+    const fixedColumns = columns ?? (rows ? Math.ceil(options.length / rows) : undefined);
+    menuColumns = menuStyle === "list" ? 1 : fixedColumns ? Math.max(1, Math.min(options.length, Math.round(fixedColumns))) : layout.columns;
     const menuWidth = triggerRole === "combobox" ? triggerBounds.width / scale : menuStyle === "list" ? Math.min(280, Math.max(180, triggerBounds.width / scale, ...options.map(option => Math.min(36, option.label.length) * 6 + 54))) : menuColumns * cell.width + (menuColumns - 1) * 4 + 12;
     menu.style.setProperty("--combo-item-size", `${itemSize}px`);
     menu.style.setProperty("--combo-columns", String(menuColumns));

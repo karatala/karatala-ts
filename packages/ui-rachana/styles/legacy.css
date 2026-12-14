@@ -375,6 +375,8 @@
 [data-appearance="rachana-dark"] .ui-combo-option { appearance: none; -webkit-appearance: none; display: block; box-sizing: border-box; width: 100%; min-width: 0; height: auto; min-height: var(--combo-item-size, 36px); padding: 6px; white-space: normal; color: inherit; background: var(--ui-segment-surface); border: none; border-radius: 4px; box-shadow: none; text-align: center; font-size: 11px; line-height: 1.15; }
 [data-appearance="rachana-dark"] .ui-combo-option-content { display: flex; flex-direction: column; width: 100%; min-width: 0; align-items: center; justify-content: center; gap: 4px; white-space: normal; overflow-wrap: anywhere; }
 [data-appearance="rachana-dark"] .ui-combo-option-icon { display: flex; flex: 0 0 auto; align-items: center; justify-content: center; }
+/* Grid menu items that are not the current value have no background; hover, keyboard focus and the current value keep their fills. */
+[data-appearance="rachana-dark"] .ui-combo-options:not(.is-list) .ui-combo-option:not(.is-current, .is-selected, :focus-visible, :hover:where([data-ui-hover="true"] *)) { background: transparent; }
 [data-appearance="rachana-dark"] .ui-combo-option.is-current { color: #fff; background: var(--ui-segment-active); }
 [data-appearance="rachana-dark"] .ui-combo-option.is-selected:not(.is-current) { color: var(--ui-control-hover-text); background: var(--ui-segment-hover); }
 @media (hover: hover) and (pointer: fine) {
