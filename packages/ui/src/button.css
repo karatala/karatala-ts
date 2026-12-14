@@ -88,6 +88,7 @@
 .ui-button-ghost:is(:hover, :focus, :active, [aria-pressed="true"], [aria-pressed="mixed"]) { background: transparent; }
 .ui-button.is-circle { border-radius: 50%; }
 .ui-button.is-close { color: var(--karatala-color-danger, #ff3b36); }
+.ui-button.ui-close-button:not(.is-filled) { color: var(--karatala-color-danger, #ff3b36); }
 .ui-button.is-close.is-filled:is(:hover, :active) { background: var(--karatala-color-control-hover); }
 .ui-button-ghost:hover:where([data-ui-hover="true"] *):not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
 .ui-button.is-icon :is(svg, .ui-raster-icon) { display: block; flex: 0 0 auto; }
