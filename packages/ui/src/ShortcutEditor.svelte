@@ -6,7 +6,7 @@
   import { useKomandirUiHost } from "./host";
   import { formatShortcut, shortcutFromEvent, shortcutSignature, type KeyboardShortcut } from "./shortcut-codec.ts";
 
-  // With no shortcut it shows a "+ hotkey" key. With shortcuts, or when the list differs from the defaults, a pencil turns on edit mode: a cross after each shortcut, a "+" key and a reset icon. Removing the last shortcut keeps edit mode, so the pencil and the reset icon stay. Recording: the shortcut is assigned when the keys are released, with no separate confirm button. Escape or leaving the window cancels.
+  // With no shortcut it shows a "+ hotkey" key. With shortcuts, or when the list differs from the defaults, a pencil turns on edit mode: a cross after each shortcut, a "+" key and a reset icon. Removing the last shortcut keeps edit mode, so the pencil and the reset icon stay. In edit mode a click on a shortcut records a replacement; an undo arrow then cancels the recording, so it does not look like the remove cross. Recording: the shortcut is assigned when the keys are released, with no separate confirm button. Escape or leaving the window cancels.
   let { label, bindings, defaults, disabled = false, conflict = false, onchange, translate }: {
     label: string; bindings: readonly KeyboardShortcut[]; defaults?: readonly KeyboardShortcut[]; disabled?: boolean;
     /** Marks the shortcuts red when the application found a conflict with another command. */ conflict?: boolean;
@@ -16,19 +16,22 @@
   const host = useKomandirUiHost();
   const message = $derived(translate ?? host.message);
   const icons = {
+    undo: "M12.5,8C9.85,8 7.45,9 5.6,10.6L2,7V16H11L7.38,12.38C8.77,11.22 10.54,10.5 12.5,10.5C16.04,10.5 19.05,12.81 20.1,16L22.47,15.22C21.08,11.03 17.15,8 12.5,8Z",
     close: "M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z",
     restore: "M13,3A9,9 0 0,0 4,12H1L4.89,15.89L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3Z",
     pencil: "M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z",
   };
   let editing = $state(false);
   let recording = $state(false);
+  /** Index of the shortcut that the recording replaces, or null when it adds a new one. */
+  let replacing = $state<number | null>(null);
   let pending: KeyboardShortcut | null = null;
   let root = $state<HTMLElement | null>(null);
   const isDefault = $derived(!defaults || defaults.length === bindings.length && defaults.every((shortcut, idx) => shortcutSignature(shortcut) === shortcutSignature(bindings[idx]!)));
 
   function keys(shortcut: KeyboardShortcut): string[] { return formatShortcut(shortcut).split("+").map(part => part || "+"); }
-  async function startRecording() { pending = null; recording = true; await tick(); root?.querySelector<HTMLElement>(".shortcut-recording")?.focus({ preventScroll: true }); }
-  function stopRecording() { recording = false; pending = null; }
+  async function startRecording(target: number | null = null) { pending = null; replacing = target; recording = true; await tick(); root?.querySelector<HTMLElement>(".shortcut-recording")?.focus({ preventScroll: true }); }
+  function stopRecording() { recording = false; replacing = null; pending = null; }
   function remove(idx: number) { onchange(bindings.filter((_, position) => position !== idx)); }
   function keyDown(event: KeyboardEvent) {
     if (!recording) return;
@@ -43,7 +46,8 @@
     event.stopPropagation();
     if (!pending) return;
     const shortcut = pending;
-    if (!bindings.some(item => shortcutSignature(item) === shortcutSignature(shortcut))) onchange([...bindings, shortcut]);
+    const target = replacing;
+    if (!bindings.some((item, idx) => idx !== target && shortcutSignature(item) === shortcutSignature(shortcut))) onchange(target === null ? [...bindings, shortcut] : bindings.map((item, idx) => idx === target ? shortcut : item));
     stopRecording();
   }
   function blur() { if (recording) stopRecording(); }
@@ -58,25 +62,35 @@
   });
 </script>
 
+{#snippet chord(shortcut: KeyboardShortcut)}{#each keys(shortcut) as key, keyIdx}{#if keyIdx}<span class="shortcut-plus" aria-hidden="true">+</span>{/if}<Keycap text={key} tone={conflict ? "red" : "light"} />{/each}{/snippet}
 {#snippet glyph(path: string)}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="currentColor"><path d={path} /></svg>{/snippet}
 
 <div class="ui-shortcut-editor" class:is-editing={editing} class:is-conflict={conflict} role="group" aria-label={label} bind:this={root}>
   {#each bindings as shortcut, idx (shortcutSignature(shortcut))}
     <span class="shortcut-binding">
-      <span class="shortcut-chord" aria-label={formatShortcut(shortcut)}>
-        {#each keys(shortcut) as key, keyIdx}{#if keyIdx}<span class="shortcut-plus" aria-hidden="true">+</span>{/if}<Keycap text={key} tone={conflict ? "red" : "light"} />{/each}
-      </span>
-      {#if editing}<Button icon ghost class="shortcut-action shortcut-remove" label={message("Remove {shortcut}", { shortcut: formatShortcut(shortcut) })} {disabled} onclick={() => remove(idx)}>{@render glyph(icons.close)}</Button>{/if}
+      {#if recording && replacing === idx}
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex (The recording key takes focus so the keys go to it and Escape cancels.) -->
+        <span class="shortcut-recording" tabindex="0" role="status" aria-live="polite"><Keycap text={message("Press keys")} tone="red" pulsing /></span>
+        <Button icon ghost class="shortcut-action shortcut-remove" label={message("Cancel")} onclick={stopRecording}>{@render glyph(icons.undo)}</Button>
+      {:else}
+        {#if editing}
+          <!-- In edit mode a click on a shortcut records a replacement for it. -->
+          <button type="button" class="shortcut-key-button shortcut-chord" aria-label={message("Replace {shortcut}", { shortcut: formatShortcut(shortcut) })} disabled={disabled || recording} onclick={() => startRecording(idx)}>{@render chord(shortcut)}</button>
+        {:else}
+          <span class="shortcut-chord" aria-label={formatShortcut(shortcut)}>{@render chord(shortcut)}</span>
+        {/if}
+        {#if editing}<Button icon ghost class="shortcut-action shortcut-remove" label={message("Remove {shortcut}", { shortcut: formatShortcut(shortcut) })} disabled={disabled || recording} onclick={() => remove(idx)}>{@render glyph(icons.close)}</Button>{/if}
+      {/if}
     </span>
   {/each}
-  {#if recording}
+  {#if recording && replacing === null}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (The recording key takes focus so the keys go to it and Escape cancels.) -->
-    <span class="shortcut-binding is-recording"><span class="shortcut-recording" tabindex="0" role="status" aria-live="polite"><Keycap text={message("Press keys")} tone="red" pulsing /></span><Button icon ghost class="shortcut-action shortcut-remove" label={message("Cancel")} onclick={stopRecording}>{@render glyph(icons.close)}</Button></span>
-  {:else if !bindings.length}
-    <button type="button" class="shortcut-key-button" aria-label={message("Add shortcut")} {disabled} onclick={startRecording}><Keycap text={message("+ hotkey")} /></button>
+    <span class="shortcut-binding is-recording"><span class="shortcut-recording" tabindex="0" role="status" aria-live="polite"><Keycap text={message("Press keys")} tone="red" pulsing /></span><Button icon ghost class="shortcut-action shortcut-remove" label={message("Cancel")} onclick={stopRecording}>{@render glyph(icons.undo)}</Button></span>
+  {:else if !recording && !bindings.length}
+    <button type="button" class="shortcut-key-button" aria-label={message("Add shortcut")} {disabled} onclick={() => startRecording()}><Keycap text={message("+ hotkey")} /></button>
     {#if editing && !isDefault && defaults}<Button icon ghost class="shortcut-action shortcut-reset" label={message("Reset to default")} {disabled} onclick={() => onchange([...defaults])}>{@render glyph(icons.restore)}</Button>{/if}
-  {:else if editing}
-    <button type="button" class="shortcut-key-button" aria-label={message("Add shortcut")} {disabled} onclick={startRecording}><Keycap text="+" /></button>
+  {:else if !recording && editing}
+    <button type="button" class="shortcut-key-button" aria-label={message("Add shortcut")} {disabled} onclick={() => startRecording()}><Keycap text="+" /></button>
     {#if !isDefault && defaults}<Button icon ghost class="shortcut-action shortcut-reset" label={message("Reset to default")} {disabled} onclick={() => onchange([...defaults])}>{@render glyph(icons.restore)}</Button>{/if}
   {/if}
   {#if !recording && (bindings.length || editing || !isDefault)}
@@ -93,7 +107,7 @@
   .shortcut-binding::before { position: absolute; inset: 4px 0 0; z-index: -1; border-radius: var(--karatala-radius-control, 4px); background: color-mix(in srgb, currentColor 9%, transparent); content: ""; }
   .is-editing .shortcut-binding { padding-inline-end: 1px; }
   .shortcut-plus { color: var(--ui-text-muted, var(--karatala-color-muted)); font-size: var(--ui-font-small, 11px); }
-  .shortcut-key-button { display: inline-flex; padding: 0 0 4px; border: none; color: inherit; background: transparent; cursor: pointer; }
+  .shortcut-key-button { display: inline-flex; align-items: center; gap: 2px; padding: 0 0 4px; border: none; color: inherit; background: transparent; cursor: pointer; }
   .shortcut-key-button:disabled { cursor: default; opacity: .5; }
   .shortcut-key-button:focus-visible, .shortcut-recording:focus-visible { outline: none; }
   /* Hover and keyboard focus press the key halfway: it moves 2 px down and its 4 px edge becomes 2 px. */

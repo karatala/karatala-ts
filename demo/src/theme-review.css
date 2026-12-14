@@ -76,3 +76,5 @@
 .theme-case.macos15 .ui-check-mark.checked { color: var(--theme-editor-accent-text); }
 .theme-case.macos15 .ui-switch .ui-switch-track > span { background: var(--theme-editor-accent-text); }
 
+/* Light palettes use one fixed grey for field lines, focus lines and the raised button edge, the same as the light presets in @karatala/ui-theme/presets.css. */
+:root[data-theme-preview-mode="light"] { --karatala-color-edge: #a6a6a6; }

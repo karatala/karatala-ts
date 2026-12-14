@@ -44,7 +44,7 @@
         input.value = String(next);
         input.dispatchEvent(new Event("input", { bubbles: true }));
         input.dispatchEvent(new Event("change", { bubbles: true }));
-      } else onchange?.(next);
+      } else { value = next; onchange?.(next); }
     }
     draft = null;
   }
@@ -149,6 +149,8 @@
   }
   function commitInput(target: HTMLInputElement) {
     const number = target.valueAsNumber;
+    // With bind:value only, an emptied field clears the optional value, as a native number input does.
+    if (target.value === "" && !target.validity.badInput && placeholder === undefined && !onchange) { cancel(); value = undefined; return; }
     const next = Number.isFinite(number) ? Math.max(lower, Math.min(upper, Number((allowFractionalInput ? number : Math.round(number / step) * step).toFixed(6)))) : value ?? NaN;
     target.value = placeholder !== undefined && !Number.isFinite(number) ? "" : controlNumber(next, precision);
     if (Number.isFinite(number) && (next !== value || placeholder !== undefined)) propose(next);
@@ -180,7 +182,8 @@
 
 <style>
   .ui-number-stepper { position: relative; display: inline-flex; align-items: center; min-width: 108px; max-width: 100%; height: 26px; background: var(--ui-field-surface, var(--ui-control-surface, var(--theme-workbench-input, var(--karatala-color-field)))); border-radius: var(--karatala-radius-field, 4px); overflow: hidden; }
-  .ui-number-stepper:has(:focus-visible)::after { position: absolute; inset: auto 0 0; height: 2px; background: var(--ui-accent, var(--theme-workbench-accent, var(--karatala-color-accent))); content: ""; pointer-events: none; }
+  /* One focus line for the whole control, the same 2 px edge-color line as a focused text field, while the field or a step button has keyboard focus. */
+  .ui-number-stepper:has(:focus-visible)::after { position: absolute; inset: 0; z-index: 2; box-sizing: border-box; border-bottom: 2px solid var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); border-radius: inherit; content: ""; pointer-events: none; }
   .ui-number-stepper.is-form-field { min-width: min(100%, 84px); }
   .ui-number-stepper input { box-sizing: border-box; border: 0; border-bottom: 2px solid transparent; outline: none; }
   .ui-number-stepper input:focus-visible { outline: none; }

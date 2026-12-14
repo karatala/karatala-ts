@@ -1,35 +1,30 @@
 <script module lang="ts">
-  export type ContextMenuAction = { label: string; path?: string; disabled?: boolean; danger?: boolean; run: () => void };
+  /** One menu row. A plain action runs on click; heading and separator are not focusable; children opens a submenu (KoMandir ContextSubmenu). */
+  export type ContextMenuCommand = { label: string; path?: string; disabled?: boolean; danger?: boolean; run: () => void };
+  export type ContextMenuAction = ContextMenuCommand | { heading: string } | { separator: true } | { label: string; path?: string; disabled?: boolean; children: ContextMenuAction[] };
 </script>
 
 <script lang="ts">
-  import { onDestroy, tick, type Snippet } from "svelte";
-  import UiButton from "./UiButton.svelte";
-  import { portal } from "./portal";
-  import { focusMenuItem, hasEscapePriorityOwner } from "./menu-keyboard";
+  import { onDestroy, type Snippet } from "svelte";
+  import ContextMenu from "@karatala/ui/ContextMenu.svelte";
+  import ContextSubmenu from "@karatala/ui/ContextSubmenu.svelte";
+  import Button from "@karatala/ui/Button.svelte";
+  import Icon from "@karatala/ui/Icon.svelte";
 
+  // Rachana gestures (right click, touch or mouse hold, the context key, openFromTrigger) open the shared KoMandir ContextMenu. It owns placement, keyboard navigation, typeahead, submenus, outside dismissal and focus return.
   let { children, label, onopen, onselect, actionsFor, holdOnMouse = false, holdOnControls = true, class: className = "shell-menu" }: { children: Snippet; label: string; holdOnMouse?: boolean; holdOnControls?: boolean; onopen?: () => void; onselect?: () => void; actionsFor?: (target: Element, clientX?: number) => ContextMenuAction[]; class?: string } = $props();
   let actions = $state.raw<ContextMenuAction[]>([]);
-  let menu = $state<HTMLDivElement | null>(null);
   let open = $state(false);
   let left = $state(0);
   let top = $state(0);
-  let maxWidth = $state(1);
   let origin: HTMLElement | null = null;
-  let triggerAnchor: HTMLElement | null = null;
+  let triggerAnchor = $state<HTMLElement | null>(null);
   let keyboardOpened = false;
   let hold: { pointerId: number; startX: number; startY: number; timer: ReturnType<typeof setTimeout> } | null = null;
   let suppressRelease = false;
 
   function clearHold() { if (hold) clearTimeout(hold.timer); hold = null; }
-  function close(restoreFocus = false) { clearHold(); open = false; triggerAnchor = null; if (restoreFocus && keyboardOpened) origin?.focus({ preventScroll: true }); }
-  function viewportBounds() {
-    const viewport = window.visualViewport;
-    const root = document.documentElement.getBoundingClientRect();
-    const viewportLeft = viewport?.offsetLeft ?? 0;
-    const viewportTop = viewport?.offsetTop ?? 0;
-    return { left: Math.max(viewportLeft, root.left) + 8, right: Math.min(viewportLeft + (viewport?.width ?? window.innerWidth), root.right) - 8, top: viewportTop + 8, bottom: viewportTop + (viewport?.height ?? window.innerHeight) - 8 };
-  }
+  function close() { clearHold(); open = false; triggerAnchor = null; }
   function show(target: Element, clientX: number, clientY: number, keyboard = false) {
     const next = actionsFor?.(target, keyboard ? undefined : clientX) ?? (onselect ? [{ label, run: onselect }] : []);
     if (!next.length) return false;
@@ -39,38 +34,20 @@
     keyboardOpened = keyboard;
     onopen?.();
     actions = next;
-    const scale = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-    const viewport = viewportBounds();
-    maxWidth = Math.max(1, (viewport.right - viewport.left) / scale);
-    left = clientX / scale;
-    top = clientY / scale;
+    left = clientX;
+    top = clientY;
     open = true;
-    void tick().then(() => place(clientX, clientY, scale));
     return true;
   }
 
   export function openFromTrigger(trigger: HTMLElement, keyboard: boolean) {
-    if (open && triggerAnchor === trigger) { close(keyboard); return true; }
+    if (open && triggerAnchor === trigger) { close(); if (keyboard) origin?.focus({ preventScroll: true }); return true; }
     const bounds = trigger.getBoundingClientRect();
     if (!show(trigger, bounds.left, bounds.bottom, keyboard)) return false;
     triggerAnchor = trigger;
     return true;
   }
 
-  function dismissOutside(event: PointerEvent) {
-    if (open && event.target instanceof Node && !menu?.contains(event.target) && !triggerAnchor?.contains(event.target)) close();
-  }
-
-  function place(clientX: number, clientY: number, scale: number) {
-    if (!menu || !open) return;
-    const viewport = viewportBounds();
-    const bounds = menu.getBoundingClientRect();
-    const originLeft = bounds.left - left * scale;
-    const originTop = bounds.top - top * scale;
-    left = (Math.max(viewport.left, Math.min(clientX, viewport.right - bounds.width)) - originLeft) / scale;
-    top = (Math.max(viewport.top, Math.min(clientY, viewport.bottom - bounds.height)) - originTop) / scale;
-    menu.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus({ preventScroll: true });
-  }
   function context(event: MouseEvent) {
     if (!holdOnControls && event.defaultPrevented) return;
     if (event.target instanceof Element && show(event.target, event.clientX, event.clientY)) {
@@ -93,38 +70,34 @@
     if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10") || !(event.target instanceof HTMLElement)) return;
     if (openFromTrigger(event.target, true)) { event.preventDefault(); event.stopPropagation(); }
   }
-  function keyDown(event: KeyboardEvent) {
-    if (!open || event.defaultPrevented) return;
-    if (event.key === "Escape" && hasEscapePriorityOwner(menu?.ownerDocument ?? document)) return;
-    if (event.key === "Escape" || event.key === "Tab") {
-      if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); }
-      close(true);
-    } else if (event.target instanceof Node && menu?.contains(event.target)) focusMenuItem(event, menu, "button:not(:disabled)", 1, true);
-  }
+  function run(action: ContextMenuCommand) { close(); if (keyboardOpened) origin?.focus({ preventScroll: true }); action.run(); }
   onDestroy(clearHold);
 </script>
 
-<svelte:window onpointerdowncapture={dismissOutside} onpointermovecapture={move} onpointerupcapture={clearHold} onpointercancelcapture={clearHold} onkeydowncapture={keyDown} onresize={() => close()}
-  onscrollcapture={event => { if (open && event.target !== menu) close(); }} onblur={() => close()} />
+<svelte:window onpointermovecapture={move} onpointerupcapture={clearHold} onpointercancelcapture={clearHold} onblur={() => close()} />
 <div style="display:contents" role="presentation" data-hold-context={holdOnControls && (!actionsFor || holdOnMouse) ? "" : undefined} oncontextmenu={context} onpointerdowncapture={down} onpointerupcapture={release} onpointercancelcapture={release} onclickcapture={click} onkeydown={triggerKey}>
   {@render children()}
 </div>
-{#if open}
-  <div use:portal bind:this={menu} role="menu" aria-label={label} data-application-menu class={`ui-action-menu ${className}`} style:position="fixed" style:box-sizing="border-box" style:width="max-content" style:max-width={`${maxWidth}px`} style:left={`${left}px`} style:top={`${top}px`}>
-    {#each actions as action (action.label)}
-      <UiButton role="menuitem" class={action.danger ? "ui-context-danger" : ""} filled={false} label={action.label} text={action.label} path={action.path} disabled={action.disabled} onclick={() => { close(true); action.run(); }} />
-    {/each}
-  </div>
-{/if}
 
-<style>
-  /* The menu looks like the KoMandir context menu: 4 px inset, 1 px between rows, 27 px rows with 8 px side padding and a 6 px gap before the icon, transparent rows, a hover fill and the accent fill for the keyboard row. Rows have no surface, so they never rise. */
-  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu) { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 4px; border-radius: var(--karatala-radius-popup, 6px); color: var(--ui-menu-text, var(--karatala-color-text)); background: var(--ui-menu-surface, var(--karatala-color-popup)); box-shadow: var(--ui-popup-shadow, 0 8px 28px rgb(0 0 0 / 45%)); font-size: var(--ui-font-normal, 12px); }
-  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button) { display: flex; align-items: center; justify-content: flex-start; gap: 6px; width: 100%; min-width: 0; height: var(--ui-menu-row-height, 27px); min-height: max(var(--ui-menu-row-height, 27px), 1em + 4px); padding: 0 8px; border-radius: var(--karatala-radius-control, 6px); color: inherit; background: transparent; text-align: left; white-space: nowrap; }
-  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button > span) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button:hover:where([data-ui-hover="true"] *):not(:disabled)) { color: inherit; background: var(--ui-control-hover, var(--karatala-color-control-hover)); }
-  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button:focus-visible:not(:disabled)) { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-accent-fill, var(--karatala-color-accent)); outline: none; }
-  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button:disabled) { opacity: .42; }
-  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button.ui-context-danger) { color: var(--ui-close, #ff3b36); }
-  :global([data-appearance] .ui-action-menu.ui-action-menu.ui-action-menu > .ui-button.ui-button.ui-context-danger:focus-visible:not(:disabled)) { background: color-mix(in srgb, var(--ui-close, #ff3b36) 15%, var(--ui-menu-surface, var(--karatala-color-popup))); }
-</style>
+{#snippet row(action: ContextMenuAction)}
+  {#if "heading" in action}
+    <div class="ui-context-heading" role="presentation">{action.heading}</div>
+  {:else if "separator" in action}
+    <div class="ui-context-separator" role="separator"></div>
+  {:else if "children" in action}
+    <ContextSubmenu label={action.label} disabled={action.disabled}>
+      {#snippet caption()}{#if action.path}<Icon path={action.path} size={16} />{/if}<span class="ui-menu-caption" data-tooltip-text>{action.label}</span>{/snippet}
+      {#each action.children as child, idx (idx)}{@render row(child)}{/each}
+    </ContextSubmenu>
+  {:else}
+    <Button role="menuitem" class={action.danger ? "ui-context-danger" : ""} disabled={action.disabled} onclick={() => run(action)}>
+      {#if action.path}<Icon path={action.path} size={16} />{/if}<span class="ui-menu-caption">{action.label}</span>
+    </Button>
+  {/if}
+{/snippet}
+
+{#if open}
+  <ContextMenu {label} class={className} {left} {top} trigger={triggerAnchor} anchor={triggerAnchor} onClose={close} onFocusReturn={() => { if (keyboardOpened) origin?.focus({ preventScroll: true }); }}>
+    {#snippet children()}{#each actions as action, idx (idx)}{@render row(action)}{/each}{/snippet}
+  </ContextMenu>
+{/if}

@@ -92,11 +92,6 @@
 }
 
 
-.color-picker-form .ui-button.ui-button.ui-button:focus-visible {
-  outline: 2px solid var(--theme-workbench-accent, var(--karatala-color-accent));
-  outline-offset: 1px;
-}
-
 .color-picker-form .ui-close-button.ui-button.ui-button { color: #ff3b36; background: transparent; }
 .color-picker-form .ui-close-button.ui-button.ui-button:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :focus-visible):not(:disabled) {
   color: #ff3b36;

@@ -53,14 +53,11 @@
   background: color-mix(in srgb, var(--delete) 20%, var(--theme-workbench-raised, var(--karatala-color-control)));
 }
 
-.ui-button.ui-button.ui-button:focus-visible {
-  outline: 2px solid var(--theme-workbench-accent, var(--karatala-color-accent));
-  outline-offset: 1px;
-}
-
-.ui-close-button.ui-button.ui-button:is(:hover, :focus):not(:disabled) {
-  outline-color: var(--delete);
-}
+/* Keyboard focus has no outline. A button that rises on mouse hover rises the same way on keyboard focus: up 2 px with the 2 px edge below, and flat again while pressed. Segments, swatches, ghost, close and flat buttons and tab buttons stay in place and show a 2 px bottom line in the edge color, which follows the corner radius. Menu rows show their accent fill instead. The number stepper, switch and select field draw their own focus mark. */
+.ui-button.ui-button.ui-button:focus-visible { outline: none; }
+.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-number-step, .karatala-select-trigger, .ui-tab *, .ui-context-surface *, .ui-segmented *, .ui-color-picker, .ui-switch):focus-visible:not(:disabled, :active) { position: relative; transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
+.ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-segmented *, .ui-color-picker):focus-visible { position: relative; }
+.ui-button.ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-segmented *, .ui-color-picker):focus-visible::after { content: ""; display: block; position: absolute; inset: 0; z-index: 2; width: auto; height: auto; box-sizing: border-box; border-bottom: 2px solid var(--ui-focus-line, var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080))); border-radius: inherit; pointer-events: none; }
 /* Only a close cross without a surface turns red on hover; a close button with a surface keeps its icon color. */
 .ui-close-button.ui-button.ui-button:is(.ui-icon-button-ghost, .mini-popup-close):is(:hover, :focus):not(:disabled) {
   color: var(--delete);
@@ -113,7 +110,6 @@
   --select-radius-menu: var(--ui-corner-radius, 6px);
   --select-text: var(--theme-workbench-foreground, var(--karatala-color-text));
   --select-field: var(--theme-workbench-input, var(--karatala-color-field));
-  --select-focus: var(--theme-workbench-accent, var(--karatala-color-accent));
   --select-active: var(--theme-workbench-accent, var(--karatala-color-accent));
   --select-on-active: var(--karatala-color-on-accent, var(--theme-workbench-background, var(--karatala-color-background)));
   --select-hover: var(--theme-workbench-hover, var(--karatala-color-control-hover));
@@ -138,7 +134,7 @@
 
 :root :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea):not(.monaco-editor *):focus-visible {
   outline: none;
-  border-bottom-color: var(--theme-workbench-accent, var(--karatala-color-accent));
+  border-bottom-color: var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080));
 }
 
 :root :is(input, select, textarea)[aria-invalid="true"] {

@@ -22,6 +22,8 @@
   --karatala-radius-mark: 4px;
 }
 :root[data-karatala-preset="rachana-light"] {
+  /* Light palettes use one fixed grey for field lines, focus lines and the raised button edge. */
+  --karatala-color-edge: #a6a6a6;
   --karatala-color-background: #ececec;
   --karatala-color-text: #262626;
   --karatala-color-field: #ffffff;
@@ -110,6 +112,8 @@
   --karatala-radius-mark: 3px;
 }
 :root[data-karatala-preset="komandir-light"] {
+  /* Light palettes use one fixed grey for field lines, focus lines and the raised button edge. */
+  --karatala-color-edge: #a6a6a6;
   --karatala-color-background: #ececec;
   --karatala-color-text: #262626;
   --karatala-color-field: #ffffff;

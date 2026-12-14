@@ -3,7 +3,6 @@
   import { onMount } from "svelte";
   import { provideKomandirUiHost } from "@karatala/ui/host.ts";
   import ThemeEditor from "./ThemeEditor.svelte";
-  import "./focus-review.css";
   provideKomandirUiHost({});
   onMount(() => { const root = document.documentElement; const previous = root.getAttribute("data-ui-theme"); root.setAttribute("data-ui-theme", "theme-editor"); return () => { if (previous === null) root.removeAttribute("data-ui-theme"); else root.setAttribute("data-ui-theme", previous); }; });
 </script>
