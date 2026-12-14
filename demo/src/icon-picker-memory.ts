@@ -1,7 +1,7 @@
-import type { KomandirUiHost } from "@karatala/ui-komandir/host.ts";
-import { iconFileReference, iconThemeReference } from "@karatala/ui-komandir/icon-references.ts";
-import type { CachedCommandIcon, IconPickerHost, IconTheme } from "@karatala/ui-komandir/icon-picker-host.ts";
-import { iconSearchMatcher } from "@karatala/ui-komandir/icon-theme-search.ts";
+import type { KomandirUiHost } from "@karatala/ui/host.ts";
+import { iconFileReference, iconThemeReference } from "@karatala/ui/icon-references.ts";
+import type { CachedCommandIcon, IconPickerHost, IconTheme } from "@karatala/ui/icon-picker-host.ts";
+import { iconSearchMatcher } from "@karatala/ui/icon-theme-search.ts";
 
 export function createMemoryIconPickerHost(): { picker: IconPickerHost; icons: Partial<KomandirUiHost> } {
   const theme: IconTheme = {

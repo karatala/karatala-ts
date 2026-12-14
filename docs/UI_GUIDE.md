@@ -4,7 +4,7 @@ Owner: karatala-ts owns package contracts, reusable controls and the live catalo
 
 ## Choose an existing control
 
-The complete prepared list is the explicit exports in [ui-rachana](../packages/ui-rachana/package.json), [ui-komandir](../packages/ui-komandir/package.json) and [ui-bootstrap](../packages/ui-bootstrap/README.md), with provenance and a live page for each component. The generated [catalog](../demo/src/catalog.json) drives /guide, individual pages and family comparisons. Do not maintain a second handwritten full registry.
+The complete prepared list is the explicit exports in [ui-rachana](../packages/ui-rachana/package.json), [ui-komandir](../packages/ui/package.json) and [ui-bootstrap](../packages/ui-bootstrap/README.md), with provenance and a live page for each component. The generated [catalog](../demo/src/catalog.json) drives /guide, individual pages and family comparisons. Do not maintain a second handwritten full registry.
 
 New features use a listed control and its existing props, size, spacing, icon scale and states. Do not copy its implementation into a feature. Plain layout markup may arrange controls. Shravanam has no approved local control variants; use the prepared Rachana/KoMandir packages there.
 
@@ -49,7 +49,7 @@ Use the KoMandir color editor for new color fields and replacements of native/sy
 
 Theme authoring can opt into ColorPicker onPreview or UiColorPicker onpreview. Keep draft rendering separate from saved values: valid edits preview immediately, while explicit Cancel or Discard restores the opening color and Apply commits. Optional draggable tool rows support pointer and keyboard movement without changing default placement. The /themes experiment uses these mechanisms without updating application settings or pins. Review trial colors and behavior before adopting them in a product.
 
-Optional colorSampler adds a screen eyedropper through a cancellable host callback. Use the browserColorSampler helper at a browser boundary, or supply a native implementation through the same contract. Sampling updates the draft; cancellation keeps it and Apply still owns the commit. Unsupported hosts show a disabled action with guidance. See the [sampling contract](../packages/ui-komandir/README.md#optional-screen-color-sampling).
+Optional colorSampler adds a screen eyedropper through a cancellable host callback. Use the browserColorSampler helper at a browser boundary, or supply a native implementation through the same contract. Sampling updates the draft; cancellation keeps it and Apply still owns the commit. Unsupported hosts show a disabled action with guidance. See the [sampling contract](../packages/ui/README.md#optional-screen-color-sampling).
 
 ## Text and layout
 

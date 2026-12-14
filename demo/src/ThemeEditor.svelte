@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { swatchDrag } from "./swatch-drag";
-  import ColorPicker from "@karatala/ui-komandir/ColorPicker.svelte";
-  import { browserColorSampler } from "@karatala/ui-komandir/color-sampler.ts";
+  import ColorPicker from "@karatala/ui/ColorPicker.svelte";
+  import { browserColorSampler } from "@karatala/ui/color-sampler.ts";
   import UiNumberStepper from "@karatala/ui-rachana/UiNumberStepper.svelte";
   import { colorRoles, colorParts, radiusRoles, type ThemeSettings } from "./theme-editing";
   let { variant, palette, label }: { variant: string; palette: string; label: string } = $props();

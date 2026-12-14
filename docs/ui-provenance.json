@@ -801,7 +801,7 @@
     "file": "internal/DropdownChevron.svelte",
     "sourceRepository": "karatala/karatala-ts",
     "sourceRevision": "6b8342df32d0372e0551faa59f29968b8c698d09",
-    "sourcePath": "packages/ui-komandir/src/builtin-icons.json",
+    "sourcePath": "packages/ui/src/builtin-icons.json",
     "sourceSha256": "32f28ba1db5e68a894d9bc595b45f1ea71100b766f1337f0eb838654adb69b7e",
     "unchangedBytes": false,
     "adaptation": "private SVG renderer for bundled sharedControls.dropdown geometry; source license remains in ui-komandir/ICON-LICENSES.md"

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { themeExamples } from "./theme-examples";
   import { onMount } from "svelte";
-  import { provideKomandirUiHost } from "@karatala/ui-komandir/host.ts";
+  import { provideKomandirUiHost } from "@karatala/ui/host.ts";
   import ThemeEditor from "./ThemeEditor.svelte";
   import "./focus-review.css";
   provideKomandirUiHost({});

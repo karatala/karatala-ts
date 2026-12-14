@@ -4,7 +4,7 @@
   import UiKeycap from "./UiKeycap.svelte";
   import { uiIcons } from "./icons";
   import { useTranslation } from "./host";
-  import { formatShortcut, shortcutFromEvent, shortcutSignature, type KeyboardShortcut } from "@karatala/ui-komandir/shortcut-codec.ts";
+  import { formatShortcut, shortcutFromEvent, shortcutSignature, type KeyboardShortcut } from "@karatala/ui/shortcut-codec.ts";
 
   // One command's shortcuts in a settings list. Recording works as in KoMandir: the shortcut is assigned when the keys are released, with no separate confirm button. Escape or leaving the window cancels.
   let { label, bindings, defaults, disabled = false, onchange }: { label: string; bindings: readonly KeyboardShortcut[]; defaults?: readonly KeyboardShortcut[]; disabled?: boolean; onchange(bindings: KeyboardShortcut[]): void } = $props();

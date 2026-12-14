@@ -71,6 +71,6 @@
   },
   "dependencies": {
     "@karatala/karatala-ts": "file:../karatala-ts",
-    "@karatala/ui-komandir": "file:../ui-komandir"
+    "@karatala/ui": "file:../ui"
   }
 }

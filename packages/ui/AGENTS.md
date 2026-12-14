@@ -31,7 +31,7 @@
 ## Verification
 
 - Distinguish source extraction, application connection and runtime checks. Run install/build/device checks only when requested.
-- `bun test packages/ui-komandir/tests/application-icon.test.ts` checks rendered application icon priority, retained fallback markup and explicit overrides with an in-memory host. Browser checks cover loading/error events. These checks do not read or launch real applications.
+- `bun test packages/ui/tests/application-icon.test.ts` checks rendered application icon priority, retained fallback markup and explicit overrides with an in-memory host. Browser checks cover loading/error events. These checks do not read or launch real applications.
 
 ## Child DOX Index
 

@@ -3,7 +3,7 @@
   import UiButton from "./UiButton.svelte";
   import { portal as mountPortal } from "./portal";
   import UiIcon from "./UiIcon.svelte";
-  import DropdownChevron from "@karatala/ui-komandir/dropdown-chevron.svelte";
+  import DropdownChevron from "@karatala/ui/dropdown-chevron.svelte";
   import { chooseComboMenuLayout, measureComboMenuItems } from "./combo-menu-layout";
   import { focusMenuItem, hasEscapePriorityOwner, isMenuArrowKey } from "./menu-keyboard";
 

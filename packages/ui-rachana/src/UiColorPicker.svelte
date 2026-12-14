@@ -1,9 +1,9 @@
 <script lang="ts">
-  import ColorPickerCore from "@karatala/ui-komandir/color-picker-core.svelte";
+  import ColorPickerCore from "@karatala/ui/color-picker-core.svelte";
   import UiButton from "./UiButton.svelte";
   import UiMiniPopup from "./UiMiniPopup.svelte";
   import { useLanguage } from "./host";
-  import type { ColorSampler } from "@karatala/ui-komandir/color-sampler.ts";
+  import type { ColorSampler } from "@karatala/ui/color-sampler.ts";
   let { value, label, class: className = "", draggable = false, colorSampler, onchange, onpreview }: { value: string; label: string; class?: string; draggable?: boolean; colorSampler?: ColorSampler; onchange(value: string): void; onpreview?: (value: string) => void } = $props();
   const language = useLanguage();
   let openingTrigger: HTMLElement | null = null;

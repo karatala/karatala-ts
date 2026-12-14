@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { ComponentProps } from "svelte";
-  import NumberStepper from "@karatala/ui-komandir/NumberStepper.svelte";
+  import NumberStepper from "@karatala/ui/NumberStepper.svelte";
   import { useTranslation } from "./host";
   type Props = Omit<ComponentProps<typeof NumberStepper>, "translate">;
   let { value = $bindable(), ...props }: Props = $props();

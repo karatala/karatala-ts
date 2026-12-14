@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import UiComboButton from "./UiComboButton.svelte";
-  import "@karatala/ui-komandir/select-presentation.css";
+  import "@karatala/ui/select-presentation.css";
   let { label, value = $bindable(), disabled = false, toolbar = false, class: className = "", onchange, children }: {
     label: string;
     value: string | number | boolean;

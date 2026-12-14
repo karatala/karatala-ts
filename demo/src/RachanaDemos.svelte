@@ -3,7 +3,7 @@
   import { installHoverInput } from "@karatala/karatala-ts/dom-input";
   import { provideRachanaUiHost } from "@karatala/ui-rachana/host.ts";
   import { uiIcons } from "@karatala/ui-rachana/icons.ts";
-  import { browserColorSampler } from "@karatala/ui-komandir/color-sampler.ts";
+  import { browserColorSampler } from "@karatala/ui/color-sampler.ts";
   import "@karatala/ui-rachana/styles.css";
   import ModalDialog from "@karatala/ui-rachana/ModalDialog.svelte";
   import TimelineFlag from "@karatala/ui-rachana/TimelineFlag.svelte";

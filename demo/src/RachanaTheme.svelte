@@ -18,7 +18,7 @@
   import UiWheelButton from "@karatala/ui-rachana/UiWheelButton.svelte";
   import { uiIcons } from "@karatala/ui-rachana/icons.ts";
   import ThemeFields from "./ThemeFields.svelte";
-  import { browserColorSampler } from "@karatala/ui-komandir/color-sampler.ts";
+  import { browserColorSampler } from "@karatala/ui/color-sampler.ts";
   import { themeEditing } from "./theme-editing";
   import { rachanaPalettes, themePalette } from "./theme-preview";
   import ThemeSwatches from "./ThemeSwatches.svelte";

@@ -10,7 +10,7 @@
     "@karatala/karatala-ts": "workspace:*",
     "@karatala/ui-bootstrap": "workspace:*",
     "@karatala/ui-rachana": "workspace:*",
-    "@karatala/ui-komandir": "workspace:*",
+    "@karatala/ui": "workspace:*",
     "@karatala/ui-theme": "workspace:*",
     "svelte": "5.57.3",
     "monaco-editor": "0.56.0"

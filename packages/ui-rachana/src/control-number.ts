@@ -1,1 +1,1 @@
-export { controlNumber, stepDecimalPlaces } from "@karatala/ui-komandir/control-number.ts";
+export { controlNumber, stepDecimalPlaces } from "@karatala/ui/control-number.ts";
