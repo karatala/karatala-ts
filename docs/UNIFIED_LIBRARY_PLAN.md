@@ -39,7 +39,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - ✅ FloatingToolbar (done earlier): centered icons, right click shows the detailed help.
 - ✅ Loading (done earlier): size, inline, tone and kind options. [ ] Replace the separate spinners listed in ui-rachana AGENTS.
 - ✅ ResizeHandle grip (done earlier): short rounded line centered on the handle. [ ] Use it in KoMandir between panels and the sidebar.
-- [ ] Notification: fix the vertical text alignment.
+- ✅ Notification: vertical text alignment was fixed in 7566899 (2026-12-12). Checked 2026-12-14: the text and the Undo caption have the same top, bottom and center.
 - [ ] SwipeAction: compare with the Shravanam swipe and merge.
 - [ ] FavoriteButton: the off state is not visible on this background; no hover background.
 - [ ] SplitButton: it is a visual variant of a segmented button; decide to keep or fold into SegmentedGroup.
