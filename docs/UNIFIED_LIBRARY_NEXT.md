@@ -4,7 +4,7 @@ This file continues the work of the thread "unified shared UI library". The main
 
 ## Goal
 
-- One shared UI library: `@karatala/ui` (folder `packages/ui`). `@karatala/ui-rachana` components become thin wrappers that import `@karatala/ui/X.svelte`.
+- One shared UI library: `@karatala/ui` (folder `packages/ui`). Applications and shared controls import merged components directly. Do not add a wrapper only to keep an old name or props. Keep an adapter only when it owns real application or composition behavior.
 - One implementation per control. No "crutch" exception rules.
 - The user wants work in big batches, with a short commit message in simple English for each commit.
 
@@ -29,7 +29,7 @@ This file continues the work of the thread "unified shared UI library". The main
 - A native checkbox is allowed only inside CheckButton or a table cell (RowSweepHandle).
 - Font sizes: only `var(--ui-font-normal, 12px)` and `var(--ui-font-small, 11px)`.
 - No decorative borders or shadows. Do not delete files; move them to `T:\1tb bak\programs\bun\.deleted\`.
-- Focus look (now in package components): buttons have no outline. A button with a surface rises 2px with the edge color `--karatala-color-edge`. Other buttons, fields, select trigger and stepper show a 2px bottom line in the edge color.
+- Focus look (now in package components): buttons have no outline. A button with a surface rises 2px with the edge color `--karatala-color-edge`. Icon buttons without a surface have no border or bottom line; their icon glows on hover and keyboard focus. Other flat controls, fields, select trigger and stepper show a 2px bottom line in the edge color.
 
 ## Done in this thread (latest commits)
 
@@ -49,6 +49,7 @@ This file continues the work of the thread "unified shared UI library". The main
 
 ### Can be done in this workspace
 
+- ✅ Common Button prepared (2026-12-14): the public Button keeps the Rachana size, width, iconSize, shape, caption, fill, flat and tone options, with one native element and the common Icon renderer. Shared controls and both live demo variants import it directly. button.css contains button styles without the document-wide controls.css reset. The unused private Button is archived in the workspace .deleted folder. ✅ The user reviewed the buttons. Icon buttons without a background have no border or focus line; real Tab checks confirmed icon glow in both themes and the existing rise/edge for filled buttons. [ ] Review the remaining dependent controls. [ ] Migrate application imports directly, then archive the old UiButton source and remove its export. Its old export is retained until that consumer migration; no new UiButton wrapper was added.
 - [ ] Font weight per preset, only if the user wants different weights.
 - [ ] Check the Keycap press animation for all buttons with a surface and ShortcutHint.
 - ✅ Roles for KoMandir (2026-12-14): `@karatala/ui` components read only `--karatala-*`, and KoMandir defines the roles with komandir.css (plan line 14).

@@ -7,7 +7,7 @@
     "sourcePath": "src/frontend/dialogs/ModalDialog.svelte",
     "sourceSha256": "df521870dee46c3ea5846841e72c78ea9ba5553f77609ac688ff37b8e600fade",
     "unchangedBytes": false,
-    "adaptation": "application host/icon boundary; logical visual-viewport workarea with fixed scale/origin probe; shared CSS min/max bounds constrained to the same zoomed workarea; physical gutters, content/chrome fitting and visual viewport resize/scroll; original portrait layout keys, persistence, drag/resize and focus behavior retained"
+    "adaptation": "application host/icon boundary; logical visual-viewport workarea with fixed scale/origin probe; shared CSS min/max bounds constrained to the same zoomed workarea; physical gutters, content/chrome fitting and visual viewport resize/scroll; original portrait layout keys, persistence, drag/resize and focus behavior retained; direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-rachana",
@@ -16,8 +16,8 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/TimelineFlag.svelte",
     "sourceSha256": "2a3c3dae75bfcad8561ee5e8dd560b375aebb98c43a1ea4e08d64eda3471860b",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-rachana",
@@ -47,7 +47,7 @@
     "sourcePath": "src/frontend/ui/UiCheckboxButton.svelte",
     "sourceSha256": "93112713e1ecf541b16fc829f128e6ca196c2755299a0cc44b448d4bc04edce1",
     "unchangedBytes": false,
-    "adaptation": "optional visible text defaults to the accessible label; empty text supports existing labelled table selection cells without duplicating captions; theme-owned corner radius with the original native fallback; table appearance adapts KoMandir CheckMark/RowSweepHandle geometry with Rachana tokens, conditional glyphs and UiButton focus ownership"
+    "adaptation": "optional visible text defaults to the accessible label; empty text supports existing labelled table selection cells without duplicating captions; theme-owned corner radius with the original native fallback; table appearance adapts KoMandir CheckMark/RowSweepHandle geometry with Rachana tokens, conditional glyphs and UiButton focus ownership; direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-rachana",
@@ -57,7 +57,7 @@
     "sourcePath": "src/frontend/ui/UiComboButton.svelte",
     "sourceSha256": "4bb2237dcb6dad921f3f3755f953c39a63d83f6c1b6b7fac82d7ee697f9a09c0",
     "unchangedBytes": false,
-    "adaptation": "shared presentation and outlined chevron only for the combobox role; other variants and interaction handlers retained"
+    "adaptation": "shared presentation and outlined chevron only for the combobox role; other variants and interaction handlers retained; direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-rachana",
@@ -76,8 +76,8 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiFavoriteButton.svelte",
     "sourceSha256": "3b7f6ebc05396d674f280bba8e1d7be0dce99c85854015ad0531b0153b19d5ce",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-rachana",
@@ -107,7 +107,7 @@
     "sourcePath": "src/frontend/ui/UiHelp.svelte",
     "sourceSha256": "6b5327cdb62f6aecdda362b887712b0c6d2e142d1f847d5cccd34006ff79bef5",
     "unchangedBytes": false,
-    "adaptation": "optional icon path, size and iconSize forwarded to UiButton; the default question mark and help sections are unchanged"
+    "adaptation": "optional icon path, size and iconSize forwarded to UiButton; the default question mark and help sections are unchanged; direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-rachana",
@@ -187,7 +187,7 @@
     "sourcePath": "src/frontend/ui/UiPositionSlider.svelte",
     "sourceSha256": "fed773a85a281cd78993f5f5899070ffa0ffedf6e072da87cef5b87e1963adb6",
     "unchangedBytes": false,
-    "adaptation": "optional fractional step and cancellable local draft, start/live/commit/cancel gesture callbacks, atomic keyboard and reset, pointer capture and cleanup, opt-in portal popup with full-range and fine rulers, caller units and captions, bounded geometry, hold or immediate press activation and keyboard entry, Apply/Cancel and captured-pointer cancellation, late-native-event guard and retained native path when precision is omitted"
+    "adaptation": "optional fractional step and cancellable local draft, start/live/commit/cancel gesture callbacks, atomic keyboard and reset, pointer capture and cleanup, opt-in portal popup with full-range and fine rulers, caller units and captions, bounded geometry, hold or immediate press activation and keyboard entry, Apply/Cancel and captured-pointer cancellation, late-native-event guard and retained native path when precision is omitted; direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-rachana",
@@ -207,7 +207,7 @@
     "sourcePath": "src/frontend/ui/UiSegmentedButton.svelte",
     "sourceSha256": "5b20fd3201a5d41b7cd348dc2f85f0fa213b85de249d9850f298f033f23f721a",
     "unchangedBytes": false,
-    "adaptation": "optional UiButton size and iconSize forwarded through the existing composition; segment SVG and raster icons use the explicit icon-size token with their original 16 px fallback"
+    "adaptation": "optional UiButton size and iconSize forwarded through the existing composition; segment SVG and raster icons use the explicit icon-size token with their original 16 px fallback; direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-rachana",
@@ -256,8 +256,8 @@
     "sourceRevision": "f37a99935c7d473a5e11f37b6ba9a03c66b4eae0",
     "sourcePath": "src/frontend/ui/UiStepControl.svelte",
     "sourceSha256": "b3a24abcb6ae6ac3ec5a808a34ca20062d017c0ac8785328a1040406ae9987a8",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-rachana",
@@ -277,8 +277,8 @@
     "sourceOrigin": "Shared-authored after this base revision for the 2026-12-01 browser UX task",
     "sourcePath": "packages/ui-rachana/src/UiSwipeAction.svelte",
     "sourceSha256": "3d87133d742f4b02798f30712f943111da36c0456b822474c4ff6b70a9fa5172",
-    "unchangedBytes": true,
-    "adaptation": "shared-authored left-swipe wrapper over caller card content and UiButton; proportional release threshold, vertical-pan/child-action preservation, cancellation and keyboard-revealed removal alternative; caller owns confirmation, asynchronous errors, pending state, persistence and physical deletion"
+    "unchangedBytes": false,
+    "adaptation": "shared-authored left-swipe wrapper over caller card content and UiButton; proportional release threshold, vertical-pan/child-action preservation, cancellation and keyboard-revealed removal alternative; caller owns confirmation, asynchronous errors, pending state, persistence and physical deletion; direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-rachana",
@@ -317,8 +317,8 @@
     "sourceRevision": "f37a99935c7d473a5e11f37b6ba9a03c66b4eae0",
     "sourcePath": "src/frontend/ui/UiWheelButton.svelte",
     "sourceSha256": "663fa2b539c8300baceacee093b8557e1758485c87892eef8d1a73938654c01d",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-rachana",
@@ -327,18 +327,18 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiZoomSelect.svelte",
     "sourceSha256": "620582eefab86d20debb5f17b2bb8a4d8b4e670df054a4a315730bfa1b044942",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "direct common Button import, with no UiButton wrapper"
   },
   {
-    "package": "ui-komandir",
+    "package": "ui",
     "file": "Button.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/Button.svelte",
     "sourceSha256": "1ddfd8aad3595b30b0ba26fbe8b6a53b17c5363c51f77ce16b5f654abc3b8f7b",
     "unchangedBytes": false,
-    "adaptation": "public wrapper over the same private native renderer; document controls stylesheet remains with the public entry"
+    "adaptation": "merged with the Rachana UiButton source recorded above: bounded size/width/iconSize, shape, path/iconUrl, caption, fill, flat, active and toolbar options; one native element, common Icon renderer and isolated button.css; typed native handlers and shared pointer-focus release; variant replaces icon/plain and filled replaces ghost"
   },
   {
     "package": "ui-komandir",
@@ -774,7 +774,7 @@
     "sourcePath": "folder-sync/src/web/ui/ColorPicker.svelte",
     "sourceSha256": "0bfe1dea03caa94a1fcacd4b883d037d44bed44bd8e6efef7c7a7cf9aea06724",
     "unchangedBytes": false,
-    "adaptation": "Rachana UiButton/UiMiniPopup adapter over the shared KoMandir color core; local theme-token bridge, explicit Apply/Cancel and native Rachana overlay ownership; optional onpreview callback, draggable heading and cancellable colorSampler over the common core; existing onchange remains Apply-only; common compact tool row, with native shell close veto for changed-draft confirmation"
+    "adaptation": "Rachana UiButton/UiMiniPopup adapter over the shared KoMandir color core; local theme-token bridge, explicit Apply/Cancel and native Rachana overlay ownership; optional onpreview callback, draggable heading and cancellable colorSampler over the common core; existing onchange remains Apply-only; common compact tool row, with native shell close veto for changed-draft confirmation; direct common Button import, with no UiButton wrapper"
   },
   {
     "package": "ui-komandir",

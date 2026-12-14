@@ -148,16 +148,16 @@
     {/snippet}
       {@render titleButtons?.()}
       {#if onOpenWindow}
-        <Button icon ghost label={message("Open in separate window")} onclick={onOpenWindow}>
+        <Button variant="icon" filled={false} label={message("Open in separate window")} onclick={onOpenWindow}>
           <Icon name="window.detach" />
         </Button>
       {/if}
       {#if !compact}
-        <Button icon ghost label={message(maximized ? "Restore window size" : "Maximize")} aria-pressed={maximized} onclick={toggleMaximized}>
+        <Button variant="icon" filled={false} label={message(maximized ? "Restore window size" : "Maximize")} aria-pressed={maximized} onclick={toggleMaximized}>
           <Icon name={maximized ? "window.restore" : "window.maximize"} />
         </Button>
       {/if}
-      <Button icon ghost class="ui-close-button" label={message("Close")} disabled={closeDisabled} onclick={close}>
+      <Button variant="icon" filled={false} class="ui-close-button" label={message("Close")} disabled={closeDisabled} onclick={close}>
         <Icon name="sharedControls.remove" />
       </Button>
   </WindowTitleBar>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { ComponentProps } from "svelte";
-  import UiButton from "./UiButton.svelte";
+  import UiButton from "@karatala/ui/Button.svelte";
 
   let { label, text, path, iconUrl, active, current, labelMode = "all", fillWidth = false, class: className = "", ...buttonProps }: Omit<ComponentProps<typeof UiButton>, "variant"> & { current?: "page"; labelMode?: "all" | "icons" | "active"; fillWidth?: boolean } = $props();
   const hasIcon = $derived(!!(iconUrl || path));

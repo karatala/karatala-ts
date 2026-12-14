@@ -81,6 +81,9 @@
 </div>
 
 <style>
+  .ui-segmented-control:not(.is-compact) { overflow: visible; }
+  .ui-segmented-control:not(.is-compact) > :global(.ui-button:first-child) { border-start-start-radius: var(--karatala-radius-control, 4px); border-end-start-radius: var(--karatala-radius-control, 4px); }
+  .ui-segmented-control:not(.is-compact) > :global(.ui-button:last-child) { border-start-end-radius: var(--karatala-radius-control, 4px); border-end-end-radius: var(--karatala-radius-control, 4px); }
   .has-swipe { touch-action: pan-y; user-select: none; }
   .ui-segmented-control.is-fill-width { width: 100%; }
   .ui-segmented-control.is-grid { display: grid !important; grid-template-columns: repeat(var(--segment-columns), minmax(0, 1fr)); grid-auto-rows: 1fr; width: 100%; }

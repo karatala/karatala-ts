@@ -79,12 +79,12 @@
     <header class="ui-notification-group-header" style:order="-2147483647">
       {#if confirming}
         <span>{message("Close all {count} notifications?", { count })}</span>
-        <Button ghost onclick={() => closeGroup(key)}>{message("Close all")}</Button>
-        <Button ghost onclick={() => { notificationState.confirming[key] = false; }}>{message("Cancel")}</Button>
+        <Button filled={false} onclick={() => closeGroup(key)}>{message("Close all")}</Button>
+        <Button filled={false} onclick={() => { notificationState.confirming[key] = false; }}>{message("Cancel")}</Button>
       {:else}
         <span>{message("{count} notifications", { count })}</span>
-        <Button ghost onclick={() => { notificationState.expanded[key] = !expanded; }}>{expanded ? message("Collapse") : message("Show all")}</Button>
-        <Button ghost onclick={() => { notificationState.confirming[key] = true; }}>{message("Close all")}</Button>
+        <Button filled={false} onclick={() => { notificationState.expanded[key] = !expanded; }}>{expanded ? message("Collapse") : message("Show all")}</Button>
+        <Button filled={false} onclick={() => { notificationState.confirming[key] = true; }}>{message("Close all")}</Button>
       {/if}
     </header>
   {/if}
@@ -99,11 +99,11 @@
         <a class="ui-button" href={link.href} target="_blank" rel="noopener" onclick={event => { link?.onOpen?.(); if (event.detail) event.currentTarget.blur(); }}>{link.label}</a>
       {/if}
       {#if onRetry}
-        <Button icon ghost label={message("Retry")} disabled={pending} aria-busy={pending} onclick={event => { onRetry?.(); if (event.detail) event.currentTarget.blur(); }}>
+        <Button variant="icon" filled={false} label={message("Retry")} disabled={pending} aria-busy={pending} onclick={event => { onRetry?.(); if (event.detail) event.currentTarget.blur(); }}>
           <Icon name="navigation.reload" class={pending ? "notification-spinner" : ""} />
         </Button>
       {/if}
-      <Button icon ghost class="ui-close-button" label={message("Dismiss notification")} onclick={event => { onClose(); if (event.detail) event.currentTarget.blur(); }}>
+      <Button variant="icon" filled={false} class="ui-close-button" label={message("Dismiss notification")} onclick={event => { onClose(); if (event.detail) event.currentTarget.blur(); }}>
         <Icon name="sharedControls.remove" />
       </Button>
     </div>

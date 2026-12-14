@@ -153,7 +153,7 @@
 
 <div class="icon-picker">
   <span>{message("Icon")}</span>
-  <Button icon class="icon-picker-trigger" label={message("Choose icon")} {disabled} aria-haspopup="dialog" aria-expanded={Boolean(anchor)}
+  <Button variant="icon" filled class="icon-picker-trigger" label={message("Choose icon")} {disabled} aria-haspopup="dialog" aria-expanded={Boolean(anchor)}
     title={value || fallback || message("Inherit")}
     onclick={event => {
       if (anchor) { anchor = null; return; }
@@ -184,7 +184,7 @@
     <Dropdown label={message("Icon category")} value={category} options={categories} disabled={loadingThemes || categories.length <= 1} onChange={value => { category = value; shown = 160; }} />
     <div class="icon-picker-results" bind:this={results} role="group" aria-label={message("Available icons")} aria-busy={loading || loadingCache || loadingThemes}>
       {#each choices.slice(0, shown) as icon (icon.value)}
-        <Button icon class="icon-picker-choice" label={icon.label} title={icon.group ? iconAssetGroupHint(icon.group, icon.label, message) : icon.value}
+        <Button variant="icon" filled class="icon-picker-choice" label={icon.label} title={icon.group ? iconAssetGroupHint(icon.group, icon.label, message) : icon.value}
           aria-pressed={icon.selected || source.trim() === icon.value} onkeydown={navigate} onclick={() => choose(icon.value)}>
           <Icon value={icon.value} reference={icon.reference} lazy />
         </Button>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import ColorPickerCore from "@karatala/ui/color-picker-core.svelte";
-  import UiButton from "./UiButton.svelte";
+  import UiButton from "@karatala/ui/Button.svelte";
   import UiMiniPopup from "./UiMiniPopup.svelte";
   import { useLanguage } from "./host";
   import type { ColorSampler } from "@karatala/ui/color-sampler.ts";
@@ -20,6 +20,7 @@
   {#snippet trigger(control)}
     <UiButton
       variant="icon"
+      filled
       class={`ui-color-picker ${className}`}
       label={`${label}: ${value}`}
       title={`${label}: ${value}`}

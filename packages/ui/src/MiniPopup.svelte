@@ -8,7 +8,7 @@
   import Portal from "./internal/Portal.svelte";
   import { popupContains } from "./portal.ts";
   import Popover from "./internal/Popover.svelte";
-  import ButtonBody from "./internal/Button.svelte";
+  import ButtonBody from "./Button.svelte";
   import Icon from "./Icon.svelte";
   import { useKomandirUiHost } from "./host";
   import { dragPopup } from "./internal/popup-drag.ts";
@@ -162,7 +162,7 @@
     onFocusReturn={() => { if (restoreFocus && document.activeElement === document.body) onFocusReturn(); }}>
     {#if showHeader}<header class="mini-popup-heading" use:dragPopup={draggable} role={draggable ? "group" : undefined} aria-label={draggable ? text("Move popup") : undefined}>
       <strong id={`${popupId}-title`}>{title}</strong>
-      <ButtonBody class="ui-icon-button mini-popup-close ui-close-button" aria-label={text("Close")} disabled={pending} onclick={() => close("button")}>
+      <ButtonBody variant="icon" filled={false} tone="close" class="mini-popup-close" label={text("Close")} disabled={pending} onclick={() => close("button")}>
         <Icon name="sharedControls.remove" size={16} />
       </ButtonBody>
     </header>{/if}

@@ -53,7 +53,7 @@ Optional colorSampler adds a screen eyedropper through a cancellable host callba
 
 ## Text and layout
 
-- Editable fields have no full color outline or surrounding border. Use the reserved bottom line for keyboard focus and a distinct field surface in popups. Keep existing functional focus indicators on buttons, sliders and color-wheel handles.
+- Editable fields have no full color outline or surrounding border. Use the reserved bottom line for keyboard focus and a distinct field surface in popups. Icon buttons without a background never have a border, outline or bottom focus line, including on hover, press and keyboard focus. Use icon glow for their hover and keyboard focus. Keep the functional focus indicators on filled buttons, sliders and color-wheel handles.
 - Use short labels. Give icon-only buttons accessible action names. Put long explanations in Help.
 - Errors say what failed, quote an invalid value when useful, give a valid example and explain recovery. Keep parser positions and diagnostic codes in developer logs.
 - Never use a native number input (input type number) in shared packages, demos or applications. Use NumberStepper or UiNumberStepper. bun run check:demo runs scripts/check-number-inputs.ts and fails on a native number input outside NumberStepper.svelte.

@@ -4,7 +4,7 @@
 </script>
 
 <script lang="ts" generics="Value extends string">
-  import Button from "./Button.svelte";
+  import Button from "../Button.svelte";
   import Icon from "../Icon.svelte";
   let { label, value, options, disabled = false, onChange }: { label: string; value: Value; options: SegmentOption<Value>[]; disabled?: boolean; onChange(value: Value): void } = $props();
   let tabValue = $derived(options.find(option => option.value === value && !option.disabled)?.value ?? options.find(option => !option.disabled)?.value);

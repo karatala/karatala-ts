@@ -71,7 +71,7 @@
       {#if recording && replacing === idx}
         <!-- svelte-ignore a11y_no_noninteractive_tabindex (The recording key takes focus so the keys go to it and Escape cancels.) -->
         <span class="shortcut-recording" tabindex="0" role="status" aria-live="polite"><Keycap text={message("Press keys")} tone="red" pulsing /></span>
-        <Button icon ghost class="shortcut-action shortcut-remove" label={message("Cancel")} onclick={stopRecording}>{@render glyph(icons.undo)}</Button>
+        <Button variant="icon" filled={false} class="shortcut-action shortcut-remove" label={message("Cancel")} onclick={stopRecording}>{@render glyph(icons.undo)}</Button>
       {:else}
         {#if editing}
           <!-- In edit mode a click on a shortcut records a replacement for it. -->
@@ -79,22 +79,22 @@
         {:else}
           <span class="shortcut-chord" aria-label={formatShortcut(shortcut)}>{@render chord(shortcut)}</span>
         {/if}
-        {#if editing}<Button icon ghost class="shortcut-action shortcut-remove" label={message("Remove {shortcut}", { shortcut: formatShortcut(shortcut) })} disabled={disabled || recording} onclick={() => remove(idx)}>{@render glyph(icons.close)}</Button>{/if}
+        {#if editing}<Button variant="icon" filled={false} class="shortcut-action shortcut-remove" label={message("Remove {shortcut}", { shortcut: formatShortcut(shortcut) })} disabled={disabled || recording} onclick={() => remove(idx)}>{@render glyph(icons.close)}</Button>{/if}
       {/if}
     </span>
   {/each}
   {#if recording && replacing === null}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (The recording key takes focus so the keys go to it and Escape cancels.) -->
-    <span class="shortcut-binding is-recording"><span class="shortcut-recording" tabindex="0" role="status" aria-live="polite"><Keycap text={message("Press keys")} tone="red" pulsing /></span><Button icon ghost class="shortcut-action shortcut-remove" label={message("Cancel")} onclick={stopRecording}>{@render glyph(icons.undo)}</Button></span>
+    <span class="shortcut-binding is-recording"><span class="shortcut-recording" tabindex="0" role="status" aria-live="polite"><Keycap text={message("Press keys")} tone="red" pulsing /></span><Button variant="icon" filled={false} class="shortcut-action shortcut-remove" label={message("Cancel")} onclick={stopRecording}>{@render glyph(icons.undo)}</Button></span>
   {:else if !recording && !bindings.length}
     <button type="button" class="shortcut-key-button" aria-label={message("Add shortcut")} {disabled} onclick={() => startRecording()}><Keycap text={message("+ hotkey")} /></button>
-    {#if editing && !isDefault && defaults}<Button icon ghost class="shortcut-action shortcut-reset" label={message("Reset to default")} {disabled} onclick={() => onchange([...defaults])}>{@render glyph(icons.restore)}</Button>{/if}
+    {#if editing && !isDefault && defaults}<Button variant="icon" filled={false} class="shortcut-action shortcut-reset" label={message("Reset to default")} {disabled} onclick={() => onchange([...defaults])}>{@render glyph(icons.restore)}</Button>{/if}
   {:else if !recording && editing}
     <button type="button" class="shortcut-key-button" aria-label={message("Add shortcut")} {disabled} onclick={() => startRecording()}><Keycap text="+" /></button>
-    {#if !isDefault && defaults}<Button icon ghost class="shortcut-action shortcut-reset" label={message("Reset to default")} {disabled} onclick={() => onchange([...defaults])}>{@render glyph(icons.restore)}</Button>{/if}
+    {#if !isDefault && defaults}<Button variant="icon" filled={false} class="shortcut-action shortcut-reset" label={message("Reset to default")} {disabled} onclick={() => onchange([...defaults])}>{@render glyph(icons.restore)}</Button>{/if}
   {/if}
   {#if !recording && (bindings.length || editing || !isDefault)}
-    <Button icon ghost class="shortcut-action shortcut-edit" label={message("Edit shortcuts")} aria-pressed={editing} {disabled} onclick={() => editing = !editing}>{@render glyph(icons.pencil)}</Button>
+    <Button variant="icon" filled={false} class="shortcut-action shortcut-edit" label={message("Edit shortcuts")} aria-pressed={editing} {disabled} onclick={() => editing = !editing}>{@render glyph(icons.pencil)}</Button>
   {/if}
 </div>
 

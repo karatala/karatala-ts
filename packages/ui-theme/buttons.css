@@ -30,7 +30,7 @@
   color: var(--ui-accent-fill);
   background: white;
 }
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger[role="combobox"], .ui-wheel-button .ui-combo-trigger, .ui-dropdown, .is-table-checkbox, .ui-switch):not(.is-plain *, .ui-number-stepper *, .ui-compact-action-group *, .favorite-slot *, .ui-help-button, .floating-toolbar *, .ui-icon-button-ghost, .ui-button-flat:is(:hover, :active), .is-flat:is(:hover, :active), .ui-context-surface *, .ui-action-menu *, .ui-shortcut-editor *, .dialog-header *, .ui-notification:not(.is-neutral) *, .ui-wheel-actions *, .ui-tab *, .scale-presets > .ui-button:not(.is-filled)) {
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger[role="combobox"], .ui-wheel-button .ui-combo-trigger, .ui-dropdown, .is-table-checkbox, .ui-switch):not(.is-plain *, .ui-number-stepper *, .ui-compact-action-group *, .favorite-slot *, .ui-help-button, .floating-toolbar *, .ui-icon-button-ghost, .ui-button-ghost, .ui-button-flat:is(:hover, :active), .is-flat:is(:hover, :active), .ui-context-surface *, .ui-action-menu *, .ui-shortcut-editor *, .dialog-header *, .ui-notification:not(.is-neutral) *, .ui-wheel-actions *, .ui-tab *, .scale-presets > .ui-button:not(.is-filled)) {
   color: var(--karatala-button-text);
   background: var(--karatala-button-surface);
 }
@@ -46,7 +46,7 @@
 :root[data-karatala-theme="rachana"][data-karatala-buttons] .ui-button.ui-button.ui-button:disabled:not(.ui-switch) { opacity: 1; }
 /* A disabled switch has no row fill and looks like the KoMandir one: the whole control, in the normal text color, has opacity .4. */
 :root[data-karatala-buttons] .ui-switch.ui-button.ui-button:disabled { color: var(--karatala-color-text, var(--ui-text)); opacity: .4; }
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button:disabled:not(.ui-switch, .is-plain *, .ui-action-menu *, .ui-shortcut-editor *, .is-table-checkbox, .ui-number-step, .ui-icon-button-ghost, .ui-close-button, .is-close) { background: var(--karatala-button-disabled-surface); }
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button:disabled:not(.ui-switch, .is-plain *, .ui-action-menu *, .ui-shortcut-editor *, .is-table-checkbox, .ui-number-step, .ui-icon-button-ghost, .ui-button-ghost, .ui-close-button, .is-close) { background: var(--karatala-button-disabled-surface); }
 :root[data-karatala-buttons] .ui-check-button.ui-button { color: var(--karatala-button-text); background: var(--karatala-button-surface); }
 :root[data-karatala-buttons] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark.is-checked { color: var(--karatala-button-accent); }
 :root[data-karatala-buttons] .ui-number-stepper .ui-button.ui-button.ui-button { background: transparent; border-radius: 0; }
@@ -55,13 +55,13 @@
 :root[data-karatala-theme="rachana"][data-karatala-buttons] :is(.ui-compact-action-group, .ui-wheel-button.is-wheel .ui-combo-trigger) :is(*, .ui-button.ui-button.ui-button) { color: inherit; }
 
 /* Every enabled button uses one text color, the reviewed button text, also on colored fills (primary, selected segments, checked check buttons and danger). The button fill is chosen to contrast with that text. Primary uses the same accent fill as a checked switch. */
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:is([data-tone="primary"], .is-primary):not(:disabled, .is-plain *),
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:is([data-tone="primary"], .is-primary):not(:disabled, .is-plain *, .ui-button-ghost),
 :root[data-karatala-buttons] .ui-segmented > .ui-button.ui-button.ui-button.ui-button[aria-checked="true"]:not(:disabled),
-:root[data-karatala-buttons] .ui-segmented-control .ui-button.ui-button.ui-button.ui-button[aria-pressed="true"]:not(:disabled, .is-plain *) {
+:root[data-karatala-buttons] .ui-segmented-control .ui-button.ui-button.ui-button.ui-button[aria-pressed="true"]:not(:disabled, .is-plain *, .ui-button-ghost) {
   color: var(--karatala-button-text);
   background: var(--karatala-button-accent);
 }
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:is([data-tone="danger"], .is-danger):not(:disabled, .is-plain *) {
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:is([data-tone="danger"], .is-danger):not(:disabled, .is-plain *, .ui-button-ghost) {
   color: var(--karatala-button-text);
   /* Danger uses the same red as the close cross in popups. */
   background: var(--ui-close, #ff3b36);

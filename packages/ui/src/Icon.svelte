@@ -3,11 +3,12 @@
   import SvgIcon from "./SvgIcon.svelte";
 
   import { useKomandirUiHost, ICON_THEME_ENABLED, type IconName, type CommandIconReference } from "./host";
-  const { iconImage, iconFallback, ensureReferencedTheme, referencedIcon, themedIcon, commandIconUrl, iconFileReference, iconThemeReference } = useKomandirUiHost();
+  const { iconImage, iconFallback, iconPathOptions, ensureReferencedTheme, referencedIcon, themedIcon, commandIconUrl, iconFileReference, iconThemeReference } = useKomandirUiHost();
   const themeEnabled = getContext<boolean>(ICON_THEME_ENABLED) ?? true;
   // path (24 x 24 filled geometry, like Rachana UiIcon) and src (a monochrome image drawn in the text color) skip the icon service. label makes the icon an accessible image instead of decoration.
   let { name, value, themeKey, reference, applicationUrl, path, src, label, size, lazy = false, centerArtwork = false, themed = themeEnabled, class: className = "" }: { name?: IconName; value?: string; themeKey?: string; reference?: CommandIconReference; applicationUrl?: string; path?: string; src?: string; label?: string; size?: number; lazy?: boolean; centerArtwork?: boolean; themed?: boolean; class?: string } = $props();
   let failedUrl = $state<string>();
+  const pathOptions = $derived(path ? iconPathOptions?.(path) : undefined);
   let failedCustomUrl = $state<string>();
   let failedApplicationUrl = $state<string>();
   let loadedApplicationUrl = $state<string>();
@@ -47,7 +48,7 @@
 {/snippet}
 
 {#if path}
-  <svg class={`app-icon ${className}`} viewBox="0 0 24 24" fill="currentColor" focusable="false" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} style:--app-icon-size={size ? `${size}px` : undefined}><path d={path}></path></svg>
+  <svg class={`app-icon ${className}`} viewBox={pathOptions?.viewBox ?? "0 0 24 24"} fill="currentColor" focusable="false" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} style:--app-icon-size={size ? `${size}px` : undefined}><path d={path} fill-rule={pathOptions?.fillRule}></path></svg>
 {:else if src}
   <span class={`app-icon svg-icon ${className}`} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} style:--app-icon-size={size ? `${size}px` : undefined} style:--app-icon-image={`url("${src}")`}></span>
 {:else if nativeImage}

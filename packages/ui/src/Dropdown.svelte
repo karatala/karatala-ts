@@ -175,8 +175,7 @@
   onMount(() => () => cancelAnimationFrame(focusFrame));
 </script>
 
-<Button
-  plain
+<Button variant="unstyled"
   class="ui-dropdown karatala-select-trigger"
   role="combobox"
   aria-label={label}

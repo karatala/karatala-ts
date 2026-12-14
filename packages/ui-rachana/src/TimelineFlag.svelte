@@ -1,5 +1,5 @@
 <script lang="ts">
-  import UiButton from "./UiButton.svelte";
+  import UiButton from "@karatala/ui/Button.svelte";
   import { getContrastTextColor } from "./color-contrast";
 
   let { label, text = label, color, title, data, onclick, ondblclick, oncontextmenu }: {

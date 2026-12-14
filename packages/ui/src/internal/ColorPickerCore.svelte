@@ -8,7 +8,7 @@
   import { flushSync, onDestroy, tick } from "svelte";
   import type { ColorSampler } from "../color-sampler.ts";
   import { oklchToRgb, parseHexColor, rgbToHex, rgbToOklch, type OklchColor, type SrgbColor } from "../color-space.ts";
-  import Button from "./Button.svelte";
+  import Button from "../Button.svelte";
   import SegmentedControl from "./SegmentedControl.svelte";
   import NumberStepper from "../NumberStepper.svelte";
   import { dragPopup } from "./popup-drag.ts";
@@ -220,11 +220,11 @@
         </div>
         <header class="color-picker-toolbar" use:dragPopup={draggable} role="group" aria-label={message(draggable ? "Move popup" : "Color tools")}>
           <span class="color-picker-spacer"></span>
-          <Button class="color-picker-icon ui-close-button" aria-label={message("Close")} title={message("Close")} disabled={sampling} onclick={discard}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" /></svg></Button>
+          <Button variant="icon" filled={false} tone="close" class="color-picker-icon" label={message("Close")} disabled={sampling} onclick={discard}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" /></svg></Button>
         </header>
         <div class="color-picker-side">
           <div class="color-picker-tools" role="group" aria-label={message("Color tools")}>
-            <Button class="color-picker-icon" aria-label={message("Eyedropper")} title={colorSampler?.sample ? message("Pick a color from the screen") : message(colorSampler?.unavailableReason ?? "Screen eyedropper is unavailable here. Enter a color such as #ffcc00.")} disabled={!colorSampler?.sample || sampling} onclick={sampleScreen}>
+            <Button variant="icon" filled class="color-picker-icon" label={message("Eyedropper")} title={colorSampler?.sample ? message("Pick a color from the screen") : message(colorSampler?.unavailableReason ?? "Screen eyedropper is unavailable here. Enter a color such as #ffcc00.")} disabled={!colorSampler?.sample || sampling} onclick={sampleScreen}>
               <!-- Material Design Icons: mdiEyedropper, Apache-2.0. See ICON-LICENSES.md. -->
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35,11.72L17.22,13.85L15.81,12.43L8.1,20.14L3.5,22L2,20.5L3.86,15.9L11.57,8.19L10.15,6.78L12.28,4.65L19.35,11.72M16.76,3C17.93,1.83 19.83,1.83 21,3C22.17,4.17 22.17,6.07 21,7.24L19.08,9.16L14.84,4.92L16.76,3M5.56,17.03L4.5,19.5L6.97,18.44L14.4,11L13,9.6L5.56,17.03Z" /></svg>
             </Button>

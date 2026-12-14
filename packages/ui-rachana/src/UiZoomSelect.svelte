@@ -1,5 +1,5 @@
 <script lang="ts">
-  import UiButton from "./UiButton.svelte";
+  import UiButton from "@karatala/ui/Button.svelte";
   import UiSegmentedGroup from "./UiSegmentedGroup.svelte";
   import UiIcon from "./UiIcon.svelte";
   import UiMiniPopup from "./UiMiniPopup.svelte";

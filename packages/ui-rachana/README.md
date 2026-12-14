@@ -3,7 +3,7 @@
 Prepared Rachana UI components, ModalDialog, native multiline form fields, the selected KoMandir color editor in a Rachana shell, a compact parameter tile and a focused swipe action. Existing names, props, interaction code and component styles are retained. The package catalog is the explicit exports list in package.json; the runnable catalog is in ../../demo.
 
 ```ts
-import UiButton from "@karatala/ui-rachana/UiButton.svelte";
+import Button from "@karatala/ui/Button.svelte";
 import UiNumberStepper from "@karatala/ui-rachana/UiNumberStepper.svelte";
 import UiSelect from "@karatala/ui-rachana/UiSelect.svelte";
 import "@karatala/ui-rachana/styles.css";
@@ -77,3 +77,5 @@ See ../../docs/ui-provenance.json for every component path, source revision, has
 - [ ] Native/device acceptance remains application-owned. Extraction, type checks and browser examples do not prove native integration.
 
 UiButton also accepts width (20 to 640) independently of size for rectangular labelled actions. Existing buttons retain their default geometry when width is omitted.
+
+Shared Rachana controls import the common Button directly. provideRachanaUiHost passes translation and authored path metadata to the common host. The old UiButton export is not the selected implementation and remains only until the applications change their imports.

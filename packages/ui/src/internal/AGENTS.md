@@ -6,7 +6,7 @@
 
 ## Ownership
 
-- Button and SegmentedControl supply the native element and keyboard behavior used by their public wrappers and ColorPickerCore.
+- SegmentedControl supplies the native elements and keyboard behavior used by its public wrapper and ColorPickerCore. Buttons use the public ../Button.svelte directly; its button.css does not import the document-wide controls.css.
 - ColorPickerCore owns the original KoMandir color draft, canvas, RGB/OKLCH controls (shared NumberStepper fields) and Apply/Cancel. Its required trigger/popup snippets adapt the host shell; it is not a standalone catalog control.
 - DropdownChevron supplies the bundled KoMandir outlined chevron to both select implementations. It has no host, document stylesheet or standalone catalog page.
 - popup-drag.ts owns optional heading movement with pointer capture, keyboard arrows, zoom conversion and viewport bounds. It does not own popup placement, persistence or dismissal. Wrappers select it explicitly; cleanup releases capture, observers and listeners.

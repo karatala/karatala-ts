@@ -1,6 +1,6 @@
 <script lang="ts">
   import { flushSync, onDestroy, onMount } from "svelte";
-  import UiButton from "./UiButton.svelte";
+  import UiButton from "@karatala/ui/Button.svelte";
   import { portal as mountPortal } from "./portal";
   import UiIcon from "./UiIcon.svelte";
   import { chooseComboMenuLayout, measureComboMenuItems } from "./combo-menu-layout";

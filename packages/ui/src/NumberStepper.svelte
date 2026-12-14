@@ -2,7 +2,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from "svelte";
   import type { HTMLInputAttributes } from "svelte/elements";
-  import Button from "./internal/Button.svelte";
+  import Button from "./Button.svelte";
   import { hasEscapePriorityOwner } from "./escape-priority.ts";
   import { controlNumber, stepDecimalPlaces } from "./control-number.ts";
   import { useKomandirUiHost } from "./host";

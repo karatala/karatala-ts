@@ -1,5 +1,5 @@
 <script lang="ts">
-  import UiButton from "./UiButton.svelte";
+  import UiButton from "@karatala/ui/Button.svelte";
   import UiIcon from "./UiIcon.svelte";
   import { uiIcons } from "./icons";
   let { active, label, onclick }: { active: boolean; label: string; onclick: () => void } = $props();

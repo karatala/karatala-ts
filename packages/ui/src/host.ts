@@ -12,6 +12,7 @@ type WindowState = { toolWindows?: Record<string, ToolGeometry> };
 export interface KomandirUiHost {
   message(text: string, values?: Record<string, string | number>): string;
   iconImage(name?: IconName, value?: string): string | undefined;
+  iconPathOptions?(path: string): { viewBox: string; fillRule: "evenodd" | "nonzero" } | undefined;
   iconFallback(name?: IconName, value?: string): string;
   iconFileReference(value?: string): IconFileReference | undefined;
   iconThemeReference(value?: string): ThemeIconReference | undefined;

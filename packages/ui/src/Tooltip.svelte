@@ -81,7 +81,7 @@
     if (element.closest("[data-tooltip-disabled]")) return close();
     const interactiveBackground = focusedDialog?.hasAttribute("data-interactive-background") && element.closest("[data-tooltip-interactive-background]");
     if (focusedDialog && !focusedDialog.contains(element) && !focusedDialog.matches(".ui-command-tooltip") && !interactiveBackground) return close();
-    const title = element.getAttribute("data-tooltip") ?? titles.title(element) ?? element.getAttribute("aria-label") ?? "";
+    const title = element.getAttribute("data-tooltip") ?? element.getAttribute("data-ui-tooltip") ?? titles.title(element) ?? element.getAttribute("aria-label") ?? "";
     const candidate = element.closest("[data-shortcut-command]")?.getAttribute("data-shortcut-command") ?? "";
     const shortcut = knownCommands.has(candidate) ? candidate as ShortcutCommandId : null;
     const formatted = shortcut ? undefined : formattedHints.get(element);
@@ -150,7 +150,7 @@
     const source = event.target;
     titles.setSource(event instanceof FocusEvent ? "focus" : "pointer", source instanceof Element ? source : null);
     if (!(source instanceof Element) || source.closest("iframe, object, embed, [data-tooltip-disabled]")) return null;
-    let element = source.closest<HTMLElement>("[title], [data-tooltip], [data-shortcut-command], button[aria-label], [data-tooltip-proxy]");
+    let element = source.closest<HTMLElement>("[title], [data-tooltip], [data-ui-tooltip], [data-shortcut-command], button[aria-label], [data-tooltip-proxy]");
     if (element?.hasAttribute("data-tooltip-proxy")) {
       if (!(event instanceof MouseEvent)) return null;
       element = [...element.querySelectorAll<HTMLButtonElement>("button:disabled")].find(button => {

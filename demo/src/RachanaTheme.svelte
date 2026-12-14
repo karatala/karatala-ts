@@ -4,7 +4,7 @@
   import "@karatala/ui-rachana/styles.css";
   import "@karatala/ui-theme/rachana.css";
   import { provideRachanaUiHost } from "@karatala/ui-rachana/host.ts";
-  import UiButton from "@karatala/ui-rachana/UiButton.svelte";
+  import UiButton from "@karatala/ui/Button.svelte";
   import UiColorPicker from "@karatala/ui-rachana/UiColorPicker.svelte";
   import UiTextInput from "@karatala/ui-rachana/UiTextInput.svelte";
   import UiCheckboxButton from "@karatala/ui-rachana/UiCheckboxButton.svelte";

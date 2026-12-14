@@ -11,7 +11,7 @@
 
 <script lang="ts">
   import { onDestroy, type Snippet } from "svelte";
-  import UiButton from "./UiButton.svelte";
+  import UiButton from "@karatala/ui/Button.svelte";
   import { swipeActionArmed, swipeActionDirection, swipeActionRevealWidth, type SwipeSide } from "./swipe-action";
 
   let { label, leftActions, rightActions = [], removeLabel, path, disabled = false, onremove, children }: {

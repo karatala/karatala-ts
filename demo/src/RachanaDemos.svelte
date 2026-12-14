@@ -8,7 +8,7 @@
   import ModalDialog from "@karatala/ui-rachana/ModalDialog.svelte";
   import TimelineFlag from "@karatala/ui-rachana/TimelineFlag.svelte";
   import TimelineMarkerName from "@karatala/ui-rachana/TimelineMarkerName.svelte";
-  import UiButton from "@karatala/ui-rachana/UiButton.svelte";
+  import UiButton from "@karatala/ui/Button.svelte";
   import UiColorPicker from "@karatala/ui-rachana/UiColorPicker.svelte";
   import UiCheckboxButton from "@karatala/ui-rachana/UiCheckboxButton.svelte";
   import UiComboButton from "@karatala/ui-rachana/UiComboButton.svelte";
