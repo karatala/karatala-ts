@@ -1,5 +1,5 @@
 /* One button surface and interaction contract for every consumer. */
-.ui-button.ui-button.ui-button {
+.ui-button {
   display: inline-flex;
   box-sizing: border-box;
   align-items: center;
@@ -20,75 +20,75 @@
 }
 
 /* A button with a surface works like a key. On mouse hover it rises 2 px and keeps its colors; a 2 px edge in its text color mixed with grey (the theme can set --karatala-color-edge) appears under it, with no soft shadow. While pressed it moves back down. Segment buttons rise one by one. Ghost icon buttons, close buttons, buttons with the flat prop, tabs and menu rows do not move and keep their hover colors. */
-.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *) { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
-.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *):hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
-.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *):active:not(:disabled) { transform: none; box-shadow: none; }
-.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *):active:not(:disabled)::after { display: none; }
+.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *) { transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *):hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
+.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *):active:not(:disabled) { transform: none; box-shadow: none; }
+.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *):active:not(:disabled)::after { display: none; }
 /* The edge is a 2 px border in the text color outside the button: a solid shadow offset 2 px down, so it follows the corners and stays where the bottom of the button was. There is no soft shadow. A transparent 2 px strip under the button keeps the pointer over it, so hovering near the lower edge does not make it jump. */
-.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *):hover:not(:disabled) { position: relative; }
-.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *):hover:not(:disabled)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; }
-@media (prefers-reduced-motion: reduce) { .ui-button.ui-button.ui-button:not(.ui-icon-button-ghost) { transition: none; } }
+.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *):hover:not(:disabled) { position: relative; }
+.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *):hover:not(:disabled)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; }
+@media (prefers-reduced-motion: reduce) { .ui-button:not(.ui-icon-button-ghost) { transition: none; } }
 
-.ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *):hover:not(:disabled) {
+.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *):hover:not(:disabled) {
   color: var(--karatala-color-text);
   background: var(--karatala-color-control-hover);
 }
 
-.ui-button.ui-button.ui-button:is([aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"], .active) {
+.ui-button:is([aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"], .active) {
   color: var(--karatala-color-accent);
   background: color-mix(in srgb, var(--karatala-color-accent) 16%, var(--karatala-color-control));
 }
 
-.ui-button.ui-button.ui-button[data-tone="primary"] {
-  color: var(--karatala-color-background);
+.ui-button[data-tone="primary"] {
+  color: var(--karatala-color-on-accent);
   background: var(--karatala-color-accent);
   font-weight: var(--karatala-font-weight-strong, 600);
 }
 
-.ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *)[data-tone="primary"]:hover:not(:disabled) {
+.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *)[data-tone="primary"]:hover:not(:disabled) {
   color: var(--karatala-color-background);
   background: color-mix(in srgb, var(--karatala-color-accent) 85%, var(--karatala-color-text));
 }
 
-.ui-button.ui-button.ui-button[data-tone="danger"] {
+.ui-button[data-tone="danger"] {
   color: var(--karatala-color-danger, #ff3b36);
   background: color-mix(in srgb, var(--karatala-color-danger, #ff3b36) 12%, var(--karatala-color-control));
 }
 
-.ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *)[data-tone="danger"]:hover:not(:disabled) {
+.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-context-surface *)[data-tone="danger"]:hover:not(:disabled) {
   color: var(--karatala-color-danger, #ff3b36);
   background: color-mix(in srgb, var(--karatala-color-danger, #ff3b36) 20%, var(--karatala-color-control));
 }
 
 /* Keyboard focus has no outline. A button that rises on mouse hover rises the same way on keyboard focus: up 2 px with the 2 px edge below, and flat again while pressed. Segments, swatches, flat buttons and tab buttons stay in place and show a 2 px bottom line in the edge color, which follows the corner radius. Icon buttons without a surface have no border or focus line; their icon glows on keyboard focus as it does on hover. Menu rows show their accent fill instead. The number stepper, switch and select field draw their own focus mark. */
-.ui-button.ui-button.ui-button:focus-visible { outline: none; }
-.ui-button.ui-button.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *, .ui-segmented *, .ui-segmented-control *, .ui-color-picker, .ui-switch):focus-visible:not(:disabled, :active) { position: relative; transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
-.ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-segmented *, .ui-segmented-control *, .ui-color-picker):focus-visible { position: relative; }
-.ui-button.ui-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-segmented *, .ui-segmented-control *, .ui-color-picker):not(.ui-icon-button:is(.ui-button-ghost, .ui-icon-button-ghost)):focus-visible::after { content: ""; display: block; position: absolute; inset: 0; z-index: 2; width: auto; height: auto; box-sizing: border-box; border-bottom: 2px solid var(--ui-focus-line, var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080))); border-radius: inherit; pointer-events: none; }
+.ui-button:focus-visible { outline: none; }
+.ui-button:not(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-number-step, .ui-compact-action-group *, .ui-wheel-button .ui-combo-trigger, .karatala-select-trigger, .ui-combo-trigger[role="combobox"], .ui-tab *, .ui-context-surface *, .ui-segmented *, .ui-segmented-control *, .ui-color-picker, .ui-switch):focus-visible:not(:disabled, :active) { position: relative; transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
+.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-segmented *, .ui-segmented-control *, .ui-color-picker):focus-visible { position: relative; }
+.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .ui-close-button, .ui-button-flat, .ui-tab *, .ui-segmented *, .ui-segmented-control *, .ui-color-picker):not(.ui-icon-button:is(.ui-button-ghost, .ui-icon-button-ghost)):focus-visible::after { content: ""; display: block; position: absolute; inset: 0; z-index: 2; width: auto; height: auto; box-sizing: border-box; border-bottom: 2px solid var(--ui-focus-line, var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080))); border-radius: inherit; pointer-events: none; }
 /* Only a close cross without a surface turns red on hover; a close button with a surface keeps its icon color. */
-.ui-close-button.ui-button.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .mini-popup-close):is(:hover, :focus):not(:disabled) {
+.ui-close-button.ui-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .mini-popup-close):is(:hover, :focus):not(:disabled) {
   color: var(--karatala-color-danger, #ff3b36);
 }
 
-.ui-button.ui-button.ui-button:disabled {
+.ui-button:disabled {
   opacity: .4;
   cursor: default;
 }
 
-.ui-button.ui-icon-button.ui-icon-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 26px; min-width: 26px; min-height: 26px; height: 26px; aspect-ratio: 1; padding: 0; }
+:where(.ui-button.ui-icon-button) { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 26px; min-width: 26px; min-height: 26px; height: 26px; aspect-ratio: 1; padding: 0; }
 /* An icon button without a surface (ghost, or the popup close cross) never gets a background: not on hover, press, pressed state or focus. On mouse hover or keyboard focus its icon glows in the icon color instead; the filter is on the button because masked icons would cut off their own glow. */
-.ui-button.ui-button.ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .mini-popup-close), .ui-button.ui-button.ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .mini-popup-close):is(:hover, :active, :focus, [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"], .active) { background: transparent; }
-.ui-button.ui-button.ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .mini-popup-close):is(:hover, :focus-visible):not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
+.ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .mini-popup-close), .ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .mini-popup-close):is(:hover, :active, :focus, [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"], .active) { background: transparent; }
+.ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .mini-popup-close):is(:hover, :focus-visible):not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
 .ui-button.ui-icon-button.ui-help-button,
 .ui-button.ui-icon-button.ui-help-button:hover:not(:disabled) { background: transparent; }
 .ui-help-button:hover:not(:disabled) { color: var(--karatala-color-accent); }
 
 
-.ui-button.ui-button.ui-button.ui-button-ghost,
-.ui-button.ui-button.ui-button.ui-button-ghost:is(:hover, :focus, :active, [aria-pressed="true"], [aria-pressed="mixed"]) { background: transparent; }
-.ui-button.ui-button.ui-button.is-circle { border-radius: 50%; }
-.ui-button.ui-button.ui-button.is-close { color: var(--karatala-color-danger, #ff3b36); }
-.ui-button.ui-button.ui-button.is-close.is-filled:is(:hover, :active) { background: var(--karatala-color-control-hover); }
-.ui-button.ui-button.ui-button.ui-button-ghost:hover:where([data-ui-hover="true"] *):not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
-.ui-button.ui-button.ui-button.is-icon :is(svg, .ui-raster-icon) { display: block; flex: 0 0 auto; }
-.ui-button.ui-button.ui-button:is(.is-flat, .ui-close-button):active:not(:disabled) { background: color-mix(in srgb, var(--karatala-color-control-hover) 70%, #000); }
+.ui-button-ghost,
+.ui-button-ghost:is(:hover, :focus, :active, [aria-pressed="true"], [aria-pressed="mixed"]) { background: transparent; }
+.ui-button.is-circle { border-radius: 50%; }
+.ui-button.is-close { color: var(--karatala-color-danger, #ff3b36); }
+.ui-button.is-close.is-filled:is(:hover, :active) { background: var(--karatala-color-control-hover); }
+.ui-button-ghost:hover:where([data-ui-hover="true"] *):not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
+.ui-button.is-icon :is(svg, .ui-raster-icon) { display: block; flex: 0 0 auto; }
+.ui-button:is(.is-flat, .ui-close-button):active:not(:disabled) { background: color-mix(in srgb, var(--karatala-color-control-hover) 70%, #000); }
