@@ -43,7 +43,7 @@ Source of the decisions: `docs/ui-decisions.json` (78 answers by the user, read 
 - [ ] SwipeAction: compare with the Shravanam swipe and merge.
 - ✅ FavoriteButton (2026-12-14): no hover background (54187aa). The off star shows as an outline when its row is hovered, focused or selected (d72800a). Hover now keeps the yellow star color and adds a yellow glow instead of turning blue.
 - [ ] SplitButton: it is a visual variant of a segmented button; decide to keep or fold into SegmentedGroup.
-- [ ] CheckMark: confirm it is the mark used in CheckButton and in tables; keep it internal if so.
+- ✅ CheckMark (2026-12-14): confirmed. It is the mark inside CheckButton and inside RowSweepHandle (the table row check), and it uses the same stroked check as UiCheckboxButton. The only other user is the KoMandir review page src/ui-review/Playground.svelte. [ ] In stage 6, change that page to CheckButton and then move CheckMark to the package internal folder.
 - [ ] ComboButton: menu orientation option (vertical, horizontal, grid with rows and columns), fix look and colors, inactive items without background.
 - ✅ StepControl: horizontal arrow mode has decrease left, the value (caption) in the middle in the normal font, increase right, with left and right arrows; the whole control is the vertical one turned sideways: 59 x 32 px, buttons 28 x 32 px, the value over the middle (2026-12-13). Vertical mode is unchanged.
 - ✅ PositionSlider and StepControl: the Tab focus marks are now in the components and also show during ordinary use (2026-12-13). The slider thumb rises with an edge on focus, hover and hold; the step group shows one bottom line while a button has focus or is pressed.
