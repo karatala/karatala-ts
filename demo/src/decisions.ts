@@ -9,7 +9,7 @@ export interface Question { id: string; group: string; title: string; detail: st
 
 const familyLabels: Record<string, string> = { buttons: "Кнопки", colors: "Цвет", checks: "Флажки и переключатели", numbers: "Числа и слайдеры", selection: "Выбор и списки", windows: "Окна и всплывающие панели", menus: "Меню", help: "Справка и горячие клавиши", tables: "Таблицы и строки", icons: "Иконки", layout: "Поля и раскладка", startup: "Запуск и восстановление" };
 const variantLabels: Record<string, string> = { rachana: "Rachana", komandir: "KoMandir", bootstrap: "DOM без Svelte" };
-const aliases: Record<string, string> = { UiCheckboxButton: "CheckButton", UiSelect: "Dropdown", ModalDialog: "WindowDialog", UiHelp: "HelpButton" };
+const aliases: Record<string, string> = { UiCheckboxButton: "CheckButton", UiSelect: "Dropdown", UiModalDialog: "WindowDialog", UiHelp: "HelpButton", UiHotkeyEditor: "ShortcutEditor", UiHotkeyHint: "ShortcutHint" };
 
 const pairOptions: DecisionOption[] = [
   { value: "rachana", label: "Взять Rachana" },
@@ -34,7 +34,11 @@ export const frameHeight = (item: CatalogItem) => item.family === "colors" ? 620
 const previewUrl = (item: CatalogItem) => item.variant === "bootstrap" ? "/startup-preview.html?state=error" : `/preview/${item.id}`;
 const itemFrame = (item: CatalogItem): Frame => ({ title: `${variantLabels[item.variant]} · ${item.name}`, src: previewUrl(item), height: frameHeight(item) });
 const themeFrame = (variant: "rachana" | "komandir", palette: string, title: string): Frame => ({ title, src: `/theme-preview/${variant}?palette=${palette}&compact=1`, height: 760 });
-const component = (name: string) => catalog.find(item => item.name === name)!;
+const component = (name: string) => {
+  const variant = name.startsWith("Ui") ? "rachana" : "komandir";
+  const publicName = name.startsWith("Ui") ? name : `Ui${name}`;
+  return catalog.find(item => item.name === publicName && item.variant === variant)!;
+};
 
 function componentQuestions(): Question[] {
   const groups = new Map<string, CatalogItem[]>();
@@ -45,7 +49,7 @@ function componentQuestions(): Question[] {
   return [...groups.entries()].map(([key, items]) => {
     const paired = items.length > 1;
     const names = items.map(item => `${variantLabels[item.variant]}: ${item.name}`).join(" · ");
-    return { id: `component/${key}`, group: `Компоненты · ${familyLabels[items[0].family]}`, title: key.split("/")[1], detail: paired ? `Два варианта одного элемента. ${names}. Выберите один, объединение или оба как отдельные варианты.` : `Есть только один вариант. ${names}. Решите, нужен ли он как общий.`, options: paired ? pairOptions : singleOptions, frames: items.map(itemFrame) };
+    return { id: `component/${key}`, group: `Компоненты · ${familyLabels[items[0].family]}`, title: key.split("/")[1].replace("Shortcut", "Hotkey"), detail: paired ? `Два варианта одного элемента. ${names}. Выберите один, объединение или оба как отдельные варианты.` : `Есть только один вариант. ${names}. Решите, нужен ли он как общий.`, options: paired ? pairOptions : singleOptions, frames: items.map(itemFrame) };
   });
 }
 
@@ -54,7 +58,7 @@ const behaviorQuestions: Question[] = [
   { id: "behavior/C03-typeahead", group: "Поведение", title: "C03 · Переход по первой букве в списке", detail: "В KoMandir набор букв в открытом списке переходит к пункту (700 мс). В Rachana этого нет.", options: [{ value: "yes", label: "Да, во всех списках" }, { value: "no", label: "Нет" }], frames: [] },
   { id: "behavior/C03-repeat", group: "Поведение", title: "C03 · Повторный выбор того же значения", detail: "Если выбрать уже выбранный пункт, вызывать ли обработчик изменения.", options: [{ value: "no", label: "Не вызывать" }, { value: "yes", label: "Вызывать" }], frames: [] },
   { id: "behavior/menu-width", group: "Поведение", title: "Ширина выпадающего меню", detail: "Меню у узкой кнопки: колонка 140 px (Rachana) или по ширине текста без ограничения (KoMandir). Предложение: читаемая ограниченная ширина, длинный текст переносится, меню не выходит за экран.", options: [{ value: "bounded", label: "Ограниченная ширина с переносом" }, { value: "trigger", label: "По ширине кнопки" }, { value: "content", label: "По содержимому без ограничения" }], frames: [] },
-  { id: "behavior/C04-escape", group: "Поведение", title: "C04 · Escape в немодальном окне", detail: "Rachana закрывает окно по Escape из любого места. Предложение: Escape закрывает только то окно или список, в котором сейчас фокус. Escape в поле другого окна его не закрывает.", options: [{ value: "focused", label: "Только окно в фокусе" }, { value: "global", label: "Всегда закрывать (как в Rachana)" }], frames: [itemFrame(component("WindowDialog")), itemFrame(component("ModalDialog"))] },
+  { id: "behavior/C04-escape", group: "Поведение", title: "C04 · Escape в немодальном окне", detail: "Rachana закрывает окно по Escape из любого места. Предложение: Escape закрывает только то окно или список, в котором сейчас фокус. Escape в поле другого окна его не закрывает.", options: [{ value: "focused", label: "Только окно в фокусе" }, { value: "global", label: "Всегда закрывать (как в Rachana)" }], frames: [itemFrame(component("WindowDialog")), itemFrame(component("UiModalDialog"))] },
   { id: "behavior/C04-height", group: "Поведение", title: "C04 · Высота коротких окон-форм", detail: "Предложение: окно по высоте содержимого, кнопки внизу вне прокрутки. Редакторы и списки растягиваются явно.", options: [{ value: "content", label: "По содержимому, кнопки внизу" }, { value: "fixed", label: "Фиксированная высота" }], frames: [] },
   { id: "behavior/C05-table", group: "Поведение", title: "C05 · Общая таблица", detail: "KoMandir: компоненты DataTable, TableRow, ColumnHeader (курсор отдельно от выделения, ширина колонок). Rachana: только CSS data-table.", options: [{ value: "komandir", label: "Компоненты KoMandir для всех" }, { value: "rachana", label: "CSS Rachana" }, { value: "both", label: "Компоненты KoMandir, CSS Rachana для простых списков" }], frames: [itemFrame(component("DataTable"))] },
   { id: "behavior/C06-shortcut", group: "Поведение", title: "C06 · Запись горячей клавиши", detail: "KoMandir: в подсказке нажать сочетание, назначается сразу при отпускании. Rachana (R47): сочетание попадает в черновик, назначается после подтверждения.", options: [{ value: "komandir", label: "Сразу при отпускании (KoMandir)" }, { value: "rachana", label: "Черновик и подтверждение (Rachana)" }, { value: "both", label: "Подсказка сразу, окно настроек с подтверждением" }], frames: [itemFrame(component("Tooltip")), itemFrame(component("UiTooltip"))] },

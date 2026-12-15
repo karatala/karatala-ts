@@ -1,17 +1,17 @@
 <script module lang="ts">
-  /** One menu row. A plain action runs on click; heading and separator are not focusable; children opens a submenu (KoMandir ContextSubmenu). */
+  /** One menu row. A plain action runs on click; heading and separator are not focusable; children opens a submenu (KoMandir UiContextSubmenu). */
   export type ContextMenuCommand = { label: string; path?: string; disabled?: boolean; danger?: boolean; run: () => void };
   export type ContextMenuAction = ContextMenuCommand | { heading: string } | { separator: true } | { label: string; path?: string; disabled?: boolean; children: ContextMenuAction[] };
 </script>
 
 <script lang="ts">
   import { onDestroy, type Snippet } from "svelte";
-  import ContextMenu from "@karatala/ui/ContextMenu.svelte";
-  import ContextSubmenu from "@karatala/ui/ContextSubmenu.svelte";
-  import Button from "@karatala/ui/Button.svelte";
-  import Icon from "@karatala/ui/Icon.svelte";
+  import UiContextMenu from "@karatala/ui/UiContextMenu.svelte";
+  import UiContextSubmenu from "@karatala/ui/UiContextSubmenu.svelte";
+  import UiButton from "@karatala/ui/UiButton.svelte";
+  import UiIcon from "@karatala/ui/UiIcon.svelte";
 
-  // Rachana gestures (right click, touch or mouse hold, the context key, openFromTrigger) open the shared KoMandir ContextMenu. It owns placement, keyboard navigation, typeahead, submenus, outside dismissal and focus return.
+  // Rachana gestures (right click, touch or mouse hold, the context key, openFromTrigger) open the shared KoMandir UiContextMenu. It owns placement, keyboard navigation, typeahead, submenus, outside dismissal and focus return.
   let { children, label, onopen, onselect, actionsFor, holdOnMouse = false, holdOnControls = true, class: className = "shell-menu" }: { children: Snippet; label: string; holdOnMouse?: boolean; holdOnControls?: boolean; onopen?: () => void; onselect?: () => void; actionsFor?: (target: Element, clientX?: number) => ContextMenuAction[]; class?: string } = $props();
   let actions = $state.raw<ContextMenuAction[]>([]);
   let open = $state(false);
@@ -67,7 +67,7 @@
   function release(event: PointerEvent) { clearHold(); if (suppressRelease) { event.preventDefault(); event.stopPropagation(); } }
   function click(event: MouseEvent) { if (suppressRelease) { event.preventDefault(); event.stopPropagation(); suppressRelease = false; } }
   function triggerKey(event: KeyboardEvent) {
-    if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10") || !(event.target instanceof HTMLElement)) return;
+    if (event.key !== "UiContextMenu" && !(event.shiftKey && event.key === "F10") || !(event.target instanceof HTMLElement)) return;
     if (openFromTrigger(event.target, true)) { event.preventDefault(); event.stopPropagation(); }
   }
   function run(action: ContextMenuCommand) { close(); if (keyboardOpened) origin?.focus({ preventScroll: true }); action.run(); }
@@ -85,19 +85,19 @@
   {:else if "separator" in action}
     <div class="ui-context-separator" role="separator"></div>
   {:else if "children" in action}
-    <ContextSubmenu label={action.label} disabled={action.disabled}>
-      {#snippet caption()}{#if action.path}<Icon path={action.path} size={16} />{/if}<span class="ui-menu-caption" data-tooltip-text>{action.label}</span>{/snippet}
+    <UiContextSubmenu label={action.label} disabled={action.disabled}>
+      {#snippet caption()}{#if action.path}<UiIcon path={action.path} size={16} />{/if}<span class="ui-menu-caption" data-tooltip-text>{action.label}</span>{/snippet}
       {#each action.children as child, idx (idx)}{@render row(child)}{/each}
-    </ContextSubmenu>
+    </UiContextSubmenu>
   {:else}
-    <Button role="menuitem" class={action.danger ? "ui-context-danger" : ""} disabled={action.disabled} onclick={() => run(action)}>
-      {#if action.path}<Icon path={action.path} size={16} />{/if}<span class="ui-menu-caption">{action.label}</span>
-    </Button>
+    <UiButton role="menuitem" class={action.danger ? "ui-context-danger" : ""} disabled={action.disabled} onclick={() => run(action)}>
+      {#if action.path}<UiIcon path={action.path} size={16} />{/if}<span class="ui-menu-caption">{action.label}</span>
+    </UiButton>
   {/if}
 {/snippet}
 
 {#if open}
-  <ContextMenu {label} class={className} {left} {top} trigger={triggerAnchor} anchor={triggerAnchor} onClose={close} onFocusReturn={() => { if (keyboardOpened) origin?.focus({ preventScroll: true }); }}>
+  <UiContextMenu {label} class={className} {left} {top} trigger={triggerAnchor} anchor={triggerAnchor} onClose={close} onFocusReturn={() => { if (keyboardOpened) origin?.focus({ preventScroll: true }); }}>
     {#snippet children()}{#each actions as action, idx (idx)}{@render row(action)}{/each}{/snippet}
-  </ContextMenu>
+  </UiContextMenu>
 {/if}

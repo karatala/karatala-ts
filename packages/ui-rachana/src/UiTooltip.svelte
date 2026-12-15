@@ -1,6 +1,6 @@
 <script lang="ts">
   import { flushSync, onDestroy, onMount, type Snippet } from "svelte";
-  import UiShortcutHint from "./UiShortcutHint.svelte";
+  import UiHotkeyHint from "./UiHotkeyHint.svelte";
   import { portal } from "./portal";
 
   type ShortcutTarget = { id: string; label: string; value: string };
@@ -275,6 +275,6 @@
       <div class="tooltip-shortcut-controls">
         {@render shortcutEditor?.(shortcutTargets, text)}
       </div>
-    {:else if shortcut}<UiShortcutHint value={shortcut} />{/if}
+    {:else if shortcut}<UiHotkeyHint value={shortcut} />{/if}
   </div>
 {/if}

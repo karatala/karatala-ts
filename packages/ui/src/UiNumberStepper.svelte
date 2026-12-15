@@ -2,7 +2,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from "svelte";
   import type { HTMLInputAttributes } from "svelte/elements";
-  import Button from "./Button.svelte";
+  import UiButton from "./UiButton.svelte";
   import { hasEscapePriorityOwner } from "./escape-priority.ts";
   import { controlNumber, stepDecimalPlaces } from "./control-number.ts";
   import { useKomandirUiHost } from "./host";
@@ -165,7 +165,7 @@
 {/snippet}
 
 <div bind:this={control} class="ui-number-stepper" class:is-form-field={!!field} role="group" aria-label={label}>
-  <Button tabindex={-1} class="ui-number-step" aria-label={message("Decrease {value1}", { value1: label })} disabled={locked || displayed <= lower} onclick={() => stepValue(-1)}>−</Button>
+  <UiButton tabindex={-1} class="ui-number-step" aria-label={message("Decrease {value1}", { value1: label })} disabled={locked || displayed <= lower} onclick={() => stepValue(-1)}>−</UiButton>
   {#if field || editable && !mobile}
     <div class="stepper-center">
       <input bind:this={input} {...field} class="ui-number-stepper-input" data-hold-action type="number" value={draft !== null || placeholder === undefined || field ? displayedText : ""} {placeholder} {disabled} {min} {max} step={allowFractionalInput ? "any" : step} aria-label={label} onpointerdown={dragStart} onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={cancelDrag} onlostpointercapture={cancelDrag} oninput={edit} onchange={change} />
@@ -177,7 +177,7 @@
       {@render unit()}
     </div>
   {/if}
-  <Button tabindex={-1} class="ui-number-step" aria-label={message("Increase {value1}", { value1: label })} disabled={locked || displayed >= upper} onclick={() => stepValue(1)}>+</Button>
+  <UiButton tabindex={-1} class="ui-number-step" aria-label={message("Increase {value1}", { value1: label })} disabled={locked || displayed >= upper} onclick={() => stepValue(1)}>+</UiButton>
 </div>
 
 <style>

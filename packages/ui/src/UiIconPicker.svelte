@@ -6,12 +6,12 @@
 
   const { message } = useKomandirUiHost();
   const { choices: ICON_CHOICES, valueError: ICON_VALUE_ERROR, isConfiguredIcon, searchTranslation, loadCachedCommandIcons, loadCommandIconCatalog, loadIconTheme, loadIconThemes, activeIconThemeId, cachedIconTheme, rememberIconTheme } = useIconPickerHost();
-  import Button from "./Button.svelte";
-  import Dropdown from "./Dropdown.svelte";
-  import Icon from "./Icon.svelte";
-  import HelpButton from "./HelpButton.svelte";
-  import MessageBar from "./MessageBar.svelte";
-  import MiniPopup from "./MiniPopup.svelte";
+  import UiButton from "./UiButton.svelte";
+  import UiDropdown from "./UiDropdown.svelte";
+  import UiIcon from "./UiIcon.svelte";
+  import UiHelpButton from "./UiHelpButton.svelte";
+  import UiMessageBar from "./UiMessageBar.svelte";
+  import UiMiniPopup from "./UiMiniPopup.svelte";
 
   let { value, fallback, fallbackName, fallbackReference, disabled = false, onChange }: {
     value?: string; fallback?: string; fallbackName?: IconName; fallbackReference?: CommandIconReference; disabled?: boolean; onChange(value?: string): void;
@@ -86,7 +86,7 @@
         if (controller.signal.aborted) return;
         for (const [idx, result] of results.entries()) {
           if (result.status === "fulfilled") { rememberIconTheme(result.value); loaded.push(result.value); }
-          else themeError = message('Could not read icon theme "{name}". Check its files in Settings > Icon themes.', { name: batch[idx]!.name });
+          else themeError = message('Could not read icon theme "{name}". Check its files in Settings > UiIcon themes.', { name: batch[idx]!.name });
         }
         themes = [...loaded];
       }
@@ -152,8 +152,8 @@
 </script>
 
 <div class="icon-picker">
-  <span>{message("Icon")}</span>
-  <Button variant="icon" filled class="icon-picker-trigger" label={message("Choose icon")} {disabled} aria-haspopup="dialog" aria-expanded={Boolean(anchor)}
+  <span>{message("UiIcon")}</span>
+  <UiButton variant="icon" filled class="icon-picker-trigger" label={message("Choose icon")} {disabled} aria-haspopup="dialog" aria-expanded={Boolean(anchor)}
     title={value || fallback || message("Inherit")}
     onclick={event => {
       if (anchor) { anchor = null; return; }
@@ -167,13 +167,13 @@
       shown = 160;
       anchor = event.currentTarget;
     }}>
-    <Icon name={value ? undefined : fallbackName} value={value ?? fallback} reference={value ? undefined : fallbackReference} />
-  </Button>
+    <UiIcon name={value ? undefined : fallbackName} value={value ?? fallback} reference={value ? undefined : fallbackReference} />
+  </UiButton>
 </div>
 
 {#if anchor}
   {@const trigger = anchor}
-  <MiniPopup title={message("Choose icon")} {trigger} onClose={() => { anchor = null; }} onFocusReturn={() => trigger.focus({ preventScroll: true })}>
+  <UiMiniPopup title={message("Choose icon")} {trigger} onClose={() => { anchor = null; }} onFocusReturn={() => trigger.focus({ preventScroll: true })}>
     <input type="search" value={query} aria-label={message("Search icons")} placeholder={message("Search themes, built-in and cached icons…")} spellcheck="false" maxlength="256"
       oninput={event => { query = event.currentTarget.value; cacheLimit = 128; shown = 160; }}
       onkeydown={event => {
@@ -181,32 +181,32 @@
         if (event.key === "ArrowDown") { event.preventDefault(); event.stopPropagation(); results?.querySelector("button")?.focus(); }
         if (event.key === "Enter") { event.preventDefault(); event.stopPropagation(); if (choices[0]) choose(choices[0].value); }
       }} />
-    <Dropdown label={message("Icon category")} value={category} options={categories} disabled={loadingThemes || categories.length <= 1} onChange={value => { category = value; shown = 160; }} />
+    <UiDropdown label={message("UiIcon category")} value={category} options={categories} disabled={loadingThemes || categories.length <= 1} onChange={value => { category = value; shown = 160; }} />
     <div class="icon-picker-results" bind:this={results} role="group" aria-label={message("Available icons")} aria-busy={loading || loadingCache || loadingThemes}>
       {#each choices.slice(0, shown) as icon (icon.value)}
-        <Button variant="icon" filled class="icon-picker-choice" label={icon.label} title={icon.group ? iconAssetGroupHint(icon.group, icon.label, message) : icon.value}
+        <UiButton variant="icon" filled class="icon-picker-choice" label={icon.label} title={icon.group ? iconAssetGroupHint(icon.group, icon.label, message) : icon.value}
           aria-pressed={icon.selected || source.trim() === icon.value} onkeydown={navigate} onclick={() => choose(icon.value)}>
-          <Icon value={icon.value} reference={icon.reference} lazy />
-        </Button>
+          <UiIcon value={icon.value} reference={icon.reference} lazy />
+        </UiButton>
       {:else}
         <span class="icon-picker-empty" role="status">{message(loading || loadingCache || loadingThemes ? "Loading icons…" : "No matching icons.")}</span>
       {/each}
     </div>
-    <Button disabled={!moreAvailable} aria-hidden={!moreAvailable} style={moreAvailable ? undefined : "visibility:hidden"} onclick={() => { shown += 160; if (shown > choices.length) cacheLimit = Math.min(4096, cacheLimit + 128); }}>{message("Show more")}</Button>
-    <input class="icon-picker-source" aria-label={message("Icon name or path")} placeholder="theme:papirus/icons/16x16/places/folder-yellow.svg / lucide:folder" value={source} spellcheck="false" maxlength="32776"
+    <UiButton disabled={!moreAvailable} aria-hidden={!moreAvailable} style={moreAvailable ? undefined : "visibility:hidden"} onclick={() => { shown += 160; if (shown > choices.length) cacheLimit = Math.min(4096, cacheLimit + 128); }}>{message("Show more")}</UiButton>
+    <input class="icon-picker-source" aria-label={message("UiIcon name or path")} placeholder="theme:papirus/icons/16x16/places/folder-yellow.svg / lucide:folder" value={source} spellcheck="false" maxlength="32776"
       oninput={event => { source = event.currentTarget.value; error = ""; }}
       onkeydown={event => {
         if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); event.stopPropagation(); choose(source); }
       }} />
     {#if fileError || cacheError || themeError || error}
-      <MessageBar role="alert" message={error || fileError || cacheError || themeError} />
+      <UiMessageBar role="alert" message={error || fileError || cacheError || themeError} />
     {/if}
     <div class="icon-picker-actions">
-      <HelpButton message={message("Use lucide:folder, theme:papirus/icons/16x16/places/folder-yellow.svg, a short symbol, or an icon file path. Add ,3 for a resource index. Relative paths and profile variables are supported. Enter or Apply assigns the value.")} />
-      <Button onclick={() => choose()}>{message("Inherit")}</Button>
-      <Button tone="primary" disabled={!valid} onclick={() => choose(source)}>{message("Apply")}</Button>
+      <UiHelpButton message={message("Use lucide:folder, theme:papirus/icons/16x16/places/folder-yellow.svg, a short symbol, or an icon file path. Add ,3 for a resource index. Relative paths and profile variables are supported. Enter or Apply assigns the value.")} />
+      <UiButton onclick={() => choose()}>{message("Inherit")}</UiButton>
+      <UiButton tone="primary" disabled={!valid} onclick={() => choose(source)}>{message("Apply")}</UiButton>
     </div>
-  </MiniPopup>
+  </UiMiniPopup>
 {/if}
 
 <style>

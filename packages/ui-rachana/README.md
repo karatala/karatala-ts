@@ -3,7 +3,7 @@
 Prepared Rachana UI components, ModalDialog, native multiline form fields, the selected KoMandir color editor in a Rachana shell, a compact parameter tile and a focused swipe action. Existing names, props, interaction code and component styles are retained. The package catalog is the explicit exports list in package.json; the runnable catalog is in ../../demo.
 
 ```ts
-import Button from "@karatala/ui/Button.svelte";
+import UiButton from "@karatala/ui/UiButton.svelte";
 import UiNumberStepper from "@karatala/ui-rachana/UiNumberStepper.svelte";
 import UiSelect from "@karatala/ui-rachana/UiSelect.svelte";
 import "@karatala/ui-rachana/styles.css";
@@ -13,7 +13,7 @@ Svelte 5 is a peer. @karatala/karatala-ts/dom-input supplies the shared pointer 
 
 ## Host boundary
 
-Icon toolbars can pass `size` (20 to 64 pixels) and `iconSize` (12 to 48 pixels) to UiButton and UiSegmentedButton. Omit both for the original sizes. UiHelp also accepts an explicit icon path and the same optional sizes; its default question mark is unchanged.
+UiIcon toolbars can pass `size` (20 to 64 pixels) and `iconSize` (12 to 48 pixels) to UiButton and UiSegmentedButton. Omit both for the original sizes. UiHelp also accepts an explicit icon path and the same optional sizes; its default question mark is unchanged.
 
 UiSegmentedGroup accepts `appearance="plain"` for a toolbar without button or group backgrounds. Selected segments, hover and keyboard focus use the accent color. Omit the prop for the original filled segment appearance. Geometry, labels, disabled state and callbacks do not change.
 
@@ -53,13 +53,13 @@ Editable fields have no full outline or surrounding border. A reserved bottom li
 
 UiColorPicker also accepts optional onpreview(value) and draggable. Preview reports valid draft edits and restores the opening value on Cancel or Discard; onchange still commits only on Apply. draggable defaults to false and enables pointer or keyboard movement through the tool row. Existing callers retain fixed placement and explicit Apply. See ../ui/README.md for movement details.
 
-Optional colorSampler uses the same cancellable capability as KoMandir ColorPicker. browserColorSampler from @karatala/ui/color-sampler.ts supplies the browser implementation. A sampled color changes the draft and optional preview; onchange still runs only on Apply. See the [sampling contract](../ui/README.md#optional-screen-color-sampling).
+Optional colorSampler uses the same cancellable capability as KoMandir UiColorPicker. browserColorSampler from @karatala/ui/color-sampler.ts supplies the browser implementation. A sampled color changes the draft and optional preview; onchange still runs only on Apply. See the [sampling contract](../ui/README.md#optional-screen-color-sampling).
 
 UiNumberStepper has one Tab stop at the value. Left/Right use step (default 1); Up/Down use largeStep (default step * 10). Both pointer buttons share the field surface. One bottom focus line covers the control. Existing bounds, normalization, delayed commit, form callbacks, drag and Escape handling remain. UiSwitch uses the standard 32 by 19 px track with a 15 px thumb and keeps its existing row hit area. Disabled UiButton states use reduced opacity in addition to the native disabled attribute.
 
 ## Rachana source refresh
 
-UiSelect and KoMandir Dropdown now share Rachana's field and compact menu-row presentation, with the outlined KoMandir chevron. UiComboButton uses this only for the combobox role. Selection events, gestures, keyboard navigation and overlays keep their original owners. Prepared control corners read the separate theme radius roles documented in ../ui-theme/README.md, with native fallbacks.
+UiSelect and KoMandir UiDropdown now share Rachana's field and compact menu-row presentation, with the outlined KoMandir chevron. UiComboButton uses this only for the combobox role. Selection events, gestures, keyboard navigation and overlays keep their original owners. Prepared control corners read the separate theme radius roles documented in ../ui-theme/README.md, with native fallbacks.
 
 UiStepControl includes the existing horizontal/child composition, with vertical arrows unchanged by default. UiWheelButton passes mouse and keyboard context actions on its action-enabled trigger to the application command card. Touch-generated context actions and the open value popup keep their existing handling. Both component pages contain live examples. Exact refreshed source revisions are in ui-provenance.json.
 
@@ -78,4 +78,4 @@ See ../../docs/ui-provenance.json for every component path, source revision, has
 
 UiButton also accepts width (20 to 640) independently of size for rectangular labelled actions. Existing buttons retain their default geometry when width is omitted.
 
-Shared Rachana controls import the common Button directly. provideRachanaUiHost passes translation and authored path metadata to the common host. The old UiButton export is not the selected implementation and remains only until the applications change their imports.
+Shared Rachana controls import the common UiButton directly. provideRachanaUiHost passes translation and authored path metadata to the common host. The old UiButton export is not the selected implementation and remains only until the applications change their imports.

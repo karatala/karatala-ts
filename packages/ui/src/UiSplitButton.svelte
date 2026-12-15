@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import Button from "./Button.svelte";
-  import Icon from "./Icon.svelte";
+  import UiButton from "./UiButton.svelte";
+  import UiIcon from "./UiIcon.svelte";
 
   interface Props {
     label: string;
@@ -21,10 +21,10 @@
 </script>
 
 <div class={`ui-segmented ui-split-button ${className}`} role="group" aria-label={label}>
-  <Button class="ui-split-action" aria-label={label} data-tooltip={tooltip ?? label} data-shortcut-command={shortcutCommand} aria-pressed={pressed} {disabled} onclick={event => onAction(event.currentTarget)}>
+  <UiButton class="ui-split-action" aria-label={label} data-tooltip={tooltip ?? label} data-shortcut-command={shortcutCommand} aria-pressed={pressed} {disabled} onclick={event => onAction(event.currentTarget)}>
     {@render children()}
-  </Button>
-  <Button class="ui-split-menu" aria-label={menuLabel} data-tooltip={menuLabel} aria-expanded={expanded} aria-haspopup="menu" disabled={menuDisabled} onclick={event => onMenu(event.currentTarget)}>
-    <Icon name="sharedControls.dropdown" size={12} />
-  </Button>
+  </UiButton>
+  <UiButton class="ui-split-menu" aria-label={menuLabel} data-tooltip={menuLabel} aria-expanded={expanded} aria-haspopup="menu" disabled={menuDisabled} onclick={event => onMenu(event.currentTarget)}>
+    <UiIcon name="sharedControls.dropdown" size={12} />
+  </UiButton>
 </div>

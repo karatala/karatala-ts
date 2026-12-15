@@ -9,7 +9,7 @@ function family(name: string): string {
   if (/Select|Dropdown|Combo|Wheel|PickerFilter|Segmented|TabSurface/.test(name)) return "selection";
   if (/Window|Dialog|Popup|Popover|Portal/.test(name)) return "windows";
   if (/Menu|Context/.test(name)) return "menus";
-  if (/Tooltip|Help|Keycap|Shortcut/.test(name)) return "help";
+  if (/Tooltip|Help|Keycap|Hotkey/.test(name)) return "help";
   if (/Table|Column|RowSweep|FileDate|PathLabel/.test(name)) return "tables";
   if (/Button$|Action$|Favorite/.test(name)) return "buttons";
   if (/Icon/.test(name)) return "icons";
@@ -21,10 +21,12 @@ for (const variant of ["rachana", "komandir"]) {
   const directory = `packages/${packageName}/src`;
   const demo = (await readFile(resolve(root, `demo/src/${variant === "rachana" ? "Rachana" : "Komandir"}Demos.svelte`), "utf8")).replaceAll("\r\n", "\n");
   const branches = [...demo.matchAll(/(?:\{#if|\{:else if) name\s*===?\s*[^\n]+/g)];
-  for (const filename of (await readdir(resolve(root, directory))).filter(filename => filename.endsWith(".svelte")).sort()) {
+  const filenames = (await readdir(resolve(root, directory))).filter(filename => filename.endsWith(".svelte"));
+  if (variant === "rachana") filenames.push("UiButton.svelte");
+  for (const filename of filenames.sort()) {
     const name = filename.slice(0, -7);
     const sharedButton = variant === "rachana" && name === "UiButton";
-    const source = sharedButton ? "packages/ui/src/Button.svelte" : `${directory}/${filename}`;
+    const source = sharedButton ? "packages/ui/src/UiButton.svelte" : `${directory}/${filename}`;
     const contents = (await readFile(resolve(root, source), "utf8")).replaceAll("\r\n", "\n");
     let props = contents.match(/\blet \{[\s\S]*?\$props\(\)/)?.[0] ?? "";
     const script = contents.match(/<script lang="ts"[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? "";
@@ -35,7 +37,7 @@ for (const variant of ["rachana", "komandir"]) {
     const start = branch.index! + branch[0].indexOf("}") + 1;
     const next = branches.find(branch => branch.index! > start);
     const end = next?.index ?? demo.indexOf("\n  {/if}", start);
-    catalog.push({ id: `${variant}/${name}`, variant, name, family: family(name), importPath: sharedButton ? "@karatala/ui/Button.svelte" : `@karatala/${packageName}/${filename}`, props, source, usage: demo.slice(start, end).trim() });
+    catalog.push({ id: `${variant}/${name}`, variant, name, family: family(name), importPath: sharedButton ? "@karatala/ui/UiButton.svelte" : `@karatala/${packageName}/${filename}`, props, source, usage: demo.slice(start, end).trim() });
   }
 }
 catalog.push({ id: "bootstrap/StartupScreen", variant: "bootstrap", name: "StartupScreen", family: "startup", importPath: "@karatala/ui-bootstrap", source: "packages/ui-bootstrap/src/index.ts + markup.ts + styles.css", props: "startupMarkup({ title, logoUrl, labels? }): string\nconnectStartup(root, { labels?, actions: { copy(text): Promise<void>, reload(): void, window?: { minimize(), maximize(), close() } } })\nController: setStatus(message), showError(message), complete(), dispose()", usage: 'import { startupMarkup, connectStartup } from "@karatala/ui-bootstrap";\nimport "@karatala/ui-bootstrap/styles.css";\n\ndocument.body.insertAdjacentHTML("beforeend", startupMarkup({ title: "Example", logoUrl: "./icon.svg" }));\nconst startup = connectStartup(document.getElementById("startup")!, {\n  actions: { copy: text => navigator.clipboard.writeText(text), reload: () => location.reload() },\n});\n// Mount succeeded: startup.complete(). Failure: startup.showError(displayMessage).' });

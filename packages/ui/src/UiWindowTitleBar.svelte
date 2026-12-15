@@ -1,13 +1,13 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import Button from "./Button.svelte";
+  import UiButton from "./UiButton.svelte";
   // One header layout for all windows: start buttons, title, end actions and buttons, then the close cross last. titleAlign="center" puts the heading in the middle column.
   let { heading, center, actions, trailingDrag, start, children, titleAlign = "start", onclose, closeLabel = "Close" }: { heading: Snippet; center?: Snippet; actions?: Snippet; trailingDrag?: Snippet; start?: Snippet; children?: Snippet; titleAlign?: "start" | "center"; onclose?: () => void; closeLabel?: string } = $props();
   const centered = $derived(Boolean(center) || titleAlign === "center");
 </script>
 
 {#snippet close()}
-  {#if onclose}<Button variant="icon" filled={false} class="window-heading-close" label={closeLabel} onclick={onclose}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" /></svg></Button>{/if}
+  {#if onclose}<UiButton variant="icon" filled={false} class="window-heading-close" label={closeLabel} onclick={onclose}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" /></svg></UiButton>{/if}
 {/snippet}
 
 <header class="window-heading" class:has-center={centered}>

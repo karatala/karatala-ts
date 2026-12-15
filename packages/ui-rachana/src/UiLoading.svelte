@@ -1,8 +1,8 @@
 <script lang="ts">
-  // Rachana name for the shared @karatala/ui Loading indicator. See that component for the options.
+  // Rachana name for the shared @karatala/ui UiLoading indicator. See that component for the options.
   import type { ComponentProps } from "svelte";
-  import Loading from "@karatala/ui/Loading.svelte";
-  let props: ComponentProps<typeof Loading> = $props();
+  import UiLoading from "@karatala/ui/UiLoading.svelte";
+  let props: ComponentProps<typeof UiLoading> = $props();
 </script>
 
-<Loading {...props} />
+<UiLoading {...props} />

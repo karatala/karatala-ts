@@ -8,9 +8,9 @@
   import { flushSync, onDestroy, tick } from "svelte";
   import type { ColorSampler } from "../color-sampler.ts";
   import { oklchToRgb, parseHexColor, rgbToHex, rgbToOklch, type OklchColor, type SrgbColor } from "../color-space.ts";
-  import Button from "../Button.svelte";
-  import SegmentedControl from "./SegmentedControl.svelte";
-  import NumberStepper from "../NumberStepper.svelte";
+  import UiButton from "../UiButton.svelte";
+  import UiSegmentedControl from "./SegmentedControl.svelte";
+  import UiNumberStepper from "../UiNumberStepper.svelte";
   import { dragPopup } from "./popup-drag.ts";
 
   let { value, label, onChange, onPreview, colorSampler, draggable = false, trigger: renderTrigger, popup: renderPopup, translate: message }: { value: string; label: string; onChange(value: string): void; onPreview?: (value: string) => void; colorSampler?: ColorSampler; draggable?: boolean; trigger: Snippet<[PickerTrigger]>; popup: Snippet<[PickerPopup]>; translate(text: string, values?: Record<string, string | number>): string } = $props();
@@ -220,37 +220,37 @@
         </div>
         <header class="color-picker-toolbar" use:dragPopup={draggable} role="group" aria-label={message(draggable ? "Move popup" : "Color tools")}>
           <span class="color-picker-spacer"></span>
-          <Button variant="icon" filled={false} tone="close" class="color-picker-icon" label={message("Close")} disabled={sampling} onclick={discard}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" /></svg></Button>
+          <UiButton variant="icon" filled={false} tone="close" class="color-picker-icon" label={message("Close")} disabled={sampling} onclick={discard}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" /></svg></UiButton>
         </header>
         <div class="color-picker-side">
           <div class="color-picker-tools" role="group" aria-label={message("Color tools")}>
-            <Button variant="icon" filled class="color-picker-icon" label={message("Eyedropper")} title={colorSampler?.sample ? message("Pick a color from the screen") : message(colorSampler?.unavailableReason ?? "Screen eyedropper is unavailable here. Enter a color such as #ffcc00.")} disabled={!colorSampler?.sample || sampling} onclick={sampleScreen}>
+            <UiButton variant="icon" filled class="color-picker-icon" label={message("Eyedropper")} title={colorSampler?.sample ? message("Pick a color from the screen") : message(colorSampler?.unavailableReason ?? "Screen eyedropper is unavailable here. Enter a color such as #ffcc00.")} disabled={!colorSampler?.sample || sampling} onclick={sampleScreen}>
               <!-- Material Design Icons: mdiEyedropper, Apache-2.0. See ICON-LICENSES.md. -->
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35,11.72L17.22,13.85L15.81,12.43L8.1,20.14L3.5,22L2,20.5L3.86,15.9L11.57,8.19L10.15,6.78L12.28,4.65L19.35,11.72M16.76,3C17.93,1.83 19.83,1.83 21,3C22.17,4.17 22.17,6.07 21,7.24L19.08,9.16L14.84,4.92L16.76,3M5.56,17.03L4.5,19.5L6.97,18.44L14.4,11L13,9.6L5.56,17.03Z" /></svg>
-            </Button>
+            </UiButton>
             <i class="color-picker-header-swatch" style:background={hex} aria-hidden="true"></i>
             <input class="color-picker-hex color-picker-input" aria-label={message("Hex color")} value={hexText} oninput={readHex} spellcheck="false" maxlength="7" required pattern={"#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?"} aria-invalid={!validHex} />
           </div>
-          <SegmentedControl label={message("Color model")} value={model} options={[{ value: "rgb", label: "RGB" }, { value: "oklch", label: "OKLCH" }]} onChange={next => { model = next; validateFields(); }} />
+          <UiSegmentedControl label={message("Color model")} value={model} options={[{ value: "rgb", label: "RGB" }, { value: "oklch", label: "OKLCH" }]} onChange={next => { model = next; validateFields(); }} />
         <div class="color-picker-channels">
           {#if model === "oklch"}
             <div class="color-picker-channel">
               <span aria-hidden="true" title={message("Lightness")}>L</span>
-              <NumberStepper label={message("Lightness")} min={0} max={100} step={0.1} allowFractionalInput decimalPlaces={1} value={Number((draft.lightness * 100).toFixed(1))} onchange={next => update({ ...draft, lightness: next / 100 })} translate={message} />
+              <UiNumberStepper label={message("Lightness")} min={0} max={100} step={0.1} allowFractionalInput decimalPlaces={1} value={Number((draft.lightness * 100).toFixed(1))} onchange={next => update({ ...draft, lightness: next / 100 })} translate={message} />
             </div>
             <div class="color-picker-channel">
               <span aria-hidden="true" title={message("Chroma")}>C</span>
-              <NumberStepper label={message("Chroma")} min={0} max={maxChroma} step={0.001} allowFractionalInput decimalPlaces={3} value={Number(draft.chroma.toFixed(3))} onchange={next => update({ ...draft, chroma: next })} translate={message} />
+              <UiNumberStepper label={message("Chroma")} min={0} max={maxChroma} step={0.001} allowFractionalInput decimalPlaces={3} value={Number(draft.chroma.toFixed(3))} onchange={next => update({ ...draft, chroma: next })} translate={message} />
             </div>
             <div class="color-picker-channel">
               <span aria-hidden="true" title={message("Hue")}>H</span>
-              <NumberStepper label={message("Hue")} min={0} max={360} step={1} value={Math.round(draft.hue)} onchange={next => update({ ...draft, hue: next })} translate={message} />
+              <UiNumberStepper label={message("Hue")} min={0} max={360} step={1} value={Math.round(draft.hue)} onchange={next => update({ ...draft, hue: next })} translate={message} />
             </div>
           {:else}
             {#each [{ key: "red", letter: "R", label: message("Red") }, { key: "green", letter: "G", label: message("Green") }, { key: "blue", letter: "B", label: message("Blue") }] as channel (channel.key)}
               <div class="color-picker-channel">
                 <span aria-hidden="true" title={channel.label}>{channel.letter}</span>
-                <NumberStepper label={channel.label} min={0} max={255} step={1} value={Math.round(display[channel.key as keyof SrgbColor])} onchange={next => update(rgbToOklch({ ...display, [channel.key]: next }))} translate={message} />
+                <UiNumberStepper label={channel.label} min={0} max={255} step={1} value={Math.round(display[channel.key as keyof SrgbColor])} onchange={next => update(rgbToOklch({ ...display, [channel.key]: next }))} translate={message} />
               </div>
             {/each}
           {/if}
@@ -265,8 +265,8 @@
       </div>
       <div class="color-picker-actions">
         <small class="color-picker-note" role="status">{sampleError || (!validHex ? message("Enter a color such as #ffcc00.") : !display.inGamut ? message("Outside sRGB. Apply uses the shown color.") : "")}</small>
-        <Button onclick={discard}>{message("Cancel")}</Button>
-        <Button type="submit" tone="primary" disabled={!validHex || sampling}>{message("Apply")}</Button>
+        <UiButton onclick={discard}>{message("Cancel")}</UiButton>
+        <UiButton type="submit" tone="primary" disabled={!validHex || sampling}>{message("Apply")}</UiButton>
       </div>
       </div>
     </form>

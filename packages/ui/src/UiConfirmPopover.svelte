@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
   import Popover from "./internal/Popover.svelte";
-  import Button from "./Button.svelte";
-  import MessageBar from "./MessageBar.svelte";
+  import UiButton from "./UiButton.svelte";
+  import UiMessageBar from "./UiMessageBar.svelte";
   import "./confirm-popover.css";
   let { label, message, confirmLabel, cancelLabel, left, top, trigger, pending, error, onConfirm, onClose, onFocusReturn }: { label: string; message: string; confirmLabel: string; cancelLabel: string; left: number; top: number; trigger: HTMLElement | null; pending: boolean; error: string; onConfirm(): void; onClose(): void; onFocusReturn(): void } = $props();
   const contentId = $props.id();
@@ -42,11 +42,11 @@
     <strong>{label}</strong>
     <p>{message}</p>
     {#if error}
-      <MessageBar role="alert" message={error} />
+      <UiMessageBar role="alert" message={error} />
     {/if}
     <div>
-      <Button disabled={pending} onclick={onClose}>{cancelLabel}</Button>
-      <Button data-confirm type="submit" tone="danger" disabled={pending}>{confirmLabel}</Button>
+      <UiButton disabled={pending} onclick={onClose}>{cancelLabel}</UiButton>
+      <UiButton data-confirm type="submit" tone="danger" disabled={pending}>{confirmLabel}</UiButton>
     </div>
   </form>
 </Popover>

@@ -10,20 +10,20 @@ New features use a listed control and its existing props, size, spacing, icon sc
 
 | Task | Start with | Keep explicit |
 | --- | --- | --- |
-| Action or icon action | UiButton; Button (`icon` for icon-only) | Accessible label, disabled state, command callback |
-| Boolean or mixed choice | UiCheckboxButton, UiSwitch; CheckButton, RowSweepHandle, Switch | Mixed state, caption and application value |
-| Bounded number | NumberStepper (KoMandir) or UiNumberStepper (Rachana) | One shared field: min/max/step, commit timing and suffix after the number inside the control |
+| Action or icon action | UiButton; UiButton (`icon` for icon-only) | Accessible label, disabled state, command callback |
+| Boolean or mixed choice | UiCheckboxButton, UiSwitch; UiCheckButton, UiRowSweepHandle, UiSwitch | Mixed state, caption and application value |
+| Bounded number | UiNumberStepper (KoMandir) or UiNumberStepper (Rachana) | One shared field: min/max/step, commit timing and suffix after the number inside the control |
 | Text, search, time or multiline value | UiTextInput, UiTextArea, UiField | Form label, native attributes, draft and validation owner |
-| Document, subtitle or script editor | KoMandir TextEditor | Plain strings, lazy local Monaco engine/worker/theme, draft history, validation and persistence owned by the host |
+| Document, subtitle or script editor | KoMandir UiTextEditor | Plain strings, lazy local Monaco engine/worker/theme, draft history, validation and persistence owned by the host |
 | Step, wheel or slider value | UiStepControl, UiValueControl, UiWheelButton, UiPositionSlider | Immediate/committed updates, reset and cancellation |
-| Segment or page choice | UiSegmentedButton/Control/Group; SegmentedControl/TabSurface | Both variants are allowed. Preserve keyboard and repeat-selection contracts. |
-| Dropdown or grid | UiSelect, UiComboButton, UiZoomSelect; Dropdown | Value type, disabled options, pointer focus and unchanged-value behavior |
-| Window or popup | ModalDialog, UiMiniPopup; WindowDialog, MiniPopup, ConfirmPopover | Modal/nonmodal focus, nested Escape, trigger return and optional application geometry |
-| Context menu | UiContextMenu; ContextMenu, ContextSubmenu, ContextAction | Application commands, one overlay stack and keyboard opening |
-| Help and key hints | UiHelp, UiTooltip, UiKeycap, UiShortcutHint; HelpButton, Tooltip, Keycap, ShortcutHint | Automatic hint, explicit longer help and the correct shortcut save policy |
-| Color or icon | KoMandir ColorPicker; UiColorPicker for a Rachana host; IconPicker; UiIcon/Icon/SvgIcon | Commit/cancel, authored viewBox, catalog and cancellable loaders |
-| Table or list | Existing data-table/menu-list/presentation CSS; DataTable, TableRow, ColumnHeader, RowSweepHandle, PathLabel, FileDate | Selection, sorting, row commands, permissions and content remain application-owned |
-| Loading, notice or emergency UI | UiLoading; MessageBar/Notification; ui-bootstrap | Lifecycle, reserved status space and recovery independent of Svelte when needed |
+| Segment or page choice | UiSegmentedButton/Control/Group; UiSegmentedControl/UiTabSurface | Both variants are allowed. Preserve keyboard and repeat-selection contracts. |
+| UiDropdown or grid | UiSelect, UiComboButton, UiZoomSelect; UiDropdown | Value type, disabled options, pointer focus and unchanged-value behavior |
+| Window or popup | ModalDialog, UiMiniPopup; UiWindowDialog, UiMiniPopup, UiConfirmPopover | Modal/nonmodal focus, nested Escape, trigger return and optional application geometry |
+| Context menu | UiContextMenu; UiContextMenu, UiContextSubmenu, UiContextAction | Application commands, one overlay stack and keyboard opening |
+| Help and key hints | UiHelp, UiTooltip, UiKeycap, UiHotkeyHint; UiHelpButton, UiTooltip, UiKeycap, UiHotkeyHint | Automatic hint, explicit longer help and the correct shortcut save policy |
+| Color or icon | KoMandir UiColorPicker; UiColorPicker for a Rachana host; UiIconPicker; UiIcon/UiIcon/UiSvgIcon | Commit/cancel, authored viewBox, catalog and cancellable loaders |
+| Table or list | Existing data-table/menu-list/presentation CSS; UiDataTable, UiTableRow, UiColumnHeader, UiRowSweepHandle, UiPathLabel, UiFileDate | Selection, sorting, row commands, permissions and content remain application-owned |
+| UiLoading, notice or emergency UI | UiLoading; UiMessageBar/UiNotification; ui-bootstrap | Lifecycle, reserved status space and recovery independent of Svelte when needed |
 
 Other prepared layout, favorite, filter, resize and timeline controls remain listed on /guide. Compositions that depend on music, playback, file operations or editor state stay in their application until a concrete reusable boundary exists.
 
@@ -34,31 +34,31 @@ Use the KoMandir color editor for new color fields and replacements of native/sy
 - UiSegmentedControl: one choice from a list of options. Give options, value and onchange; it draws the buttons itself and owns reselect (clearValue, returnOnReselect), grid columns, compact labels and swipe. Use it for a mode or a filter. Set flat for command-palette choices that must not rise or draw a lower edge on hover; selection and keyboard behavior stay the same.
 - UiSegmentedButton: one segment button. Use it inside UiSegmentedGroup when the segments are different actions, not one value.
 - UiSegmentedGroup: a container that joins any buttons, fields or controls into one segmented strip. Appearance default, plain (no fills) or primary (joined primary actions). gap sets the space between the parts in pixels; omit it for the joined default.
-- KoMandir SegmentedControl: the KoMandir radio group with arrow, Home and End keys. It is the base for the RGB/OKLCH choice in the color editor.
+- KoMandir UiSegmentedControl: the KoMandir radio group with arrow, Home and End keys. It is the base for the RGB/OKLCH choice in the color editor.
 - UiSegmentedControl is not built on UiSegmentedGroup, because it adds the swipe action and grid layout to its own element. Both share the same .ui-segmented-control look.
 
 ## Selected control rules, 2026-11-29
 
 - ✅ UiNumberStepper has one Tab stop at its value. Left/Right use step, which defaults to 1. Up/Down use largeStep, which defaults to step * 10. For example, step={0.5} and largeStep={5} give two explicit keyboard increments. Modifiers retain text navigation. Minus/plus remain pointer actions and use the field surface. One bottom focus line covers the whole control. Bounds, normalization, form events and commit timing retain their existing owners.
-- ✅ Switch uses the smaller KoMandir track as the standard: 32 by 19 px with a 15 px thumb. UiSwitch keeps its label, row hit area, callback and focus behavior.
+- ✅ UiSwitch uses the smaller KoMandir track as the standard: 32 by 19 px with a 15 px thumb. UiSwitch keeps its label, row hit area, callback and focus behavior.
 - ✅ Both color editors have one compact tool row: eyedropper icon, swatch, short Hex input, spacer, standard RGB/OKLCH segments, spacer and close icon. The accessible popup name remains; there is no visible title. Close stays red and has the requested hover glow. The body has one bounded scroller; actions stay at the bottom.
 - ✅ Apply commits once. Cancel discards without a question. Escape, outside click or closing through the trigger keeps the editor open, with no question, when the draft changed or contains invalid input. The close cross works like Cancel and restores the opening preview. Invalid input cannot be applied. With no edits, dismissal needs no question.
 - ✅ Disabled controls keep native disabled behavior and a clear muted state. Component previews use the saved reviewed palette instead of the Rachana fallback gold accent. Palette trials remain in the demo; applications still own adoption.
 - [ ] Review a full redesign of the close and checkbox buttons separately. The current fix does not approve a new shape or layout for them.
 - [ ] Check the selected behavior in the native WebView and on touch devices after consumer connection.
 
-Theme authoring can opt into ColorPicker onPreview or UiColorPicker onpreview. Keep draft rendering separate from saved values: valid edits preview immediately, while explicit Cancel or Discard restores the opening color and Apply commits. Optional draggable tool rows support pointer and keyboard movement without changing default placement. The /themes experiment uses these mechanisms without updating application settings or pins. Review trial colors and behavior before adopting them in a product.
+Theme authoring can opt into UiColorPicker onPreview or UiColorPicker onpreview. Keep draft rendering separate from saved values: valid edits preview immediately, while explicit Cancel or Discard restores the opening color and Apply commits. Optional draggable tool rows support pointer and keyboard movement without changing default placement. The /themes experiment uses these mechanisms without updating application settings or pins. Review trial colors and behavior before adopting them in a product.
 
 Optional colorSampler adds a screen eyedropper through a cancellable host callback. Use the browserColorSampler helper at a browser boundary, or supply a native implementation through the same contract. Sampling updates the draft; cancellation keeps it and Apply still owns the commit. Unsupported hosts show a disabled action with guidance. See the [sampling contract](../packages/ui/README.md#optional-screen-color-sampling).
 
 ## Text and layout
 
-- Editable fields have no full color outline or surrounding border. Use the reserved bottom line for keyboard focus and a distinct field surface in popups. Icon buttons without a background never have a border, outline or bottom focus line, including on hover, press and keyboard focus. Use icon glow for their hover and keyboard focus. Keep the functional focus indicators on filled buttons, sliders and color-wheel handles.
+- Editable fields have no full color outline or surrounding border. Use the reserved bottom line for keyboard focus and a distinct field surface in popups. UiIcon buttons without a background never have a border, outline or bottom focus line, including on hover, press and keyboard focus. Use icon glow for their hover and keyboard focus. Keep the functional focus indicators on filled buttons, sliders and color-wheel handles.
 - Use short labels. Give icon-only buttons accessible action names. Put long explanations in Help.
 - Errors say what failed, quote an invalid value when useful, give a valid example and explain recovery. Keep parser positions and diagnostic codes in developer logs.
-- Never use a native number input (input type number) in shared packages, demos or applications. Use NumberStepper or UiNumberStepper. bun run check:demo runs scripts/check-number-inputs.ts and fails on a native number input outside NumberStepper.svelte.
+- Never use a native number input (input type number) in shared packages, demos or applications. Use UiNumberStepper or UiNumberStepper. bun run check:demo runs scripts/check-number-inputs.ts and fails on a native number input outside UiNumberStepper.svelte.
 - Numeric units follow the number inside the control, for example 75 % or 120 BPM. Avoid repeating the unit in the visible field label.
-- Icon-only buttons and color swatches are square, with centered artwork. Caption buttons are at least as wide as their standard height. ColorPicker tools use 26 px squares and 16 px icons in both variants.
+- UiIcon-only buttons and color swatches are square, with centered artwork. Caption buttons are at least as wide as their standard height. UiColorPicker tools use 26 px squares and 16 px icons in both variants.
 - Keep window actions at the bottom. Fit nonstretching content; do not add empty card/window height. Use standard group, field and table spacing.
 - Temporary messages use an overlay notification or reserved status area. They must not move toolbar, address, rows or content.
 - Separate flat surfaces with space and color. Do not add decorative borders or shadows. Retain functional focus, active-item, drop-target, tab and separator indicators, and approved popup-shell treatment. Do not rewrite existing variant styles as part of new feature layout.
@@ -80,7 +80,7 @@ Use [semantic color roles](../packages/ui-theme/README.md) for new shared presen
 
 Install the adapter on the document root so portals receive the same theme. Use a separate document or restate aliases for a subtree with local source overrides. Never feed an alias back into its own source token.
 
-Accent, focus and selection are separate roles. KoMandir couples accent/focus; its MiniPopup uses the panel surface, while default controls use the raised surface. Both Dropdown variants use their native field surface and the shared Rachana presentation, with KoMandir's outlined chevron. Their behavior remains separate. /themes shows all three palettes for each variant. Notation, playback, track, file-status and syntax colors stay with their applications. Dimensions, opacity and focus policy are not color roles.
+Accent, focus and selection are separate roles. KoMandir couples accent/focus; its UiMiniPopup uses the panel surface, while default controls use the raised surface. Both UiDropdown variants use their native field surface and the shared Rachana presentation, with KoMandir's outlined chevron. Their behavior remains separate. /themes shows all three palettes for each variant. Notation, playback, track, file-status and syntax colors stay with their applications. Dimensions, opacity and focus policy are not color roles.
 
 Corner radii are separate theme settings. Use the documented --karatala-radius-control, -field, -popup, -menu, -option and -mark roles; keep Rachana and KoMandir presets distinct. Do not add a new feature radius when a prepared control reads the theme setting. Joined edges and functional circles keep their shape. See the [corner settings](../packages/ui-theme/README.md#corner-settings).
 

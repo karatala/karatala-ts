@@ -21,7 +21,7 @@
   const selected = catalog.find(item => item.id === route);
   const examples = family ? groupVariants(catalog.filter(item => item.family === family)) : selected ? [[selected]] : [];
   function groupVariants(items: typeof catalog): (typeof catalog)[] {
-    const aliases: Record<string, string> = { UiCheckboxButton: "CheckButton", UiSelect: "Dropdown", ModalDialog: "WindowDialog", UiHelp: "HelpButton" };
+    const aliases: Record<string, string> = { UiCheckboxButton: "CheckButton", UiSelect: "Dropdown", UiModalDialog: "WindowDialog", UiHelp: "HelpButton" };
     const groups = new Map<string, typeof catalog>();
     for (const item of items) {
       const key = aliases[item.name] ?? item.name.replace(/^Ui/, "");

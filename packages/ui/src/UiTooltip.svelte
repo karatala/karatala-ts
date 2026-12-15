@@ -13,10 +13,10 @@
 <script lang="ts">
   import { onMount, tick, untrack } from "svelte";
   import { formatShortcut, shortcutFromEvent, shortcutSignature, type ShortcutBindings, type ShortcutCommandId, type KeyboardShortcut } from "./shortcut-codec.ts";
-  import ShortcutHint from "./ShortcutHint.svelte";
-  import Keycap from "./Keycap.svelte";
+  import UiHotkeyHint from "./UiHotkeyHint.svelte";
+  import UiKeycap from "./UiKeycap.svelte";
   import Popover from "./internal/Popover.svelte";
-  import Button from "./Button.svelte";
+  import UiButton from "./UiButton.svelte";
   import { useKomandirUiHost } from "./host";
   const { message } = useKomandirUiHost();
   import { TooltipTitles } from "./tooltip-titles.ts";
@@ -363,14 +363,14 @@
           onkeydown={record}
           onkeyup={releaseShortcut}>
           {#if recording && editingIndex === null && draft}
-            <ShortcutHint bindings={[draft]} tone="red" />
+            <UiHotkeyHint bindings={[draft]} tone="red" />
           {:else if recording && editingIndex === null}
             <span class="tooltip-keycap">
-              <Keycap text={message("Press shortcut...")} tone="red" pulsing={true} />
+              <UiKeycap text={message("Press shortcut...")} tone="red" pulsing={true} />
             </span>
           {:else}
             <span class="tooltip-keycap">
-              <Keycap text={bindings[command]?.length ? "+" : message("+ hotkey")} tone="gray" />
+              <UiKeycap text={bindings[command]?.length ? "+" : message("+ hotkey")} tone="gray" />
             </span>
           {/if}
         </button>
@@ -389,26 +389,26 @@
             onkeyup={releaseShortcut}>
             {#if recording && editingIndex === idx}
               {#if draft}
-                <ShortcutHint bindings={[draft]} tone="red" />
+                <UiHotkeyHint bindings={[draft]} tone="red" />
               {:else}
                 <span class="tooltip-keycap">
-                  <Keycap text={message("Press shortcut...")} tone="red" pulsing={true} />
+                  <UiKeycap text={message("Press shortcut...")} tone="red" pulsing={true} />
                 </span>
               {/if}
             {:else}
-              <ShortcutHint bindings={[binding]} />
+              <UiHotkeyHint bindings={[binding]} />
             {/if}
           </button>
         {/each}
         {#if bindings[command]!.length}
-          <Button class="tooltip-shortcut-action" aria-label={message("Clear shortcuts")} disabled={saving || !ready} onclick={() => void assign([])}>
+          <UiButton class="tooltip-shortcut-action" aria-label={message("Clear shortcuts")} disabled={saving || !ready} onclick={() => void assign([])}>
             {message("Clear")}
-          </Button>
+          </UiButton>
         {/if}
         {#if hasDefaultChanges}
-          <Button class="tooltip-shortcut-action" aria-label={message("Reset shortcuts to default")} disabled={saving || !ready} onclick={() => { if (command) void assign(defaults[command]!.map(shortcut => ({ ...shortcut }))); }}>
+          <UiButton class="tooltip-shortcut-action" aria-label={message("Reset shortcuts to default")} disabled={saving || !ready} onclick={() => { if (command) void assign(defaults[command]!.map(shortcut => ({ ...shortcut }))); }}>
             {message("Default")}
-          </Button>
+          </UiButton>
         {/if}
       </div>
       {#if error}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { getContext } from "svelte";
-  import SvgIcon from "./SvgIcon.svelte";
+  import UiSvgIcon from "./UiSvgIcon.svelte";
 
   import { useKomandirUiHost, ICON_THEME_ENABLED, type IconName, type CommandIconReference } from "./host";
   const { iconImage, iconFallback, iconPathOptions, ensureReferencedTheme, referencedIcon, themedIcon, commandIconUrl, iconFileReference, iconThemeReference } = useKomandirUiHost();
@@ -31,7 +31,7 @@
   {#if vector?.viewBox}
     {@const vectorUrl = vector.url}
     {#key vectorUrl}
-      <SvgIcon url={vectorUrl} viewBox={vector.viewBox} {lazy} {centerArtwork} onError={() => failedUrl = vectorUrl} />
+      <UiSvgIcon url={vectorUrl} viewBox={vector.viewBox} {lazy} {centerArtwork} onError={() => failedUrl = vectorUrl} />
     {/key}
   {:else if themeImage}
     {#key themeImage}

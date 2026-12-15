@@ -4,42 +4,42 @@
   import { provideIconPickerHost } from "@karatala/ui/icon-picker-host.ts";
   import { createMemoryIconPickerHost } from "./icon-picker-memory";
   import palettes from "./palettes.json";
-  import Button from "@karatala/ui/Button.svelte";
-  import CheckButton from "@karatala/ui/CheckButton.svelte";
-  import ColorPicker from "@karatala/ui/ColorPicker.svelte";
+  import UiButton from "@karatala/ui/UiButton.svelte";
+  import UiCheckButton from "@karatala/ui/UiCheckButton.svelte";
+  import UiColorPicker from "@karatala/ui/UiColorPicker.svelte";
   import { browserColorSampler } from "@karatala/ui/color-sampler.ts";
-  import ColumnHeader from "@karatala/ui/ColumnHeader.svelte";
-  import ConfirmPopover from "@karatala/ui/ConfirmPopover.svelte";
-  import ContextAction from "@karatala/ui/ContextAction.svelte";
-  import ContextMenu from "@karatala/ui/ContextMenu.svelte";
-  import ContextSubmenu from "@karatala/ui/ContextSubmenu.svelte";
-  import DataTable from "@karatala/ui/DataTable.svelte";
-  import Dropdown from "@karatala/ui/Dropdown.svelte";
-  import FileDate from "@karatala/ui/FileDate.svelte";
-  import HelpButton from "@karatala/ui/HelpButton.svelte";
-  import Icon from "@karatala/ui/Icon.svelte";
-  import IconPicker from "@karatala/ui/IconPicker.svelte";
-  import Keycap from "@karatala/ui/Keycap.svelte";
-import Loading from "@karatala/ui/Loading.svelte";
-import ResizeHandle from "@karatala/ui/ResizeHandle.svelte";
-  import MessageBar from "@karatala/ui/MessageBar.svelte";
-  import MiniPopup from "@karatala/ui/MiniPopup.svelte";
-  import Notification from "@karatala/ui/Notification.svelte";
-  import NumberStepper from "@karatala/ui/NumberStepper.svelte";
-  import PathLabel from "@karatala/ui/PathLabel.svelte";
-  import RowSweepHandle from "@karatala/ui/RowSweepHandle.svelte";
-  import SegmentedControl from "@karatala/ui/SegmentedControl.svelte";
-  import ShortcutHint from "@karatala/ui/ShortcutHint.svelte";
-  import ShortcutEditor from "@karatala/ui/ShortcutEditor.svelte";
-  import SplitButton from "@karatala/ui/SplitButton.svelte";
-  import SvgIcon from "@karatala/ui/SvgIcon.svelte";
-  import Switch from "@karatala/ui/Switch.svelte";
-  import TableRow from "@karatala/ui/TableRow.svelte";
-  import TabSurface from "@karatala/ui/TabSurface.svelte";
-  import TextEditor from "@karatala/ui/TextEditor.svelte";
-  import Tooltip from "@karatala/ui/Tooltip.svelte";
-  import WindowDialog from "@karatala/ui/WindowDialog.svelte";
-  import WindowTitleBar from "@karatala/ui/WindowTitleBar.svelte";
+  import UiColumnHeader from "@karatala/ui/UiColumnHeader.svelte";
+  import UiConfirmPopover from "@karatala/ui/UiConfirmPopover.svelte";
+  import UiContextAction from "@karatala/ui/UiContextAction.svelte";
+  import UiContextMenu from "@karatala/ui/UiContextMenu.svelte";
+  import UiContextSubmenu from "@karatala/ui/UiContextSubmenu.svelte";
+  import UiDataTable from "@karatala/ui/UiDataTable.svelte";
+  import UiDropdown from "@karatala/ui/UiDropdown.svelte";
+  import UiFileDate from "@karatala/ui/UiFileDate.svelte";
+  import UiHelpButton from "@karatala/ui/UiHelpButton.svelte";
+  import UiIcon from "@karatala/ui/UiIcon.svelte";
+  import UiIconPicker from "@karatala/ui/UiIconPicker.svelte";
+  import UiKeycap from "@karatala/ui/UiKeycap.svelte";
+import UiLoading from "@karatala/ui/UiLoading.svelte";
+import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
+  import UiMessageBar from "@karatala/ui/UiMessageBar.svelte";
+  import UiMiniPopup from "@karatala/ui/UiMiniPopup.svelte";
+  import UiNotification from "@karatala/ui/UiNotification.svelte";
+  import UiNumberStepper from "@karatala/ui/UiNumberStepper.svelte";
+  import UiPathLabel from "@karatala/ui/UiPathLabel.svelte";
+  import UiRowSweepHandle from "@karatala/ui/UiRowSweepHandle.svelte";
+  import UiSegmentedControl from "@karatala/ui/UiSegmentedControl.svelte";
+  import UiHotkeyHint from "@karatala/ui/UiHotkeyHint.svelte";
+  import UiHotkeyEditor from "@karatala/ui/UiHotkeyEditor.svelte";
+  import UiSplitButton from "@karatala/ui/UiSplitButton.svelte";
+  import UiSvgIcon from "@karatala/ui/UiSvgIcon.svelte";
+  import UiSwitch from "@karatala/ui/UiSwitch.svelte";
+  import UiTableRow from "@karatala/ui/UiTableRow.svelte";
+  import UiTabSurface from "@karatala/ui/UiTabSurface.svelte";
+  import UiTextEditor from "@karatala/ui/UiTextEditor.svelte";
+  import UiTooltip from "@karatala/ui/UiTooltip.svelte";
+  import UiWindowDialog from "@karatala/ui/UiWindowDialog.svelte";
+  import UiWindowTitleBar from "@karatala/ui/UiWindowTitleBar.svelte";
   let { name }: { name: string } = $props();
   let value=$state("all"); let color=$state("#4e7aff"); let checked=$state(false); const demoTabs=["Documents","Downloads","Projects"]; let demoTab=$state("Documents"); let disabled=$state(false); let open=$state(false); let status=$state("Ready"); let width=$state(180); let ascending=$state(true); let trigger=$state<HTMLElement|null>(null);
   let bindings=$state({"sample.save":[{ctrl:true,key:"s"}]});
@@ -47,7 +47,7 @@ import ResizeHandle from "@karatala/ui/ResizeHandle.svelte";
   let iconValue=$state<string>(); let keycapPulsing=$state(true); let stepperValue=$state(75);
   let editorText=$state("A local, editable document.\nNo files or network are used by this example.");
   let editorReadOnly=$state(false);
-  let textEditor: ReturnType<typeof TextEditor> | undefined = $state();
+  let textEditor: ReturnType<typeof UiTextEditor> | undefined = $state();
   const loadEditor = () => import("./text-editor-runtime").then(module => module.engine);
   const defaults={"sample.save":[{ctrl:true,key:"s"}]};
   const options=[{value:"all",label:"All"},{value:"files",label:"Files"},{value:"folders",label:"Folders"},{value:"unavailable",label:"Unavailable",disabled:true}];
@@ -68,58 +68,58 @@ import ResizeHandle from "@karatala/ui/ResizeHandle.svelte";
   function closeNote(id:number){notes=notes.filter(item=>item.id!==id);}
 </script>
 <div class="preview-host">
-  {#if ["Button","IconPicker","CheckButton","Switch","Dropdown","SegmentedControl","TabSurface","SplitButton","Tooltip","Notification","WindowDialog","MiniPopup","ConfirmPopover","ContextMenu","ContextSubmenu","ContextAction"].includes(name)}<div class="preview-tools"><CheckButton label="Disabled" checked={disabled} onChange={next=>disabled=next} /></div>{/if}
+  {#if ["UiButton","UiIconPicker","UiCheckButton","UiSwitch","UiDropdown","UiSegmentedControl","UiTabSurface","UiSplitButton","UiTooltip","UiNotification","UiWindowDialog","UiMiniPopup","UiConfirmPopover","UiContextMenu","UiContextSubmenu","UiContextAction"].includes(name)}<div class="preview-tools"><UiCheckButton label="Disabled" checked={disabled} onChange={next=>disabled=next} /></div>{/if}
   <div class="sample">
-  {#if name==="TextEditor"}<div class="preview-tools"><Button disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||"text";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</Button><CheckButton label="Read only" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style="width:100%;height:320px"><TextEditor bind:this={textEditor} label="Example document" language="markdown" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status="Cannot start the local editor"} /></div>
-  {:else if name==="Button"}<Button {disabled} onclick={()=>status="Default clicked"}>Default</Button><Button tone="primary" {disabled} onclick={()=>status="Saved"}>Save</Button><Button tone="danger" {disabled}>Remove</Button><Button flat {disabled}>Flat</Button><Button variant="icon" filled label="Close example" {disabled} onclick={()=>status="Close requested"}><Icon name="sharedControls.remove" /></Button><Button variant="icon" filled={false} label="Ghost close example" {disabled}><Icon name="sharedControls.remove" /></Button>
-    {:else if name==="CheckButton"}<CheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} />
+  {#if name==="UiTextEditor"}<div class="preview-tools"><UiButton disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||"text";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</UiButton><UiCheckButton label="Read only" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style="width:100%;height:320px"><UiTextEditor bind:this={textEditor} label="Example document" language="markdown" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status="Cannot start the local editor"} /></div>
+  {:else if name==="UiButton"}<UiButton {disabled} onclick={()=>status="Default clicked"}>Default</UiButton><UiButton tone="primary" {disabled} onclick={()=>status="Saved"}>Save</UiButton><UiButton tone="danger" {disabled}>Remove</UiButton><UiButton flat {disabled}>Flat</UiButton><UiButton variant="icon" filled label="Close example" {disabled} onclick={()=>status="Close requested"}><UiIcon name="sharedControls.remove" /></UiButton><UiButton variant="icon" filled={false} label="Ghost close example" {disabled}><UiIcon name="sharedControls.remove" /></UiButton>
+    {:else if name==="UiCheckButton"}<UiCheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} />
   
-  {:else if name==="Switch"}<Switch label="Automatic mode" {checked} {disabled} onChange={next=>checked=next} /><Switch label="Automatic mode without text" compact {checked} {disabled} onChange={next=>checked=next} />
-  {:else if name==="ColorPicker"}<ColorPicker label="Item color" value={color} colorSampler={browserColorSampler()} draggable onChange={next=>{color=next;status="Committed color: "+next;}} />
-  {:else if name==="Dropdown"}<div style="width:240px;max-width:100%"><Dropdown label="File scope" {value} {options} {disabled} onChange={select} /></div>
-  {:else if name==="SegmentedControl"}<SegmentedControl label="File scope" {value} {options} {disabled} onChange={select} />
-  {:else if name==="TabSurface"}<div class="tab-stage"><span class="tab-note">Folder tabs above a file panel. The selected tab has the accent line only in the active panel.</span><div class="ui-tab-row tab-row" role="tablist" aria-label="Folder tabs">{#each demoTabs as tab}<TabSurface selected={demoTab===tab} accented={!checked}><button type="button" class="tab-label" role="tab" aria-selected={demoTab===tab} onclick={()=>{demoTab=tab;status="Opened tab "+tab;}}><Icon name="fileEntries.file" value="theme:memory/icons/folder.svg" size={13} /><span>{tab}</span></button><Button variant="unstyled" filled label={"Close "+tab} {disabled} onclick={()=>status="Close requested: "+tab}><Icon name="sharedControls.remove" size={12} /></Button></TabSurface>{/each}</div><div class="tab-panel ui-tab-content-header" style={checked ? "--ui-tab-edge:transparent" : undefined}>C:\Users\{demoTab}</div><label class="tab-toggle"><input type="checkbox" bind:checked /> Show as inactive panel</label></div>
-  {:else if name==="SplitButton"}<SplitButton label="Save" menuLabel="More save actions" expanded={open} {disabled} onAction={()=>status="Saved"} onMenu={element=>{trigger=element;open=!open;}}>Save</SplitButton>{#if open}<ContextMenu label="Save actions" {trigger} anchor={trigger} onClose={close} onFocusReturn={focusReturn}><Button role="menuitem" onclick={()=>{status="Save as requested";close();}}>Save as</Button></ContextMenu>{/if}
-  {:else if name==="HelpButton"}<HelpButton message="A real pinned help tooltip. First Escape closes help." />
-  {:else if name==="Tooltip"}<Button title="Save the memory sample" data-shortcut-command="sample.save" {disabled} onclick={()=>status="Save clicked"}>Hover or focus to assign shortcut</Button>
-  {:else if name==="NumberStepper"}<NumberStepper label="Size" min={0} max={100} suffix="%" {disabled} value={stepperValue} onchange={next=>{stepperValue=next; status=`Size ${next}%`;}} /><NumberStepper label="Opacity" min={0} max={1} step={0.05} allowFractionalInput decimalPlaces={2} {disabled} value={0.5} />
+  {:else if name==="UiSwitch"}<UiSwitch label="Automatic mode" {checked} {disabled} onChange={next=>checked=next} /><UiSwitch label="Automatic mode without text" compact {checked} {disabled} onChange={next=>checked=next} />
+  {:else if name==="UiColorPicker"}<UiColorPicker label="Item color" value={color} colorSampler={browserColorSampler()} draggable onChange={next=>{color=next;status="Committed color: "+next;}} />
+  {:else if name==="UiDropdown"}<div style="width:240px;max-width:100%"><UiDropdown label="File scope" {value} {options} {disabled} onChange={select} /></div>
+  {:else if name==="UiSegmentedControl"}<UiSegmentedControl label="File scope" {value} {options} {disabled} onChange={select} />
+  {:else if name==="UiTabSurface"}<div class="tab-stage"><span class="tab-note">Folder tabs above a file panel. The selected tab has the accent line only in the active panel.</span><div class="ui-tab-row tab-row" role="tablist" aria-label="Folder tabs">{#each demoTabs as tab}<UiTabSurface selected={demoTab===tab} accented={!checked}><button type="button" class="tab-label" role="tab" aria-selected={demoTab===tab} onclick={()=>{demoTab=tab;status="Opened tab "+tab;}}><UiIcon name="fileEntries.file" value="theme:memory/icons/folder.svg" size={13} /><span>{tab}</span></button><UiButton variant="unstyled" filled label={"Close "+tab} {disabled} onclick={()=>status="Close requested: "+tab}><UiIcon name="sharedControls.remove" size={12} /></UiButton></UiTabSurface>{/each}</div><div class="tab-panel ui-tab-content-header" style={checked ? "--ui-tab-edge:transparent" : undefined}>C:\Users\{demoTab}</div><label class="tab-toggle"><input type="checkbox" bind:checked /> Show as inactive panel</label></div>
+  {:else if name==="UiSplitButton"}<UiSplitButton label="Save" menuLabel="More save actions" expanded={open} {disabled} onAction={()=>status="Saved"} onMenu={element=>{trigger=element;open=!open;}}>Save</UiSplitButton>{#if open}<UiContextMenu label="Save actions" {trigger} anchor={trigger} onClose={close} onFocusReturn={focusReturn}><UiButton role="menuitem" onclick={()=>{status="Save as requested";close();}}>Save as</UiButton></UiContextMenu>{/if}
+  {:else if name==="UiHelpButton"}<UiHelpButton message="A real pinned help tooltip. First Escape closes help." />
+  {:else if name==="UiTooltip"}<UiButton title="Save the memory sample" data-shortcut-command="sample.save" {disabled} onclick={()=>status="Save clicked"}>Hover or focus to assign shortcut</UiButton>
+  {:else if name==="UiNumberStepper"}<UiNumberStepper label="Size" min={0} max={100} suffix="%" {disabled} value={stepperValue} onchange={next=>{stepperValue=next; status=`Size ${next}%`;}} /><UiNumberStepper label="Opacity" min={0} max={1} step={0.05} allowFractionalInput decimalPlaces={2} {disabled} value={0.5} />
   
-{:else if name==="Loading"}<Loading label="Loading sample" /><span>Inline <Loading label="Loading inline" size={14} inline /> dots <Loading label="Loading dots" size={14} inline tone="muted" kind="dots" /></span>
-{:else if name==="ResizeHandle"}<div style="display:flex;height:80px"><div style:width={width+"px"} style="background:var(--karatala-color-control,#333)">Panel {width}px</div><ResizeHandle label="Resize panel" value={width} minimum={80} maximum={320} onchange={(next)=>width=next} onreset={()=>width=180} /><div style="flex:1"></div></div><div style="display:flex;height:80px"><div style:width={width+"px"}>With grip</div><ResizeHandle label="Resize panel with grip" grip value={width} minimum={80} maximum={320} onchange={(next)=>width=next} /></div>
-{:else if name==="ShortcutEditor"}<ShortcutEditor label="Save" bindings={saveShortcuts} defaults={[{ctrl:true,key:"s"}]} {disabled} onchange={next=>{saveShortcuts=next;status="Save: "+next.length+" shortcut(s)";}} /><span class="status">{status}</span>
-  {:else if name==="Keycap"}<Keycap text="Ctrl" pulsing={keycapPulsing} /><Keycap text="Enter" tone="gray" /><Keycap text="Esc" tone="red" /><Keycap text="Ctrl" large pulsing={keycapPulsing} /><Keycap text="F5" tone="red" large /><Switch label="Animate" checked={keycapPulsing} onChange={next => keycapPulsing = next} />
-  {:else if name==="ShortcutHint"}<ShortcutHint bindings={[{ctrl:true,key:"s"},{meta:true,key:"s"}]} />
-  {:else if name==="Icon"}
-    <Icon name="sharedControls.check" />
-    <Icon name="sharedControls.remove" />
-    <Icon name="sharedControls.dropdown" />
-    <Icon path="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z" label="Star from path" size={20} />
+{:else if name==="UiLoading"}<UiLoading label="UiLoading sample" /><span>Inline <UiLoading label="UiLoading inline" size={14} inline /> dots <UiLoading label="UiLoading dots" size={14} inline tone="muted" kind="dots" /></span>
+{:else if name==="UiResizeHandle"}<div style="display:flex;height:80px"><div style:width={width+"px"} style="background:var(--karatala-color-control,#333)">Panel {width}px</div><UiResizeHandle label="Resize panel" value={width} minimum={80} maximum={320} onchange={(next)=>width=next} onreset={()=>width=180} /><div style="flex:1"></div></div><div style="display:flex;height:80px"><div style:width={width+"px"}>With grip</div><UiResizeHandle label="Resize panel with grip" grip value={width} minimum={80} maximum={320} onchange={(next)=>width=next} /></div>
+{:else if name==="UiHotkeyEditor"}<UiHotkeyEditor label="Save" bindings={saveShortcuts} defaults={[{ctrl:true,key:"s"}]} {disabled} onchange={next=>{saveShortcuts=next;status="Save: "+next.length+" shortcut(s)";}} /><span class="status">{status}</span>
+  {:else if name==="UiKeycap"}<UiKeycap text="Ctrl" pulsing={keycapPulsing} /><UiKeycap text="Enter" tone="gray" /><UiKeycap text="Esc" tone="red" /><UiKeycap text="Ctrl" large pulsing={keycapPulsing} /><UiKeycap text="F5" tone="red" large /><UiSwitch label="Animate" checked={keycapPulsing} onChange={next => keycapPulsing = next} />
+  {:else if name==="UiHotkeyHint"}<UiHotkeyHint bindings={[{ctrl:true,key:"s"},{meta:true,key:"s"}]} />
+  {:else if name==="UiIcon"}
+    <UiIcon name="sharedControls.check" />
+    <UiIcon name="sharedControls.remove" />
+    <UiIcon name="sharedControls.dropdown" />
+    <UiIcon path="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z" label="Star from path" size={20} />
     <span title="Application icon, with an extension-theme fallback">
-      <Icon name="fileEntries.file" themeKey="extension:.exe" applicationUrl="/sample-icon.svg?application=1" />
+      <UiIcon name="fileEntries.file" themeKey="extension:.exe" applicationUrl="/sample-icon.svg?application=1" />
     </span>
     <span title="Unavailable application icon, retaining its extension-theme fallback">
-      <Icon name="fileEntries.file" themeKey="extension:.exe" applicationUrl="/missing-application-icon.png" />
+      <UiIcon name="fileEntries.file" themeKey="extension:.exe" applicationUrl="/missing-application-icon.png" />
     </span>
     <span title="Explicit icon takes priority over the application icon">
-      <Icon name="fileEntries.file" value="sharedControls.check" themeKey="extension:.exe" applicationUrl="/sample-icon.svg?application=1" />
+      <UiIcon name="fileEntries.file" value="sharedControls.check" themeKey="extension:.exe" applicationUrl="/sample-icon.svg?application=1" />
     </span>
-  {:else if name==="IconPicker"}<IconPicker value={iconValue} fallbackName="fileEntries.file" {disabled} onChange={next=>{iconValue=next;status="Assigned icon: "+(next??"Inherit");}} />
-  {:else if name==="SvgIcon"}<div style="width:36px;height:36px"><SvgIcon url="/sample-icon.svg" viewBox="0 0 24 24" onError={()=>status="Could not load the sample icon. Reload this example."} /></div>
-  {:else if name==="MessageBar"}<MessageBar role="status" message="The memory sample is ready." />
-  {:else if name==="PathLabel"}<div style="width:240px;max-width:100%"><PathLabel value="/Documents/Projects/Archive/Long folder/recording.wav" /></div>
-  {:else if name==="FileDate"}<FileDate {date} />
-  {:else if name==="RowSweepHandle"}<RowSweepHandle label="Mark sample row" pressed={checked} onclick={()=>checked=!checked} />
-  {:else if name==="DataTable"||name==="TableRow"||name==="ColumnHeader"}<DataTable role="table" aria-label="Sample records" style={"--table-columns:"+width+"px 70px;--table-min-width:220px"}><div class="ui-table-header" role="row"><ColumnHeader label="Name" sorted={ascending?"ascending":"descending"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><ColumnHeader label="Size" onSort={()=>status="Sort by size"} /></div>{#each [{name:"Alpha.txt",size:10},{name:"Beta.txt",size:20}] as row,idx}<TableRow active={idx===1} selected={idx===0}><span role="cell">{row.name}</span><span role="cell">{row.size}</span></TableRow>{/each}</DataTable>
-  {:else if name==="Notification"}<Button {disabled} onclick={()=>{for(const sample of noteSamples)addNote(sample.tone);}}>Show one of each</Button><Button {disabled} onclick={()=>{addNote("danger");addNote("danger");addNote("danger");}}>Add 3 errors</Button><Button {disabled} onclick={()=>addNote("success")}>Add success (closes after 6 s)</Button>{#each notes as note (note.id)}<Notification text={note.text} role={note.tone==="danger"||note.tone==="warning"?"alert":"status"} tone={note.tone} timeout={note.timeout} action={note.tone==="neutral"?{label:"Undo",run:()=>status="Undo requested"}:note.tone==="warning"?{label:"Open drive",run:()=>status="Open drive"}:note.tone==="success"?{label:"Undo",run:()=>status="Undo requested"}:note.tone==="info"?{label:"Details",run:()=>status="Details"}:note.tone==="danger"?{label:"Show files",run:()=>status="Show files"}:undefined} onRetry={note.tone==="danger"?()=>status="Retry requested":undefined} onClose={()=>closeNote(note.id)} />{/each}
-  {:else if name==="WindowTitleBar"}<div class="title-stage"><WindowTitleBar onclose={()=>status="Close requested"}>{#snippet heading()}<strong>Title at the start</strong>{/snippet}</WindowTitleBar></div><div class="title-stage"><WindowTitleBar titleAlign="center" onclose={()=>status="Close requested"}>{#snippet start()}<Button variant="icon" filled={false} label="Back" onclick={()=>status="Back"}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" /></svg></Button>{/snippet}{#snippet heading()}<strong>Centered title</strong>{/snippet}<Button variant="icon" filled={false} label="Help" onclick={()=>status="Help"}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" /></svg></Button></WindowTitleBar></div>
-  {:else if name==="WindowDialog"}<Button {disabled} onclick={launch}>Open window</Button>{#if open}<WindowDialog title="Memory window" initialSize={{width:480,height:300}} onClose={close} onFocusReturn={focusReturn}>{#snippet titleButtons()}<HelpButton message="Help inside the window. Escape closes help first." />{/snippet}<div class="demo-window-content"><label>Name<input aria-label="Window name" value="Sample" /></label><ColorPicker label="Window color" value={color} onChange={next=>color=next} /><div class="window-actions"><Button onclick={()=>{status="Saved";close();}}>Save</Button><Button onclick={close}>Cancel</Button></div></div></WindowDialog>{/if}
-  {:else if name==="MiniPopup"}<Button {disabled} onclick={launch}>Open popup</Button>{#if open}<MiniPopup title="Memory popup" {trigger} onClose={close} onFocusReturn={focusReturn}><input aria-label="Popup name" value="Sample" /><Button onclick={close}>Close</Button></MiniPopup>{/if}
-  {:else if name==="ConfirmPopover"}<Button {disabled} onclick={launch}>Confirm action</Button>{#if open}<ConfirmPopover label="Confirm sample" message="Apply this memory-only action?" confirmLabel="Apply" cancelLabel="Cancel" left={20} top={75} {trigger} pending={false} error="" onConfirm={()=>{status="Applied";close();}} onClose={close} onFocusReturn={focusReturn} />{/if}
-  {:else if name==="ContextMenu"||name==="ContextSubmenu"||name==="ContextAction"}<span>Right-click menu of a file in the file table: commands, a submenu and rows of compact actions.</span><Button {disabled} onclick={launch}>Open file menu</Button>{#if open}<ContextMenu label="report.pdf" {trigger} anchor={trigger} onClose={close} onFocusReturn={focusReturn}><div class="ui-context-heading">report.pdf</div><Button role="menuitem" onclick={()=>{status="Open requested";close();}}><Icon name="fileEntries.file" size={16} /><span class="ui-menu-caption">Open</span></Button><ContextSubmenu label="Open with…"><Button role="menuitem" onclick={()=>{status="Open with Viewer";close();}}><span class="ui-menu-caption">Viewer</span></Button><Button role="menuitem" onclick={()=>{status="Open with Editor";close();}}><span class="ui-menu-caption">Editor</span></Button></ContextSubmenu><div class="ui-context-separator" role="separator"></div><div class="ui-context-action-group" role="group" aria-label="Clipboard actions"><ContextAction label="Copy file" caption="Copy" onclick={()=>{status="Copy requested";close();}}><Icon name="fileEntries.file" size={16} /></ContextAction><ContextAction label="Reload folder" caption="Reload" onclick={()=>{status="Reload requested";close();}}><Icon name="navigation.reload" size={16} /></ContextAction></div><div class="ui-context-action-group" role="group" aria-label="File operations"><ContextAction label="Properties" caption="Properties" onclick={()=>{status="Properties requested";close();}}><Icon name="toolbar.properties" size={16} /></ContextAction><ContextAction label="Delete file" caption="Delete" tone="danger" onclick={()=>{status="Delete requested";close();}}><Icon name="sharedControls.remove" size={16} /></ContextAction></div></ContextMenu>{/if}
+  {:else if name==="UiIconPicker"}<UiIconPicker value={iconValue} fallbackName="fileEntries.file" {disabled} onChange={next=>{iconValue=next;status="Assigned icon: "+(next??"Inherit");}} />
+  {:else if name==="UiSvgIcon"}<div style="width:36px;height:36px"><UiSvgIcon url="/sample-icon.svg" viewBox="0 0 24 24" onError={()=>status="Could not load the sample icon. Reload this example."} /></div>
+  {:else if name==="UiMessageBar"}<UiMessageBar role="status" message="The memory sample is ready." />
+  {:else if name==="UiPathLabel"}<div style="width:240px;max-width:100%"><UiPathLabel value="/Documents/Projects/Archive/Long folder/recording.wav" /></div>
+  {:else if name==="UiFileDate"}<UiFileDate {date} />
+  {:else if name==="UiRowSweepHandle"}<UiRowSweepHandle label="Mark sample row" pressed={checked} onclick={()=>checked=!checked} />
+  {:else if name==="UiDataTable"||name==="UiTableRow"||name==="UiColumnHeader"}<UiDataTable role="table" aria-label="Sample records" style={"--table-columns:"+width+"px 70px;--table-min-width:220px"}><div class="ui-table-header" role="row"><UiColumnHeader label="Name" sorted={ascending?"ascending":"descending"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><UiColumnHeader label="Size" onSort={()=>status="Sort by size"} /></div>{#each [{name:"Alpha.txt",size:10},{name:"Beta.txt",size:20}] as row,idx}<UiTableRow active={idx===1} selected={idx===0}><span role="cell">{row.name}</span><span role="cell">{row.size}</span></UiTableRow>{/each}</UiDataTable>
+  {:else if name==="UiNotification"}<UiButton {disabled} onclick={()=>{for(const sample of noteSamples)addNote(sample.tone);}}>Show one of each</UiButton><UiButton {disabled} onclick={()=>{addNote("danger");addNote("danger");addNote("danger");}}>Add 3 errors</UiButton><UiButton {disabled} onclick={()=>addNote("success")}>Add success (closes after 6 s)</UiButton>{#each notes as note (note.id)}<UiNotification text={note.text} role={note.tone==="danger"||note.tone==="warning"?"alert":"status"} tone={note.tone} timeout={note.timeout} action={note.tone==="neutral"?{label:"Undo",run:()=>status="Undo requested"}:note.tone==="warning"?{label:"Open drive",run:()=>status="Open drive"}:note.tone==="success"?{label:"Undo",run:()=>status="Undo requested"}:note.tone==="info"?{label:"Details",run:()=>status="Details"}:note.tone==="danger"?{label:"Show files",run:()=>status="Show files"}:undefined} onRetry={note.tone==="danger"?()=>status="Retry requested":undefined} onClose={()=>closeNote(note.id)} />{/each}
+  {:else if name==="UiWindowTitleBar"}<div class="title-stage"><UiWindowTitleBar onclose={()=>status="Close requested"}>{#snippet heading()}<strong>Title at the start</strong>{/snippet}</UiWindowTitleBar></div><div class="title-stage"><UiWindowTitleBar titleAlign="center" onclose={()=>status="Close requested"}>{#snippet start()}<UiButton variant="icon" filled={false} label="Back" onclick={()=>status="Back"}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" /></svg></UiButton>{/snippet}{#snippet heading()}<strong>Centered title</strong>{/snippet}<UiButton variant="icon" filled={false} label="Help" onclick={()=>status="Help"}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" /></svg></UiButton></UiWindowTitleBar></div>
+  {:else if name==="UiWindowDialog"}<UiButton {disabled} onclick={launch}>Open window</UiButton>{#if open}<UiWindowDialog title="Memory window" initialSize={{width:480,height:300}} onClose={close} onFocusReturn={focusReturn}>{#snippet titleButtons()}<UiHelpButton message="Help inside the window. Escape closes help first." />{/snippet}<div class="demo-window-content"><label>Name<input aria-label="Window name" value="Sample" /></label><UiColorPicker label="Window color" value={color} onChange={next=>color=next} /><div class="window-actions"><UiButton onclick={()=>{status="Saved";close();}}>Save</UiButton><UiButton onclick={close}>Cancel</UiButton></div></div></UiWindowDialog>{/if}
+  {:else if name==="UiMiniPopup"}<UiButton {disabled} onclick={launch}>Open popup</UiButton>{#if open}<UiMiniPopup title="Memory popup" {trigger} onClose={close} onFocusReturn={focusReturn}><input aria-label="Popup name" value="Sample" /><UiButton onclick={close}>Close</UiButton></UiMiniPopup>{/if}
+  {:else if name==="UiConfirmPopover"}<UiButton {disabled} onclick={launch}>Confirm action</UiButton>{#if open}<UiConfirmPopover label="Confirm sample" message="Apply this memory-only action?" confirmLabel="Apply" cancelLabel="Cancel" left={20} top={75} {trigger} pending={false} error="" onConfirm={()=>{status="Applied";close();}} onClose={close} onFocusReturn={focusReturn} />{/if}
+  {:else if name==="UiContextMenu"||name==="UiContextSubmenu"||name==="UiContextAction"}<span>Right-click menu of a file in the file table: commands, a submenu and rows of compact actions.</span><UiButton {disabled} onclick={launch}>Open file menu</UiButton>{#if open}<UiContextMenu label="report.pdf" {trigger} anchor={trigger} onClose={close} onFocusReturn={focusReturn}><div class="ui-context-heading">report.pdf</div><UiButton role="menuitem" onclick={()=>{status="Open requested";close();}}><UiIcon name="fileEntries.file" size={16} /><span class="ui-menu-caption">Open</span></UiButton><UiContextSubmenu label="Open with…"><UiButton role="menuitem" onclick={()=>{status="Open with Viewer";close();}}><span class="ui-menu-caption">Viewer</span></UiButton><UiButton role="menuitem" onclick={()=>{status="Open with Editor";close();}}><span class="ui-menu-caption">Editor</span></UiButton></UiContextSubmenu><div class="ui-context-separator" role="separator"></div><div class="ui-context-action-group" role="group" aria-label="Clipboard actions"><UiContextAction label="Copy file" caption="Copy" onclick={()=>{status="Copy requested";close();}}><UiIcon name="fileEntries.file" size={16} /></UiContextAction><UiContextAction label="Reload folder" caption="Reload" onclick={()=>{status="Reload requested";close();}}><UiIcon name="navigation.reload" size={16} /></UiContextAction></div><div class="ui-context-action-group" role="group" aria-label="File operations"><UiContextAction label="Properties" caption="Properties" onclick={()=>{status="Properties requested";close();}}><UiIcon name="toolbar.properties" size={16} /></UiContextAction><UiContextAction label="Delete file" caption="Delete" tone="danger" onclick={()=>{status="Delete requested";close();}}><UiIcon name="sharedControls.remove" size={16} /></UiContextAction></div></UiContextMenu>{/if}
   {/if}
   </div>
   <output class="demo-status" aria-label="Example result">{status}</output>
-  <Tooltip {bindings} {defaults} commands={["sample.save"]} ready={true} validate={()=>""} onAssign={async(command,shortcuts)=>{bindings={...bindings,[command]:shortcuts};status="Shortcut assigned";}} />
+  <UiTooltip {bindings} {defaults} commands={["sample.save"]} ready={true} validate={()=>""} onAssign={async(command,shortcuts)=>{bindings={...bindings,[command]:shortcuts};status="Shortcut assigned";}} />
 </div>
 <style>
   .preview-host { min-height:100vh; padding:18px; font:var(--ui-font-normal) var(--ui-font-family); color:var(--theme-workbench-foreground); background:var(--theme-workbench-background); }

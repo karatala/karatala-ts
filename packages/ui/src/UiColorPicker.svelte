@@ -1,7 +1,7 @@
 <script lang="ts">
   import { useKomandirUiHost } from "./host";
-  import Button from "./Button.svelte";
-  import MiniPopup from "./MiniPopup.svelte";
+  import UiButton from "./UiButton.svelte";
+  import UiMiniPopup from "./UiMiniPopup.svelte";
   import ColorPickerCore from "./internal/ColorPickerCore.svelte";
   import type { ColorSampler } from "./color-sampler.ts";
   const { message } = useKomandirUiHost();
@@ -10,11 +10,11 @@
 
 <ColorPickerCore {value} {label} {onChange} {onPreview} {colorSampler} {draggable} translate={message}>
   {#snippet trigger(control)}
-    <Button class={`ui-color-picker ${className}`} style={`--color-picker-value:${control.color}`} aria-label={`${label}: ${value}`} title={`${label}: ${value}`} aria-haspopup="dialog" aria-expanded={control.open} onclick={control.toggle}><span class="color-picker-swatch" aria-hidden="true"></span></Button>
+    <UiButton class={`ui-color-picker ${className}`} style={`--color-picker-value:${control.color}`} aria-label={`${label}: ${value}`} title={`${label}: ${value}`} aria-haspopup="dialog" aria-expanded={control.open} onclick={control.toggle}><span class="color-picker-swatch" aria-hidden="true"></span></UiButton>
   {/snippet}
   {#snippet popup(surface)}
-    <MiniPopup title={surface.label} trigger={surface.trigger} initialFocus={surface.initialFocus} showHeader={false} pending={surface.busy} class="color-picker-popup" onClose={surface.close} onFocusReturn={surface.returnFocus}>
+    <UiMiniPopup title={surface.label} trigger={surface.trigger} initialFocus={surface.initialFocus} showHeader={false} pending={surface.busy} class="color-picker-popup" onClose={surface.close} onFocusReturn={surface.returnFocus}>
       {@render surface.content()}
-    </MiniPopup>
+    </UiMiniPopup>
   {/snippet}
 </ColorPickerCore>

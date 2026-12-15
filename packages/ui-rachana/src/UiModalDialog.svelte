@@ -4,7 +4,7 @@
   import { hasEscapePriorityOwner } from "./menu-keyboard";
   import type { WindowGeometry } from "./host";
   import { useLanguage } from "./host";
-  import UiButton from "@karatala/ui/Button.svelte";
+  import UiButton from "@karatala/ui/UiButton.svelte";
   import { uiIcons } from "./icons";
   import { useWindowLayouts } from "./host";
   import { fitDialogGeometry, logicalDialogWorkarea, type DialogWorkarea } from "./dialog-layout";

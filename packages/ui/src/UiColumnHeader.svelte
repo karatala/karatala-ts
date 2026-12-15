@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
-  import Icon from "./Icon.svelte";
+  import UiIcon from "./UiIcon.svelte";
   import { useKomandirUiHost } from "./host";
   const { message } = useKomandirUiHost();
 
@@ -53,7 +53,7 @@
     <span>{label}</span>
     <span class="column-sort-indicator" aria-hidden="true">
       {#if sorted}
-        <Icon name={sorted === "ascending" ? "navigation.sortAscending" : "navigation.sortDescending"} size={11} />
+        <UiIcon name={sorted === "ascending" ? "navigation.sortAscending" : "navigation.sortDescending"} size={11} />
       {/if}
     </span>
   </button>

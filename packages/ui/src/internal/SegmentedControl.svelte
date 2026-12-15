@@ -4,8 +4,8 @@
 </script>
 
 <script lang="ts" generics="Value extends string">
-  import Button from "../Button.svelte";
-  import Icon from "../Icon.svelte";
+  import UiButton from "../UiButton.svelte";
+  import UiIcon from "../UiIcon.svelte";
   let { label, value, options, disabled = false, onChange }: { label: string; value: Value; options: SegmentOption<Value>[]; disabled?: boolean; onChange(value: Value): void } = $props();
   let tabValue = $derived(options.find(option => option.value === value && !option.disabled)?.value ?? options.find(option => !option.disabled)?.value);
   function navigate(event: KeyboardEvent, current: Value): void {
@@ -24,7 +24,7 @@
 
 <div class="ui-segmented ui-choice" role="radiogroup" aria-label={label} aria-disabled={disabled}>
   {#each options as option (option.value)}
-    <Button
+    <UiButton
       class={option.icon && option.text === undefined ? "ui-icon-button" : ""}
       role="radio"
       aria-checked={value === option.value}
@@ -36,12 +36,12 @@
       onclick={() => onChange(option.value)}
       onkeydown={event => navigate(event, option.value)}>
       {#if option.icon}
-        <Icon name={option.icon} size={16} />
+        <UiIcon name={option.icon} size={16} />
       {/if}
       {#if option.text !== undefined || !option.icon}
         <span>{option.text ?? option.label}</span>
       {/if}
-    </Button>
+    </UiButton>
   {/each}
 </div>
 

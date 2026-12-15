@@ -2,8 +2,8 @@
   import { onDestroy } from "svelte";
   import Portal from "./internal/Portal.svelte";
   import { useKomandirUiHost } from "./host";
-  import Icon from "./Icon.svelte";
-  import Button from "./Button.svelte";
+  import UiIcon from "./UiIcon.svelte";
+  import UiButton from "./UiButton.svelte";
   import { closeGroup, groupEntries, groupKey, groupSelector, notificationState, registerNotification, unregisterNotification } from "./notification-stack.svelte.ts";
   const { message } = useKomandirUiHost();
 
@@ -79,12 +79,12 @@
     <header class="ui-notification-group-header" style:order="-2147483647">
       {#if confirming}
         <span>{message("Close all {count} notifications?", { count })}</span>
-        <Button filled={false} onclick={() => closeGroup(key)}>{message("Close all")}</Button>
-        <Button filled={false} onclick={() => { notificationState.confirming[key] = false; }}>{message("Cancel")}</Button>
+        <UiButton filled={false} onclick={() => closeGroup(key)}>{message("Close all")}</UiButton>
+        <UiButton filled={false} onclick={() => { notificationState.confirming[key] = false; }}>{message("Cancel")}</UiButton>
       {:else}
         <span>{message("{count} notifications", { count })}</span>
-        <Button filled={false} onclick={() => { notificationState.expanded[key] = !expanded; }}>{expanded ? message("Collapse") : message("Show all")}</Button>
-        <Button filled={false} onclick={() => { notificationState.confirming[key] = true; }}>{message("Close all")}</Button>
+        <UiButton filled={false} onclick={() => { notificationState.expanded[key] = !expanded; }}>{expanded ? message("Collapse") : message("Show all")}</UiButton>
+        <UiButton filled={false} onclick={() => { notificationState.confirming[key] = true; }}>{message("Close all")}</UiButton>
       {/if}
     </header>
   {/if}
@@ -93,19 +93,19 @@
     <p>{text}</p>
     <div class="notification-actions">
       {#if action}
-        <Button disabled={pending} onclick={event => { action?.run(); if (event.detail) event.currentTarget.blur(); }}>{action.label}</Button>
+        <UiButton disabled={pending} onclick={event => { action?.run(); if (event.detail) event.currentTarget.blur(); }}>{action.label}</UiButton>
       {/if}
       {#if link}
         <a class="ui-button" href={link.href} target="_blank" rel="noopener" onclick={event => { link?.onOpen?.(); if (event.detail) event.currentTarget.blur(); }}>{link.label}</a>
       {/if}
       {#if onRetry}
-        <Button variant="icon" filled={false} label={message("Retry")} disabled={pending} aria-busy={pending} onclick={event => { onRetry?.(); if (event.detail) event.currentTarget.blur(); }}>
-          <Icon name="navigation.reload" class={pending ? "notification-spinner" : ""} />
-        </Button>
+        <UiButton variant="icon" filled={false} label={message("Retry")} disabled={pending} aria-busy={pending} onclick={event => { onRetry?.(); if (event.detail) event.currentTarget.blur(); }}>
+          <UiIcon name="navigation.reload" class={pending ? "notification-spinner" : ""} />
+        </UiButton>
       {/if}
-      <Button variant="icon" filled={false} class="ui-close-button" label={message("Dismiss notification")} onclick={event => { onClose(); if (event.detail) event.currentTarget.blur(); }}>
-        <Icon name="sharedControls.remove" />
-      </Button>
+      <UiButton variant="icon" filled={false} class="ui-close-button" label={message("Dismiss notification")} onclick={event => { onClose(); if (event.detail) event.currentTarget.blur(); }}>
+        <UiIcon name="sharedControls.remove" />
+      </UiButton>
     </div>
   </aside>
 </Portal>

@@ -2,7 +2,7 @@
   import type { Snippet } from "svelte";
   import type { HTMLButtonAttributes } from "svelte/elements";
   import "./button.css";
-  import Icon from "./Icon.svelte";
+  import UiIcon from "./UiIcon.svelte";
   import { releasePointerFocus } from "@karatala/karatala-ts/dom-input";
 
   type Props = {
@@ -70,7 +70,7 @@
 
 <button {...buttonProps} style={dimensions} {type} class={classes} {disabled} aria-label={label ?? buttonProps["aria-label"]} aria-pressed={active ?? buttonProps["aria-pressed"]} data-toolbar-item={toolbar || undefined} data-ui-tooltip={tooltip} data-tone={tone === "default" ? undefined : tone} {onclick} onpointerup={pointerUp}>
   {#if iconUrl || path}
-    <Icon {path} src={iconUrl} size={glyphSize ?? (iconUrl ? 26 : variant === "icon" ? 16 : 18)} />
+    <UiIcon {path} src={iconUrl} size={glyphSize ?? (iconUrl ? 26 : variant === "icon" ? 16 : 18)} />
   {/if}
   {#if text}<span>{text}</span>{/if}
   {#if children}{@render children()}{/if}

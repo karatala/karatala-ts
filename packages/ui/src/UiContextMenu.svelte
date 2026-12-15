@@ -4,7 +4,7 @@
   import { onMount, setContext, tick, untrack, type Snippet } from "svelte";
   import Popover from "./internal/Popover.svelte";
   import Portal from "./internal/Portal.svelte";
-  import Button from "./Button.svelte";
+  import UiButton from "./UiButton.svelte";
   import { popupContains } from "./portal.ts";
   import "./context-menu.css";
   import { contextSubmenu, type ContextSubmenuHost, type SubmenuItem } from "./context-submenu.ts";
@@ -304,9 +304,9 @@
       onpointerleave={event => { if (event.pointerType === "mouse") leaveSubmenu(); }}
       oncontextmenu={event => event.preventDefault()}>
       {#if submenuPlacement?.overlaps}
-        <Button class="ui-context-back" role="menuitem" onclick={() => closeSubmenu(true)}>
+        <UiButton class="ui-context-back" role="menuitem" onclick={() => closeSubmenu(true)}>
           <span aria-hidden="true">‹</span>{message("Back to menu")}
-        </Button>
+        </UiButton>
       {/if}
       {@render submenu.children()}
     </div>

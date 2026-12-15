@@ -8,13 +8,15 @@
 
 - Each package owns its implementation, contract, provenance and checks. Applications own commands, data, persistence, permissions and activation policy.
 - `packages/karatala-ts/AGENTS.md` owns all shared non-UI logic as one package, `@karatala/karatala-ts`, with one import path per module: date-format, dom-input (M01 and the native context menu policy), browser-files, offline-shell and web-updater. New non-UI logic becomes a module there, not a new package. Applications own stored settings and their fields.
-- `packages/ui-theme/AGENTS.md` owns opt-in color aliases and separate corner presets. docs/UI_GUIDE.md owns common usage rules; application catalogs retain product approval. New shared presentation uses aliases; existing variants keep native color tokens and behavior. UiSelect and Dropdown share the selected Rachana presentation and KoMandir chevron.
+- `packages/ui-theme/AGENTS.md` owns opt-in color aliases and separate corner presets. docs/UI_GUIDE.md owns common usage rules; application catalogs retain product approval. New shared presentation uses aliases; existing variants keep native color tokens and behavior. UiSelect and UiDropdown share the selected Rachana presentation and KoMandir chevron.
 - `packages/ui-rachana/AGENTS.md` and `packages/ui/AGENTS.md` own the preserved UI variants from each application. Extract ready components with their dependency closure; compare variants only when choosing a common replacement or changing behavior.
 - `packages/ui-bootstrap/AGENTS.md` owns the independent static/DOM loading and emergency UI. Applications load its inline connection before their framework graph and own fatal-error policy and platform callbacks.
 - `demo/AGENTS.md` owns individual component pages, shared family pages and isolated live previews. scripts/update-catalog.ts generates its runtime component/props/usage index.
 - `tools/AGENTS.md` owns optional repository synchronization. docs/REPOSITORY_SYNC.md owns its setup and operating limits. It is not a runtime package dependency.
 
 ## Local Contracts
+
+- Public Svelte controls use the Ui prefix in filenames, exports and component identifiers. Hotkey assignment uses UiHotkeyEditor and hints use UiHotkeyHint. Private helpers keep their focused names; native HTML tags are unchanged.
 
 - Never import application source. Importing a package must not start services, request permissions or perform I/O.
 - Keep packages independently consumable. A DOM helper must not require Svelte, Bun, native bridges or Android tools at runtime.

@@ -9,7 +9,7 @@ plugin({ name: "shared-button", setup(build) {
   build.onLoad({ filter: /\.css$/ }, () => ({ contents: "export default {};", loader: "js" }));
 } });
 const { mount, unmount, flushSync } = await import("svelte");
-const Button = (await import("@karatala/ui/Button.svelte")).default;
+const Button = (await import("@karatala/ui/UiButton.svelte")).default;
 
 afterAll(async () => { plugin.clearAll(); await restore(); });
 

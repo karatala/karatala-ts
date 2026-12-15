@@ -1,6 +1,6 @@
 <script lang="ts" generics="Value extends string">
   import { onMount, tick } from "svelte";
-  import Button from "./Button.svelte";
+  import UiButton from "./UiButton.svelte";
   import DropdownChevron from "./internal/DropdownChevron.svelte";
   import Portal from "./internal/Portal.svelte";
   import { registerOverlay } from "./overlay-focus.ts";
@@ -175,7 +175,7 @@
   onMount(() => () => cancelAnimationFrame(focusFrame));
 </script>
 
-<Button variant="unstyled"
+<UiButton variant="unstyled"
   class="ui-dropdown karatala-select-trigger"
   role="combobox"
   aria-label={label}
@@ -192,7 +192,7 @@
   onkeydown={navigate}>
   <span>{selected?.label ?? placeholder}</span>
   <DropdownChevron />
-</Button>
+</UiButton>
 
 {#if expanded}
   <Portal to="body">

@@ -5,9 +5,9 @@
   import Portal from "./internal/Portal.svelte";
   import { popupContains } from "./portal.ts";
   import { containModalTab, registerOverlay, returnFocus } from "./overlay-focus.ts";
-  import Button from "./Button.svelte";
-  import Icon from "./Icon.svelte";
-  import WindowTitleBar from "./WindowTitleBar.svelte";
+  import UiButton from "./UiButton.svelte";
+  import UiIcon from "./UiIcon.svelte";
+  import UiWindowTitleBar from "./UiWindowTitleBar.svelte";
 
   let { title, titleContent, titleActions, titleButtons, stateKey, initialSize, layer = 0, nonModal = false, blocked = false, closeDisabled = false, topmost = true, toolbarEditing = false, children, onClose, onOpenWindow, onFocusReturn, onActivate, onMoveEnd }: { title: string; titleContent?: Snippet; titleActions?: Snippet; titleButtons?: Snippet; stateKey?: string; initialSize?: { width: number; height: number }; layer?: number; nonModal?: boolean; blocked?: boolean; closeDisabled?: boolean; topmost?: boolean; toolbarEditing?: boolean; children: Snippet; onClose(): void; onOpenWindow?(): void; onFocusReturn?(): void; onActivate?(): void; onMoveEnd?(event: PointerEvent): void } = $props();
   const titleId = $props.id();
@@ -132,7 +132,7 @@
 </script>
 
 {#snippet frame()}
-  <WindowTitleBar center={titleContent} actions={titleActions}>
+  <UiWindowTitleBar center={titleContent} actions={titleActions}>
     {#snippet heading()}
       <button
         class="window-move"
@@ -148,19 +148,19 @@
     {/snippet}
       {@render titleButtons?.()}
       {#if onOpenWindow}
-        <Button variant="icon" filled={false} label={message("Open in separate window")} onclick={onOpenWindow}>
-          <Icon name="window.detach" />
-        </Button>
+        <UiButton variant="icon" filled={false} label={message("Open in separate window")} onclick={onOpenWindow}>
+          <UiIcon name="window.detach" />
+        </UiButton>
       {/if}
       {#if !compact}
-        <Button variant="icon" filled={false} label={message(maximized ? "Restore window size" : "Maximize")} aria-pressed={maximized} onclick={toggleMaximized}>
-          <Icon name={maximized ? "window.restore" : "window.maximize"} />
-        </Button>
+        <UiButton variant="icon" filled={false} label={message(maximized ? "Restore window size" : "Maximize")} aria-pressed={maximized} onclick={toggleMaximized}>
+          <UiIcon name={maximized ? "window.restore" : "window.maximize"} />
+        </UiButton>
       {/if}
-      <Button variant="icon" filled={false} class="ui-close-button" label={message("Close")} disabled={closeDisabled} onclick={close}>
-        <Icon name="sharedControls.remove" />
-      </Button>
-  </WindowTitleBar>
+      <UiButton variant="icon" filled={false} class="ui-close-button" label={message("Close")} disabled={closeDisabled} onclick={close}>
+        <UiIcon name="sharedControls.remove" />
+      </UiButton>
+  </UiWindowTitleBar>
     <div class="window-content" data-window-content tabindex="-1" bind:this={body}>
       {@render children()}
     </div>

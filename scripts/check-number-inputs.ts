@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const root = join(import.meta.dir, "..");
-const allowed = new Set(["packages/ui/src/NumberStepper.svelte"]);
+const allowed = new Set(["packages/ui/src/UiNumberStepper.svelte"]);
 const pattern = /type\s*=\s*["'{]?\s*["']?number["']/;
 const found: string[] = [];
 function scan(folder: string) {

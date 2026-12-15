@@ -1,6 +1,6 @@
 <script lang="ts">
   import { type Snippet } from "svelte";
-  import MiniPopup, { type MiniPopupCloseReason } from "@karatala/ui/MiniPopup.svelte";
+  import MiniPopup, { type MiniPopupCloseReason } from "@karatala/ui/UiMiniPopup.svelte";
   import { useTranslation } from "./host";
 
   // Thin Rachana wrapper over the shared @karatala/ui MiniPopup (2026-12-14). It keeps the open state, draws the trigger and keeps the Rachana defaults (288 px wide, aligned to the end of the trigger) and the Rachana popup look. Placement, focus, outside dismissal, Escape and arrow keys come from MiniPopup.

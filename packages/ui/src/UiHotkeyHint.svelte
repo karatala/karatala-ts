@@ -1,6 +1,6 @@
 <script lang="ts">
   import { formatShortcut, type KeyboardShortcut } from "./shortcut-codec.ts";
-  import Keycap from "./Keycap.svelte";
+  import UiKeycap from "./UiKeycap.svelte";
   let { bindings, tone = "light" }: { bindings: KeyboardShortcut[]; tone?: "light" | "red" } = $props();
   const names: Record<string, string> = { ArrowLeft: "←", ArrowRight: "→", ArrowUp: "↑", ArrowDown: "↓", Escape: "Esc", Backspace: "⌫", Delete: "Del", Insert: "Ins", PageUp: "PgUp", PageDown: "PgDn", Enter: "Enter", Home: "Home", End: "End", Tab: "Tab" };
   function keys(binding: KeyboardShortcut): string[] {
@@ -18,7 +18,7 @@
         {#if keyIndex}
           <span class="shortcut-separator">+</span>
         {/if}
-        <Keycap text={key} {tone} />
+        <UiKeycap text={key} {tone} />
       {/each}
     </span>
   {/each}

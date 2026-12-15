@@ -1,7 +1,7 @@
 [
   {
     "package": "ui-rachana",
-    "file": "ModalDialog.svelte",
+    "file": "UiModalDialog.svelte",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/dialogs/ModalDialog.svelte",
@@ -11,7 +11,7 @@
   },
   {
     "package": "ui-rachana",
-    "file": "TimelineFlag.svelte",
+    "file": "UiTimelineFlag.svelte",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/TimelineFlag.svelte",
@@ -21,7 +21,7 @@
   },
   {
     "package": "ui-rachana",
-    "file": "TimelineMarkerName.svelte",
+    "file": "UiTimelineMarkerName.svelte",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/TimelineMarkerName.svelte",
@@ -241,7 +241,7 @@
   },
   {
     "package": "ui-rachana",
-    "file": "UiShortcutHint.svelte",
+    "file": "UiHotkeyHint.svelte",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiShortcutHint.svelte",
@@ -332,7 +332,7 @@
   },
   {
     "package": "ui",
-    "file": "Button.svelte",
+    "file": "UiButton.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/Button.svelte",
@@ -342,7 +342,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "CheckButton.svelte",
+    "file": "UiCheckButton.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/CheckButton.svelte",
@@ -362,7 +362,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "ColorPicker.svelte",
+    "file": "UiColorPicker.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/ColorPicker.svelte",
@@ -372,7 +372,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "ColumnHeader.svelte",
+    "file": "UiColumnHeader.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/ColumnHeader.svelte",
@@ -382,7 +382,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "ConfirmPopover.svelte",
+    "file": "UiConfirmPopover.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/ConfirmPopover.svelte",
@@ -392,7 +392,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "ContextAction.svelte",
+    "file": "UiContextAction.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/ContextAction.svelte",
@@ -402,7 +402,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "ContextMenu.svelte",
+    "file": "UiContextMenu.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/ContextMenu.svelte",
@@ -412,7 +412,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "ContextSubmenu.svelte",
+    "file": "UiContextSubmenu.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/ContextSubmenu.svelte",
@@ -422,7 +422,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "DataTable.svelte",
+    "file": "UiDataTable.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/DataTable.svelte",
@@ -442,7 +442,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "Dropdown.svelte",
+    "file": "UiDropdown.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/Dropdown.svelte",
@@ -452,7 +452,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "FileDate.svelte",
+    "file": "UiFileDate.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/FileDate.svelte",
@@ -462,7 +462,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "HelpButton.svelte",
+    "file": "UiHelpButton.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/HelpButton.svelte",
@@ -472,7 +472,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "Icon.svelte",
+    "file": "UiIcon.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/Icon.svelte",
@@ -492,7 +492,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "Keycap.svelte",
+    "file": "UiKeycap.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/Keycap.svelte",
@@ -502,7 +502,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "MessageBar.svelte",
+    "file": "UiMessageBar.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/MessageBar.svelte",
@@ -512,7 +512,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "MiniPopup.svelte",
+    "file": "UiMiniPopup.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/MiniPopup.svelte",
@@ -522,7 +522,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "Notification.svelte",
+    "file": "UiNotification.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/Notification.svelte",
@@ -532,7 +532,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "PathLabel.svelte",
+    "file": "UiPathLabel.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/PathLabel.svelte",
@@ -562,7 +562,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "RowSweepHandle.svelte",
+    "file": "UiRowSweepHandle.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/RowSweepHandle.svelte",
@@ -572,7 +572,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "SegmentedControl.svelte",
+    "file": "UiSegmentedControl.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/SegmentedControl.svelte",
@@ -582,7 +582,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "ShortcutHint.svelte",
+    "file": "UiHotkeyHint.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/ShortcutHint.svelte",
@@ -592,7 +592,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "SplitButton.svelte",
+    "file": "UiSplitButton.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/SplitButton.svelte",
@@ -602,7 +602,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "SvgIcon.svelte",
+    "file": "UiSvgIcon.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/SvgIcon.svelte",
@@ -612,7 +612,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "Switch.svelte",
+    "file": "UiSwitch.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/Switch.svelte",
@@ -622,7 +622,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "TableRow.svelte",
+    "file": "UiTableRow.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/TableRow.svelte",
@@ -632,7 +632,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "TabSurface.svelte",
+    "file": "UiTabSurface.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/TabSurface.svelte",
@@ -642,7 +642,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "Tooltip.svelte",
+    "file": "UiTooltip.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/Tooltip.svelte",
@@ -652,7 +652,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "WindowDialog.svelte",
+    "file": "UiWindowDialog.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/WindowDialog.svelte",
@@ -662,7 +662,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "WindowTitleBar.svelte",
+    "file": "UiWindowTitleBar.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
     "sourcePath": "folder-sync/src/web/ui/WindowTitleBar.svelte",
@@ -672,7 +672,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "IconPicker.svelte",
+    "file": "UiIconPicker.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "2ce59b840c2bc88eb00a8a92007e71cd9611a6c4",
     "sourcePath": "folder-sync/src/web/ui/IconPicker.svelte",
@@ -778,7 +778,7 @@
   },
   {
     "package": "ui-komandir",
-    "file": "TextEditor.svelte",
+    "file": "UiTextEditor.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "78b276fbd2f50014bf917b52ed7542e3a5e76f84",
     "sourcePath": "folder-sync/src/web/ContentViewer.svelte",

@@ -4,7 +4,7 @@
   import { hasEscapePriorityOwner } from "./menu-keyboard";
   import { alignPrecisionOverlay, closestPrecisionMark, insidePrecisionCancel, placePrecisionOverlay, positionAtPointer, positionAtRangePress, precisePositionAtPointer, precisionHoldDelay, precisionMarkPositions, precisionMoveThreshold, precisionWindow, rangePointerTrack, snapPosition, timeRulerTicks, type PositionPrecision, type PositionWindow } from "./position-precision";
   import { portal } from "./portal";
-  import UiButton from "@karatala/ui/Button.svelte";
+  import UiButton from "@karatala/ui/UiButton.svelte";
   import UiIcon from "./UiIcon.svelte";
   import { useLanguage } from "./host";
 

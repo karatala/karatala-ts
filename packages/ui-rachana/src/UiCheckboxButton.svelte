@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { ComponentProps } from "svelte";
-  import UiButton from "@karatala/ui/Button.svelte";
+  import UiButton from "@karatala/ui/UiButton.svelte";
   import UiIcon from "./UiIcon.svelte";
   type Props = { checked: boolean; mixed?: boolean; compact?: boolean; dense?: boolean; fill?: boolean; appearance?: "button" | "table"; onchange: (checked: boolean, event: MouseEvent) => void } & Omit<ComponentProps<typeof UiButton>, "active" | "children" | "onchange" | "onclick">;
   let { checked, mixed = false, label, text = label, title, path, compact = false, dense = false, fill = !compact, appearance = "button", disabled = false, class: className = "", onchange, ...buttonProps }: Props = $props();

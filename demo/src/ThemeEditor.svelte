@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { swatchDrag } from "./swatch-drag";
-  import ColorPicker from "@karatala/ui/ColorPicker.svelte";
+  import UiColorPicker from "@karatala/ui/UiColorPicker.svelte";
   import { browserColorSampler } from "@karatala/ui/color-sampler.ts";
   import UiNumberStepper from "@karatala/ui-rachana/UiNumberStepper.svelte";
   import { colorRoles, colorParts, radiusRoles, type ThemeSettings } from "./theme-editing";
@@ -29,7 +29,7 @@
   <div class="theme-heading"><h3>{label}</h3><a href={`/theme-preview/${variant}?palette=${palette}`} target="_blank" rel="noopener">Open for comments ↗</a></div>
   <div class="theme-editing-controls" data-appearance="shared-fields" class:ready={Object.keys(settings.colors).length === 12}>
     <table aria-label={`${label} colors`}><thead><tr><th></th>{#each colorRoles as role}<th scope="col">{role.label}</th>{/each}</tr></thead><tbody>
-      {#each colorParts as part}<tr><th scope="row">{part === "text" ? "Text" : "Fill"}</th>{#each colorRoles as role}<td><div class="theme-swatch" use:swatchDrag={{ value: settings.colors[`${role.key}-${part}`] ?? "#000000", copy: value => color(`${role.key}-${part}`, value) }} role="group" aria-label={`${label} ${role.label} ${part} copy target`}><ColorPicker label={`${label} ${role.label} ${part}`} value={settings.colors[`${role.key}-${part}`] ?? "#000000"} draggable {colorSampler} onPreview={value => color(`${role.key}-${part}`, value)} onChange={value => color(`${role.key}-${part}`, value)} /></div></td>{/each}</tr>{/each}
+      {#each colorParts as part}<tr><th scope="row">{part === "text" ? "Text" : "Fill"}</th>{#each colorRoles as role}<td><div class="theme-swatch" use:swatchDrag={{ value: settings.colors[`${role.key}-${part}`] ?? "#000000", copy: value => color(`${role.key}-${part}`, value) }} role="group" aria-label={`${label} ${role.label} ${part} copy target`}><UiColorPicker label={`${label} ${role.label} ${part}`} value={settings.colors[`${role.key}-${part}`] ?? "#000000"} draggable {colorSampler} onPreview={value => color(`${role.key}-${part}`, value)} onChange={value => color(`${role.key}-${part}`, value)} /></div></td>{/each}</tr>{/each}
     </tbody></table>
     <div class="radius-grid" aria-label={`${label} corners`}>{#each radiusRoles as role}<label><span>{role}</span><UiNumberStepper label={`${label} ${role} radius`} value={settings.radii[role] ?? 0} min={0} max={24} suffix="px" field={{ oninput: event => { const input = event.currentTarget; if (input.validity.valid && Number.isFinite(input.valueAsNumber)) radius(role, input.valueAsNumber); } }} onchange={value => radius(role, value)} /></label>{/each}</div>
   </div>

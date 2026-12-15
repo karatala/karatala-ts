@@ -1,6 +1,6 @@
 <script lang="ts">
   import ColorPickerCore from "@karatala/ui/color-picker-core.svelte";
-  import UiButton from "@karatala/ui/Button.svelte";
+  import UiButton from "@karatala/ui/UiButton.svelte";
   import UiMiniPopup from "./UiMiniPopup.svelte";
   import { useLanguage } from "./host";
   import type { ColorSampler } from "@karatala/ui/color-sampler.ts";

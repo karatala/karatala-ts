@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import UiButton from "@karatala/ui/Button.svelte";
+  import UiButton from "@karatala/ui/UiButton.svelte";
   import { uiIcons } from "./icons";
 
   type ArrowPair = {
