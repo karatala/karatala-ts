@@ -44,7 +44,7 @@
     if (!recording) return;
     event.preventDefault();
     event.stopPropagation();
-    if (!pending) return;
+    if (!pending || event.code !== pending.code) return;
     const shortcut = pending;
     const target = replacing;
     if (!bindings.some((item, idx) => idx !== target && shortcutSignature(item) === shortcutSignature(shortcut))) onchange(target === null ? [...bindings, shortcut] : bindings.map((item, idx) => idx === target ? shortcut : item));
