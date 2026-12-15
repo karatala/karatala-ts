@@ -12,18 +12,19 @@
 
 <script lang="ts">
   import { onMount, tick, untrack } from "svelte";
-  import { formatShortcut, shortcutFromEvent, shortcutSignature, type ShortcutBindings, type ShortcutCommandId, type KeyboardShortcut } from "./shortcut-codec.ts";
-  import UiHotkeyHint from "./UiHotkeyHint.svelte";
-  import UiKeycap from "./UiKeycap.svelte";
+  import { shortcutSignature, type ShortcutBindings, type ShortcutCommandId, type KeyboardShortcut } from "./shortcut-codec.ts";
   import Popover from "./internal/Popover.svelte";
-  import UiButton from "./UiButton.svelte";
+  import UiHotkeyEditor from "./UiHotkeyEditor.svelte";
+  import UiNotification from "./UiNotification.svelte";
+  import { DEFAULT_TOOLTIP_DELAY } from "./tooltip-delay.ts";
   import { useKomandirUiHost } from "./host";
   const { message } = useKomandirUiHost();
   import { TooltipTitles } from "./tooltip-titles.ts";
 
   const tooltipId = $props.id();
   const titles = new TooltipTitles();
-  let { bindings, defaults, commands, ready, validate, onAssign }: { bindings: ShortcutBindings; defaults: ShortcutBindings; commands: readonly ShortcutCommandId[]; ready: boolean; validate(command: ShortcutCommandId, shortcuts: KeyboardShortcut[]): string; onAssign(command: ShortcutCommandId, shortcuts: KeyboardShortcut[]): Promise<void> } = $props();
+  // delayMs: how long the pointer rests on a control before its tooltip opens (the application tooltip delay setting).
+  let { bindings, defaults, commands, ready, validate, onAssign, delayMs = DEFAULT_TOOLTIP_DELAY }: { bindings: ShortcutBindings; defaults: ShortcutBindings; commands: readonly ShortcutCommandId[]; ready: boolean; validate(command: ShortcutCommandId, shortcuts: KeyboardShortcut[]): string; onAssign(command: ShortcutCommandId, shortcuts: KeyboardShortcut[]): Promise<void>; delayMs?: number } = $props();
   let knownCommands = $derived(new Set<string>(commands));
   let text = $state("");
   let command = $state<ShortcutCommandId | null>(null);
@@ -32,16 +33,9 @@
   let left = $state(0);
   let top = $state(0);
   let pinned = false;
-  let recording = $state(false);
-  let editingIndex = $state<number | null>(null);
-  let draft = $state<KeyboardShortcut | null>(null);
-  let draftKey = "";
   let saving = $state(false);
   let error = $state("");
-  let recorder = $state<HTMLButtonElement | null>(null);
-  let addRecorder = $state<HTMLButtonElement | null>(null);
   let generation = 0;
-  let hasDefaultChanges = $derived(command !== null && defaults[command]!.length > 0 && bindings[command]!.map(shortcutSignature).join("|") !== defaults[command]!.map(shortcutSignature).join("|"));
   let target: HTMLElement | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let leaveTimer: ReturnType<typeof setTimeout> | undefined;
@@ -67,12 +61,7 @@
       content = undefined;
       popup = null;
       pinned = false;
-      recording = false;
-      editingIndex = null;
-      draft = null;
-      draftKey = "";
       generation += 1;
-      error = "";
     });
   }
   async function show(element: HTMLElement): Promise<void> {
@@ -106,7 +95,7 @@
     const topEdge = (viewport?.offsetTop ?? 0) + 8;
     const rightEdge = leftEdge + (viewport?.width ?? window.innerWidth) - 16;
     const bottomEdge = topEdge + (viewport?.height ?? window.innerHeight) - 16;
-    popup.style.maxWidth = `${Math.min(recording ? 420 : content ? 380 : 280, (rightEdge - leftEdge) / scale)}px`;
+    popup.style.maxWidth = `${Math.min(command ? 420 : content ? 380 : 280, (rightEdge - leftEdge) / scale)}px`;
     popup.style.maxHeight = `${(bottomEdge - topEdge) / scale}px`;
     const anchor = target.getBoundingClientRect();
     let bounds = popup.getBoundingClientRect();
@@ -135,7 +124,7 @@
     if (!element || element === target) return;
     close();
     target = element;
-    timer = setTimeout(() => void show(element), 150);
+    timer = setTimeout(() => void show(element), delayMs);
   }
   function leave(event: PointerEvent | FocusEvent): void {
     titles.setSource(event instanceof PointerEvent ? "pointer" : "focus", event.relatedTarget instanceof Element ? event.relatedTarget : null);
@@ -170,47 +159,9 @@
       const conflict = validate(assignedCommand, shortcuts);
       if (conflict) throw new Error(conflict);
       if (bindings[assignedCommand]!.map(shortcutSignature).join("|") !== shortcuts.map(shortcutSignature).join("|")) await onAssign(assignedCommand, shortcuts);
-      if (generation === assignedGeneration) cancelRecording();
     }
     catch (saveError) { if (generation === assignedGeneration) error = saveError instanceof Error ? saveError.message : String(saveError); }
-    finally {
-      saving = false;
-      await tick();
-      if (generation === assignedGeneration && (document.activeElement === document.body || document.activeElement === popup)) (recorder?.isConnected ? recorder : addRecorder)?.focus();
-    }
-  }
-  function startRecording(event: MouseEvent, index: number | null): void {
-    pinned = true;
-    recording = true;
-    editingIndex = index;
-    recorder = event.currentTarget as HTMLButtonElement;
-    draft = null;
-    draftKey = "";
-    error = "";
-  }
-  function cancelRecording(): void { recording = false; editingIndex = null; draft = null; draftKey = ""; error = ""; }
-  function draftBindings(): KeyboardShortcut[] {
-    if (!command || !draft) return [];
-    const current = bindings[command] ?? [];
-    const next = editingIndex === null ? [...current, draft] : current.map((shortcut, idx) => idx === editingIndex ? draft! : shortcut);
-    return next.filter((shortcut, idx) => next.findIndex(candidate => shortcutSignature(candidate) === shortcutSignature(shortcut)) === idx);
-  }
-  function record(event: KeyboardEvent): void {
-    if (!recording) return;
-    if (event.key === "Tab") { cancelRecording(); return; }
-    event.preventDefault();
-    event.stopPropagation();
-    if (event.key === "Escape") { cancelRecording(); return; }
-    if (saving || event.repeat || event.isComposing) return;
-    const shortcut = shortcutFromEvent(event);
-    if (shortcut && command) { draft = shortcut; draftKey = event.code || event.key; error = validate(command, draftBindings()); }
-  }
-  function releaseShortcut(event: KeyboardEvent): void {
-    if (!recording || !draft || saving || event.isComposing || (event.code || event.key) !== draftKey) return;
-    event.preventDefault();
-    event.stopPropagation();
-    draftKey = "";
-    if (!error) void assign(draftBindings());
+    finally { saving = false; }
   }
   $effect(() => {
     if (!popup || !text) return;
@@ -237,8 +188,8 @@
         if (event.key === "Escape") {
           event.preventDefault();
           event.stopPropagation();
-          if (recording) cancelRecording();
-          else { const origin = target; close(); keyboardInput = false; origin?.focus(); }
+          // Escape during shortcut recording only cancels the recording in the editor.
+          if (!popup?.querySelector(".shortcut-recording")) { const origin = target; close(); keyboardInput = false; origin?.focus(); }
         }
         return;
       }
@@ -347,73 +298,13 @@
   });
 </script>
 
+<!-- The error stays after the tooltip closes, as a shared notification that does not move the layout. -->
+{#if error}<UiNotification tone="danger" group="shortcuts" text={error} onClose={() => { error = ""; }} />{/if}
 {#if text}
   {#if command}
     <Popover id={tooltipId} class="ui-tooltip ui-command-tooltip" aria-label={text} autoFocus={false} style={`left:${left}px;top:${top}px`} onClose={close} onFocusReturn={() => {}}>
       <span class="tooltip-caption">{text}</span>
-      <div class="tooltip-shortcut-controls">
-        <button
-          bind:this={addRecorder}
-          class="ui-button tooltip-shortcut"
-          type="button"
-          aria-label={message(recording && editingIndex === null ? "Press shortcut..." : "Add shortcut")}
-          aria-pressed={recording && editingIndex === null}
-          disabled={saving || !ready || (bindings[command]?.length ?? 0) >= 8}
-          onclick={event => startRecording(event, null)}
-          onkeydown={record}
-          onkeyup={releaseShortcut}>
-          {#if recording && editingIndex === null && draft}
-            <UiHotkeyHint bindings={[draft]} tone="red" />
-          {:else if recording && editingIndex === null}
-            <span class="tooltip-keycap">
-              <UiKeycap text={message("Press shortcut...")} tone="red" pulsing={true} />
-            </span>
-          {:else}
-            <span class="tooltip-keycap">
-              <UiKeycap text={bindings[command]?.length ? "+" : message("+ hotkey")} tone="gray" />
-            </span>
-          {/if}
-        </button>
-        {#each bindings[command] as binding, idx}
-          {#if idx}
-            <span class="tooltip-shortcut-separator" aria-hidden="true">/</span>
-          {/if}
-          <button
-            class="ui-button tooltip-shortcut"
-            type="button"
-            aria-label={message(recording && editingIndex === idx ? "Press shortcut..." : "Edit shortcut {shortcut}", { shortcut: formatShortcut(binding) })}
-            aria-pressed={recording && editingIndex === idx}
-            disabled={saving || !ready}
-            onclick={event => startRecording(event, idx)}
-            onkeydown={record}
-            onkeyup={releaseShortcut}>
-            {#if recording && editingIndex === idx}
-              {#if draft}
-                <UiHotkeyHint bindings={[draft]} tone="red" />
-              {:else}
-                <span class="tooltip-keycap">
-                  <UiKeycap text={message("Press shortcut...")} tone="red" pulsing={true} />
-                </span>
-              {/if}
-            {:else}
-              <UiHotkeyHint bindings={[binding]} />
-            {/if}
-          </button>
-        {/each}
-        {#if bindings[command]!.length}
-          <UiButton class="tooltip-shortcut-action" aria-label={message("Clear shortcuts")} disabled={saving || !ready} onclick={() => void assign([])}>
-            {message("Clear")}
-          </UiButton>
-        {/if}
-        {#if hasDefaultChanges}
-          <UiButton class="tooltip-shortcut-action" aria-label={message("Reset shortcuts to default")} disabled={saving || !ready} onclick={() => { if (command) void assign(defaults[command]!.map(shortcut => ({ ...shortcut }))); }}>
-            {message("Default")}
-          </UiButton>
-        {/if}
-      </div>
-      {#if error}
-        <small class="tooltip-error" role="alert">{error}</small>
-      {/if}
+      <UiHotkeyEditor label={text} bindings={bindings[command] ?? []} defaults={defaults[command]} disabled={saving || !ready} onchange={next => void assign(next)} />
     </Popover>
   {:else}
     <div bind:this={popup} id={tooltipId} class="ui-tooltip" class:tooltip-formatted={content} role="tooltip" style:left={`${left}px`} style:top={`${top}px`}>
@@ -432,12 +323,5 @@
   .tooltip-formatted { display: block; padding: 9px 10px; overscroll-behavior: contain; pointer-events: auto; }
   .tooltip-text { white-space: pre-line; }
   :global(.tooltip-caption) { flex: 1; min-width: 0; }
-  :global(.tooltip-shortcut-controls) { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; min-width: 0; max-width: 100%; }
-  :global(.ui-tooltip .tooltip-shortcut.ui-button.ui-button) { min-width: 0; max-width: 100%; height: auto; min-height: 23px; padding: 0; background: transparent; font-size: var(--ui-font-small); text-align: left; }
-  :global(.ui-command-tooltip .shortcut-hint) { max-width: 100%; row-gap: 8px; }
-  :global(.ui-command-tooltip .shortcut-chord) { flex-wrap: wrap; max-width: 100%; row-gap: 7px; }
-  :global(.ui-tooltip .tooltip-shortcut-action.ui-button) { min-width: 0; min-height: 23px; padding: 2px 6px; font-size: var(--ui-font-small); }
-  :global(.tooltip-shortcut-separator) { color: var(--karatala-color-muted); }
-  :global(.tooltip-keycap) { display: inline-flex; padding-bottom: 4px; }
-  :global(.ui-tooltip .tooltip-error) { flex-basis: 100%; color: var(--delete); }
+  :global(.ui-command-tooltip .ui-shortcut-editor) { flex-wrap: wrap; max-width: 100%; }
 </style>

@@ -2,14 +2,16 @@
   import type { ComponentProps } from "svelte";
   import UiButton from "@karatala/ui/UiButton.svelte";
 
-  let { label, text, path, iconUrl, active, current, labelMode = "all", fillWidth = false, class: className = "", ...buttonProps }: Omit<ComponentProps<typeof UiButton>, "variant"> & { current?: "page"; labelMode?: "all" | "icons" | "active"; fillWidth?: boolean } = $props();
+  let { label, text, path, iconUrl, active, current, labelMode = "all", fillWidth = false, filled = true, class: className = "", ...buttonProps }: Omit<ComponentProps<typeof UiButton>, "variant"> & { current?: "page"; labelMode?: "all" | "icons" | "active"; fillWidth?: boolean } = $props();
   const hasIcon = $derived(!!(iconUrl || path));
   const visibleText = $derived(hasIcon && (labelMode === "icons" || labelMode === "active" && !active) ? undefined : text);
   const iconOnly = $derived(hasIcon && !visibleText);
 </script>
 
+<!-- A segment always has a surface from its group, also when it shows only an icon, so it is filled by default; UiButton would otherwise mark an icon-only button as ghost (no surface). -->
 <UiButton
   {...buttonProps}
+  {filled}
   {label}
   {path}
   {iconUrl}

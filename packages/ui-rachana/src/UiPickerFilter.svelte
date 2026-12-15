@@ -33,3 +33,8 @@
     {@render trailing()}
   {/if}
 </div>
+
+<style>
+  /* 2 px room above the source tabs, so a scroll area does not cut their rise on hover. */
+  .instrument-source-filter { padding-top: 2px; }
+</style>
