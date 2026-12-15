@@ -3,7 +3,7 @@
   import UiSegmentedControl from "@karatala/ui-rachana/UiSegmentedControl.svelte";
   import UiWheelButton from "@karatala/ui-rachana/UiWheelButton.svelte";
 
-  // Memory-only samples of the six button kinds from docs/BUTTON_KINDS_PLAN.md, with the Rachana places that use each kind.
+  // Memory-only samples of the button kinds from docs/BUTTON_KINDS_PLAN.md, with the Rachana places that use each kind.
   const icons = {
     play: "M8 5.14v14l11-7z",
     rewind: "M11.5 12l8.5 6V6m-9 12V6l-8.5 6z",
@@ -26,8 +26,11 @@
   let row = $state("draft");
   let velocity = $state("81");
   let duration = $state("quarter");
+  let transpose = $state("0");
+  let transposeOn = $state(false);
   const velocities = ["49", "64", "78", "81", "84", "96", "112"].map(item => ({ value: item, label: item }));
   const durations = ["whole", "half", "quarter", "eighth", "16th"].map(item => ({ value: item, label: item }));
+  const transpositions = ["-2", "-1", "0", "+1", "+2"].map(item => ({ value: item, label: item }));
 </script>
 
 <div class="kinds">
@@ -45,9 +48,8 @@
 
   <section>
     <h3>2. Tool</h3>
-    <p>Inside a <code>.ui-tool-grid</code> container. Light surface, no rise and no glow. Hover: lighter. Pressed state: accent fill. Use for the palette, tool rows, mode tabs and panel tabs.</p>
+    <p>Inside a <code>.ui-tool-grid</code> container. Light surface, no rise and no glow. Hover: lighter. Pressed state: accent fill, also lighter on hover. Use for the palette, tool rows and the status toolbar.</p>
     <div class="samples ui-tool-grid">
-      <UiSegmentedControl label="Editor mode" value={tab} options={[{ value: "home", label: "Home" }, { value: "notation", label: "Notation" }, { value: "piano", label: "Piano Roll" }, { value: "arranger", label: "Arranger" }]} icons={{ home: icons.home }} labelMode="icons" onchange={next => tab = next} />
       <UiButton text="B" label="Barre" active={toolActive} onclick={() => toolActive = !toolActive} />
       <UiButton variant="icon" path={icons.rewind} label="Tool icon" />
       <UiButton text="PM." label="Palm mute" />
@@ -56,7 +58,16 @@
   </section>
 
   <section>
-    <h3>3. Icon</h3>
+    <h3>3. Tab</h3>
+    <p>Segments of a <code>UiSegmentedControl</code> that is not compact, also with <code>flat</code>. Light surface. Hover: lighter and rises 2 px with an edge below, like a key. The active tab has the accent fill and also gets lighter on hover. Use for mode tabs, panel tabs and settings tabs.</p>
+    <div class="samples">
+      <UiSegmentedControl label="Editor mode" value={tab} options={[{ value: "home", label: "Home" }, { value: "notation", label: "Notation" }, { value: "piano", label: "Piano Roll" }, { value: "arranger", label: "Arranger" }]} icons={{ home: icons.home }} labelMode="icons" onchange={next => tab = next} />
+      <UiSegmentedControl flat label="Panel" value="tracks" options={[{ value: "tracks", label: "Tracks" }, { value: "fx", label: "FX rack" }]} onchange={() => {}} />
+    </div>
+  </section>
+
+  <section>
+    <h3>4. Icon</h3>
     <p>No surface. The icon glows on hover. Use for header icons, Undo and Redo, the track eye and the close cross.</p>
     <div class="samples">
       <UiButton variant="icon" filled={false} path={icons.undo} label="Undo" />
@@ -66,7 +77,7 @@
   </section>
 
   <section>
-    <h3>4. Text toggle</h3>
+    <h3>5. Text toggle</h3>
     <p>Text without a surface. Hover changes only the text color: no box and no glow. The pressed state has accent text. Use for M, S and A in track rows and for the input panels.</p>
     <div class="samples">
       <UiButton variant="text" filled={false} text="M" label="Mute" active={mute} onclick={() => mute = !mute} />
@@ -77,7 +88,7 @@
   </section>
 
   <section>
-    <h3>5. Row</h3>
+    <h3>6. Row</h3>
     <p><code>variant="row"</code>. No button look: no rise, no glow, no fixed height. Hover tints the row. Use for file rows and timeline clips.</p>
     <div class="rows">
       {#each [{ id: "draft", name: "2026_12_06_Magical_Time.draft.rcn" }, { id: "score", name: "2026_12_06_Magical_Time.gp" }] as file (file.id)}
@@ -94,7 +105,7 @@
   </section>
 
   <section>
-    <h3>6. Rocker</h3>
+    <h3>7. Rocker</h3>
     <p>A pair of opposite commands in a tool grid. The pressed half gets an accent line on its outer edge and an accent gradient that fades to the middle, like the lowered side of a rocker switch. A second click on the pressed half releases it.</p>
     <div class="samples ui-tool-grid">
       <UiSegmentedControl compact vertical label="Brush" value={rockerOne} clearValue="none" options={[{ value: "up", label: "Brush up" }, { value: "down", label: "Brush down" }, { value: "none", label: "None" }]} icons={{ up: icons.up, down: icons.down }} onchange={next => rockerOne = next === "none" ? null : next} />
@@ -105,10 +116,11 @@
 
   <section>
     <h3>Wheel</h3>
-    <p>Keeps the tool look. When the value changes (scroll, drag or the popup), the strip rolls to the new value.</p>
+    <p>Keeps the tool look. When the value changes (scroll, drag or the popup), the strip rolls to the new value. <code>direction="horizontal"</code> drags sideways and opens the strip above the trigger, <code>icon</code> stays at the start, <code>neighbors={false}</code> shows only the current value, and with <code>onpress</code> and <code>active</code> a plain click switches it on or off while drag and hold still change the value.</p>
     <div class="samples ui-tool-grid">
       <UiWheelButton label="Note velocity" wheel value={velocity} options={velocities} onchange={next => velocity = next} />
       <UiWheelButton label="Duration" wheel value={duration} options={durations} onchange={next => duration = next} />
+      <UiWheelButton label="Playback transposition" wheel direction="horizontal" icon={icons.up} neighbors={false} active={transposeOn} onpress={() => transposeOn = !transposeOn} value={transpose} options={transpositions} onchange={next => transpose = next} />
       <UiButton text="Next value" onclick={() => { const idx = velocities.findIndex(item => item.value === velocity); velocity = velocities[(idx + 1) % velocities.length]!.value; }} />
     </div>
   </section>

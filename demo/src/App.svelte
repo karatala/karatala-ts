@@ -72,7 +72,7 @@
       {#if themes}{#if Themes}<Themes />{:else}<p class="preview-loading" role="status">Loading theme experiments…</p>{/if}
       {:else if decisionsPage}<Decisions />
       {:else if buttonKinds}
-        <p class="note">Six button kinds chosen by place (docs/BUTTON_KINDS_PLAN.md). Hover, press and Tab through the samples. Both frames use the real package components; the Rachana frame also loads the Rachana stylesheet.</p>
+        <p class="note">Button kinds chosen by place: key, tool, tab, icon, text toggle, row and rocker, plus the wheel (docs/BUTTON_KINDS_PLAN.md). Hover, press and Tab through the samples. Both frames use the real package components; the Rachana frame also loads the Rachana stylesheet.</p>
         <div class="examples"><div class="example-group is-comparison">
           {#each ["rachana", "komandir"] as variant}
             <article class="example"><div class="example-heading"><div><span class="badge">{variantLabels[variant]}</span><h2>Button kinds</h2></div><a href={`/preview/${variant}/ButtonKinds`} target="_blank" rel="noopener">Open example ↗</a></div><iframe title={`${variant} button kinds`} src={`/preview/${variant}/ButtonKinds`} style:height="900px"></iframe></article>
