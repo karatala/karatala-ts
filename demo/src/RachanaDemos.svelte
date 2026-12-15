@@ -9,6 +9,7 @@
   import UiTimelineFlag from "@karatala/ui-rachana/UiTimelineFlag.svelte";
   import UiTimelineMarkerName from "@karatala/ui-rachana/UiTimelineMarkerName.svelte";
   import UiButton from "@karatala/ui/UiButton.svelte";
+  import ButtonKinds from "./ButtonKinds.svelte";
   import UiColorPicker from "@karatala/ui-rachana/UiColorPicker.svelte";
   import UiCheckboxButton from "@karatala/ui-rachana/UiCheckboxButton.svelte";
   import UiComboButton from "@karatala/ui-rachana/UiComboButton.svelte";
@@ -62,7 +63,8 @@
 <div class="app-shell preview-host" data-appearance="rachana-dark">
   {#if ["UiHotkeyEditor","UiButton","UiTextInput","UiTextArea","UiField","UiCheckboxButton","UiSwitch","UiSwipeAction","UiNumberStepper","UiParameterTile","UiStepControl","UiValueControl","UiPositionSlider","UiSelect","UiComboButton","UiWheelButton","UiZoomSelect","UiSegmentedControl","UiSegmentedButton","UiSegmentedGroup","UiContextMenu","UiMiniPopup","UiModalDialog"].includes(name)}<div class="preview-tools"><UiCheckboxButton compact label="Disabled" checked={disabled} onchange={next=>disabled=next} /></div>{/if}
   <div class="sample">
-  {#if name === "UiButton"}
+  {#if name === "ButtonKinds"}<ButtonKinds />
+  {:else if name === "UiButton"}
     <UiButton label="Default action" text="Default" {disabled} onclick={()=>status="Default clicked"} /><UiButton label="Save" text="Save" tone="primary" {disabled} onclick={()=>status="Saved"} /><UiButton label="Remove" text="Remove" tone="danger" {disabled} onclick={()=>status="Removed"} /><UiButton label="Flat" text="Flat" flat {disabled} /><UiButton label="Close" variant="icon" tone="close" path={uiIcons.close} {disabled} />
   {:else if name === "UiTextInput"}<UiTextInput aria-label="Sample text" bind:value={text} {disabled} /><UiTextInput aria-label="Text with a leading icon" path={uiIcons.star} bind:value={text} {disabled} /><UiTextInput aria-label="Schedule time" type="time" value="22:30" {disabled} />
   {:else if name === "UiColorPicker"}<UiColorPicker label="Item color" value={text.startsWith("#") ? text : "#4e7aff"} colorSampler={browserColorSampler()} draggable onchange={next => { text = next; status = "Committed color: " + next; }} />

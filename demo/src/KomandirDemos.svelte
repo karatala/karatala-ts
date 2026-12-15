@@ -5,6 +5,7 @@
   import { createMemoryIconPickerHost } from "./icon-picker-memory";
   import palettes from "./palettes.json";
   import UiButton from "@karatala/ui/UiButton.svelte";
+  import ButtonKinds from "./ButtonKinds.svelte";
   import UiCheckButton from "@karatala/ui/UiCheckButton.svelte";
   import UiColorPicker from "@karatala/ui/UiColorPicker.svelte";
   import { browserColorSampler } from "@karatala/ui/color-sampler.ts";
@@ -70,7 +71,8 @@ import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
 <div class="preview-host">
   {#if ["UiButton","UiIconPicker","UiCheckButton","UiSwitch","UiDropdown","UiSegmentedControl","UiTabSurface","UiSplitButton","UiTooltip","UiNotification","UiWindowDialog","UiMiniPopup","UiConfirmPopover","UiContextMenu","UiContextSubmenu","UiContextAction"].includes(name)}<div class="preview-tools"><UiCheckButton label="Disabled" checked={disabled} onChange={next=>disabled=next} /></div>{/if}
   <div class="sample">
-  {#if name==="UiTextEditor"}<div class="preview-tools"><UiButton disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||"text";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</UiButton><UiCheckButton label="Read only" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style="width:100%;height:320px"><UiTextEditor bind:this={textEditor} label="Example document" language="markdown" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status="Cannot start the local editor"} /></div>
+  {#if name==="ButtonKinds"}<ButtonKinds />
+  {:else if name==="UiTextEditor"}<div class="preview-tools"><UiButton disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||"text";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</UiButton><UiCheckButton label="Read only" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style="width:100%;height:320px"><UiTextEditor bind:this={textEditor} label="Example document" language="markdown" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status="Cannot start the local editor"} /></div>
   {:else if name==="UiButton"}<UiButton {disabled} onclick={()=>status="Default clicked"}>Default</UiButton><UiButton tone="primary" {disabled} onclick={()=>status="Saved"}>Save</UiButton><UiButton tone="danger" {disabled}>Remove</UiButton><UiButton flat {disabled}>Flat</UiButton><UiButton variant="icon" filled label="Close example" {disabled} onclick={()=>status="Close requested"}><UiIcon name="sharedControls.remove" /></UiButton><UiButton variant="icon" filled={false} label="Ghost close example" {disabled}><UiIcon name="sharedControls.remove" /></UiButton>
     {:else if name==="UiCheckButton"}<UiCheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} />
   

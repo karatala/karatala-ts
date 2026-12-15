@@ -19,6 +19,10 @@
     size,
     centerText,
     caption,
+    icon,
+    neighbors = true,
+    active = false,
+    onpress,
     loop = false,
     stepMultiplier = 1,
     dragMultiplier = 1,
@@ -37,6 +41,14 @@
     size?: number;
     centerText?: string;
     caption?: string;
+    /** Wheel only: an icon path shown at the start of the trigger. It stays in place while the value strip rolls. */
+    icon?: string;
+    /** Wheel only: show the previous and next values beside the current one. */
+    neighbors?: boolean;
+    /** Pressed (on) state of the trigger, for a wheel that is also an on/off switch. */
+    active?: boolean;
+    /** A plain click (no drag, no hold) calls onpress instead of stepping the value. Drag and hold still change the value. */
+    onpress?: () => void;
     loop?: boolean;
     stepMultiplier?: number;
     dragMultiplier?: number;
@@ -62,9 +74,24 @@
   let tooltipDetail = $state<string | undefined>();
   let shortcut = $state<string | undefined>();
   let rowHeight = 36;
+  // The size of one value along the drag axis: the row height, or the cell width of a horizontal wheel.
+  let stepSize = 36;
   let holdTimer: ReturnType<typeof setTimeout> | undefined;
   let keyboardOpen = false;
   const currentIndex = $derived(options.findIndex((option) => option.value === value));
+  let strip = $state<HTMLSpanElement>();
+  let shownIndex = -1;
+  // The strip rolls to a new value like the list in the popup: the new entry slides in from the side it came from.
+  $effect(() => {
+    const idx = currentIndex;
+    if (strip && shownIndex >= 0 && idx >= 0 && idx !== shownIndex && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const sign = idx > shownIndex ? 1 : -1;
+      const entry = strip.firstElementChild?.getBoundingClientRect();
+      const from = direction === "horizontal" ? `${sign * (entry?.width || 20)}px 0` : `0 ${sign * (entry?.height || 20)}px`;
+      strip.animate([{ translate: from }, { translate: "0 0" }], { duration: 180, easing: "cubic-bezier(.2, .8, .3, 1)" });
+    }
+    shownIndex = idx;
+  });
   const currentOption = $derived(options.find((option) => option.value === value));
   const previousOption = $derived(neighbor(-1));
   const nextOption = $derived(neighbor(1));
@@ -126,6 +153,29 @@
       flushSync();
       return;
     }
+    if (direction === "horizontal") {
+      // A horizontal wheel opens a horizontal strip of values above the trigger (below it when there is no room), centered on the trigger.
+      menu.style.setProperty("--wheel-row-height", `${rowHeight}px`);
+      menu.style.height = `${rowHeight}px`;
+      menu.style.width = "max-content";
+      const cells = [...menu.querySelectorAll<HTMLButtonElement>("[data-combo-value]")];
+      stepSize = Math.max(rowHeight, ...cells.map(button => button.scrollWidth));
+      menu.style.setProperty("--wheel-cell-width", `${stepSize}px`);
+      const menuWidth = Math.min(Math.min(options.length, 5) * stepSize, valueWidth);
+      menu.style.setProperty("--wheel-edge-space", `${Math.max(0, (menuWidth - stepSize) / 2)}px`);
+      menu.style.width = `${menuWidth}px`;
+      menu.style.maxWidth = `${valueWidth}px`;
+      menu.scrollTop = 0;
+      centerSelection(Math.max(0, currentIndex));
+      const bounds = panel.getBoundingClientRect();
+      const rightEdge = leftEdge + viewportWidth - 16;
+      const above = triggerBounds.top - 6 - bounds.height;
+      menuLeft = Math.max(leftEdge, Math.min((triggerBounds.left + triggerBounds.right - bounds.width) / 2, rightEdge - bounds.width)) / scale;
+      menuTop = (above >= topEdge ? above : Math.min(triggerBounds.bottom + 6, topEdge + viewportHeight - 16 - bounds.height)) / scale;
+      flushSync();
+      return;
+    }
+    stepSize = rowHeight;
     const menuHeight = Math.min(Math.min(options.length, 5) * rowHeight, availableHeight);
     menu.style.setProperty("--wheel-row-height", `${rowHeight}px`);
     menu.style.setProperty("--wheel-edge-space", `${Math.max(0, (menuHeight - rowHeight) / 2)}px`);
@@ -172,16 +222,20 @@
     if (gridMenu) {
       const button = menu.querySelectorAll<HTMLButtonElement>("[data-combo-value]")[idx];
       if (button) menu.scrollTop = Math.max(0, button.offsetTop - menu.clientHeight / 2 + button.offsetHeight / 2);
-    } else menu.scrollTop = idx * rowHeight;
+    } else if (direction === "horizontal") menu.scrollLeft = idx * stepSize;
+    else menu.scrollTop = idx * rowHeight;
   }
 
-  function updateSelection(clientY: number) {
+  // The drag runs along the wheel axis: up or left moves to the next value, like a strip that follows the pointer.
+  function updateSelection(event: PointerEvent) {
     if (!session) return;
     const scale = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-    const offset = (session.startY - clientY) * stepMultiplier * dragMultiplier / (rowHeight * scale);
+    const travel = direction === "horizontal" ? session.startX - event.clientX : session.startY - event.clientY;
+    const offset = travel * stepMultiplier * dragMultiplier / (stepSize * scale);
     const position = Math.max(0, Math.min(options.length - 1, session.startIndex + offset));
     selected = options[Math.round(position)]?.value ?? null;
-    menu.scrollTop = position * rowHeight;
+    if (direction === "horizontal") menu.scrollLeft = position * stepSize;
+    else menu.scrollTop = position * rowHeight;
   }
 
   function close() {
@@ -217,11 +271,12 @@
     activeAction = actionAt(event);
     if (rail && containsPoint(rail, event) || !insideInteraction(event) || session.fromAction || disabled) { session.paused = true; return; }
     if (session.paused) {
+      session.startX = event.clientX;
       session.startY = event.clientY;
-      session.startIndex = menu.scrollTop / rowHeight;
+      session.startIndex = direction === "horizontal" ? menu.scrollLeft / stepSize : menu.scrollTop / rowHeight;
       session.paused = false;
     }
-    updateSelection(event.clientY);
+    updateSelection(event);
   }
 
   function runAction(action: RailAction, keyboard = false) {
@@ -279,6 +334,13 @@
       const bounds = target.getBoundingClientRect();
       const inside = event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
       const position = direction === "vertical" ? (event.clientY - bounds.top) / bounds.height : (event.clientX - bounds.left) / bounds.width;
+      if (inside && onpress) {
+        clearTimeout(holdTimer);
+        session = null;
+        if (target.hasPointerCapture(event.pointerId)) target.releasePointerCapture(event.pointerId);
+        onpress();
+        return;
+      }
       if (inside) nextValue = (cycleOnClick ? cycleOption : position < 0.3 ? previousOption : position > 0.7 ? nextOption : undefined)?.value ?? null;
     }
     const wasOpen = session.wasOpen;
@@ -367,7 +429,7 @@
 
 <svelte:window onpointerdowncapture={outsidePointerDown} oncontextmenucapture={contextMenu} onkeydowncapture={keyDown} onresize={close} onblur={close} onscrollcapture={outsideScroll} />
 
-<div bind:this={container} data-hold-action class={`ui-combo-button ui-wheel-button is-${direction} ${className}`} class:is-open={open} class:is-wheel={wheel} class:has-caption={caption !== undefined} class:has-actions={!!actions}
+<div bind:this={container} data-hold-action class={`ui-combo-button ui-wheel-button is-${direction} ${className}`} class:is-open={open} class:is-wheel={wheel} class:has-caption={caption !== undefined} class:has-actions={!!actions} class:has-icon={wheel && !!icon} class:hide-neighbors={wheel && !neighbors}
   role="group" aria-label={label}
   onpointerdown={pointerDown} onpointermove={pointerMove} onpointerup={pointerUp} onpointercancel={pointerCancel} onlostpointercapture={pointerCancel}>
   {#if open}
@@ -441,6 +503,7 @@
     iconUrl={wheel || caption ? undefined : currentOption?.iconUrl}
     text={wheel || caption || currentOption?.iconUrl || currentOption?.path ? undefined : centerText ?? currentOption?.label ?? value}
     {disabled}
+    active={onpress ? active : undefined}
     aria-haspopup="listbox"
     aria-expanded={open}
     onkeydown={event => {
@@ -452,6 +515,7 @@
     onclick={(event) => {
       if (event.detail !== 0) return;
       if (open) close();
+      else if (onpress) onpress();
       else if (cycleOnClick && cycleOption) onchange(cycleOption.value);
       else {
         openFromTrigger(true);
@@ -464,7 +528,8 @@
       <span class="ui-combo-value">{currentOption?.label ?? centerText ?? value}</span>
       <span aria-hidden="true">▾</span>
     {:else if wheel}
-      <span class="ui-wheel-strip" aria-hidden="true">
+      {#if icon}<span class="ui-wheel-icon" aria-hidden="true"><UiIcon path={icon} size={16}></UiIcon></span>{/if}
+      <span bind:this={strip} class="ui-wheel-strip" aria-hidden="true">
         {@render wheelEntry(previousOption)}
         {@render wheelEntry(currentOption, centerText)}
         {@render wheelEntry(nextOption)}
@@ -486,6 +551,20 @@
   .ui-wheel-actions :global(button.ui-button.ui-button.ui-button.is-armed:not([data-wheel-action="close"], [data-wheel-action="favorite"].is-active)) { color: var(--ui-accent, var(--karatala-color-focus)); }
   .ui-wheel-button.has-actions :global(button:disabled) { pointer-events: none; }
   .ui-wheel-button.is-wheel.is-vertical :global(.ui-combo-trigger:not(:disabled)) { cursor: ns-resize; }
+  /* A wheel with an icon: the icon sits at the start, and the value strip is centered in the rest of the trigger. */
+  .ui-wheel-button.has-icon :global(.ui-combo-trigger) { position: relative; }
+  .ui-wheel-button.has-icon :global(.ui-wheel-icon) { position: absolute; top: 50%; left: 6px; display: flex; transform: translateY(-50%); pointer-events: none; }
+  :global([data-appearance]) .ui-wheel-button.has-icon.is-horizontal :global(.ui-wheel-strip) { left: calc(50% + 11px); width: calc(100% - 28px); }
+  :global([data-appearance]) .ui-wheel-button.has-icon.is-horizontal :global(.ui-wheel-entry) { flex: 1 1 0; min-width: 0; }
+  /* neighbors={false}: only the current value is shown; the roll animation still slides it in. */
+  :global([data-appearance]) .ui-wheel-button.is-wheel.hide-neighbors :global(.ui-wheel-entry:is(:first-child, :last-child)) { flex: 0 0 0; min-width: 0; overflow: hidden; visibility: hidden; }
+  :global([data-appearance]) .ui-wheel-button.is-wheel.hide-neighbors :global(.ui-wheel-entry:nth-child(2)) { flex: 1 1 auto; overflow: visible; font-size: var(--ui-font-normal, 12px); font-weight: 400; }
+  :global([data-appearance]) .ui-wheel-button.hide-neighbors :global(.ui-wheel-strip) { mask-image: none; overflow: visible; }
+  .ui-wheel-button.is-wheel.is-horizontal :global(.ui-combo-trigger:not(:disabled)) { cursor: ew-resize; }
+  /* Horizontal wheel popup: the values lie in one row and scroll sideways. */
+  :global([data-appearance]) .ui-wheel-popup :global(.ui-wheel-options.is-horizontal) { cursor: ew-resize; }
+  :global([data-appearance]) .ui-wheel-popup :global(.ui-wheel-options.is-horizontal .ui-combo-items) { display: flex; flex-direction: row; width: max-content; padding-block: 0; padding-inline: var(--wheel-edge-space); }
+  :global([data-appearance]) .ui-wheel-popup :global(.ui-wheel-options.is-horizontal .ui-combo-option) { flex: 0 0 var(--wheel-cell-width, auto); width: var(--wheel-cell-width, auto); padding: 4px 6px; justify-content: center; }
   :global([data-appearance]) .ui-wheel-button.is-inline :global(.ui-combo-trigger.ui-button) { width: auto; min-width: 0; height: var(--ui-tab-button-height, 26px); min-height: var(--ui-tab-button-height, 26px); padding: 3px 6px; background: transparent; border-radius: 0; }
   :global([data-appearance]) .ui-wheel-button.is-inline :global(.ui-wheel-strip) { position: static; width: auto; height: 20px; transform: none; mask-image: none; }
   .ui-wheel-button.is-inline :global(.ui-wheel-entry:first-child), .ui-wheel-button.is-inline :global(.ui-wheel-entry:last-child) { display: none; }

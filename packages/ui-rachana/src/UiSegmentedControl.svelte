@@ -67,9 +67,10 @@
   {/each}
 {/snippet}
 
+<!-- Segments are tabs: tool kind (light surface, no rise, no glow, accent when active). -->
 <div
   use:swipeTabs={swipeOptions}
-  class="ui-segmented-control"
+  class="ui-segmented-control ui-tool-grid"
   class:has-swipe={!!swipeOptions}
   class:is-compact={compact}
   class:is-vertical={vertical}
@@ -86,6 +87,16 @@
   .ui-segmented-control:not(.is-compact) { overflow: visible; }
   .ui-segmented-control:not(.is-compact) > :global(.ui-button:first-child) { border-start-start-radius: var(--karatala-radius-control, 4px); border-end-start-radius: var(--karatala-radius-control, 4px); }
   .ui-segmented-control:not(.is-compact) > :global(.ui-button:last-child) { border-start-end-radius: var(--karatala-radius-control, 4px); border-end-end-radius: var(--karatala-radius-control, 4px); }
+  .ui-segmented-control.is-vertical { flex-direction: column; }
+  .ui-segmented-control.is-vertical:not(.is-compact) > :global(.ui-button:first-child) { border-radius: var(--karatala-radius-control, 4px) var(--karatala-radius-control, 4px) 0 0; }
+  .ui-segmented-control.is-vertical:not(.is-compact) > :global(.ui-button:last-child) { border-radius: 0 0 var(--karatala-radius-control, 4px) var(--karatala-radius-control, 4px); }
+  /* Tab kind: segments that are not compact or flat. A light surface without glow. On hover a tab gets lighter and rises 2 px with an edge below, like a key; the active tab has the accent fill and also gets lighter on hover. Pressing moves it back down. */
+  .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:not(.ui-button-flat)) { color: var(--karatala-color-text); background: var(--karatala-color-tool, color-mix(in srgb, var(--karatala-color-text) 6%, transparent)); filter: none; text-shadow: none; transition: transform 80ms ease-out, box-shadow 80ms ease-out; }
+  .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:not(.ui-button-flat):hover:not(:disabled)) { background: var(--karatala-color-control-hover); transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); filter: none; }
+  .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:not(.ui-button-flat):is([aria-pressed="true"], [aria-current="page"]):not(:disabled)) { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
+  .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:not(.ui-button-flat):is([aria-pressed="true"], [aria-current="page"]):hover:not(:disabled)) { background: color-mix(in srgb, var(--karatala-color-accent) 82%, #fff); }
+  .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:not(.ui-button-flat):active:not(:disabled)) { transform: none; box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) { .ui-segmented-control > :global(.ui-button.ui-segmented-button) { transition: none; } }
   .has-swipe { touch-action: pan-y; user-select: none; }
   .ui-segmented-control.is-fill-width { width: 100%; }
   .ui-segmented-control.is-grid { display: grid !important; grid-template-columns: repeat(var(--segment-columns), minmax(0, 1fr)); grid-auto-rows: 1fr; width: 100%; }

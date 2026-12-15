@@ -20,7 +20,8 @@
     filled?: boolean;
     /** Turns off the key behavior on hover: the button does not rise and shows no lower edge. */
     flat?: boolean;
-    variant?: "control" | "icon" | "text" | "unstyled";
+    /** row: a list row, file row or timeline clip without a button look (no rise, no glow); its own class sets size and colors. */
+    variant?: "control" | "icon" | "text" | "unstyled" | "row";
     tone?: "default" | "primary" | "danger" | "close";
     shape?: "circle" | "rounded";
     class?: string;
@@ -56,8 +57,8 @@
   }: Props = $props();
   const tooltip = $derived((title ?? label ?? "").trim() === text?.trim() ? undefined : title ?? label);
   const hasCaption = $derived(variant !== "icon" && !!(text || children && !path && !iconUrl));
-  const hasFill = $derived(variant === "unstyled" ? false : filled ?? (tone !== "close" && (hasCaption || tone !== "default")));
-  const classes = $derived(`${variant === "unstyled" ? "" : "ui-button"} is-${variant} is-${tone} is-${shape} ${variant === "icon" ? "ui-icon-button" : ""} ${!hasFill ? "ui-button-ghost" : ""} ${tone === "close" ? "ui-close-button" : ""} ${hasFill ? "is-filled" : ""} ${flat ? "ui-button-flat is-flat" : ""} ${className}`);
+  const hasFill = $derived(variant === "unstyled" || variant === "row" ? false : filled ?? (tone !== "close" && (hasCaption || tone !== "default")));
+  const classes = $derived(variant === "row" ? `ui-row-button is-row ${className}` : `${variant === "unstyled" ? "" : "ui-button"} is-${variant} is-${tone} is-${shape} ${variant === "icon" ? "ui-icon-button" : ""} ${!hasFill ? "ui-button-ghost" : ""} ${tone === "close" ? "ui-close-button" : ""} ${hasFill ? "is-filled" : ""} ${flat ? "ui-button-flat is-flat" : ""} ${className}`);
   const controlSize = $derived(typeof size === "number" && Number.isFinite(size) ? Math.max(20, Math.min(64, size)) : undefined);
   const glyphSize = $derived(typeof iconSize === "number" && Number.isFinite(iconSize) ? Math.max(12, Math.min(48, iconSize)) : undefined);
   const controlWidth = $derived(typeof width === "number" && Number.isFinite(width) ? Math.max(variant === "icon" ? controlSize ?? 26 : 20, Math.min(640, width)) : controlSize);

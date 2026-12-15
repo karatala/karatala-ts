@@ -3,7 +3,7 @@
   let { label, children, appearance = "default", gap, class: className = "" }: { label: string; children: Snippet; appearance?: "default" | "plain" | "primary"; gap?: number; class?: string } = $props();
 </script>
 
-<div class={`ui-segmented-control ui-segmented-group ${appearance === "default" ? "" : "is-" + appearance} ${className}`} role="group" aria-label={label} style:gap={gap === undefined ? undefined : `${gap}px`}>
+<div class={`ui-segmented-control ui-segmented-group ${appearance === "default" ? "ui-tool-grid" : "is-" + appearance} ${className}`} role="group" aria-label={label} style:gap={gap === undefined ? undefined : `${gap}px`}>
   {@render children()}
 </div>
 

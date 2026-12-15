@@ -13,6 +13,7 @@
   onMount(() => { if (themes) void import("./Themes.svelte").then(module => Themes = module.default); });
   const guide = pathname === "/guide";
   const decisionsPage = pathname === "/decisions";
+  const buttonKinds = pathname === "/button-kinds";
   const route = pathname.replace(/^\/(?:preview\/)?/, "");
   const families: Record<string, string> = { buttons: "Buttons", colors: "Colors", checks: "Checkboxes & switches", numbers: "Numbers & sliders", selection: "Selection & dropdowns", windows: "Windows & overlays", menus: "Menus", help: "Help & shortcuts", tables: "Tables & rows", icons: "Icons", layout: "Fields & layout", startup: "Startup & recovery" };
   const variantLabels: Record<string, string> = { rachana: "Rachana", komandir: "KoMandir", bootstrap: "Independent DOM" };
@@ -33,7 +34,7 @@
   }
   let search = $state("");
   const visible = $derived(catalog.filter(item => `${item.name} ${item.variant}`.toLowerCase().includes(search.toLowerCase())));
-  const title = decisionsPage ? "Решения по karatala-ts" : themes ? "Themes & color roles" : guide ? "Component guide" : family ? families[family] : selected?.name ?? "Components";
+  const title = buttonKinds ? "Button kinds" : decisionsPage ? "Решения по karatala-ts" : themes ? "Themes & color roles" : guide ? "Component guide" : family ? families[family] : selected?.name ?? "Components";
 </script>
 
 <svelte:head><title>{themePreview ? "Theme preview" : preview ? "Preview" : title} · Karatala</title></svelte:head>
@@ -46,7 +47,7 @@
   <div class="docs" class:is-theme-page={themes}>
     <aside class="sidebar">
       <a class="brand" href="/">karatala<span>Component library</span></a>
-      <nav aria-label="Library guides"><a href="/guide" aria-current={guide ? "page" : undefined}>Component guide</a><a href="/themes" aria-current={themes ? "page" : undefined}>Themes & color roles</a><a href="/decisions" aria-current={decisionsPage ? "page" : undefined}>Решения</a></nav>
+      <nav aria-label="Library guides"><a href="/guide" aria-current={guide ? "page" : undefined}>Component guide</a><a href="/themes" aria-current={themes ? "page" : undefined}>Themes & color roles</a><a href="/decisions" aria-current={decisionsPage ? "page" : undefined}>Решения</a><a href="/button-kinds" aria-current={buttonKinds ? "page" : undefined}>Button kinds</a></nav>
       <label class="search">Find a component<input type="search" bind:value={search} placeholder="Button, select, window…" /></label>
       <nav aria-label="Compare component families">
         <h2>Compare variants</h2>
@@ -70,6 +71,13 @@
       {#if selected}<p><a href={`/compare/${selected.family}`}>Compare all {families[selected.family].toLowerCase()} →</a></p>{/if}
       {#if themes}{#if Themes}<Themes />{:else}<p class="preview-loading" role="status">Loading theme experiments…</p>{/if}
       {:else if decisionsPage}<Decisions />
+      {:else if buttonKinds}
+        <p class="note">Six button kinds chosen by place (docs/BUTTON_KINDS_PLAN.md). Hover, press and Tab through the samples. Both frames use the real package components; the Rachana frame also loads the Rachana stylesheet.</p>
+        <div class="examples"><div class="example-group is-comparison">
+          {#each ["rachana", "komandir"] as variant}
+            <article class="example"><div class="example-heading"><div><span class="badge">{variantLabels[variant]}</span><h2>Button kinds</h2></div><a href={`/preview/${variant}/ButtonKinds`} target="_blank" rel="noopener">Open example ↗</a></div><iframe title={`${variant} button kinds`} src={`/preview/${variant}/ButtonKinds`} style:height="900px"></iframe></article>
+          {/each}
+        </div></div>
       {:else if !examples.length}
         <div class="family-grid">
           {#each Object.entries(families) as [key, label]}

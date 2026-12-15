@@ -30,7 +30,7 @@
   color: var(--ui-accent-fill);
   background: white;
 }
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger[role="combobox"], .ui-wheel-button .ui-combo-trigger, .ui-dropdown, .is-table-checkbox, .ui-switch):not(.is-plain *, .ui-number-stepper *, .ui-compact-action-group *, .favorite-slot *, .ui-help-button, .floating-toolbar *, .ui-icon-button-ghost, .ui-button-ghost, .ui-button-flat:is(:hover, :active), .is-flat:is(:hover, :active), .ui-context-surface *, .ui-action-menu *, .ui-shortcut-editor *, .dialog-header *, .ui-notification:not(.is-neutral) *, .ui-wheel-actions *, .ui-tab *, .scale-presets > .ui-button:not(.is-filled)) {
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger[role="combobox"], .ui-wheel-button .ui-combo-trigger, .ui-dropdown, .is-table-checkbox, .ui-switch):not(.is-plain *, .ui-number-stepper *, .ui-compact-action-group *, .favorite-slot *, .ui-help-button, .floating-toolbar *, .ui-tool-grid *, .ui-icon-button-ghost, .ui-button-ghost, .ui-button-flat:is(:hover, :active), .is-flat:is(:hover, :active), .ui-context-surface *, .ui-action-menu *, .ui-shortcut-editor *, .dialog-header *, .ui-notification:not(.is-neutral) *, .ui-wheel-actions *, .ui-tab *, .scale-presets > .ui-button:not(.is-filled)) {
   color: var(--karatala-button-text);
   background: var(--karatala-button-surface);
 }
