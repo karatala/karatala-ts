@@ -262,7 +262,7 @@
 .modal-dialog .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 28px; height: 28px; padding: 3px 8px; color: var(--ui-text-muted, var(--karatala-color-muted)); background: transparent; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
 .modal-dialog .ui-button.is-rounded { border-radius: var(--karatala-radius-control, 5px); }
 .modal-dialog .ui-button.is-circle { border-radius: 50%; }
-.modal-dialog .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled), .modal-dialog .ui-button:focus-visible, .modal-dialog .ui-button[aria-pressed="true"] { color: var(--ui-accent, var(--karatala-color-focus)); background: transparent; outline: 0; text-shadow: var(--ui-hover-glow); }
+.modal-dialog .ui-button:not(.is-filled):hover:where([data-ui-hover="true"] *):not(:disabled), .modal-dialog .ui-button:not(.is-filled):focus-visible, .modal-dialog .ui-button:not(.is-filled)[aria-pressed="true"] { color: var(--ui-accent, var(--karatala-color-focus)); background: transparent; outline: 0; text-shadow: var(--ui-hover-glow); }
 .modal-dialog .ui-button.is-primary { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-primary-fill); }
 .modal-dialog .ui-button.modal-close { display: grid; box-sizing: border-box; place-items: center; width: var(--ui-tab-button-height, 26px); min-width: var(--ui-tab-button-height, 26px); height: var(--ui-tab-button-height, 26px); padding: 0; }
 /* The window close cross has no surface: red, transparent in every state, and it glows on mouse hover, as the UiMiniPopup close. */
@@ -363,10 +363,10 @@
 [data-appearance="rachana-dark"] .status-input-panels .ui-button { display: grid; width: var(--chrome-control-size); min-width: var(--chrome-control-size); height: var(--chrome-control-size); padding: var(--chrome-control-padding); place-items: center; color: var(--ui-text-muted, var(--karatala-color-muted)); background: transparent; border: none; border-radius: 0; box-shadow: none; }
 [data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button { background: transparent; }
 [data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:is(:focus-visible, [aria-pressed="true"], [aria-expanded="true"]) { color: var(--ui-accent, var(--karatala-color-focus)); background: transparent; text-shadow: var(--ui-active-glow); }
-[data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:is(:focus-visible, [aria-pressed="true"], [aria-expanded="true"]) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
+[data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:not(.ui-button-ghost):is(:focus-visible, [aria-pressed="true"], [aria-expanded="true"]) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
 @media (hover: hover) and (pointer: fine) {
   [data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-accent, var(--karatala-color-focus)); background: transparent; text-shadow: var(--ui-hover-glow); }
-  [data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
+  [data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:not(.ui-button-ghost):hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
 }
 [data-appearance="rachana-dark"] .ui-combo-button { position: relative; display: inline-flex; }
 [data-appearance="rachana-dark"] .ui-combo-trigger { touch-action: none; user-select: none; }
@@ -404,11 +404,11 @@
 [data-appearance="rachana-dark"] .ui-button.is-filled { background: var(--ui-segment-surface, var(--karatala-color-segment)); }
 [data-appearance="rachana-dark"] .ui-button:disabled { opacity: .4; cursor: default; box-shadow: none; text-shadow: none; }
 [data-appearance="rachana-dark"] .ui-button:disabled :is(svg, .ui-raster-icon) { filter: none; }
-[data-appearance="rachana-dark"] .ui-button:not(:is(.is-filled, .is-active):not(.is-close), .color-picker-form *):hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-button:focus-visible { color: var(--ui-accent, var(--karatala-color-focus)); outline: 0; text-shadow: none; }
-[data-appearance="rachana-dark"] .ui-button:is(:hover:where([data-ui-hover="true"] *), :focus-visible, [aria-pressed="true"], [aria-expanded="true"]):not(:disabled, .color-picker-form *) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
+[data-appearance="rachana-dark"] .ui-button:not(.is-filled, .color-picker-form *):hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-button:not(.is-filled):focus-visible { color: var(--ui-accent, var(--karatala-color-focus)); outline: 0; text-shadow: none; }
+[data-appearance="rachana-dark"] .ui-button:is(:hover:where([data-ui-hover="true"] *), :focus-visible, [aria-pressed="true"], [aria-expanded="true"]):not(:disabled, .is-filled, .ui-button-ghost, .color-picker-form *) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
 [data-appearance="rachana-dark"] .ui-button[aria-pressed="true"] { color: var(--ui-accent, var(--karatala-color-focus)); text-shadow: none; }
 [data-appearance="rachana-dark"] .ui-button.is-primary { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-primary-fill); }
-[data-appearance="rachana-dark"] .ui-button.is-primary:hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-button.is-primary[aria-pressed="true"] { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-primary-hover-fill); box-shadow: 0 0 8px rgb(78 151 224 / 38%); }
+[data-appearance="rachana-dark"] .ui-button.is-primary:not(.is-filled):hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-button.is-primary[aria-pressed="true"] { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-primary-hover-fill); box-shadow: 0 0 8px rgb(78 151 224 / 38%); }
 [data-appearance="rachana-dark"] .ui-button.is-danger { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-danger-fill); }
 [data-appearance="rachana-dark"] .ui-button.is-close { overflow: hidden; color: var(--ui-close); background: var(--ui-segment-surface, var(--karatala-color-segment)); }
 [data-appearance="rachana-dark"] .ui-button.is-close:is(:hover:where([data-ui-hover="true"] *), :focus-visible):not(:disabled) { color: var(--ui-close-hover); background: var(--ui-segment-surface, var(--karatala-color-segment)); }

@@ -31,7 +31,7 @@ Use the KoMandir color editor for new color fields and replacements of native/sy
 
 ## Segment controls
 
-- UiSegmentedControl: one choice from a list of options. Give options, value and onchange; it draws the buttons itself and owns reselect (clearValue, returnOnReselect), grid columns, compact labels and swipe. Use it for a mode or a filter.
+- UiSegmentedControl: one choice from a list of options. Give options, value and onchange; it draws the buttons itself and owns reselect (clearValue, returnOnReselect), grid columns, compact labels and swipe. Use it for a mode or a filter. Set flat for command-palette choices that must not rise or draw a lower edge on hover; selection and keyboard behavior stay the same.
 - UiSegmentedButton: one segment button. Use it inside UiSegmentedGroup when the segments are different actions, not one value.
 - UiSegmentedGroup: a container that joins any buttons, fields or controls into one segmented strip. Appearance default, plain (no fills) or primary (joined primary actions). gap sets the space between the parts in pixels; omit it for the joined default.
 - KoMandir SegmentedControl: the KoMandir radio group with arrow, Home and End keys. It is the base for the RGB/OKLCH choice in the color editor.

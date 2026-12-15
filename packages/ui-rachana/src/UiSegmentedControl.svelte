@@ -2,7 +2,7 @@
   import UiSegmentedButton from "./UiSegmentedButton.svelte";
   import { swipeTabs } from "./swipe-tabs";
 
-  let { label, options, value, clearValue, disabled = false, toolbar = false, compact = false, vertical = false, columns, fillWidth = false, showLabels = false, labelMode, current, swipe = false, returnOnReselect = false, icons = {}, iconUrls = {}, texts = {}, onchange }: {
+  let { label, options, value, clearValue, disabled = false, toolbar = false, compact = false, flat = false, vertical = false, columns, fillWidth = false, showLabels = false, labelMode, current, swipe = false, returnOnReselect = false, icons = {}, iconUrls = {}, texts = {}, onchange }: {
     label: string;
     options: readonly { label: string; value: string }[];
     value: string | null;
@@ -10,6 +10,7 @@
     disabled?: boolean;
     toolbar?: boolean;
     compact?: boolean;
+    flat?: boolean;
     vertical?: boolean;
     columns?: number;
     fillWidth?: boolean;
@@ -50,6 +51,7 @@
   {#each visibleOptions as option (option.value)}
     <UiSegmentedButton
       {toolbar}
+      {flat}
       labelMode={labelMode ?? (showLabels ? "all" : "icons")}
       {current}
       {fillWidth}

@@ -31,6 +31,7 @@
 - UiSwipeAction wraps a memory card with a real child action. The disabled control, swipe callback and focus-revealed removal button only change example status; they never delete files or application records.
 - The UiTextInput page pairs an ordinary field with an optional leading-icon field bound to the same memory value, beside a native time field. The icon is decorative; each field keeps its own accessible name and disabled state.
 - UiSegmentedGroup shows default, plain and primary appearances. The primary example joins one rectangular primary action to its square options button; each uses real memory-only callbacks.
+- UiSegmentedControl pairs normal choices with the standard flat mode used by command palettes. Both groups share memory selection and disabled state; flat changes only the button surface interaction.
 - text-editor-runtime.ts and text-editor-worker.ts supply the local Monaco engine/worker to the TextEditor memory example. Keep editor strings and changes inside that example; the package owns no engine bundle or file I/O.
 - Keep opt-in plain segmented groups transparent in theme trials, including selected, hover and disabled states. Their text and focus line follow the edited accent, not the on-accent color used for filled segments. Rachana-specific theme examples include this mode. The UiButton page shows an explicit size/iconSize sample beside unchanged defaults.
 
