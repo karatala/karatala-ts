@@ -5,12 +5,17 @@
   import UiKeycap from "./UiKeycap.svelte";
   import { useKomandirUiHost } from "./host";
   import { formatShortcut, shortcutFromEvent, shortcutSignature, type KeyboardShortcut } from "./shortcut-codec.ts";
+  import type { UiHotkeyAlternative } from "./hotkey-alternative.ts";
 
-  // With no shortcut it shows a "+ hotkey" key. With shortcuts, or when the list differs from the defaults, a pencil turns on edit mode: a cross after each shortcut, a "+" key and a reset icon. Removing the last shortcut keeps edit mode, so the pencil and the reset icon stay. In edit mode a click on a shortcut records a replacement; an undo arrow then cancels the recording, so it does not look like the remove cross. Recording: the shortcut is assigned when the keys are released, with no separate confirm button. Escape or leaving the window cancels.
-  let { label, bindings, defaults, disabled = false, conflict = false, onchange, translate }: {
+  // With no shortcut it shows a "+ hotkey" key. With shortcuts, or when the list differs from the defaults, a pencil turns on edit mode: a cross after each shortcut, a "+" key and a reset icon. Removing the last shortcut keeps edit mode, so the pencil and the reset icon stay. In edit mode a click on a shortcut records a replacement; an undo arrow then cancels the recording, so it does not look like the remove cross. Recording: the shortcut is assigned when the keys are released, with no separate confirm button. Escape or leaving the window cancels. Other input types (for example MIDI) use the same list and the same "+" key: the host shows their bindings in alternatives, removes them in onremovealternative and listens for them through capture while a new shortcut is recorded. What is pressed first is assigned.
+  let { label, bindings, defaults, disabled = false, conflict = false, onchange, alternatives = [], onremovealternative, capture, recordingText, translate }: {
     label: string; bindings: readonly KeyboardShortcut[]; defaults?: readonly KeyboardShortcut[]; disabled?: boolean;
     /** Marks the shortcuts red when the application found a conflict with another command. */ conflict?: boolean;
     onchange(bindings: KeyboardShortcut[]): void;
+    /** Bindings of other input types, for example a MIDI note. They show as keys after the keyboard shortcuts and have the same remove cross in edit mode. */ alternatives?: readonly UiHotkeyAlternative[];
+    onremovealternative?(key: string): void;
+    /** Listens for other input types while a new shortcut is recorded. start gets a done callback that the host calls after it assigned the input; stop ends the listening. */ capture?: { start(done: () => void): void; stop(): void };
+    /** Text of the recording key; "Press keys" by default. */ recordingText?: string;
     /** Host translation; defaults to the KoMandir UI host. */ translate?: (text: string, values?: Record<string, string | number>) => string;
   } = $props();
   const host = useKomandirUiHost();
@@ -30,8 +35,12 @@
   const isDefault = $derived(!defaults || defaults.length === bindings.length && defaults.every((shortcut, idx) => shortcutSignature(shortcut) === shortcutSignature(bindings[idx]!)));
 
   function keys(shortcut: KeyboardShortcut): string[] { return formatShortcut(shortcut).split("+").map(part => part || "+"); }
-  async function startRecording(target: number | null = null) { pending = null; replacing = target; recording = true; await tick(); root?.querySelector<HTMLElement>(".shortcut-recording")?.focus({ preventScroll: true }); }
-  function stopRecording() { recording = false; replacing = null; pending = null; }
+  async function startRecording(target: number | null = null) {
+    pending = null; replacing = target; recording = true;
+    if (target === null) capture?.start(() => { if (recording) stopRecording(); });
+    await tick(); root?.querySelector<HTMLElement>(".shortcut-recording")?.focus({ preventScroll: true });
+  }
+  function stopRecording() { if (recording && replacing === null) capture?.stop(); recording = false; replacing = null; pending = null; }
   function remove(idx: number) { onchange(bindings.filter((_, position) => position !== idx)); }
   function keyDown(event: KeyboardEvent) {
     if (!recording) return;
@@ -58,7 +67,7 @@
     view.addEventListener("keydown", keyDown, true);
     view.addEventListener("keyup", keyUp, true);
     view.addEventListener("blur", blur);
-    return () => { view.removeEventListener("keydown", keyDown, true); view.removeEventListener("keyup", keyUp, true); view.removeEventListener("blur", blur); };
+    return () => { view.removeEventListener("keydown", keyDown, true); view.removeEventListener("keyup", keyUp, true); view.removeEventListener("blur", blur); if (recording) stopRecording(); };
   });
 </script>
 
@@ -70,7 +79,7 @@
     <span class="shortcut-binding">
       {#if recording && replacing === idx}
         <!-- svelte-ignore a11y_no_noninteractive_tabindex (The recording key takes focus so the keys go to it and Escape cancels.) -->
-        <span class="shortcut-recording" tabindex="0" role="status" aria-live="polite"><UiKeycap text={message("Press keys")} tone="red" pulsing /></span>
+        <span class="shortcut-recording" tabindex="0" role="status" aria-live="polite"><UiKeycap text={recordingText ?? message("Press keys")} tone="red" pulsing /></span>
         <UiButton variant="icon" filled={false} class="shortcut-action shortcut-remove" label={message("Cancel")} onclick={stopRecording}>{@render glyph(icons.undo)}</UiButton>
       {:else}
         {#if editing}
@@ -83,17 +92,23 @@
       {/if}
     </span>
   {/each}
+  {#each alternatives as alternative (alternative.key)}
+    <span class="shortcut-binding" title={alternative.title}>
+      <span class="shortcut-chord" aria-label={alternative.title ? `${alternative.text}, ${alternative.title}` : alternative.text}><UiKeycap text={alternative.text} tone={conflict ? "red" : "light"} /></span>
+      {#if editing}<UiButton variant="icon" filled={false} class="shortcut-action shortcut-remove" label={message("Remove {shortcut}", { shortcut: alternative.text })} disabled={disabled || recording} onclick={() => onremovealternative?.(alternative.key)}>{@render glyph(icons.close)}</UiButton>{/if}
+    </span>
+  {/each}
   {#if recording && replacing === null}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (The recording key takes focus so the keys go to it and Escape cancels.) -->
-    <span class="shortcut-binding is-recording"><span class="shortcut-recording" tabindex="0" role="status" aria-live="polite"><UiKeycap text={message("Press keys")} tone="red" pulsing /></span><UiButton variant="icon" filled={false} class="shortcut-action shortcut-remove" label={message("Cancel")} onclick={stopRecording}>{@render glyph(icons.undo)}</UiButton></span>
-  {:else if !recording && !bindings.length}
+    <span class="shortcut-binding is-recording"><span class="shortcut-recording" tabindex="0" role="status" aria-live="polite"><UiKeycap text={recordingText ?? message("Press keys")} tone="red" pulsing /></span><UiButton variant="icon" filled={false} class="shortcut-action shortcut-remove" label={message("Cancel")} onclick={stopRecording}>{@render glyph(icons.undo)}</UiButton></span>
+  {:else if !recording && !bindings.length && !alternatives.length}
     <button type="button" class="shortcut-key-button" aria-label={message("Add shortcut")} {disabled} onclick={() => startRecording()}><UiKeycap text={message("+ hotkey")} /></button>
     {#if editing && !isDefault && defaults}<UiButton variant="icon" filled={false} class="shortcut-action shortcut-reset" label={message("Reset to default")} {disabled} onclick={() => onchange([...defaults])}>{@render glyph(icons.restore)}</UiButton>{/if}
   {:else if !recording && editing}
     <button type="button" class="shortcut-key-button" aria-label={message("Add shortcut")} {disabled} onclick={() => startRecording()}><UiKeycap text="+" /></button>
     {#if !isDefault && defaults}<UiButton variant="icon" filled={false} class="shortcut-action shortcut-reset" label={message("Reset to default")} {disabled} onclick={() => onchange([...defaults])}>{@render glyph(icons.restore)}</UiButton>{/if}
   {/if}
-  {#if !recording && (bindings.length || editing || !isDefault)}
+  {#if !recording && (bindings.length || alternatives.length || editing || !isDefault)}
     <UiButton variant="icon" filled={false} class="shortcut-action shortcut-edit" label={message("Edit shortcuts")} aria-pressed={editing} {disabled} onclick={() => editing = !editing}>{@render glyph(icons.pencil)}</UiButton>
   {/if}
 </div>

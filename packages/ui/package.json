@@ -54,6 +54,7 @@
     "./UiRowSweepHandle.svelte": "./src/UiRowSweepHandle.svelte",
     "./UiSegmentedControl.svelte": "./src/UiSegmentedControl.svelte",
     "./shortcut-codec.ts": "./src/shortcut-codec.ts",
+    "./hotkey-alternative.ts": "./src/hotkey-alternative.ts",
     "./UiHotkeyHint.svelte": "./src/UiHotkeyHint.svelte",
     "./UiSplitButton.svelte": "./src/UiSplitButton.svelte",
     "./UiSvgIcon.svelte": "./src/UiSvgIcon.svelte",
