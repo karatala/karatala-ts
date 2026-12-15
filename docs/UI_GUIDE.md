@@ -4,26 +4,27 @@ Owner: karatala-ts owns package contracts, reusable controls and the live catalo
 
 ## Choose an existing control
 
-The complete prepared list is the explicit exports in [ui-rachana](../packages/ui-rachana/package.json), [ui-komandir](../packages/ui/package.json) and [ui-bootstrap](../packages/ui-bootstrap/README.md), with provenance and a live page for each component. The generated [catalog](../demo/src/catalog.json) drives /guide, individual pages and family comparisons. Do not maintain a second handwritten full registry.
+The complete prepared list is the explicit exports in [ui](../packages/ui/package.json), [ui-rachana](../packages/ui-rachana/package.json) and [ui-bootstrap](../packages/ui-bootstrap/README.md), with provenance and a live page for each component. Public Svelte controls use the Ui prefix in filenames, exports and component identifiers. Hotkey assignment uses UiHotkeyEditor; hints use UiHotkeyHint. Native HTML names stay unchanged. The generated [catalog](../demo/src/catalog.json) drives /guide, individual pages and family comparisons. Do not maintain a second handwritten full registry.
 
 New features use a listed control and its existing props, size, spacing, icon scale and states. Do not copy its implementation into a feature. Plain layout markup may arrange controls. Shravanam has no approved local control variants; use the prepared Rachana/KoMandir packages there.
 
 | Task | Start with | Keep explicit |
 | --- | --- | --- |
-| Action or icon action | UiButton; UiButton (`icon` for icon-only) | Accessible label, disabled state, command callback |
+| Action or icon action | @karatala/ui/UiButton.svelte (`variant="icon"` for icon-only) | Accessible label, disabled state, command callback |
 | Boolean or mixed choice | UiCheckboxButton, UiSwitch; UiCheckButton, UiRowSweepHandle, UiSwitch | Mixed state, caption and application value |
 | Bounded number | UiNumberStepper (KoMandir) or UiNumberStepper (Rachana) | One shared field: min/max/step, commit timing and suffix after the number inside the control |
 | Text, search, time or multiline value | UiTextInput, UiTextArea, UiField | Form label, native attributes, draft and validation owner |
 | Document, subtitle or script editor | KoMandir UiTextEditor | Plain strings, lazy local Monaco engine/worker/theme, draft history, validation and persistence owned by the host |
 | Step, wheel or slider value | UiStepControl, UiValueControl, UiWheelButton, UiPositionSlider | Immediate/committed updates, reset and cancellation |
 | Segment or page choice | UiSegmentedButton/Control/Group; UiSegmentedControl/UiTabSurface | Both variants are allowed. Preserve keyboard and repeat-selection contracts. |
-| UiDropdown or grid | UiSelect, UiComboButton, UiZoomSelect; UiDropdown | Value type, disabled options, pointer focus and unchanged-value behavior |
-| Window or popup | ModalDialog, UiMiniPopup; UiWindowDialog, UiMiniPopup, UiConfirmPopover | Modal/nonmodal focus, nested Escape, trigger return and optional application geometry |
+| Dropdown or grid | UiSelect, UiComboButton, UiZoomSelect; UiDropdown | Value type, disabled options, pointer focus and unchanged-value behavior |
+| Window or popup | UiModalDialog, UiMiniPopup; UiWindowDialog, UiMiniPopup, UiConfirmPopover | Modal/nonmodal focus, nested Escape, trigger return and optional application geometry |
 | Context menu | UiContextMenu; UiContextMenu, UiContextSubmenu, UiContextAction | Application commands, one overlay stack and keyboard opening |
 | Help and key hints | UiHelp, UiTooltip, UiKeycap, UiHotkeyHint; UiHelpButton, UiTooltip, UiKeycap, UiHotkeyHint | Automatic hint, explicit longer help and the correct shortcut save policy |
+| Hotkey assignment | UiHotkeyEditor | Bindings, defaults, conflicts, translation and persistence owned by the application |
 | Color or icon | KoMandir UiColorPicker; UiColorPicker for a Rachana host; UiIconPicker; UiIcon/UiIcon/UiSvgIcon | Commit/cancel, authored viewBox, catalog and cancellable loaders |
 | Table or list | Existing data-table/menu-list/presentation CSS; UiDataTable, UiTableRow, UiColumnHeader, UiRowSweepHandle, UiPathLabel, UiFileDate | Selection, sorting, row commands, permissions and content remain application-owned |
-| UiLoading, notice or emergency UI | UiLoading; UiMessageBar/UiNotification; ui-bootstrap | Lifecycle, reserved status space and recovery independent of Svelte when needed |
+| Loading, notice or emergency UI | UiLoading; UiMessageBar/UiNotification; ui-bootstrap | Lifecycle, reserved status space and recovery independent of Svelte when needed |
 
 Other prepared layout, favorite, filter, resize and timeline controls remain listed on /guide. Compositions that depend on music, playback, file operations or editor state stay in their application until a concrete reusable boundary exists.
 
