@@ -4,6 +4,7 @@
   import "./button.css";
   import UiIcon from "./UiIcon.svelte";
   import { releasePointerFocus } from "@karatala/karatala-ts/dom-input";
+  import { hasButtonSurface } from "./button-surface.ts";
 
   type Props = {
     label?: string;
@@ -57,7 +58,9 @@
   }: Props = $props();
   const tooltip = $derived((title ?? label ?? "").trim() === text?.trim() ? undefined : title ?? label);
   const hasCaption = $derived(variant !== "icon" && !!(text || children && !path && !iconUrl));
-  const hasFill = $derived(variant === "unstyled" || variant === "row" ? false : filled ?? (tone !== "close" && (hasCaption || tone !== "default")));
+  // Inside a joined group the group gives every button a surface, so an icon-only button is filled there too.
+  const inSurface = hasButtonSurface();
+  const hasFill = $derived(variant === "unstyled" || variant === "row" ? false : filled ?? (tone !== "close" && (inSurface || hasCaption || tone !== "default")));
   const classes = $derived(variant === "row" ? `ui-row-button is-row ${className}` : `${variant === "unstyled" ? "" : "ui-button"} is-${variant} is-${tone} is-${shape} ${variant === "icon" ? "ui-icon-button" : ""} ${!hasFill ? "ui-button-ghost" : ""} ${tone === "close" ? "ui-close-button" : ""} ${hasFill ? "is-filled" : ""} ${flat ? "ui-button-flat is-flat" : ""} ${className}`);
   const controlSize = $derived(typeof size === "number" && Number.isFinite(size) ? Math.max(20, Math.min(64, size)) : undefined);
   const glyphSize = $derived(typeof iconSize === "number" && Number.isFinite(iconSize) ? Math.max(12, Math.min(48, iconSize)) : undefined);

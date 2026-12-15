@@ -96,6 +96,9 @@
   .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:is([aria-pressed="true"], [aria-current="page"]):not(:disabled)) { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
   .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:is([aria-pressed="true"], [aria-current="page"]):hover:not(:disabled)) { background: color-mix(in srgb, var(--karatala-color-accent) 82%, #fff); }
   .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:active:not(:disabled)) { transform: none; box-shadow: none; }
+  /* Vertical tabs rise sideways: 2 px to the left, away from the content on their right, with the 2 px edge on their right side. */
+  .ui-segmented-control.is-vertical:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:hover:not(:disabled)) { transform: translateX(-2px); box-shadow: 2px 0 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
+  .ui-segmented-control.is-vertical:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:hover:not(:disabled)::after) { top: 0; bottom: 0; left: auto; right: -2px; width: 2px; height: auto; animation: none; }
   @media (prefers-reduced-motion: reduce) { .ui-segmented-control > :global(.ui-button.ui-segmented-button) { transition: none; } }
   .has-swipe { touch-action: pan-y; user-select: none; }
   .ui-segmented-control.is-fill-width { width: 100%; }

@@ -1,6 +1,10 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { provideButtonSurface } from "@karatala/ui/button-surface.ts";
   let { label, children, appearance = "default", gap, class: className = "" }: { label: string; children: Snippet; appearance?: "default" | "plain" | "primary"; gap?: number; class?: string } = $props();
+  // The group draws one surface for its buttons (not plain), so UiButton fills icon-only buttons inside it.
+  // svelte-ignore state_referenced_locally
+  provideButtonSurface(appearance !== "plain");
 </script>
 
 <!-- A default group holds separate actions, so its buttons rise like keys; inside a tool container (palette, toolbar) they follow the tool kind. -->
