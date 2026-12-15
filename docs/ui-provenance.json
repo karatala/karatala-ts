@@ -216,8 +216,8 @@
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",
     "sourcePath": "src/frontend/ui/UiSegmentedControl.svelte",
     "sourceSha256": "ef69b446ccdd4143efe562f77c3a82ad1a720801a915b505f970d9c99d0e732b",
-    "unchangedBytes": true,
-    "adaptation": "none"
+    "unchangedBytes": false,
+    "adaptation": "optional flat mode forwards the standard Button behavior; selection and keyboard handling are retained"
   },
   {
     "package": "ui-rachana",
