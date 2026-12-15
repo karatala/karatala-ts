@@ -86,7 +86,7 @@
         if (controller.signal.aborted) return;
         for (const [idx, result] of results.entries()) {
           if (result.status === "fulfilled") { rememberIconTheme(result.value); loaded.push(result.value); }
-          else themeError = message('Could not read icon theme "{name}". Check its files in Settings > UiIcon themes.', { name: batch[idx]!.name });
+          else themeError = message('Could not read icon theme "{name}". Check its files in Settings > Icon themes.', { name: batch[idx]!.name });
         }
         themes = [...loaded];
       }
@@ -152,7 +152,7 @@
 </script>
 
 <div class="icon-picker">
-  <span>{message("UiIcon")}</span>
+  <span>{message("Icon")}</span>
   <UiButton variant="icon" filled class="icon-picker-trigger" label={message("Choose icon")} {disabled} aria-haspopup="dialog" aria-expanded={Boolean(anchor)}
     title={value || fallback || message("Inherit")}
     onclick={event => {
@@ -181,7 +181,7 @@
         if (event.key === "ArrowDown") { event.preventDefault(); event.stopPropagation(); results?.querySelector("button")?.focus(); }
         if (event.key === "Enter") { event.preventDefault(); event.stopPropagation(); if (choices[0]) choose(choices[0].value); }
       }} />
-    <UiDropdown label={message("UiIcon category")} value={category} options={categories} disabled={loadingThemes || categories.length <= 1} onChange={value => { category = value; shown = 160; }} />
+    <UiDropdown label={message("Icon category")} value={category} options={categories} disabled={loadingThemes || categories.length <= 1} onChange={value => { category = value; shown = 160; }} />
     <div class="icon-picker-results" bind:this={results} role="group" aria-label={message("Available icons")} aria-busy={loading || loadingCache || loadingThemes}>
       {#each choices.slice(0, shown) as icon (icon.value)}
         <UiButton variant="icon" filled class="icon-picker-choice" label={icon.label} title={icon.group ? iconAssetGroupHint(icon.group, icon.label, message) : icon.value}
@@ -193,7 +193,7 @@
       {/each}
     </div>
     <UiButton disabled={!moreAvailable} aria-hidden={!moreAvailable} style={moreAvailable ? undefined : "visibility:hidden"} onclick={() => { shown += 160; if (shown > choices.length) cacheLimit = Math.min(4096, cacheLimit + 128); }}>{message("Show more")}</UiButton>
-    <input class="icon-picker-source" aria-label={message("UiIcon name or path")} placeholder="theme:papirus/icons/16x16/places/folder-yellow.svg / lucide:folder" value={source} spellcheck="false" maxlength="32776"
+    <input class="icon-picker-source" aria-label={message("Icon name or path")} placeholder="theme:papirus/icons/16x16/places/folder-yellow.svg / lucide:folder" value={source} spellcheck="false" maxlength="32776"
       oninput={event => { source = event.currentTarget.value; error = ""; }}
       onkeydown={event => {
         if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); event.stopPropagation(); choose(source); }

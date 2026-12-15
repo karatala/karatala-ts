@@ -17,6 +17,7 @@
 ## Local Contracts
 
 - Public Svelte controls use the Ui prefix in filenames, exports and component identifiers. Hotkey assignment uses UiHotkeyEditor and hints use UiHotkeyHint. Private helpers keep their focused names; native HTML tags are unchanged.
+- Component renames must preserve native key values such as "ContextMenu", translated message keys and ordinary interface captions. Check those strings separately from component identifiers.
 
 - Never import application source. Importing a package must not start services, request permissions or perform I/O.
 - Keep packages independently consumable. A DOM helper must not require Svelte, Bun, native bridges or Android tools at runtime.

@@ -67,7 +67,7 @@
   function release(event: PointerEvent) { clearHold(); if (suppressRelease) { event.preventDefault(); event.stopPropagation(); } }
   function click(event: MouseEvent) { if (suppressRelease) { event.preventDefault(); event.stopPropagation(); suppressRelease = false; } }
   function triggerKey(event: KeyboardEvent) {
-    if (event.key !== "UiContextMenu" && !(event.shiftKey && event.key === "F10") || !(event.target instanceof HTMLElement)) return;
+    if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10") || !(event.target instanceof HTMLElement)) return;
     if (openFromTrigger(event.target, true)) { event.preventDefault(); event.stopPropagation(); }
   }
   function run(action: ContextMenuCommand) { close(); if (keyboardOpened) origin?.focus({ preventScroll: true }); action.run(); }
