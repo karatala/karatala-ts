@@ -380,8 +380,14 @@
     if (open && event.target instanceof Node && !panel.contains(event.target)) close();
   }
 
+  function isMouseContext(event: MouseEvent) {
+    return !(event instanceof PointerEvent) || !event.pointerType || event.pointerType === "mouse";
+  }
+
   function contextMenu(event: MouseEvent) {
-    if (actions && event.target instanceof Node && container.contains(event.target) && (!(event instanceof PointerEvent) || !event.pointerType || event.pointerType === "mouse")) { close(); return; }
+    if (actions && event.target instanceof Node && container.contains(event.target) && isMouseContext(event)) { close(); return; }
+    // A mouse right click on the closed trigger reaches the shared tooltip, which pins the trigger hint. Touch holds keep their own gesture.
+    if (!open && event.target instanceof Node && container.contains(event.target) && isMouseContext(event)) return;
     if (event.target instanceof Node && (container.contains(event.target) || panel?.contains(event.target))) {
       event.preventDefault();
       event.stopPropagation();
@@ -528,7 +534,7 @@
         menu.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus();
       }
     }}
-    oncontextmenu={(event) => event.preventDefault()}>
+    oncontextmenu={(event) => { if (!isMouseContext(event) || open) event.preventDefault(); }}>
     {#if caption !== undefined}
       <span class="ui-combo-caption">{caption}</span>
       <span class="ui-combo-value">{currentOption?.label ?? centerText ?? value}</span>

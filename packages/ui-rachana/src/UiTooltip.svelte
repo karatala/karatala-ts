@@ -47,7 +47,7 @@
   }
 
   function show(element: HTMLElement | SVGElement, detailed = false, plain = false) {
-    if (!element.isConnected || !plain && element.closest(".ui-wheel-button, .ui-wheel-popup")) return close();
+    if (!element.isConnected || !plain && element.closest(".ui-wheel-button.has-actions, .ui-wheel-popup")) return close();
     target = element;
     flushSync(() => {
       text = element.getAttribute("data-ui-tooltip") ?? element.getAttribute("aria-description") ?? element.getAttribute("aria-label") ?? (touchGap ? element.textContent?.trim() || (element instanceof HTMLInputElement ? element.value : "") : "");
@@ -190,7 +190,8 @@
   function contextTooltip(event: MouseEvent) {
     if (event.defaultPrevented || hold || !(event.target instanceof Element)) return;
     const element = event.target.closest<HTMLElement>("button, [role=button]");
-    if (!element || element.closest("[data-hold-context], .ui-wheel-button, .ui-wheel-popup")) return;
+    // A wheel trigger without its own command card (no actions) pins its hint like any button; the open value popup keeps its own gestures.
+    if (!element || element.closest("[data-hold-context], .ui-wheel-button.has-actions, .ui-wheel-popup")) return;
     if (!element.getAttribute("data-ui-tooltip") && !element.getAttribute("title") && !element.getAttribute("data-ui-help") && !element.getAttribute("aria-description") && !element.getAttribute("aria-label")) return;
     event.preventDefault();
     if (target === element && text) { pinned = true; return; }
