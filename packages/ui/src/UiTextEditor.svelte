@@ -54,7 +54,7 @@
           automaticLayout: true, model: currentModel, readOnly: untrack(() => readOnly || disabled), theme: untrack(() => theme),
           fontFamily: style.fontFamily, fontSize, fontWeight: style.fontWeight, ariaLabel: untrack(() => label), placeholder: untrack(() => placeholder),
           minimap: { enabled: false }, wordWrap: "on", scrollBeyondLastLine: false, lineNumbers: untrack(() => ["plaintext", "markdown"].includes(language) ? "off" : "on"),
-          glyphMargin: false, folding: false, lineDecorationsWidth: 0, lineNumbersMinChars: 3,
+          glyphMargin: false, folding: false, lineDecorationsWidth: 10, lineNumbersMinChars: 3,
           padding: { top: 6, bottom: 6 }, scrollbar: { verticalScrollbarSize: 6, horizontalScrollbarSize: 6, useShadows: false },
           overviewRulerLanes: 0, overviewRulerBorder: false, hideCursorInOverviewRuler: true, renderLineHighlight: "none", roundedSelection: false, fixedOverflowWidgets: true,
         });
