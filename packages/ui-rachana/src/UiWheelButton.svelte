@@ -21,6 +21,7 @@
     caption,
     icon,
     neighbors = true,
+    columns,
     active = false,
     onpress,
     loop = false,
@@ -45,6 +46,8 @@
     icon?: string;
     /** Wheel only: show the previous and next values beside the current one. */
     neighbors?: boolean;
+    /** Grid menu: a fixed column count (columns={options.length} is one row). Without it the grid chooses its columns from the free space. */
+    columns?: number;
     /** Pressed (on) state of the trigger, for a wheel that is also an on/off switch. */
     active?: boolean;
     /** A plain click (no drag, no hold) calls onpress instead of stepping the value. Drag and hold still change the value. */
@@ -136,7 +139,7 @@
       const itemSize = rowHeight;
       const cell = measureComboMenuItems(menu, itemSize, valueWidth);
       const layout = chooseComboMenuLayout(triggerBounds, { left: leftEdge, top: topEdge, right: rightEdge, bottom: bottomEdge }, options.length, cell.width * scale, 4 * scale, 6 * scale, cell.height * scale);
-      menuColumns = layout.columns;
+      menuColumns = columns ? Math.max(1, Math.min(options.length, Math.round(columns))) : layout.columns;
       menu.style.setProperty("--combo-item-size", `${itemSize}px`);
       menu.style.setProperty("--combo-columns", String(menuColumns));
       menu.style.width = `${Math.min(valueWidth, menuColumns * cell.width + (menuColumns - 1) * 4 + 12)}px`;
@@ -145,8 +148,10 @@
       menu.style.maxHeight = `${layout.maxHeight / scale}px`;
       menu.scrollLeft = 0;
       const bounds = panel.getBoundingClientRect();
-      const desiredLeft = layout.side === "right" ? triggerBounds.right + 4 * scale : layout.side === "left" ? triggerBounds.left - 4 * scale - bounds.width : (triggerBounds.left + triggerBounds.right - bounds.width) / 2;
-      const desiredTop = layout.side === "bottom" ? triggerBounds.bottom + 4 * scale : layout.side === "top" ? triggerBounds.top - 4 * scale - bounds.height : (triggerBounds.top + triggerBounds.bottom - bounds.height) / 2;
+      // A fixed column count gives a wide row or a tall column: it opens above the trigger (below it when there is no room) instead of at its side.
+      const side = columns ? (triggerBounds.top - 4 * scale - bounds.height >= topEdge ? "top" : "bottom") : layout.side;
+      const desiredLeft = side === "right" ? triggerBounds.right + 4 * scale : side === "left" ? triggerBounds.left - 4 * scale - bounds.width : (triggerBounds.left + triggerBounds.right - bounds.width) / 2;
+      const desiredTop = side === "bottom" ? triggerBounds.bottom + 4 * scale : side === "top" ? triggerBounds.top - 4 * scale - bounds.height : (triggerBounds.top + triggerBounds.bottom - bounds.height) / 2;
       menuLeft = Math.max(leftEdge, Math.min(desiredLeft, rightEdge - bounds.width)) / scale;
       menuTop = Math.max(topEdge, Math.min(desiredTop, bottomEdge - bounds.height)) / scale;
       centerSelection(Math.max(0, currentIndex));
@@ -341,7 +346,8 @@
         onpress();
         return;
       }
-      if (inside) nextValue = (cycleOnClick ? cycleOption : position < 0.3 ? previousOption : position > 0.7 ? nextOption : undefined)?.value ?? null;
+      // Without visible neighbors a click has no previous or next value to step to: it opens the grid menu.
+      if (inside && (cycleOnClick || neighbors || !wheel)) nextValue = (cycleOnClick ? cycleOption : position < 0.3 ? previousOption : position > 0.7 ? nextOption : undefined)?.value ?? null;
     }
     const wasOpen = session.wasOpen;
     const moved = session.moved;
