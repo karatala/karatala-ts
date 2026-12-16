@@ -1,14 +1,17 @@
 import { afterAll, expect, test } from "bun:test";
 import { plugin } from "bun";
-import { compile } from "svelte/compiler";
+import { compile, compileModule } from "svelte/compiler";
 import { Window } from "happy-dom";
 
 const window = new Window();
-const names = ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "HTMLButtonElement", "SVGElement", "Element", "Node", "Text", "Comment", "Event", "MouseEvent", "PointerEvent", "FocusEvent", "KeyboardEvent", "ResizeObserver", "getComputedStyle"];
+const names = ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "HTMLButtonElement", "SVGElement", "Element", "Node", "Text", "Comment", "Event", "MouseEvent", "PointerEvent", "FocusEvent", "KeyboardEvent", "ResizeObserver", "MutationObserver", "requestAnimationFrame", "cancelAnimationFrame", "getComputedStyle"];
 const previous = new Map(names.map(name => [name, Object.getOwnPropertyDescriptor(globalThis, name)]));
 for (const name of names) Object.defineProperty(globalThis, name, { configurable: true, writable: true, value: Reflect.get(window, name) });
 plugin({ name: "text-input-tooltip", setup(build) {
   build.onLoad({ filter: /\.svelte$/ }, async ({ path }) => ({ contents: compile(await Bun.file(path).text(), { filename: path, generate: "client" }).js.code, loader: "js" }));
+  // The shared tooltip shows save errors through UiNotification, whose stack is a .svelte.ts rune module.
+  build.onLoad({ filter: /\.svelte\.ts$/ }, async ({ path }) => ({ contents: compileModule(new Bun.Transpiler({ loader: "ts" }).transformSync(await Bun.file(path).text()), { filename: path, generate: "client" }).js.code, loader: "js" }));
+  build.onLoad({ filter: /\.css$/ }, () => ({ contents: "export default {};", loader: "js" }));
 } });
 const { mount, unmount, flushSync } = await import("svelte");
 const InputFixture = (await import("./text-input-fixture.svelte")).default;
@@ -113,7 +116,7 @@ test("clicking the same help trigger again closes its pinned help", async () => 
 test("touch button hints leave a finger gap, consume only the held action, and preserve native text selection", async () => {
   const root = window.document.createElement("div");
   const swipe = window.document.createElement("div");
-  swipe.className = "swipe-action"; swipe.setAttribute("data-hold-action", "");
+  swipe.className = "swipe-action";
   const target = window.document.createElement("button"), input = window.document.createElement("textarea");
   target.setAttribute("aria-label", "Find comments"); target.textContent = "Find comments";
   input.setAttribute("aria-label", "Description");
