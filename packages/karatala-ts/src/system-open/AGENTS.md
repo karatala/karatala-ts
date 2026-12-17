@@ -12,6 +12,7 @@
 ## Local Contracts
 
 - Windows uses `rundll32 url.dll,FileProtocolHandler` and Explorer, macOS `open`, Linux `xdg-open`. Never `cmd /c start`.
+- File and folder commands accept only a full path: a Windows drive or network path, or a POSIX path from the root. Relative paths and addresses such as `ms-settings:` or `file:` throw, because the system openers would start them.
 - Explorer reveal uses the verbatim argument `/select,"C:\path"`. Links accept only http, https and mailto.
 
 ## Verification

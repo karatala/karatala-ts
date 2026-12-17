@@ -3,28 +3,30 @@ import { launchDetached } from "../process/index.ts";
 
 export interface SystemCommand { command: string; args: string[]; windowsVerbatimArguments?: boolean }
 
-function checkedPath(path: string): string {
-  if (!path || path.includes("\0")) throw new Error(`The path ${JSON.stringify(path)} is invalid. Use a full file or folder path, for example C:\\Music or /home/user/Music.`);
-  return path;
+/** The system openers also start links and shell addresses such as ms-settings:, so only full paths are accepted. */
+function checkPath(path: string, platform: string): void {
+  const windows = platform === "win32";
+  const full = windows ? /^(?:[a-z]:[\\/]|\\\\[^\\/]+[\\/][^\\/]+)/i : /^\//;
+  if (!full.test(path) || path.includes("\0")) throw new Error(`The path ${JSON.stringify(path)} is not a full path. Use a full file or folder path, for example ${windows ? "C:\\Music or \\\\server\\Music" : "/home/user/Music"}.`);
 }
 
 /** Opens a file or folder with its system association: Explorer association on Windows, open on macOS, xdg-open on Linux. Never uses cmd /c start. */
 export function openPathCommand(path: string, platform: string = process.platform): SystemCommand {
-  checkedPath(path);
+  checkPath(path, platform);
   if (platform === "win32") return { command: "rundll32.exe", args: ["url.dll,FileProtocolHandler", path] };
   return { command: platform === "darwin" ? "open" : "xdg-open", args: [path] };
 }
 
 /** Shows the contents of a folder in the system file manager. */
 export function openFolderCommand(path: string, platform: string = process.platform): SystemCommand {
-  checkedPath(path);
+  checkPath(path, platform);
   if (platform === "win32") return { command: "explorer.exe", args: [path] };
   return { command: platform === "darwin" ? "open" : "xdg-open", args: [path] };
 }
 
 /** Shows the parent folder with the item selected. Linux file managers have no common select option, so Linux opens the parent folder. */
 export function revealPathCommand(path: string, platform: string = process.platform): SystemCommand {
-  checkedPath(path);
+  checkPath(path, platform);
   // Explorer reads /select,"C:\path" literally; a fully quoted "/select,C:\path" argument opens Documents instead.
   if (platform === "win32") return { command: "explorer.exe", args: [`/select,"${path.replace(/"/g, "")}"`], windowsVerbatimArguments: true };
   if (platform === "darwin") return { command: "open", args: ["-R", path] };

@@ -17,6 +17,15 @@ describe("system-open commands", () => {
     expect(openUrlCommand("https://example.com/a b", "win32").args[1]).toBe("https://example.com/a%20b");
     expect(() => openUrlCommand("file:///C:/x.exe", "win32")).toThrow("http, https or mailto");
     expect(() => openUrlCommand("not a link", "linux")).toThrow("is invalid");
-    expect(() => openPathCommand("", "win32")).toThrow("is invalid");
+    expect(() => openPathCommand("", "win32")).toThrow("is not a full path");
+  });
+  test.each(["C:\\Music", "c:/Music/a.mp3", "\\\\server\\share\\a.mp3"])("full Windows path %s is accepted", path => {
+    expect(openPathCommand(path, "win32").args[1]).toBe(path);
+  });
+  test.each(["ms-settings:display", "shell:startup", "file:///C:/x.exe", "https://example.com", "C:", "C:x.exe", "x.exe", "..\\x.exe", "\\Windows", "\\\\server", "/home/user", "C:\\a\0b"])("Windows rejects %j", path => {
+    for (const command of [openPathCommand, openFolderCommand, revealPathCommand]) expect(() => command(path, "win32")).toThrow("C:\\Music");
+  });
+  test.each(["", "mailto:a@b.c", "file:///x", "x", "./x", "-R", "C:\\Music"])("macOS and Linux reject %j", path => {
+    for (const platform of ["darwin", "linux"]) for (const command of [openPathCommand, openFolderCommand, revealPathCommand]) expect(() => command(path, platform)).toThrow("/home/user/Music");
   });
 });
