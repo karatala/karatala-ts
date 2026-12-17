@@ -9,6 +9,7 @@ Shared non-UI logic for karatala applications. One dependency, one import path p
 | Import path | Module |
 | --- | --- |
 | `@karatala/karatala-ts/date-format` | [Date and time pattern](src/date-format/README.md) |
+| `@karatala/karatala-ts/atomic-write` | [Safe replacement of one file](src/atomic-write/README.md) |
 | `@karatala/karatala-ts/dom-input` | [Pointer focus, hover owner, native context menu suppression](src/dom-input/README.md) |
 | `@karatala/karatala-ts/browser-files` | [Browser picker and drop capture](src/browser-files/README.md) |
 | `@karatala/karatala-ts/offline-shell` | [Shell worker generators](src/offline-shell/README.md) |

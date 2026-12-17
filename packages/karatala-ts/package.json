@@ -8,6 +8,7 @@
   "exports": {
     "./date-format": "./src/date-format/index.ts",
     "./format": "./src/format/index.ts",
+    "./atomic-write": "./src/atomic-write/index.ts",
     "./process": "./src/process/index.ts",
     "./system-open": "./src/system-open/index.ts",
     "./file-dialog": "./src/file-dialog/index.ts",

@@ -24,6 +24,7 @@
 
 - `src/date-format/AGENTS.md`: common date and time pattern variables and rendering.
 - `src/format/AGENTS.md`: size and duration text.
+- `src/atomic-write/AGENTS.md`: safe replacement of one file.
 - `src/process/AGENTS.md`: helper programs with hidden console, limits and process tree stop.
 - `src/system-open/AGENTS.md`: open files, folders and links with the system association; reveal in the file manager.
 - `src/file-dialog/AGENTS.md`: system folder and file chooser without PowerShell; Windows part needs Bun.
