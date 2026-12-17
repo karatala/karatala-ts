@@ -377,10 +377,12 @@
   {@const marks = precisionMarkPositions(precision?.markers ?? [], range, ruler === "fine")}
   {@const nearest = ruler === "fine" ? closestPrecisionMark(marks, displayedValue) : undefined}
   <div class="position-ruler" class:coarse-ruler={ruler === "coarse"}>
-    <div class="ruler-heading">
-      <span>{caption}</span>
-      <output class="ruler-value">{precision?.formatValue(displayedValue)}</output>
-    </div>
+    {#if !overlay}
+      <div class="ruler-heading">
+        <span>{caption}</span>
+        <output class="ruler-value">{precision?.formatValue(displayedValue)}</output>
+      </div>
+    {/if}
     <div class="ruler-track">
       <div class="ruler-ticks" aria-hidden="true">
         {#each ticks as tick}<span class:major-tick={tick.major} style:left={`${tick.position}%`}></span>{/each}
@@ -415,7 +417,7 @@
         onpointercancel={pointerCancel}
         onlostpointercapture={pointerCancel} />
     </div>
-    <div class="ruler-endpoints" class:precision-scale={ruler === "fine"}><span>{precision?.formatValue(range.min)}</span><span>{precision?.formatValue(range.max)}</span></div>
+    {#if !overlay || ruler === "coarse"}<div class="ruler-endpoints" class:precision-scale={ruler === "fine"}><span>{precision?.formatValue(range.min)}</span><span>{precision?.formatValue(range.max)}</span></div>{/if}
     {#if ruler === "fine" && precision?.markers?.length}
       <div class="ruler-marker-label" id={`${popupId}-marker`}>
         {#if nearest}
@@ -436,7 +438,11 @@
   <div use:portal={input} bind:this={previewPanel} id={popupId} class="position-preview" class:precision-panel={precisionOpen} class:overlay-panel={overlay && precisionOpen} class:cancel-armed={cancelArmed} role={precisionOpen ? "dialog" : "presentation"} aria-label={precisionOpen ? precision.label : undefined} data-application-menu={precisionOpen ? "" : undefined} style:left={`${previewLeft}px`} style:top={`${previewTop}px`} style:visibility={previewPlaced ? "visible" : "hidden"}>
     {#if precisionOpen && fineWindow}
       {#if overlay}
-        {@render cancelAction()}
+        <!-- One header row: Cancel in the middle and the one draft time at the right. -->
+        <div class="overlay-head">
+          {@render cancelAction()}
+          <output class="ruler-value overlay-value">{precision.formatValue(displayedValue)}</output>
+        </div>
         {@render rulerTrack("fine", precision.label, fineWindow)}
         {@render rulerTrack("coarse", coarseCaption, fullRange)}
       {:else}
@@ -460,16 +466,17 @@
   .precision-panel { display: grid; pointer-events: auto; gap: 8px; padding: 10px 12px; white-space: normal; touch-action: none; }
   .position-ruler { display: grid; min-width: 0; gap: 1px; }
   .coarse-ruler { border-bottom: 1px solid color-mix(in srgb, currentColor 13%, transparent); padding-bottom: 6px; }
-  .overlay-panel { gap: 7px; padding: 8px 0 9px; background: var(--ui-canvas, var(--ui-menu-surface, var(--ui-control-surface, var(--karatala-color-control)))); color: var(--ui-text, var(--karatala-color-text)); }
+  .overlay-panel { gap: 4px; padding: 6px 0; background: var(--ui-canvas, var(--ui-menu-surface, var(--ui-control-surface, var(--karatala-color-control)))); color: var(--ui-text, var(--karatala-color-text)); }
   .overlay-panel .position-ruler { margin-left: var(--precision-track-inset, 12px); width: var(--precision-track-width, calc(100% - 24px)); }
   .overlay-panel .coarse-ruler { border-bottom: none; padding-bottom: 0; }
-  .overlay-panel .precision-cancel { justify-self: center; max-width: calc(100% - 24px); }
-  .overlay-panel .precision-cancel :global(.ui-button) { min-height: 26px; }
-  .overlay-panel .ruler-heading { min-height: 16px; }
+  .overlay-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; padding-inline: 12px; }
+  .overlay-panel .precision-cancel { grid-column: 2; }
+  .overlay-panel .precision-cancel :global(.ui-button) { min-height: 24px; }
+  .overlay-value { grid-column: 3; justify-self: end; }
   .ruler-heading, .ruler-endpoints { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; line-height: 1.2; }
   .ruler-heading { min-height: 18px; font-size: 12px; }
-  .ruler-value { flex: none; color: var(--ui-accent-text, var(--ui-text, var(--karatala-color-text))); font-size: 14px; font-weight: 600; }
-  .ruler-endpoints { color: var(--ui-text-muted, var(--karatala-color-muted)); font-size: 10px; }
+  .ruler-value { flex: none; color: var(--ui-accent-text, var(--ui-text, var(--karatala-color-text))); font-size: var(--ui-font-heading, 14px); font-weight: 600; }
+  .ruler-endpoints { color: var(--ui-text-muted, var(--karatala-color-muted)); font-size: var(--ui-font-small, 11px); }
   .ruler-track { display: grid; position: relative; min-width: 0; }
   .ruler-ticks { position: absolute; inset: auto 8px 5px; height: 7px; pointer-events: none; color: var(--ui-text-muted, var(--karatala-color-muted)); }
   .ruler-ticks > span { position: absolute; bottom: 0; width: 1px; height: 4px; background: currentColor; opacity: .65; }
@@ -501,7 +508,7 @@
   .position-slider:disabled { cursor: default; opacity: .5; }
   .position-slider.has-precision { touch-action: none; }
   .ruler-slider { position: relative; height: 34px; padding-bottom: 6px; touch-action: none; }
-  .overlay-panel .ruler-slider { height: 35px; padding-bottom: 9px; }
+  .overlay-panel .ruler-slider { height: 30px; padding-bottom: 6px; }
   .overlay-panel .coarse-ruler .ruler-track { padding-bottom: 10px; }
   .overlay-panel .coarse-ruler .ruler-slider { height: 24px; padding-bottom: 0; }
 </style>

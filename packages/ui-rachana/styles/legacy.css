@@ -413,6 +413,8 @@
 [data-appearance="rachana-dark"] .ui-button.is-close:is(:hover:where([data-ui-hover="true"] *), :focus-visible):not(:disabled) svg { filter: var(--ui-close-filter); }
 [data-appearance="rachana-dark"] .ui-slider { min-width: 58px; }
 [data-appearance="rachana-dark"] .shell-menu { width: auto; padding: 4px; overflow: hidden auto; }
+/* A context menu keeps its content width. With auto width it shrinks near the right edge, and each new placement makes it a little wider, so it crawled in from the edge. */
+[data-appearance="rachana-dark"] .shell-menu.ui-context-surface { width: max-content; }
 [data-appearance="rachana-dark"] .status-metronome-volume.ui-slider { width: 72px; }
 [data-appearance="rachana-dark"] .ui-dial-button, [data-appearance="rachana-dark"] .ui-dial-button:hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-dial-button:focus-visible, [data-appearance="rachana-dark"] .ui-dial-button:active { padding: 0; background: transparent; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
 [data-appearance="rachana-dark"] .ui-dial-button:focus-visible .ui-dial-ring { filter: drop-shadow(0 0 calc(4px * var(--ui-glow-strength, var(--karatala-glow-strength))) var(--control-color)); }
