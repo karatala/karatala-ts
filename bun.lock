@@ -42,6 +42,9 @@
     "packages/ui": {
       "name": "@karatala/ui",
       "version": "0.1.0",
+      "devDependencies": {
+        "happy-dom": "20.14.5",
+      },
       "peerDependencies": {
         "@karatala/karatala-ts": "*",
         "monaco-editor": "^0.56.0",

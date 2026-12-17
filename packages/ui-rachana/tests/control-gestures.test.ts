@@ -46,7 +46,9 @@ test("repeating a menu trigger closes on click while another trigger opens its o
     press(second); click(second);
     expect(menu()?.textContent?.trim()).toBe("Second");
     press(state.root);
-    expect(menu()).toBeNull();
+    // An outside press closes the menu in a microtask, after other listeners can cancel it.
+    await Promise.resolve(); flushSync();
+    expect(menu() === null).toBe(true);
   } finally { await state.close(); }
 });
 

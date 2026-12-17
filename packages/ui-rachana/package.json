@@ -67,6 +67,10 @@
     "@karatala/ui": "*",
     "svelte": "^5.46.4"
   },
+  "scripts": {
+    "test": "bun --conditions=browser test --isolate ./tests",
+    "check": "bun run --cwd ../../demo svelte-check --tsconfig ../packages/ui-rachana/tsconfig.json"
+  },
   "devDependencies": {
     "happy-dom": "20.14.5"
   }

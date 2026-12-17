@@ -3,7 +3,7 @@ import { Window } from "happy-dom";
 // Svelte caches its window on first DOM initialization. Keep one window across
 // these mounted gesture suites while each fixture owns and unmounts its root.
 const window = new Window();
-const names = ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "HTMLButtonElement", "HTMLMediaElement", "Element", "Node", "Text", "Comment", "Event", "MouseEvent", "PointerEvent", "KeyboardEvent", "ResizeObserver", "getComputedStyle"];
+const names = ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "HTMLButtonElement", "HTMLMediaElement", "Element", "Node", "Text", "Comment", "Event", "MouseEvent", "PointerEvent", "KeyboardEvent", "ResizeObserver", "requestAnimationFrame", "cancelAnimationFrame", "innerWidth", "innerHeight", "getComputedStyle"];
 const captures = new WeakMap<HTMLElement, number>();
 window.HTMLElement.prototype.setPointerCapture = function(pointerId: number) { captures.set(this, pointerId); };
 window.HTMLElement.prototype.hasPointerCapture = function(pointerId: number) { return captures.get(this) === pointerId; };

@@ -55,6 +55,8 @@
 
 ## Verification
 
+- From this folder, `bun run test` runs all tests with a separate global object for each file (--isolate), because the suites install their own DOM and compiler plugin. `bun run check` type-checks the package with the svelte-check copy of the demo. Both scripts need the installed workspace.
+- `tests/window-stack.test.ts` checks stacked UiModalDialog windows: Escape closes only the top one, menus, shortcut recorders and pinned tooltips take Escape first, Tab stays in the top window, and the page is inert only while a modal window is open. happy-dom has no layout, so visibility by size is not checked.
 - Declare DOM test dependencies in this package. Do not rely on a consuming application's node_modules; happy-dom uses the same pinned version as the other shared DOM tests.
 - The control-gestures and swipe-action suites use gesture-test-dom.ts to install one cached HappyDOM window, matching Svelte's cached window owner. Each fixture mounts and unmounts its own root; each suite restores global descriptors and clears pending DOM tasks. Do not replace that window per file or blur/resize events can target the wrong runtime listener.
 - Record copied source, consumer connection and runtime checks separately. Run installation/build/device checks only when requested.

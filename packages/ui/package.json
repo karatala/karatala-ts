@@ -79,6 +79,13 @@
     "./color-picker-core.svelte": "./src/internal/ColorPickerCore.svelte",
     "./UiTextEditor.svelte": "./src/UiTextEditor.svelte"
   },
+  "scripts": {
+    "test": "bun test ./tests/application-icon.test.ts && bun --conditions=browser test --isolate --path-ignore-patterns=\"**/application-icon.test.ts\" ./tests",
+    "check": "bun run --cwd ../../demo svelte-check --tsconfig ../packages/ui/tsconfig.json"
+  },
+  "devDependencies": {
+    "happy-dom": "20.14.5"
+  },
   "peerDependencies": {
     "svelte": "^5.46.4",
     "@karatala/karatala-ts": "*",

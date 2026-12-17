@@ -1,6 +1,6 @@
 <script lang="ts">
   import UiSwipeAction from "../src/UiSwipeAction.svelte";
-  import UiButton from "../src/UiButton.svelte";
+  import UiButton from "@karatala/ui/UiButton.svelte";
   let { report, multi = false, primary = "enabled" }: { report: (action: string) => void; multi?: boolean; primary?: "enabled" | "disabled" | "button" } = $props();
   const path = "M3 3h18v18H3z";
   const rightActions = $derived(multi ? [
