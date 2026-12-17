@@ -364,10 +364,8 @@
 [data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button { background: transparent; }
 [data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:is(:focus-visible, [aria-pressed="true"], [aria-expanded="true"]) { color: var(--ui-accent, var(--karatala-color-focus)); background: transparent; text-shadow: var(--ui-active-glow); }
 [data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:not(.ui-button-ghost):is(:focus-visible, [aria-pressed="true"], [aria-expanded="true"]) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
-@media (hover: hover) and (pointer: fine) {
-  [data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-accent, var(--karatala-color-focus)); background: transparent; text-shadow: var(--ui-hover-glow); }
-  [data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:not(.ui-button-ghost):hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
-}
+[data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-accent, var(--karatala-color-focus)); background: transparent; text-shadow: var(--ui-hover-glow); }
+[data-appearance="rachana-dark"] :is(.status-input-panels, .workspace-display-settings) .ui-button:not(.ui-button-ghost):hover:where([data-ui-hover="true"] *):not(:disabled) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
 [data-appearance="rachana-dark"] .ui-combo-button { position: relative; display: inline-flex; }
 [data-appearance="rachana-dark"] .ui-combo-trigger { touch-action: none; user-select: none; }
 [data-appearance="rachana-dark"] .ui-combo-options { display: block; box-sizing: border-box; position: fixed; inset: auto; z-index: 150; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); margin: 0; padding: 6px; overflow: auto; color: var(--ui-text, var(--karatala-color-text)); background: var(--ui-menu-surface, var(--karatala-color-popup)); border: none; border-radius: 5px; box-shadow: 0 6px 20px rgb(0 0 0 / 45%); pointer-events: auto; overscroll-behavior: contain; }
@@ -379,9 +377,7 @@
 [data-appearance="rachana-dark"] .ui-combo-options:not(.is-list) .ui-combo-option:not(.is-current, .is-selected, :focus-visible, :hover:where([data-ui-hover="true"] *)) { background: transparent; }
 [data-appearance="rachana-dark"] .ui-combo-option.is-current { color: #fff; background: var(--ui-segment-active, var(--karatala-color-segment-active)); }
 [data-appearance="rachana-dark"] .ui-combo-option.is-selected:not(.is-current) { color: var(--ui-control-hover-text); background: var(--ui-segment-hover, var(--karatala-color-segment-hover)); }
-@media (hover: hover) and (pointer: fine) {
-  [data-appearance="rachana-dark"] .ui-combo-option:hover:where([data-ui-hover="true"] *):not(.is-current) { color: var(--ui-control-hover-text); background: var(--ui-segment-hover, var(--karatala-color-segment-hover)); }
-}
+[data-appearance="rachana-dark"] .ui-combo-option:hover:where([data-ui-hover="true"] *):not(.is-current) { color: var(--ui-control-hover-text); background: var(--ui-segment-hover, var(--karatala-color-segment-hover)); }
 [data-appearance="rachana-dark"] .ui-combo-button.is-wheel .ui-combo-trigger { width: 36px; min-width: 36px; height: 36px; padding: 3px; background: var(--ui-segment-surface, var(--karatala-color-segment)); border: none; border-radius: 4px; box-shadow: none; }
 [data-appearance="rachana-dark"] .ui-wheel-button.is-wheel .ui-combo-trigger { position: relative; width: 30px; min-width: 30px; height: 48px; padding: 0; overflow: hidden; color: var(--ui-control-text); background: var(--ui-subtle-surface); border: none; border-radius: 6px; box-shadow: none; }
 [data-appearance="rachana-dark"] .ui-wheel-button.is-wheel .ui-wheel-strip { position: absolute; top: 50%; left: 50%; display: flex; flex-direction: column; width: 100%; height: 60px; transform: translate(-50%, -50%); mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 60%, transparent); pointer-events: none; }
@@ -444,9 +440,7 @@
 [data-appearance="rachana-dark"] .ui-segmented-control:not(:where(.command-palette *)) .ui-button.ui-segmented-button.is-icon:not(:disabled) :is(svg, .ui-raster-icon) { opacity: 1; }
 :is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:not(.is-filled):hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-control-hover-text); background: var(--ui-segment-hover, var(--karatala-color-segment-hover)); text-shadow: none; }
 :is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:is([aria-pressed="true"], [aria-current="page"]) { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-segment-active, var(--karatala-color-segment-active)); text-shadow: none; }
-@media (hover: hover) and (pointer: fine) {
-  :is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:not(.is-filled):is([aria-pressed="true"], [aria-current="page"]):hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-segment-active-hover, var(--karatala-color-segment-active-hover)); text-shadow: none; }
-}
+:is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:not(.is-filled):is([aria-pressed="true"], [aria-current="page"]):hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-segment-active-hover, var(--karatala-color-segment-active-hover)); text-shadow: none; }
 
 @keyframes visual-metronome-pulse {
   0%, 15% { opacity: 1; }
@@ -648,10 +642,8 @@ table.ui-data-table .ui-button.ui-table-cell-control { box-sizing: border-box; d
 [data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-button:not(:disabled, .is-primary) { background: var(--ui-subtle-surface); }
 [data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-button:disabled { background: transparent; }
 [data-appearance="rachana-dark"] .notation-tools .ui-button[aria-haspopup="dialog"] { width: auto; min-width: 32px; padding-inline: 5px; }
-@media (hover: hover) and (pointer: fine) {
-  [data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-segmented-control, .ui-compact-action-group) .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-button[aria-haspopup]:hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-control-hover-text); background: var(--ui-subtle-surface); }
-  [data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-segmented-control, .ui-compact-action-group) .ui-button[aria-pressed="true"]:hover:where([data-ui-hover="true"] *):not(:disabled) { color: #fff; background: var(--ui-segment-active-hover, var(--karatala-color-segment-active-hover)); }
-}
+[data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-segmented-control, .ui-compact-action-group) .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-button[aria-haspopup]:hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--ui-control-hover-text); background: var(--ui-subtle-surface); }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-segmented-control, .ui-compact-action-group) .ui-button[aria-pressed="true"]:hover:where([data-ui-hover="true"] *):not(:disabled) { color: #fff; background: var(--ui-segment-active-hover, var(--karatala-color-segment-active-hover)); }
 @media (pointer: coarse) {
   [data-appearance="rachana-dark"] .command-palette .ui-button { min-height: 36px; }
 }
@@ -687,7 +679,7 @@ table.ui-data-table .ui-button.ui-table-cell-control { box-sizing: border-box; d
 [data-appearance="rachana-dark"] .favorite-layout-overlay .ui-button { position: absolute; min-width: 0; min-height: 0; padding: 0; pointer-events: auto; touch-action: none; }
 [data-appearance="rachana-dark"] .favorite-layout-footer > .ui-button { min-height: 24px; padding: 2px 5px; font-size: 11px; background: transparent; color: var(--ui-text-muted, var(--karatala-color-muted)); }
 [data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-wheel-button.is-wheel .ui-combo-trigger.ui-button { width: var(--palette-control-size); min-width: var(--palette-control-size); height: calc(2 * var(--palette-control-size)); padding: 0; }
-[data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-wheel-button.is-wheel .ui-combo-trigger.ui-button:not(:disabled) { background: linear-gradient(to bottom, var(--ui-field-surface, var(--karatala-color-field)), var(--ui-subtle-surface) 42%, var(--ui-subtle-surface) 58%, var(--ui-field-surface, var(--karatala-color-field))); }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-wheel-button.is-wheel .ui-combo-trigger.ui-button:not(:disabled) { --wheel-surface: linear-gradient(to bottom, var(--ui-field-surface, var(--karatala-color-field)), var(--ui-subtle-surface) 42%, var(--ui-subtle-surface) 58%, var(--ui-field-surface, var(--karatala-color-field))); background: var(--wheel-surface); }
 [data-appearance="rachana-dark"] .notation-tools .ui-wheel-button.is-wheel .ui-wheel-strip { height: 64px; mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent); }
 [data-appearance="rachana-dark"] .notation-tools .ui-wheel-entry { flex-basis: 16px; font-size: 10px; line-height: 16px; opacity: .5; }
 [data-appearance="rachana-dark"] .notation-tools .ui-wheel-entry :is(svg, .ui-raster-icon) { width: 14px; height: 14px; }
@@ -904,11 +896,9 @@ table.ui-data-table .ui-button.ui-table-cell-control { box-sizing: border-box; d
   background: var(--ui-segment-hover, var(--karatala-color-segment-hover));
 }
 [data-appearance] :is(.ui-combo-options.is-list .ui-combo-option, .shell-menu.ui-action-menu > .ui-button):disabled { opacity: .42; }
-@media (hover: hover) and (pointer: fine) {
-  [data-appearance] :is(.ui-combo-options.is-list .ui-combo-option:not(.is-current), .shell-menu.ui-action-menu > .ui-button):hover:where([data-ui-hover="true"] *):not(:disabled) {
-    color: var(--ui-control-hover-text);
-    background: var(--ui-segment-hover, var(--karatala-color-segment-hover));
-  }
+[data-appearance] :is(.ui-combo-options.is-list .ui-combo-option:not(.is-current), .shell-menu.ui-action-menu > .ui-button):hover:where([data-ui-hover="true"] *):not(:disabled) {
+  color: var(--ui-control-hover-text);
+  background: var(--ui-segment-hover, var(--karatala-color-segment-hover));
 }
 
 /* UiValueControl slider and dial geometry, copied from the Rachana application themes/layout.css (lines 721-741), so the control has its size without the application stylesheet. */

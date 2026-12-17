@@ -52,10 +52,8 @@
   :global([data-appearance] .ui-checkbox-button.ui-button.is-icon.is-table-checkbox) { display: inline-grid; place-items: center; width: 22px; min-width: 22px; height: 22px; min-height: 0; padding: 0; background: transparent; }
   :global(.is-table-checkbox) .checkbox-mark { width: 14px; height: 14px; border-radius: var(--karatala-radius-mark, 3px); background: color-mix(in srgb, var(--ui-text, var(--karatala-color-text)) 55%, var(--ui-field-surface, var(--ui-control-surface, var(--karatala-color-control)))); }
   :global(.is-table-checkbox) .checkbox-mark.is-checked { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-accent-fill, var(--karatala-color-accent)); }
-  @media (hover: hover) and (pointer: fine) {
-    :global([data-appearance] .ui-checkbox-button.ui-button.is-control:hover:where([data-ui-hover="true"] *):not(:disabled):not([aria-pressed="true"], [aria-pressed="mixed"])) { color: var(--ui-text, var(--karatala-color-text)); background: var(--ui-segment-hover, var(--karatala-color-segment-hover)); }
-    :global([data-appearance] .ui-checkbox-button.ui-button.is-control:is([aria-pressed="true"], [aria-pressed="mixed"]):hover:where([data-ui-hover="true"] *):not(:disabled)) { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-segment-active-hover, var(--karatala-color-segment-active-hover)); }
-    :global([data-appearance] .ui-checkbox-button.ui-button.is-icon.is-table-checkbox:hover:where([data-ui-hover="true"] *)) { background: transparent; }
-    :global(.is-table-checkbox:hover:where([data-ui-hover="true"] *):not(:disabled)) .checkbox-mark:not(.is-checked) { background: color-mix(in srgb, var(--ui-text, var(--karatala-color-text)) 75%, var(--ui-field-surface, var(--ui-control-surface, var(--karatala-color-control)))); }
-  }
+  :global([data-appearance] .ui-checkbox-button.ui-button.is-control:hover:where([data-ui-hover="true"] *):not(:disabled):not([aria-pressed="true"], [aria-pressed="mixed"])) { color: var(--ui-text, var(--karatala-color-text)); background: var(--ui-segment-hover, var(--karatala-color-segment-hover)); }
+  :global([data-appearance] .ui-checkbox-button.ui-button.is-control:is([aria-pressed="true"], [aria-pressed="mixed"]):hover:where([data-ui-hover="true"] *):not(:disabled)) { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-segment-active-hover, var(--karatala-color-segment-active-hover)); }
+  :global([data-appearance] .ui-checkbox-button.ui-button.is-icon.is-table-checkbox:hover:where([data-ui-hover="true"] *)) { background: transparent; }
+  :global(.is-table-checkbox:hover:where([data-ui-hover="true"] *):not(:disabled)) .checkbox-mark:not(.is-checked) { background: color-mix(in srgb, var(--ui-text, var(--karatala-color-text)) 75%, var(--ui-field-surface, var(--ui-control-surface, var(--karatala-color-control)))); }
 </style>

@@ -37,9 +37,7 @@
   background: var(--ui-segment-hover, var(--karatala-color-segment-hover));
 }
 [data-appearance] :is(.ui-combo-options.is-list .ui-combo-option, .shell-menu.ui-action-menu > .ui-button):disabled { opacity: .42; }
-@media (hover: hover) and (pointer: fine) {
-  [data-appearance] :is(.ui-combo-options.is-list .ui-combo-option:not(.is-current), .shell-menu.ui-action-menu > .ui-button):hover:where([data-ui-hover="true"] *):not(:disabled) {
-    color: var(--ui-control-hover-text);
-    background: var(--ui-segment-hover, var(--karatala-color-segment-hover));
-  }
+[data-appearance] :is(.ui-combo-options.is-list .ui-combo-option:not(.is-current), .shell-menu.ui-action-menu > .ui-button):hover:where([data-ui-hover="true"] *):not(:disabled) {
+  color: var(--ui-control-hover-text);
+  background: var(--ui-segment-hover, var(--karatala-color-segment-hover));
 }

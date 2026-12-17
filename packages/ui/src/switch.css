@@ -9,7 +9,7 @@
 /* Focus marks only the track: it rises 2 px like a key with a 2 px edge below, so the label text is not highlighted. Pressing returns it flat. */
 .ui-switch:focus-visible { outline: none; }
 .ui-switch:focus-visible:not(:active) .ui-switch-track { transform: translateY(-2px); box-shadow: 0 2px 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
-@media (hover: hover) and (pointer: fine) { .ui-switch:hover:not(:disabled, [aria-checked="true"]) .ui-switch-track { background: color-mix(in srgb, var(--ui-text-muted, var(--karatala-color-muted)) 55%, var(--ui-control-surface, var(--karatala-color-control))); } }
+.ui-switch:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled, [aria-checked="true"]) .ui-switch-track { background: color-mix(in srgb, var(--ui-text-muted, var(--karatala-color-muted)) 55%, var(--ui-control-surface, var(--karatala-color-control))); }
 .ui-switch:disabled { opacity: .4; cursor: default; }
 .ui-switch.compact { width: auto; min-height: 24px; padding: 2px; }
 @media (prefers-reduced-motion: reduce) { .ui-switch-track, .ui-switch-track > span { transition: none; } }

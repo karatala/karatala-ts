@@ -71,9 +71,7 @@
 }
 :root .karatala-select-menu .karatala-select-option:is(:disabled, [data-disabled]) { opacity: .42; cursor: default; }
 :root .karatala-select-menu .karatala-select-option > span:first-child { flex: 1; }
-@media (hover: hover) and (pointer: fine) {
-  :root .karatala-select-menu .karatala-select-option:not(.is-current, [data-highlighted]):hover:where([data-ui-hover="true"] *):not(:disabled, [data-disabled]) {
-    color: var(--select-hover-text, var(--ui-control-hover-text));
-    background: var(--select-hover, var(--ui-segment-hover));
-  }
+:root .karatala-select-menu .karatala-select-option:not(.is-current, [data-highlighted]):hover:where([data-ui-hover="true"] *):not(:disabled, [data-disabled]) {
+  color: var(--select-hover-text, var(--ui-control-hover-text));
+  background: var(--select-hover, var(--ui-segment-hover));
 }
