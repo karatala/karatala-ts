@@ -12,6 +12,7 @@
 ## Local Contracts
 
 - Keep these variants separate from KoMandir controls except the selected common UiColorPicker core and select presentation. A shared repository does not require equal behavior or appearance for other controls.
+- @karatala/ui and @karatala/karatala-ts are peer dependencies. Do not move them to dependencies or add them to devDependencies with workspace: - the first installs second copies in applications, the second makes `bun install` fail in applications that use a file: dependency.
 - Accept data and callbacks; do not import application source, translation providers or the editor.
 - Preserve the existing theme-role names for now. Consumers supply their theme values and compile Svelte with one peer runtime.
 - Copy the complete local dependency closure when adding a component. Isolate a host dependency only when required for that transfer.

@@ -8,7 +8,7 @@ Owner: karatala-ts. This document owns shared host contracts and connection orde
 - ✅ All 32 Rachana and 35 KoMandir components now have shared source and a live memory example.
 - ✅ IconPicker is published in 1f1fc62 on origin/dev. Consumers pin an available commit before connecting a package.
 - ✅ Rachana, KoMandir and Shravanam connect their selected packages. Current connections and application-owned acceptance links are in UI_TRANSFER_STATUS.md. Keep one Svelte peer runtime per consumer.
-- For another consumer, add only the required file dependency from vendor/shared/packages, refresh its lockfile when authorized and check its real host. Rachana variants also need dom-input. Application builds and deployment remain separate.
+- For another consumer, add only the required file dependency from vendor/shared/packages, refresh its lockfile when authorized and check its real host. Rachana variants also need file dependencies on ui and karatala-ts: they are peers, so the application installs one copy of each. After an update from a version where they were normal dependencies, run the authorized install so the nested copies in node_modules/@karatala/ui-rachana/node_modules go away. Application builds and deployment remain separate.
 
 Consumer repositories own their current connection and acceptance records. With the native Svelte type checker, source paths can be mapped in a separate check-only TypeScript config. Keep those aliases out of the runtime config so Bun still resolves one installed Svelte peer. Exclude the shared demo and unused source packages from the consumer's root scan; imported application dependencies still receive their type checks.
 
