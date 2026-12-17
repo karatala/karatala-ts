@@ -15,6 +15,51 @@
 - ✅ Окно «Edit toolbar button / program»: длинные пояснения заменены кнопками справки рядом с полями. Пустая иконка была следствием ошибки чтения `Rachana.exe`.
 - ✅ Drag-drop из других приложений в KoMandir: WebView2 перехватывал drop, а окно его не получало. Включён `nativeFileDrop` и событие `drag-drop` (нужен `@webviewjs/webview` 0.6.0, как в Rachana и Shravanam).
 
+## 0б. Итерация 2026-12-17 (пункты без решений пользователя)
+
+Изменения в клоне `folder-sync/vendor/shared` (не закоммичены, без push). Rachana и Shravanam берут пакеты из своих клонов `vendor/shared`, поэтому новые модули попадут туда только после коммита в karatala-ts и доставки (`git fetch` + fast-forward). До этого подключать их в Rachana и Shravanam нельзя: их проверки типов сломаются.
+
+- ✅ `@karatala/karatala-ts/process`: `runProcess` (консоль скрыта всегда, таймаут 60 с, лимит вывода 1 МиБ, отмена, остановка дерева процессов через `taskkill /T /F` или группу процессов), `launchDetached`, `killProcessTree`. Тесты `tests/process`.
+- ✅ `@karatala/karatala-ts/system-open`: `openPath` (ассоциация через `rundll32 url.dll,FileProtocolHandler`, `open`, `xdg-open`, без `cmd /c start`), `openFolder`, `revealPath` (`explorer /select,"..."`), `openUrl` (только http, https, mailto). Тесты `tests/system-open`.
+- ✅ `@karatala/karatala-ts/file-dialog` и `file-dialog/windows`: вариант KoMandir без PowerShell (IFileOpenDialog через bun:ffi во вспомогательном процессе), добавлены фильтры типов и выбор нескольких файлов; macOS и Linux через osascript, zenity, kdialog (из Rachana). Тесты `tests/file-dialog` (настоящий COM без показа окна и mock bun:ffi).
+- ✅ `@karatala/karatala-ts/preferences`: `definePreference` (проверка, значение по умолчанию, подписка), `localStorageStore`, `memoryStore`. Тесты `tests/preferences`.
+- ✅ `@karatala/karatala-ts/localization`: формат ключей KoMandir и Rachana (ключ = английский текст, `{name}`), `createCatalogLoader`, `resolveLanguage`. Тесты `tests/localization`.
+- ✅ `@karatala/karatala-ts/format`: `formatBytes` и `formatDuration`. KoMandir использует его через `src/web/byte-size.ts` в `comparison/row-presentation.ts`, `ExecutionPanel.svelte`, `FileManagerSizeMap.svelte`, `GlobalAnalysisResults.svelte`. Тесты `tests/format`.
+- ✅ `@karatala/karatala-ts/dom-input`: `textEditTarget`, `textEditActions`, `runTextEdit` (Вырезать, Копировать, Вставить, Выделить всё через буфер обмена, с историей отмены поля). `@karatala/ui/UiTextEditMenu.svelte` показывает эти действия в общем `UiContextMenu`. Тесты `tests/dom-input/text-edit.test.ts`.
+- ✅ Инвентаризация правой кнопки: список ниже.
+
+Осталось по этим пунктам:
+
+- [ ] Подключение в Rachana и Shravanam после доставки karatala-ts: `desktop/open-folder.ts` → `openFolder`; `desktop/project-folder-picker.ts` и Shravanam `desktop/system-file-picker.js` → `file-dialog` (нужен аргумент вспомогательного режима в точке входа каждого приложения); запуск процессов в Rachana `desktop/*.ts` и Shravanam `desktop/downloads.js`, `transcription.js`, `youtube.js`, `mpv.js` → `process`; `formatBytes` вместо Rachana `SoundfontFolderSettings.svelte:30`, `InstrumentBrowser.svelte:212`; `formatDuration` вместо Rachana `ScorePanel.svelte:462` (`minuteDigits: 1`, вход в мс) и Shravanam `src/playback.ts:106` (`formatTime`, `formatPreciseTime` = `fractionDigits: 1`). После замены старые копии перенести в `.deleted/`.
+- [ ] KoMandir `FileManagerPanel.svelte:635` `formatSize` не заменён: в файле чужие незакоммиченные правки (полка). Заменить на `formatFileSize(size)` после их коммита.
+- [ ] KoMandir сам переходит на общий `file-dialog` (сейчас `src/windows/file-dialog.ts` и его тесты остаются; ответ помощника меняется с `path` на `paths`).
+- [ ] `UiTextEditMenu` подключить в корень окон трёх приложений (открывать на `contextmenu` над текстом), затем `suppressNativeContextMenu` закрывает и системное меню текстовых полей. Добавить в каталоги ключи `Cut`, `Copy`, `Paste`, `Select all`, `Edit text` и сообщение о буфере обмена (в KoMandir `ru.json` их нет). Проверить вставку в WebView2 вручную.
+- [ ] Shravanam: перевести около 1000 вызовов `text(en, ru)` на каталоги `localization`. Не начато: большинство этих файлов сейчас с чужими незакоммиченными правками.
+- [ ] `@karatala/karatala-ts/desktop-window` не начат: нужно сравнить три хоста окна (`desktop-host.ts`, Rachana `desktop/main.ts`, Shravanam `desktop/main.js`, `window-state.js`, `tray.js`) и выбрать общий API; подключить можно только после доставки.
+
+### Правая кнопка: места без меню (2026-12-17)
+
+KoMandir (`folder-sync/src/web`):
+
+- [ ] `FileManagerPlaces.svelte:509/655` заголовок раздела «Пространства»: меню есть только у кнопки «Space options»; правая кнопка на заголовке открывает меню боковой панели. Добавить `oncontextmenu` и Menu/Shift+F10 на переключателе раздела.
+- [ ] `FileDropShelf.svelte:85`, `FileDropShelfStrip.svelte:83` заголовок группы полки: правая кнопка есть, нет долгого нажатия и Menu/Shift+F10 (файлы с чужими правками, не тронуты).
+- [ ] `ViewerProgramToolbar.svelte:33` кнопки панели просмотра: нет Menu/Shift+F10.
+- [ ] `comparison/ComparisonRow.svelte:71` строки сравнения: нет Menu/Shift+F10.
+- [ ] `FileManagerPage.svelte:1820` скрытые вкладки в меню переполнения: нет меню вкладки (низкий приоритет; файл с чужими правками).
+
+Rachana (`src/frontend`):
+
+- [ ] `tracks/FxDeviceCard.svelte:61-78` карточка эффекта: действия только во всплывающем окне «⋮» (Параметры, Обновить, Влево/Вправо, Удалить). Вынести их в список и обернуть карточку в `UiContextMenu`.
+- [ ] `files/FileRowActions.svelte:15` строки недавних проектов, шаблонов, аудио проекта: Переименовать и Удалить только во всплывающем окне. Обернуть строку в `UiContextMenu` с тем же списком.
+- [ ] `piano-roll/TimelineRuler.svelte:80/85` флажки линейки: правая кнопка есть, нет Menu/Shift+F10.
+- [ ] `input/FloatingInstrumentPanel.svelte:347` заголовок боковой панели инструмента: «⋮» без правой кнопки (низкий приоритет, там настройки).
+
+Shravanam (`src`):
+
+- [ ] `RecordingCard.svelte:77-93`: правая кнопка и долгое нажатие сейчас включают режим выбора, меню только на кнопке «…». Нужно решение пользователя. Вариант без конфликта: для карточек без выбора (плейлисты, группы авторов, история вне библиотеки, передачи) правая кнопка открывает то же меню.
+- [ ] `PlaybackQueueSheet.svelte:349` строка очереди: только свайп «Убрать из очереди». Обернуть список в `UiContextMenu` (Играть, Убрать, Выше, Ниже).
+- [ ] `PlaybackTimeline.svelte:234` метка: в меню нет удаления и переименования одной метки.
+
 ## 1. Что нужно от пользователя сейчас
 
 - [ ] Разрешить `bun install` в трёх приложениях: KoMandir (`folder-sync`, обновление `@webviewjs/webview` до 0.6.0 и новый пакет `date-format`), Rachana и Shravanam (новый пакет `date-format`, новые экспорты `dom-input`). Без этого проверки типов и запуск не пройдут.
@@ -66,7 +111,7 @@
 ### Даты, числа, язык
 
 - Все даты и время форматируются только через `@karatala/karatala-ts/date-format` с глобальной настройкой приложения. `toLocaleString` для дат запрещён.
-- [ ] Размеры и длительности форматируются одной общей функцией (см. раздел 2).
+- [ ] Размеры и длительности форматируются одной общей функцией (см. раздел 2). ✅ Функции есть (`@karatala/karatala-ts/format`), KoMandir подключён в 4 местах; [ ] остальные места из раздела 0б.
 - Каждая строка интерфейса есть в каталоге перевода.
 
 ### Стиль
@@ -77,12 +122,12 @@
 ## 4. Порядок работ
 
 1. [ ] Пользователь выполняет раздел 1 (установка, push, ручная проверка).
-2. [ ] Инвентаризация правой кнопки: список мест без меню в KoMandir, Rachana, Shravanam, затем добавление меню.
-3. [ ] `@karatala/karatala-ts/process` и `@karatala/karatala-ts/system-open`: перенести реализацию KoMandir, подключить Rachana и Shravanam, удалить их копии.
-4. [ ] `@karatala/karatala-ts/file-dialog` без PowerShell, заменить диалоги Rachana и Shravanam.
-5. [ ] `@karatala/karatala-ts/preferences` и `@karatala/karatala-ts/localization`; перевести Shravanam на каталоги.
+2. [ ] Инвентаризация правой кнопки: ✅ список мест без меню (раздел 0б); [ ] добавление меню.
+3. [ ] `@karatala/karatala-ts/process` и `@karatala/karatala-ts/system-open`: ✅ модули с тестами; [ ] подключить Rachana и Shravanam, удалить их копии (после доставки karatala-ts).
+4. [ ] `@karatala/karatala-ts/file-dialog` без PowerShell: ✅ модуль с тестами; [ ] заменить диалоги Rachana и Shravanam.
+5. [ ] `@karatala/karatala-ts/preferences` и `@karatala/karatala-ts/localization`: ✅ модули с тестами; [ ] перевести Shravanam на каталоги.
 6. [ ] `@karatala/karatala-ts/desktop-window`; одна версия `@webviewjs/webview` во всех приложениях.
-7. [ ] `TextEditMenu` и полный запрет системного меню.
+7. [ ] `TextEditMenu`: ✅ `UiTextEditMenu` и логика правки текста; [ ] подключение в приложениях и полный запрет системного меню.
 8. [ ] UI-компоненты и темы по решениям пользователя (C01-C07, `/themes`).
 9. [ ] Очистка репозиториев (раздел 5) после подтверждения пользователя.
 

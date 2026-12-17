@@ -22,6 +22,7 @@
     "./context-submenu.ts": "./src/context-submenu.ts",
     "./UiContextAction.svelte": "./src/UiContextAction.svelte",
     "./UiContextMenu.svelte": "./src/UiContextMenu.svelte",
+    "./UiTextEditMenu.svelte": "./src/UiTextEditMenu.svelte",
     "./UiContextSubmenu.svelte": "./src/UiContextSubmenu.svelte",
     "./control-number.ts": "./src/control-number.ts",
     "./escape-priority.ts": "./src/escape-priority.ts",
@@ -80,6 +81,7 @@
   },
   "peerDependencies": {
     "svelte": "^5.46.4",
+    "@karatala/karatala-ts": "*",
     "monaco-editor": "^0.56.0"
   },
   "peerDependenciesMeta": {

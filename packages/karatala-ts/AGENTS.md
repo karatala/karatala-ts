@@ -13,7 +13,7 @@
 ## Local Contracts
 
 - `sideEffects` is false. Importing any path must not start services, request permissions, register listeners or perform I/O, so bundlers keep only the code that an application imports.
-- A module must not import Svelte, CSS or another module's internal files. Host-specific code (Bun, Capacitor, node:zlib) has its own import path and is never reached from a portable path.
+- A module must not import Svelte, CSS or another module's internal files. Host-specific code (Bun, Capacitor, node:zlib, bun:ffi) has its own import path and is never reached from a portable path.
 - Add a new module as a new `src/<module>/` folder with an exports entry, AGENTS.md, README.md and tests. Do not create a new package for non-UI logic.
 
 ## Verification
@@ -23,6 +23,12 @@
 ## Child DOX Index
 
 - `src/date-format/AGENTS.md`: common date and time pattern variables and rendering.
+- `src/format/AGENTS.md`: size and duration text.
+- `src/process/AGENTS.md`: helper programs with hidden console, limits and process tree stop.
+- `src/system-open/AGENTS.md`: open files, folders and links with the system association; reveal in the file manager.
+- `src/file-dialog/AGENTS.md`: system folder and file chooser without PowerShell; Windows part needs Bun.
+- `src/localization/AGENTS.md`: English-text keys, placeholders, catalog loading and language choice.
+- `src/preferences/AGENTS.md`: typed settings with check, default and subscription.
 - `src/dom-input/AGENTS.md`: pointer focus, hover owner and native context menu suppression.
 - `src/browser-files/AGENTS.md`: browser picker and drop capture.
 - `src/offline-shell/AGENTS.md`: production and development shell worker generation.

@@ -7,6 +7,13 @@
   "sideEffects": false,
   "exports": {
     "./date-format": "./src/date-format/index.ts",
+    "./format": "./src/format/index.ts",
+    "./process": "./src/process/index.ts",
+    "./system-open": "./src/system-open/index.ts",
+    "./file-dialog": "./src/file-dialog/index.ts",
+    "./file-dialog/windows": "./src/file-dialog/windows.ts",
+    "./localization": "./src/localization/index.ts",
+    "./preferences": "./src/preferences/index.ts",
     "./dom-input": "./src/dom-input/index.ts",
     "./dom-input/pointer-focus": "./src/dom-input/pointer-focus.ts",
     "./dom-input/hover-input": "./src/dom-input/hover-input.ts",

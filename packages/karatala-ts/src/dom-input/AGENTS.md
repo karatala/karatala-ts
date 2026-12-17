@@ -9,6 +9,7 @@
 - `src/pointer-focus.ts` releases pointer focus on the target window's next frame.
 - `src/hover-input.ts` owns document hover listeners and returns their disposer.
 - `src/context-menu.ts` stops the browser or WebView page menu outside editable text and returns its disposer. Applications show their own menus from their own contextmenu handlers.
+- `src/text-edit.ts` owns the TextEditMenu logic: `textEditTarget` keeps the field and its selection when the menu opens, `textEditActions` tells which of Cut, Copy, Paste and Select all are available (never Cut or Copy in password fields, no change in read-only fields), `runTextEdit` runs one action through the asynchronous clipboard and inserts text with `insertText` so the field keeps its undo history. `@karatala/ui/UiTextEditMenu.svelte` shows these actions. Tests: `../../tests/dom-input/text-edit.test.ts`.
 - `../../tests/dom-input/hover-input.test.ts` preserves the existing Rachana DOM checks. `README.md` records provenance and limitations.
 
 ## Local Contracts
