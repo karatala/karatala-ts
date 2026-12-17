@@ -48,6 +48,19 @@ test("Escape closes only the top window, one for each key press", async () => {
   } finally { await state.close(); }
 });
 
+test("only Escape and Tab search the document for other key owners", async () => {
+  const state = await fixture();
+  const search = window.document.querySelectorAll;
+  let searches = 0;
+  window.document.querySelectorAll = function(selector: string) { searches++; return search.call(this, selector); } as never;
+  try {
+    for (const value of ["a", "Enter", "ArrowDown", "Shift"]) state.key(value);
+    expect(searches).toBe(0);
+    state.key("Tab");
+    expect(searches).toBeGreaterThan(0);
+  } finally { Reflect.deleteProperty(window.document, "querySelectorAll"); await state.close(); }
+});
+
 test("Escape also closes a window without a modal layer, and other keys do not", async () => {
   const state = await fixture({ names: ["First"], modal: false });
   try {

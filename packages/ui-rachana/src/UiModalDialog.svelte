@@ -58,7 +58,8 @@
       if (requested instanceof HTMLInputElement && requested.type === "text") requested.select();
     });
     const keyDown = (event: KeyboardEvent) => {
-      if (!topWindow() || event.defaultPrevented) return;
+      // Other keys pass at once: the checks below search the whole document.
+      if (event.key !== "Escape" && !(modal && event.key === "Tab") || event.defaultPrevented || !topWindow()) return;
       const keyOwners = '[data-ui-popup], [role="menu"], [role="listbox"], [role="dialog"], [data-shortcut-recording], [data-favorite-layout-editor]';
       if ([...node.ownerDocument.querySelectorAll<HTMLElement>("[data-application-menu]")].some(menu => {
         if (menu.closest("[inert]") || !menu.getClientRects().length) return false;
@@ -69,7 +70,7 @@
         if (hasEscapePriorityOwner(node.ownerDocument)) return;
         event.preventDefault(); event.stopPropagation(); close();
       }
-      else if (modal && event.key === "Tab") {
+      else {
         const controls = focusable();
         const first = controls[0] ?? panel;
         const last = controls.at(-1) ?? panel;
