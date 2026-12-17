@@ -35,3 +35,24 @@ test("localStorage errors keep the value in memory", () => {
   preference.reset();
   expect(preference.get()).toBe(0.8);
 });
+
+test("a failed write or removal hides the old stored value until storage works again", () => {
+  const values = new Map([["player.volume", "0.2"]]);
+  let full = true;
+  const storage = {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem(key: string, value: string) { if (full) throw new Error("full"); values.set(key, value); },
+    removeItem(key: string) { if (full) throw new Error("denied"); values.delete(key); },
+  } as unknown as Storage;
+  const preference = definePreference(localStorageStore(() => storage), "player.volume", volume);
+  expect(preference.get()).toBe(0.2);
+  preference.set(0.6);
+  expect(preference.get()).toBe(0.6);
+  preference.reset();
+  expect(preference.get()).toBe(0.8);
+  full = false;
+  preference.set(0.4);
+  expect(values.get("player.volume")).toBe("0.4");
+  values.set("player.volume", "0.9");
+  expect(preference.get()).toBe(0.9);
+});

@@ -21,13 +21,25 @@ export interface PreferenceDefinition<Value> {
   parse(value: unknown): Value | undefined;
 }
 
-/** A store that never fails: storage errors (private mode, full quota) leave the value only in memory. */
+/** A store that never fails: storage errors (private mode, full quota) leave the change only in memory. */
 export function localStorageStore(storage: () => Storage | undefined = () => globalThis.localStorage): PreferenceStore {
-  const memory = new Map<string, string>();
+  // Only changes that storage did not accept; null is a failed removal. Other values stay in storage, so changes from other windows are visible.
+  const unsaved = new Map<string, string | null>();
+  const change = (key: string, value: string | null, save: (target: Storage) => void): void => {
+    try {
+      const target = storage();
+      if (target) { save(target); unsaved.delete(key); return; }
+    } catch { /* The memory copy keeps the change for this session. */ }
+    unsaved.set(key, value);
+  };
   return {
-    read(key) { try { return storage()?.getItem(key) ?? memory.get(key) ?? null; } catch { return memory.get(key) ?? null; } },
-    write(key, value) { memory.set(key, value); try { storage()?.setItem(key, value); } catch { /* The memory copy keeps the value for this session. */ } },
-    remove(key) { memory.delete(key); try { storage()?.removeItem(key); } catch { /* Nothing to remove. */ } },
+    read(key) {
+      const value = unsaved.get(key);
+      if (value !== undefined) return value;
+      try { return storage()?.getItem(key) ?? null; } catch { return null; }
+    },
+    write(key, value) { change(key, value, target => target.setItem(key, value)); },
+    remove(key) { change(key, null, target => target.removeItem(key)); },
   };
 }
 
