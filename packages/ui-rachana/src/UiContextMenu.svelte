@@ -61,7 +61,7 @@
     if (!holdOnControls && target.closest("button, [role=button], [role=tab], [role=checkbox], [role=switch], input, select, textarea")) return;
     hold = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, timer: setTimeout(() => {
       suppressRelease = show(target, event.clientX, event.clientY);
-    }, 550) };
+    }, 500) };
   }
   function move(event: PointerEvent) { if (hold?.pointerId === event.pointerId && Math.hypot(event.clientX - hold.startX, event.clientY - hold.startY) >= (event.pointerType === "mouse" ? 4 : 10)) clearHold(); }
   function release(event: PointerEvent) { clearHold(); if (suppressRelease) { event.preventDefault(); event.stopPropagation(); } }
