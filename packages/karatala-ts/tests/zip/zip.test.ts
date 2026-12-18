@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { crc32, readZip, readZipEntries, writeZip, type ZipRules } from "../../src/zip/index";
-import { zipFixture } from "../web-updater/fixtures";
+import { zipFixture } from "./fixtures";
 
 const rules: ZipRules = {
   maxArchiveBytes: 4096, maxEntries: 5, maxTotalBytes: 1000,

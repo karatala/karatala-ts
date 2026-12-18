@@ -1,46 +1,6 @@
 [
   {
     "package": "karatala-ts",
-    "file": "src/web-updater/core.ts",
-    "sourceRepository": "karatala/Komprohit",
-    "sourceRevision": "0231177ddb5739742c5faef40432e9cc35a11b3c",
-    "sourcePath": "modules/web-updater/core.ts",
-    "sourceSha256": "63af1506bfa1aeaf1f76747499ac30e635350adfe4f49b10a7905c74fbdd9455",
-    "unchangedBytes": true,
-    "adaptation": "none; independent explicit core, Bun, Capacitor and ZIP exports"
-  },
-  {
-    "package": "karatala-ts",
-    "file": "src/web-updater/bun-host.ts",
-    "sourceRepository": "karatala/Komprohit",
-    "sourceRevision": "0231177ddb5739742c5faef40432e9cc35a11b3c",
-    "sourcePath": "modules/web-updater/bun-host.ts",
-    "sourceSha256": "611a883a8d55a8e820852178194d945eb22f73e17e76fd649e43736dc62eeb9f",
-    "unchangedBytes": true,
-    "adaptation": "none; independent explicit core, Bun, Capacitor and ZIP exports"
-  },
-  {
-    "package": "karatala-ts",
-    "file": "src/web-updater/capacitor-host.ts",
-    "sourceRepository": "karatala/Komprohit",
-    "sourceRevision": "0231177ddb5739742c5faef40432e9cc35a11b3c",
-    "sourcePath": "modules/web-updater/capacitor-host.ts",
-    "sourceSha256": "9973b464aa75ab59f155c4dfdbe0a008bde3c00cd43899dcdf483436ec684220",
-    "unchangedBytes": true,
-    "adaptation": "none; independent explicit core, Bun, Capacitor and ZIP exports"
-  },
-  {
-    "package": "karatala-ts",
-    "file": "src/web-updater/zip.ts",
-    "sourceRepository": "karatala/Komprohit",
-    "sourceRevision": "0231177ddb5739742c5faef40432e9cc35a11b3c",
-    "sourcePath": "modules/web-updater/zip.ts",
-    "sourceSha256": "9c66b393671f4ff9c8d8b3ebdfd11cedabaf3c236b0e4686b1222077ad197638",
-    "unchangedBytes": false,
-    "adaptation": "2026-12-18: archive structure is read by the shared src/zip module; updatePath, limits, error texts and the unpackWebUpdate result are kept"
-  },
-  {
-    "package": "karatala-ts",
     "file": "src/browser-files/index.ts",
     "sourceRepository": "karatala/shravanam",
     "sourceRevision": "3393f3a877c8048a516e3a981325f5f0662f13a8",

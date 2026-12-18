@@ -7,6 +7,7 @@
 ## Ownership
 
 - `index.ts` has `formatBytes` (1024-based units B, KB, MB, GB, TB) and `formatDuration` (M:SS, MM:SS, H:MM:SS, optional tenths). It replaces local copies in KoMandir tables, Rachana `SoundfontFolderSettings.svelte` and `InstrumentBrowser.svelte`, and Shravanam `playback.ts`.
+- `releaseAssetName` puts a release tag into a file name pattern with only safe characters. It came from the shelved web-updater core (2026-12-18); the Rachana release workflow uses it for the names of all release files.
 - Applications own the translated unit captions and the locale.
 
 ## Local Contracts

@@ -30,14 +30,6 @@
       "devDependencies": {
         "happy-dom": "20.14.5",
       },
-      "peerDependencies": {
-        "@capacitor/core": "^8.0.0",
-        "@capgo/capacitor-updater": "8.54.0",
-      },
-      "optionalPeers": [
-        "@capacitor/core",
-        "@capgo/capacitor-updater",
-      ],
     },
     "packages/ui": {
       "name": "@karatala/ui",

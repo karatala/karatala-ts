@@ -13,12 +13,13 @@
 ## Local Contracts
 
 - `sideEffects` is false. Importing any path must not start services, request permissions, register listeners or perform I/O, so bundlers keep only the code that an application imports.
-- A module must not import Svelte, CSS or another module's internal files. Host-specific code (Bun, Capacitor, node:zlib, bun:ffi) has its own import path and is never reached from a portable path.
+- Web updates are shelved. The `web-updater` module, its tests and the application files of Rachana and Shravanam are only on the branch `shelved/web-updates` (see `shelved/web-updates/README.md` there). Do not bring it back before an update has a signature made with a key that is kept outside GitHub. `releaseAssetName` moved to `format`.
+- A module must not import Svelte, CSS or another module's internal files. Host-specific code (Bun, node:zlib, bun:ffi) has its own import path and is never reached from a portable path.
 - Add a new module as a new `src/<module>/` folder with an exports entry, AGENTS.md, README.md and tests. Do not create a new package for non-UI logic.
 
 ## Verification
 
-- `bun test ./tests` from this folder runs all module tests. `bun run check` type-checks all modules except the Capacitor host, which needs its optional peers.
+- `bun test ./tests` from this folder runs all module tests. `bun run check` type-checks all modules.
 
 ## Child DOX Index
 
@@ -34,4 +35,3 @@
 - `src/dom-input/AGENTS.md`: pointer focus, hover owner and native context menu suppression.
 - `src/browser-files/AGENTS.md`: browser picker and drop capture.
 - `src/offline-shell/AGENTS.md`: production and development shell worker generation.
-- `src/web-updater/AGENTS.md`: web-bundle core and optional native update hosts.

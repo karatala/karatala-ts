@@ -1,12 +1,5 @@
-import { createHash } from "node:crypto";
 import { deflateRawSync } from "node:zlib";
-import type { AvailableUpdate, WebBuild, WebUpdate } from "../../src/web-updater/core";
 
-export const source = { repository: "example/editor", manifestName: "web-update.json", archiveName: "web-update.zip" };
-export const builtin: WebBuild = { appId: "org.example.editor", runtime: "a".repeat(64), revision: "1".repeat(40), sequence: 100, version: "v1" };
-export const newer: WebBuild = { ...builtin, revision: "2".repeat(40), sequence: 200, version: "v2" };
-export const newest: WebBuild = { ...builtin, revision: "3".repeat(40), sequence: 300, version: "v3" };
-export const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 export interface ZipEntry { name: string; data: string; deflated?: boolean; attributes?: number; }
 
 function checksum(bytes: Uint8Array) {
@@ -59,20 +52,4 @@ export function zipFixture(entries: ZipEntry[]) {
   footer.writeUInt32LE(Buffer.concat(central).length, 12);
   footer.writeUInt32LE(offset, 16);
   return Buffer.concat([...local, ...central, footer]);
-}
-
-export function bundleFixture(build: WebBuild = newer, extra: ZipEntry[] = []) {
-  const archive = zipFixture([{ name: "index.html", data: `<html>${build.version}</html>`, deflated: true }, { name: "app-build.json", data: JSON.stringify(build) }, { name: "assets/main.js", data: `console.log('${build.version}')`, deflated: true }, ...extra]);
-  const manifest: WebUpdate = { ...build, format: 1, archive: { name: source.archiveName, size: archive.length, sha256: sha256(archive) } };
-  const url = `https://github.com/${source.repository}/releases/download/${build.version}/${source.archiveName}`;
-  const update: AvailableUpdate = { manifest, url, releaseUrl: `https://github.com/${source.repository}/releases/tag/${build.version}` };
-  return { archive, manifest, update };
-}
-
-export function releaseFixture(manifest: WebUpdate = bundleFixture().manifest) {
-  const prefix = `https://github.com/${source.repository}/releases/download/${manifest.version}/`;
-  return { draft: false, prerelease: false, tag_name: manifest.version, assets: [
-    { name: source.manifestName, browser_download_url: prefix + source.manifestName, size: JSON.stringify(manifest).length },
-    { name: source.archiveName, browser_download_url: prefix + source.archiveName, size: manifest.archive.size, digest: `sha256:${manifest.archive.sha256}` }
-  ] };
 }

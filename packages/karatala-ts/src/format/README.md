@@ -12,4 +12,6 @@ formatDuration(65, { minuteDigits: 1 }); // "1:05"
 formatDuration(3725.4, { fractionDigits: 1 }); // "1:02:05.4"
 ```
 
+`releaseAssetName("rachana-{tag}-linux-x64.tar.gz", "v1.0.0")` gives the file name of a release asset; unsafe characters of the tag become a hyphen.
+
 Source: KoMandir table size columns and Shravanam `src/playback.ts`. License: [LICENSE](../../LICENSE).

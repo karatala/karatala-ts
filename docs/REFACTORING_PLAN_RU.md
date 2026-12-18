@@ -4,7 +4,7 @@
 
 ## 0. Что сделано в этой итерации ✅
 
-- ✅ Вся общая логика без UI (date-format, dom-input, browser-files, offline-shell, web-updater) объединена в один пакет `@karatala/karatala-ts` с путями импорта вида `@karatala/karatala-ts/date-format`. Сборщик берёт только импортированный код. Новая логика без UI добавляется туда новым модулем, а не новым пакетом. UI-пакеты остаются отдельными.
+- ✅ Вся общая логика без UI (date-format, dom-input, browser-files, offline-shell) объединена в один пакет `@karatala/karatala-ts` с путями импорта вида `@karatala/karatala-ts/date-format`. Сборщик берёт только импортированный код. Новая логика без UI добавляется туда новым модулем, а не новым пакетом. UI-пакеты остаются отдельными.
 - ✅ Новый модуль `@karatala/karatala-ts/date-format`: один формат даты и времени с переменными KoMandir (`YYYY MM MMM DD HH hh ii ss A`, приглушённый текст в скобках). По умолчанию `YYYY MMM DD HH:ii(:ss)` со скрытием текущего года: `Jul 16 11:52:02`, для прошлых лет `2025 Jul 16 11:52:02`.
   - KoMandir использует пакет вместо `src/file-date.ts` (старый файл перенесён в `.deleted/`).
   - Rachana: настройка «Формат даты и времени» в Настройки > Интерфейс, все даты (записи MIDI, голос, дубли, недавние файлы, проблемы проекта) идут через `formatDate`.
@@ -82,7 +82,7 @@ Shravanam (`src`):
 | 2 | Хранение настроек (localStorage, нативный мост, профиль) | KoMandir `src/profile-storage.ts`; Rachana `src/infrastructure/storage/preference-storage.ts`; Shravanam отдельные `*-preferences.ts` | `@karatala/karatala-ts/preferences`: типизированная настройка с проверкой, значением по умолчанию и подпиской |
 | 2 | Формат размеров (КиБ/МиБ), длительностей и чисел | Rachana `VoiceRecorder.svelte`, `SoundfontFolderSettings.svelte`; KoMandir таблицы файлов; Shravanam длительности | модуль `@karatala/karatala-ts/format` рядом с date-format |
 | 3 | Контекстные меню: свои меню для элементов и меню редактирования текста | KoMandir `ContextMenu`; Rachana `UiContextMenu`, `CommandPalette` | общий `TextEditMenu` (Вырезать, Копировать, Вставить, Выделить всё) на базе одобренного меню, затем убрать и системное меню текстовых полей |
-| 3 | Обновления приложения | `@karatala/karatala-ts/web-updater` уже в Rachana и Shravanam | подключить KoMandir после готовности его сборки и сохранения |
+| 3 | Обновления приложения | отложены: модуль `web-updater` и код приложений лежат только в ветке `shelved/web-updates` | вернуть после подписи обновлений ключом, который хранится вне GitHub |
 | 3 | Offline shell, выбор файлов в браузере | уже в пакетах | KoMandir не нужен, пока он только desktop |
 | 4 | Цвета и темы | `ui-theme` (алиасы), палитры в каждом приложении | общий генератор палитры и схема сохранения после выбора пользователя |
 | 4 | UI-компоненты | `ui-rachana` и `ui-komandir` хранят два варианта | объединять по одному компоненту после решений C01-C07; Shravanam уже использует оба пакета |

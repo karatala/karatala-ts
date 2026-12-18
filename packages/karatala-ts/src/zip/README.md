@@ -17,4 +17,4 @@ const archive = writeZip(files, rules);
 
 `readZipEntries(bytes, rules)` returns the checked entries with their packed bytes, for a caller that unpacks in its own way.
 
-Source: Rachana `src/infrastructure/storage/project-zip.ts`, KoMandir `folder-sync/src/platform/icon-theme-zip.ts` and the web-updater ZIP reader. License: [LICENSE](../../LICENSE).
+Source: Rachana `src/infrastructure/storage/project-zip.ts`, KoMandir `folder-sync/src/platform/icon-theme-zip.ts` and the ZIP reader of the shelved web-updater. License: [LICENSE](../../LICENSE).

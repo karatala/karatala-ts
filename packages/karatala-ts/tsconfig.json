@@ -18,8 +18,5 @@
   },
   "include": [
     "src/**/*.ts"
-  ],
-  "exclude": [
-    "src/web-updater/capacitor-host.ts"
   ]
 }

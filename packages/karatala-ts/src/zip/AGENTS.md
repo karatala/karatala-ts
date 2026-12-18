@@ -6,8 +6,7 @@
 
 ## Ownership
 
-- `index.ts` has `readZipEntries`, `readZip`, `writeZip`, `crc32`, `ZipRules` and `ZipEntry`. It uses only standard web APIs. Sources: Rachana `src/infrastructure/storage/project-zip.ts`, its copy KoMandir `src/platform/icon-theme-zip.ts`, and the web-updater `zip.ts`.
-- `../web-updater/zip.ts` uses `readZipEntries` with its own rules and unpacks with node:zlib.
+- `index.ts` has `readZipEntries`, `readZip`, `writeZip`, `crc32`, `ZipRules` and `ZipEntry`. It uses only standard web APIs. Sources: Rachana `src/infrastructure/storage/project-zip.ts`, its copy KoMandir `src/platform/icon-theme-zip.ts`, and the `zip.ts` of the shelved web-updater.
 - Applications own the limits, the path rule, the error text and what the files mean. Large archives that must not be in memory (Rachana `instrument-zip.ts`) stay with their application.
 
 ## Local Contracts
@@ -21,7 +20,7 @@
 
 ## Verification
 
-- `bun test tests/zip tests/web-updater` from packages/karatala-ts. The tests build archives with the independent fixture writer of the web-updater tests.
+- `bun test tests/zip` from packages/karatala-ts. The tests build archives with the independent writer in `tests/zip/fixtures.ts`.
 
 ## Child DOX Index
 

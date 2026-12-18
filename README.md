@@ -6,7 +6,6 @@ Shared TypeScript packages for Rachana, KoMandir, Shravanam and future applicati
 | --- | --- | --- |
 | [@karatala/ui-bootstrap](packages/ui-bootstrap/README.md) | Static loading, emergency and window controls without Svelte | Derived from Rachana DOM startup UI; caller owns language, failures and actions |
 | [@karatala/ui-theme](packages/ui-theme/README.md) | Optional semantic color aliases and separate corner presets | CSS only; demo connection, application roots remain separate |
-| [@karatala/karatala-ts/web-updater](packages/karatala-ts/src/web-updater/README.md) | Release/core plus explicit Bun/Capacitor/ZIP entries | Connected to Rachana; other consumer hosts and native acceptance remain separate |
 | [@karatala/karatala-ts/offline-shell](packages/karatala-ts/src/offline-shell/README.md) | Standalone worker generators with three preserved cache policies | Connected to Rachana and Shravanam; no worker registration on import |
 | [@karatala/karatala-ts/browser-files](packages/karatala-ts/src/browser-files/README.md) | Read-only browser picker and drop capture | Connected to Shravanam with caller-owned media filters |
 | [@karatala/karatala-ts/date-format](packages/karatala-ts/src/date-format/README.md) | Common date and time pattern with KoMandir variables | Default YYYY MMM DD HH:ii(:ss), current year hidden; applications own the setting |

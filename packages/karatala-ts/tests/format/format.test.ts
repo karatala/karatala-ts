@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { formatBytes, formatDuration } from "../../src/format/index";
+import { formatBytes, formatDuration, releaseAssetName } from "../../src/format/index";
 
 describe("formatBytes", () => {
   test("uses 1024-based units and integer bytes", () => {
@@ -37,4 +37,10 @@ describe("formatDuration", () => {
     expect(formatDuration(Number.NaN)).toBe("00:00");
     expect(formatDuration(-3)).toBe("00:00");
   });
+});
+
+test("releaseAssetName puts a safe tag into every {tag} place", () => {
+  expect(releaseAssetName("app-{tag}-linux-{tag}.zip", "v1.2.0")).toBe("app-v1.2.0-linux-v1.2.0.zip");
+  expect(releaseAssetName("{tag}", "release/v1 beta+2")).toBe("release-v1-beta-2");
+  expect(releaseAssetName("app.zip", "v1")).toBe("app.zip");
 });

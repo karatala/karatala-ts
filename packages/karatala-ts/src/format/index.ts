@@ -41,3 +41,8 @@ export function formatDuration(seconds: number, options: FormatDurationOptions =
   const text = `${hours ? `${hours}:` : ""}${minuteText}:${String(total % 60).padStart(2, "0")}`;
   return tenths ? `${text}.${steps % 10}` : text;
 }
+
+/** Puts a release tag into a file name pattern, for example "app-{tag}-linux.zip" and "v1.2/rc 1" give "app-v1.2-rc-1-linux.zip". Characters other than letters, digits, dot, underscore and hyphen become a hyphen. */
+export function releaseAssetName(pattern: string, tag: string): string {
+  return pattern.replaceAll("{tag}", tag.replace(/[^a-zA-Z0-9._-]+/g, "-"));
+}
