@@ -8,8 +8,8 @@
     ".": "./src/index.ts",
     "./styles.css": "./src/styles.css"
   },
-  "dependencies": {
-    "@karatala/karatala-ts": "file:../karatala-ts"
+  "peerDependencies": {
+    "@karatala/karatala-ts": "*"
   },
   "devDependencies": {
     "happy-dom": "20.14.5"

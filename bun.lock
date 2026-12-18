@@ -57,11 +57,11 @@
     "packages/ui-bootstrap": {
       "name": "@karatala/ui-bootstrap",
       "version": "0.1.0",
-      "dependencies": {
-        "@karatala/karatala-ts": "file:../karatala-ts",
-      },
       "devDependencies": {
         "happy-dom": "20.14.5",
+      },
+      "peerDependencies": {
+        "@karatala/karatala-ts": "*",
       },
     },
     "packages/ui-rachana": {
