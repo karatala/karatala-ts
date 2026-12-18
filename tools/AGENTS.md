@@ -10,6 +10,8 @@
 
 - android/android-java.ts selects a JDK for the Android build (JDK 21, or 22 to 24). It is the same file as scripts/android-java.ts in Rachana and Shravanam. android/android-deploy.ts owns the debug deployment steps that both applications share: find ADB, require one ready device, select Java, pin the Gradle daemon, run the application build, install with adb install -r and explain a signing mismatch. The application passes its folder, its two names and its build step; it owns application IDs, signing, the build commands and the package script.
 
+- project-setup.ts owns the one-command setup of an application clone: it initializes missing submodules at the recorded commits, moves a clean submodule forward to a newer recorded commit, keeps and reports a submodule that has local commits or changed files, then runs bun install --frozen-lockfile --force with the options that the application passes. Each application keeps an equal copy (scripts/setup.ts, package script setup, VS Code task "<Application>: Setup"), because the shared repository is not present before the first run. Change this file first, then copy it to the applications.
+
 ## Local Contracts
 
 - Register local project paths in the user's private config directory. Discover initialized karatala GitHub submodules recursively; inspect every physical checkout, including repeated clones of the same repository. Do not change third-party checkouts.
@@ -24,6 +26,7 @@
 
 - tests/android-deploy.test.ts runs a sample application script with simulated ADB, Java and build processes under the ignored tmp directory and removes its fixtures. It builds and installs nothing. No type check covers tools/android, because this repository does not install Bun type definitions.
 
+- tests/project-setup.test.ts uses local disposable Git repositories under the ignored tmp directory and runs the script with --submodules-only, so it installs nothing. It passed 3 checks on Windows. Linux and macOS are not checked yet.
 - tests/repo-sync.test.ts uses local disposable Git repositories and no GitHub credentials. Keep generated fixtures under the ignored tmp directory. Run these checks only when authorized.
 - bun run test:repo-sync passed 10 checks with 31 assertions on Windows. The active-branch publication check rejects a branch tracking a differently named remote branch. A real read-only Check covered the three registered applications and their six karatala dependency checkouts. macOS and actual user-started GitHub publication remain separate acceptance checks.
 
