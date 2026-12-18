@@ -28,4 +28,9 @@ The initial module set was delivered in 7031990. Rachana connected updater/offli
 - Web updates are shelved since 2026-12-18. An update was checked only against a SHA-256 from the same GitHub release. The module, its tests and the application files of Rachana and Shravanam are on the branch `shelved/web-updates`; `dev` has no `web-updater` export. The M02 and M03 rows and the notes about the updater record the state before that. `releaseAssetName` is now in `@karatala/karatala-ts/format`.
 - [ ] Restore web updates only with a signature made with a key that is kept outside GitHub.
 - [ ] Connect KoMandir updater hosts only after its build metadata, startup readiness, watchdog and final save/flush are concrete. An extracted library is not an activated application update feature.
+- ✅ Encryption module (2026-12-18): `@karatala/karatala-ts/encryption` is new code, not a transfer, so it has no entry in module-provenance.json. Key file with password and recovery key, records and chunked data, Web Crypto only. Checked in Bun and Deno with known answers. No application uses it yet.
+- [ ] Encryption in Shravanam: decide where the key file is stored on each platform, the password prompt at start, what Android background playback does while the data is locked, and whether IndexedDB records or files are encrypted.
+- [ ] Encryption in Haribol: write the AutoHotkey reader and writer with Windows CNG from `src/encryption/README.md` and check it with `tests/encryption/vectors.json`.
+- [ ] Encryption first-run screen in `@karatala/ui`: set password, show the recovery key one time, unlock, change password, turn encryption off.
+- [ ] Encryption: run the tests one time in a browser and in an Android WebView.
 - [ ] Native and target-device acceptance remains application-owned. The agent never pushes or runs a release workflow as part of a source transfer.

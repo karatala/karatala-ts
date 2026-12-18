@@ -10,6 +10,7 @@
     "./format": "./src/format/index.ts",
     "./atomic-write": "./src/atomic-write/index.ts",
     "./zip": "./src/zip/index.ts",
+    "./encryption": "./src/encryption/index.ts",
     "./process": "./src/process/index.ts",
     "./system-open": "./src/system-open/index.ts",
     "./file-dialog": "./src/file-dialog/index.ts",

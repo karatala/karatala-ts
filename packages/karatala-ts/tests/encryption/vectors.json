@@ -1,0 +1,59 @@
+{
+  "description": "Known answers for @karatala/karatala-ts/encryption format version 1. All *Hex values are lower-case hexadecimal bytes. Made with node:crypto, not with the module. The layouts are in src/encryption/README.md.",
+  "published": {
+    "pbkdf2": {
+      "source": "RFC 7914 section 11, PBKDF2-HMAC-SHA-256",
+      "password": "passwd",
+      "salt": "salt",
+      "iterations": 1,
+      "keyHex": "55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc49ca9cccf179b645991664b39d77ef317c71b845b1e30bd509112041d3a19783"
+    },
+    "aesGcm": {
+      "source": "GCM specification (McGrew, Viega), test case 14",
+      "keyHex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "nonceHex": "000000000000000000000000",
+      "plaintextHex": "00000000000000000000000000000000",
+      "ciphertextAndTagHex": "cea7403d4d606b6e074ec5d3baf39d18d0d1c8a799996bf0265b98b5d48ab919"
+    }
+  },
+  "passwordKey": {
+    "password": "Kaﬁr ① пароль",
+    "normalizedPasswordUtf8Hex": "4b61666972203120d0bfd0b0d180d0bed0bbd18c",
+    "saltHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "iterations": 100000,
+    "keyHex": "05eb8c0299962dcc405ef96cecc6acd4b4d472095e88c97636d10ecf53c442ba"
+  },
+  "recoveryKey": {
+    "keyHex": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+    "checkHex": "82d8",
+    "text": "G20R5-0W4GP-38F24-9HA5R-S3CEH-Y8934-MKJJA-SD5WR-K6D9Q-74XKT-FR5P0"
+  },
+  "keyEnvelope": {
+    "password": "Kaﬁr ① пароль",
+    "iterations": 100000,
+    "saltHex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "dataKeyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "passwordNonceHex": "303132333435363738393a3b",
+    "passwordAuthenticatedHex": "4b544b450101000186a0a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "recoveryKeyHex": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+    "recoveryNonceHex": "505152535455565758595a5b",
+    "recoveryAuthenticatedHex": "4b544b4501",
+    "envelopeHex": "4b544b450101000186a0a0a1a2a3a4a5a6a7a8a9aaabacadaeaf303132333435363738393a3ba6f7c74fefc29875bcf287f486f21084c4371e8922cd7948da2ea6373baa5939f608f65f4f844226caf99bf4d852b333505152535455565758595a5bb2849446237c07e1665201208393de90566506d42832fe3fbad2554ac98398361cda196aa0b178eb5dd7e26bcc4af22a"
+  },
+  "record": {
+    "dataKeyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "context": "library/запись-1",
+    "nonceHex": "606162636465666768696a6b",
+    "plaintextHex": "48617265204b726973686e6120d185d0b0d180d0b5",
+    "recordHex": "4b544b5201606162636465666768696a6ba2bae9309b0bf1060f7e974a525c449396a409593198ab72bcbb4a408c4405e9708febc81c"
+  },
+  "chunked": {
+    "dataKeyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "context": "media/track-7.opus",
+    "chunkSize": 16,
+    "itemKeyHex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+    "keyNonceHex": "909192939495969798999a9b",
+    "plaintextHex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7",
+    "chunkedHex": "4b544b530100000010909192939495969798999a9bb68bb77c7cdcb8b807b50a682634a1113a48e75f76ebc854d4401aadb2efb4eb7745a3beff1998189f41422c217a299d9af5f2bb50ad146c10425238f330ac8917c3ce7a3aefb42aa71437c2760adcf6637fa1e246733296c8535312503eb3b2fc4bc556876f2fc7521a1c6ca7a19b3ddc3ca1e934392947c42c011302fc6a3dafeaa7701f57aa70"
+  }
+}
