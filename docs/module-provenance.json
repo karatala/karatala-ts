@@ -36,8 +36,8 @@
     "sourceRevision": "0231177ddb5739742c5faef40432e9cc35a11b3c",
     "sourcePath": "modules/web-updater/zip.ts",
     "sourceSha256": "9c66b393671f4ff9c8d8b3ebdfd11cedabaf3c236b0e4686b1222077ad197638",
-    "unchangedBytes": true,
-    "adaptation": "none; independent explicit core, Bun, Capacitor and ZIP exports"
+    "unchangedBytes": false,
+    "adaptation": "2026-12-18: archive structure is read by the shared src/zip module; updatePath, limits, error texts and the unpackWebUpdate result are kept"
   },
   {
     "package": "karatala-ts",

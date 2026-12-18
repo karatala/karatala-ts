@@ -7,7 +7,7 @@
 ## Ownership
 
 - The root export is core.ts only: release validation, compatibility and explicit orchestration. /bun owns verified local staging, complete asset maps, trial confirmation and rollback; /zip owns bounded ZIP paths/size/CRC checks. /capacitor owns the optional Capgo/WebUpdateInfo adapter.
-- All four implementation files retain their source bytes. docs/module-provenance.json records the source revision and hashes. Applications own repository/asset patterns, build metadata, runtime fingerprint, startup watchdog, save/flush and activation decisions.
+- core.ts, bun-host.ts and capacitor-host.ts retain their source bytes. zip.ts keeps updatePath, the limits, the error texts and the result of unpackWebUpdate, and reads the archive structure with the shared ../zip module (2026-12-18). That reader also refuses a local header with another name, encryption flag or text encoding flag, entries that share packed bytes, and a repeated folder. docs/module-provenance.json records the source revision and hashes. Applications own repository/asset patterns, build metadata, runtime fingerprint, startup watchdog, save/flush and activation decisions.
 
 ## Local Contracts
 
