@@ -307,6 +307,62 @@
   },
   "component/tables/RowSweepHandle": {
     "note": "это где вообще?",
-    "updated": "2026-12-13T12:04:03.923Z"
+    "updated": "2026-12-13T13:15:21.569Z",
+    "choice": "shared"
+  },
+  "component/tables/TableRow": {
+    "choice": "shared",
+    "updated": "2026-12-13T13:15:29.995Z"
+  },
+  "component/startup/StartupScreen": {
+    "choice": "shared",
+    "updated": "2026-12-13T13:15:50.042Z"
+  },
+  "style/palette-rachana-original": {
+    "choice": "edit",
+    "updated": "2026-12-13T13:22:16.074Z"
+  },
+  "style/palette-rachana-light": {
+    "choice": "edit",
+    "updated": "2026-12-13T13:28:13.001Z"
+  },
+  "style/palette-rachana-shravanam": {
+    "choice": "edit",
+    "updated": "2026-12-13T13:31:25.360Z"
+  },
+  "style/palette-komandir-komandir": {
+    "choice": "edit",
+    "updated": "2026-12-13T13:33:31.518Z"
+  },
+  "style/palette-komandir-dark": {
+    "choice": "edit",
+    "updated": "2026-12-13T13:36:38.996Z"
+  },
+  "style/palette-komandir-light": {
+    "choice": "edit",
+    "updated": "2026-12-13T13:38:03.515Z"
+  },
+  "style/focus-line": {
+    "choice": "edit",
+    "updated": "2026-12-13T17:37:11.760Z"
+  },
+  "style/komandir-dark": {
+    "choice": "edit",
+    "updated": "2026-12-13T17:37:52.405Z"
+  },
+  "style/hover-glow": {
+    "choice": "reject",
+    "updated": "2026-12-13T17:34:16.358Z",
+    "note": "только у кнопок-иконок без фона (и может у чего-то еще, забыл, мы уже обсуждали)"
+  },
+  "style/rachana-disabled": {
+    "choice": "edit",
+    "updated": "2026-12-13T17:35:01.240Z",
+    "note": "активная чек-кнопка должна быть цвета акцента (фон) как раньше в рачана (и теперь везде)"
+  },
+  "style/radius": {
+    "choice": "user",
+    "updated": "2026-12-13T17:32:25.564Z",
+    "note": "настройка тем"
   }
 }
