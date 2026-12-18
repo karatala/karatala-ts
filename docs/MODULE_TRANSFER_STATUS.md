@@ -15,7 +15,8 @@ Owner: karatala-ts owns source, public contracts, provenance and portable checks
 - Automatic update checking is not activation. Retain release URL, checksum, runtime, staging, failed-attempt and rollback checks. The original updater has no caller cancellation API and cannot enforce the application's optional save callback on its own.
 - Offline production, development reload and native package deployment are different mechanisms. The extracted workers do not add LAN reload to production or put audio/projects into the shell cache.
 - Browser handles, Android URI grants and host paths are distinct. M08 journaled profile writes, guarded executor, archives, privileged approvals and operation recovery stay with their application owners; no all-platform file service is introduced.
-- [ ] M05 LAN dev/reload and M06 Android build/install helpers remain separate transfers. No app IDs, native overlays, device selection, signing or build/deploy entries are copied into these runtime packages.
+- [ ] M05 LAN dev/reload remains a separate transfer. No app IDs, native overlays, device selection, signing or build/deploy entries are copied into the runtime packages.
+- M06 Android build/install helpers: ✅ extracted as developer tools in tools/android (android-java.ts unchanged, android-deploy.ts with the application folder, names and build step as parameters; 2026-12-18), with simulated checks in tools/tests/android-deploy.test.ts. [ ] Rachana and Shravanam still use their own scripts/android-java.ts and android-deploy copies; connect them after delivery. [ ] No real device check was made.
 
 ## Delivery and acceptance
 

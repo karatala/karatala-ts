@@ -8,6 +8,8 @@
 
 - repo-sync.ts owns the cross-platform Git check, start, handoff and dependency-update commands. docs/REPOSITORY_SYNC.md owns setup, credentials and operating limits. Consumers own their portable VS Code workspaces and task paths.
 
+- android/android-java.ts selects a JDK for the Android build (JDK 21, or 22 to 24). It is the same file as scripts/android-java.ts in Rachana and Shravanam. android/android-deploy.ts owns the debug deployment steps that both applications share: find ADB, require one ready device, select Java, pin the Gradle daemon, run the application build, install with adb install -r and explain a signing mismatch. The application passes its folder, its two names and its build step; it owns application IDs, signing, the build commands and the package script.
+
 ## Local Contracts
 
 - Register local project paths in the user's private config directory. Discover initialized karatala GitHub submodules recursively; inspect every physical checkout, including repeated clones of the same repository. Do not change third-party checkouts.
@@ -16,7 +18,11 @@
 - Handoff publishes active tracked dependency branches before application branches. Preflight divergence across all copies before any push. Check submodule publication and retain Git's recursive push check. Report dirty files and changed pins as an incomplete handoff, even when committed work was published. Other local branches are not automatically published.
 - Keep action errors actionable and retain raw Git details only as terminal diagnostics. Serialize button runs with a private registry lock. A preview does not push or change checkout files.
 
+- The Android tools change only the environment of their child processes. They never uninstall an application, clear its data or select a device by themselves when several are ready.
+
 ## Verification
+
+- tests/android-deploy.test.ts runs a sample application script with simulated ADB, Java and build processes under the ignored tmp directory and removes its fixtures. It builds and installs nothing. No type check covers tools/android, because this repository does not install Bun type definitions.
 
 - tests/repo-sync.test.ts uses local disposable Git repositories and no GitHub credentials. Keep generated fixtures under the ignored tmp directory. Run these checks only when authorized.
 - bun run test:repo-sync passed 10 checks with 31 assertions on Windows. The active-branch publication check rejects a branch tracking a differently named remote branch. A real read-only Check covered the three registered applications and their six karatala dependency checkouts. macOS and actual user-started GitHub publication remain separate acceptance checks.

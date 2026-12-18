@@ -12,7 +12,7 @@
 - `packages/ui-rachana/AGENTS.md` and `packages/ui/AGENTS.md` own the preserved UI variants from each application. Extract ready components with their dependency closure; compare variants only when choosing a common replacement or changing behavior.
 - `packages/ui-bootstrap/AGENTS.md` owns the independent static/DOM loading and emergency UI. Applications load its inline connection before their framework graph and own fatal-error policy and platform callbacks.
 - `demo/AGENTS.md` owns individual component pages, shared family pages and isolated live previews. scripts/update-catalog.ts generates its runtime component/props/usage index.
-- `tools/AGENTS.md` owns optional repository synchronization. docs/REPOSITORY_SYNC.md owns its setup and operating limits. It is not a runtime package dependency.
+- `tools/AGENTS.md` owns optional repository synchronization and the Android developer tools in tools/android. docs/REPOSITORY_SYNC.md owns its setup and operating limits. It is not a runtime package dependency.
 
 ## Local Contracts
 
@@ -35,7 +35,7 @@
 
 ## Child DOX Index
 
-- `tools/AGENTS.md`: cross-platform Git synchronization, local registry and isolated checks.
+- `tools/AGENTS.md`: cross-platform Git synchronization, local registry and isolated checks; Android JDK selection and debug deployment for application scripts.
 - `packages/karatala-ts/AGENTS.md`: shared non-UI modules (date-format, format, atomic-write, zip, process, system-open, file-dialog, localization, preferences, dom-input, browser-files, offline-shell, web-updater) and their tests.
 - `packages/ui-theme/AGENTS.md`: CSS color aliases, corner presets, root boundary and palette ownership.
 - `packages/ui-rachana/AGENTS.md`: preserved Rachana component variants.
