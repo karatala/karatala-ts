@@ -25,15 +25,7 @@
 </script>
 
 <UiModalDialog title={translate("App data folder")} layoutKey="profile-storage-intro" class={`profile-storage-intro ${className}`} {translate}>
-  {#if profiles.length}
-    <p>{translate("This folder already has saved data. Open it or start with new data.")}</p>
-    <div class="ui-data-folder-found">
-      {#each profiles as profile (profile.folder)}
-        {@const label = profile.modified ? `${profile.name} - ${formatTime(profile.modified)}` : profile.name}
-        <UiButton variant="text" {label} text={label} onclick={() => onchoose({ folder: profile.folder })} />
-      {/each}
-    </div>
-  {:else}
+  {#if !profiles.length}
     {#if configured}
       <p>{translate("The current data folder is unavailable. Select it again or open the separate profile inside the app.")}</p>
     {/if}
@@ -44,6 +36,14 @@
   {/if}
   {#snippet actions()}
     {#if profiles.length}
+      <!-- Beside the other choices: on a phone the message area scrolls, and saved data must never be hidden there. -->
+      <p>{translate("This folder already has saved data. Open it or start with new data.")}</p>
+      <div class="ui-data-folder-found">
+        {#each profiles as profile (profile.folder)}
+          {@const label = profile.modified ? `${profile.name} - ${formatTime(profile.modified)}` : profile.name}
+          <UiButton variant="text" {label} text={label} onclick={() => onchoose({ folder: profile.folder })} />
+        {/each}
+      </div>
       <UiButton variant="text" label={translate("Start with new data")} text={translate("Start with new data")} onclick={() => onchoose({ folder: "" })} />
       <UiButton variant="text" label={translate("Choose another folder")} text={translate("Choose another folder")} onclick={() => onchoose("external")} />
     {:else}
@@ -54,6 +54,6 @@
 </UiModalDialog>
 
 <style>
-  .ui-data-folder-found { display: grid; gap: 6px; }
+  .ui-data-folder-found { display: grid; gap: 6px; max-height: 30vh; overflow: auto; }
   .ui-data-folder-found :global(button) { width: 100%; height: auto; min-height: 32px; white-space: normal; overflow-wrap: anywhere; }
 </style>

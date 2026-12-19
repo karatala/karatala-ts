@@ -146,8 +146,8 @@
 
 <style>
   .profile-folder-settings { min-width: 0; }
-  .profile-folder-actions { display: flex; align-items: center; gap: 6px; min-width: 0; }
-  .profile-folder-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .profile-folder-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  .profile-folder-name { flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; }
   .profile-progress { display: flex; align-items: center; gap: 8px; }
   .profile-conflict { margin-block: 12px; }
   .profile-transfer-options { display: grid; gap: 6px; }
