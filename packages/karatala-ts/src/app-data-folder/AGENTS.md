@@ -1,0 +1,30 @@
+# App data folder
+
+## Purpose
+
+- Own the data folder of an application: the choice of a folder, its marker, verified writes, Move, Merge and Back up, and `settings.json`.
+
+## Ownership
+
+- Source: Rachana 2e688d47 (`src/infrastructure/storage/profile-transfer.ts`, `native-profile-storage.ts`, `preference-storage.ts`, `desktop/settings.ts`, `native/android/{ProfileStorage,NativeProfilePlugin,NativeSettingsPlugin}.java`, `native/ios/{NativeProfile,NativeSettings}.swift`).
+- `transfer.ts` plans a transfer from two file lists and has no file access. `client.ts` is the page side of the native plugin. `settings-store.ts` keeps settings in memory and joins writes. `russian.ts` has the Russian texts of the native messages and of the two screens. `node.ts` reads and writes `settings.json` in a desktop host. `prepare.ts` fills the names of an application into the files in `native/`.
+- Applications own the names and options, the files in the folder, the merge rules, the busy state, the place of the screens and the files that they keep private. Passwords, sign-ins and access grants do not go into the folder.
+
+## Local Contracts
+
+- The folder format is the saved data of people. Do not change `<appId>-profile.json`, `.<appId>-old-N`, `settings.json` version 1 or the saved location keys without a decision of the user.
+- `native/` files are templates. Placeholders look like `__APP__`; `prepare.ts` owns the list. Do not put an application name, a file of one application or a product feature there.
+- The defaults (`localOnly`, one profile in the chosen folder, all old copies kept) are the Rachana behavior. A new behavior needs an option that is off by default.
+- With `perDevice` a device writes only into the profile that has its own device key. When another device takes a profile, the first one stops with a clear message. The device key is a hash of the application name and the Android ID, never the ID itself.
+- Never write into a folder that has files and no marker. Move, Merge and Back up always make a new folder and leave the old one unchanged. The new folder opens only after the next start (`next-tree`), and the old one stays in use if it cannot open.
+- A message for a person must have a Russian text in `russian.ts`; a test checks this.
+- `localOnly: false` allows cloud applications. They can refuse a rename or give a pipe instead of a file. The bytes are always read again after a write. [ ] Check Google Drive on a device.
+
+## Verification
+
+- `bun test tests/app-data-folder` from packages/karatala-ts: transfer plans with the Rachana rules, questions at the first start, busy and failed transfers, settings writes, the settings file and the prepared native text.
+- Java is compiled by the Android build of an application. [ ] Swift was not compiled after the transfer, because this needs a Mac.
+
+## Child DOX Index
+
+- No child scopes.

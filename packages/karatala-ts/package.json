@@ -22,7 +22,10 @@
     "./dom-input/hover-input": "./src/dom-input/hover-input.ts",
     "./dom-input/context-menu": "./src/dom-input/context-menu.ts",
     "./browser-files": "./src/browser-files/index.ts",
-    "./offline-shell": "./src/offline-shell/index.ts"
+    "./offline-shell": "./src/offline-shell/index.ts",
+    "./app-data-folder": "./src/app-data-folder/index.ts",
+    "./app-data-folder/node": "./src/app-data-folder/node.ts",
+    "./app-data-folder/prepare": "./src/app-data-folder/prepare.ts"
   },
   "scripts": {
     "test": "bun test ./tests",

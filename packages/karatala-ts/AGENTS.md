@@ -27,6 +27,7 @@
 - `src/format/AGENTS.md`: size and duration text.
 - `src/atomic-write/AGENTS.md`: safe replacement of one file.
 - `src/zip/AGENTS.md`: checked ZIP reader and writer with caller limits and path rule.
+- `src/app-data-folder/AGENTS.md`: data folder chosen by the person: marker, verified writes, Move, Merge, Back up, settings.json and the Android and iOS source templates.
 - `src/encryption/AGENTS.md`: password-based encryption of application data with Web Crypto only; key file, recovery key and data formats.
 - `src/process/AGENTS.md`: helper programs with hidden console, limits and process tree stop.
 - `src/system-open/AGENTS.md`: open files, folders and links with the system association; reveal in the file manager.

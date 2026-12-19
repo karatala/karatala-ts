@@ -33,4 +33,7 @@ The initial module set was delivered in 7031990. Rachana connected updater/offli
 - [ ] Encryption in Haribol: write the AutoHotkey reader and writer with Windows CNG from `src/encryption/README.md` and check it with `tests/encryption/vectors.json`.
 - [ ] Encryption first-run screen in `@karatala/ui`: set password, show the recovery key one time, unlock, change password, turn encryption off.
 - [ ] Encryption: run the tests one time in a browser and in an Android WebView.
+- ✅ App data folder (2026-12-19): `@karatala/karatala-ts/app-data-folder` and the two UiDataFolder screens come from Rachana 2e688d47. Shared tests pass. Shravanam uses it on Android.
+- [ ] App data folder in Rachana: apply the prepared patch. Its tests gave the same results before and after in a separate copy.
+- [ ] App data folder: check Google Drive, a new installation and iOS on devices.
 - [ ] Native and target-device acceptance remains application-owned. The agent never pushes or runs a release workflow as part of a source transfer.

@@ -151,6 +151,26 @@
   },
   {
     "package": "ui-rachana",
+    "file": "UiDataFolderIntro.svelte",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "2e688d47830eab53f796a7b2a6eb8e563a846a73",
+    "sourcePath": "src/frontend/settings/ProfileStorageIntro.svelte",
+    "sourceSha256": "5c4bbee6a4856858a332a528a4600431beca785c904f60dfddf80e2b5c53c658",
+    "unchangedBytes": false,
+    "adaptation": "host translation and reason text; optional choice between saved profiles and optional error presenter"
+  },
+  {
+    "package": "ui-rachana",
+    "file": "UiDataFolderSettings.svelte",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "2e688d47830eab53f796a7b2a6eb8e563a846a73",
+    "sourcePath": "src/frontend/settings/ProfileStorageSettings.svelte",
+    "sourceSha256": "9792dc6f0fcdcd94746c90394f53c476d9488739bfe8a9c9dbe1e2802e1eba96",
+    "unchangedBytes": false,
+    "adaptation": "host translation, shared transfer types, optional error presenter and optional action to select the folder again"
+  },
+  {
+    "package": "ui-rachana",
     "file": "UiNumberStepper.svelte",
     "sourceRepository": "karatala/Komprohit",
     "sourceRevision": "02e63ce9827dc1d267e1a13758901f83da87f72a",

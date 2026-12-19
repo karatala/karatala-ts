@@ -31,6 +31,8 @@
     "./UiComboButton.svelte": "./src/UiComboButton.svelte",
     "./UiContextMenu.svelte": "./src/UiContextMenu.svelte",
     "./UiFavoriteButton.svelte": "./src/UiFavoriteButton.svelte",
+    "./UiDataFolderIntro.svelte": "./src/UiDataFolderIntro.svelte",
+    "./UiDataFolderSettings.svelte": "./src/UiDataFolderSettings.svelte",
     "./UiField.svelte": "./src/UiField.svelte",
     "./UiFloatingToolbar.svelte": "./src/UiFloatingToolbar.svelte",
     "./UiHelp.svelte": "./src/UiHelp.svelte",

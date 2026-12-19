@@ -50,6 +50,26 @@
     "usage": "<UiContextMenu label=\"Sample actions\" actionsFor={()=>[{label:\"Open\",path:uiIcons.arrowRight,run:()=>status=\"Open requested\"},{label:\"Copy\",run:()=>status=\"Copy requested\"},{label:\"Disabled action\",disabled:true,run:()=>{}},{label:\"Delete\",path:uiIcons.close,danger:true,run:()=>status=\"Delete requested\"}]}><UiButton label=\"Context menu target\" text=\"Right-click or Shift+F10\" {disabled} /></UiContextMenu><UiContextMenu label=\"Grouped actions\" actionsFor={()=>[{heading:\"Track 1\"},{label:\"Rename\",run:()=>status=\"Rename requested\"},{label:\"Move to\",children:[{label:\"Top\",run:()=>status=\"Move to top\"},{label:\"Bottom\",run:()=>status=\"Move to bottom\"}]},{separator:true},{label:\"Delete\",path:uiIcons.close,danger:true,run:()=>status=\"Delete requested\"}]}><UiButton label=\"Grouped menu target\" text=\"Heading, separator and submenu\" {disabled} /></UiContextMenu>"
   },
   {
+    "id": "rachana/UiDataFolderIntro",
+    "variant": "rachana",
+    "name": "UiDataFolderIntro",
+    "family": "layout",
+    "importPath": "@karatala/ui-rachana/UiDataFolderIntro.svelte",
+    "props": "let { configured = false, error = \"\", profiles = [], reason, translate: translateLabel, formatTime = value => new Date(value).toLocaleString(), notice, class: className = \"\", onchoose }: {\n    /** A folder was chosen before, but it cannot be opened now. */\n    configured?: boolean;\n    error?: string;\n    /** Saved data found in the chosen folder. The person opens one or starts with new data. */\n    profiles?: FoundProfile[];\n    /** One translated sentence that says why an external folder is useful in this application. */\n    reason: string;\n    translate?: (text: string, values?: Record<string, string>) => string;\n    formatTime?: (value: number) => string;\n    /** Application presenter for the error text. The default is an inline message. */\n    notice?: Snippet<[string]>;\n    class?: string;\n    onchoose: (location: ProfileLocation) => void;\n  } = $props()",
+    "source": "packages/ui-rachana/src/UiDataFolderIntro.svelte",
+    "usage": "<UiButton label=\"Open first start choice\" text=\"First start\" onclick={()=>{foundFolders=false;open=true;}} /><UiButton label=\"Open saved data choice\" text=\"Saved data found\" onclick={()=>{foundFolders=true;open=true;}} />{#if open}<UiDataFolderIntro reason=\"An external folder keeps your data if the app is removed.\" profiles={foundFolders ? [{ folder: \"1\", name: \"Example-Phone\", modified: 1766100000000 }] : []} onchoose={location => { open = false; status = \"Selected: \" + JSON.stringify(location); }} />{/if}"
+  },
+  {
+    "id": "rachana/UiDataFolderSettings",
+    "variant": "rachana",
+    "name": "UiDataFolderSettings",
+    "family": "layout",
+    "importPath": "@karatala/ui-rachana/UiDataFolderSettings.svelte",
+    "props": "let { storage, translate: translateLabel, notice }: {\n    storage: ProfileStorageSettings;\n    translate?: (text: string, values?: Record<string, string>) => string;\n    /** Application presenter for an error text. The default is an inline message. */\n    notice?: Snippet<[string]>;\n  } = $props()",
+    "source": "packages/ui-rachana/src/UiDataFolderSettings.svelte",
+    "usage": "<div style=\"width:min(420px, 100%)\"><UiDataFolderSettings storage={{ internal: false, name: \"Documents/Example\", prepare: async mode => ({ name: \"Documents\", conflicts: mode === \"merge\" ? [{ id: \"1\", name: \"Song\", setting: false }] : [], complete: async () => { status = \"Finished: \" + mode; return \"Example-backup\"; }, cancel: async () => { status = \"Cancelled\"; } }) }} /></div>"
+  },
+  {
     "id": "rachana/UiFavoriteButton",
     "variant": "rachana",
     "name": "UiFavoriteButton",

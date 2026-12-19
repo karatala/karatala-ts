@@ -38,5 +38,95 @@
     "sourceSha256": "fa85587258414d05397b060c78b702e5964cc11f801cb0777afa0b489a10709b",
     "unchangedBytes": false,
     "adaptation": "Move registration/cache/fetch effects into an explicit self-contained installer. Namespace, revision, file list and optional activation message/development manifest are caller data. Retain separate listed cache-first, reload-aware cache-first and development network-first policies. Resolve development navigation/manifest paths against the worker scope."
+  },
+  {
+    "package": "karatala-ts",
+    "file": "src/app-data-folder/transfer.ts",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "2e688d47830eab53f796a7b2a6eb8e563a846a73",
+    "sourcePath": "src/infrastructure/storage/profile-transfer.ts",
+    "sourceSha256": "747ba6905fa139932b89afbe3df85c7e460bef7be69f6a313656ede2c64b9eeb",
+    "unchangedBytes": false,
+    "adaptation": "Collections, item pairs, quiet settings, kept files and merged files are caller rules."
+  },
+  {
+    "package": "karatala-ts",
+    "file": "src/app-data-folder/client.ts",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "2e688d47830eab53f796a7b2a6eb8e563a846a73",
+    "sourcePath": "src/infrastructure/storage/native-profile-storage.ts",
+    "sourceSha256": "a24c0dc693636bccb273a479621cb7cb310b89d5dfb0a67b0288cd6babaa8bbc",
+    "unchangedBytes": false,
+    "adaptation": "The bridge is an argument. Adds a choice between several found profiles. Move, Merge and Back up come from src/app/native-profile-workflow.ts with caller callbacks."
+  },
+  {
+    "package": "karatala-ts",
+    "file": "src/app-data-folder/settings-store.ts",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "2e688d47830eab53f796a7b2a6eb8e563a846a73",
+    "sourcePath": "src/infrastructure/storage/preference-storage.ts",
+    "sourceSha256": "c8de344c820dacbaaacd8fcc6f63db775a8794560f192806763fe95145672149",
+    "unchangedBytes": false,
+    "adaptation": "Only the memory cache and joined writes. Close handling and browser storage stay in the application."
+  },
+  {
+    "package": "karatala-ts",
+    "file": "src/app-data-folder/node.ts",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "2e688d47830eab53f796a7b2a6eb8e563a846a73",
+    "sourcePath": "desktop/settings.ts",
+    "sourceSha256": "426a57d024b5043109ad560991ac15ac83cd264ba8feefa4f20fb272eaa501b5",
+    "unchangedBytes": false,
+    "adaptation": "Only settings.json. Product name and setting prefix are arguments."
+  },
+  {
+    "package": "karatala-ts",
+    "file": "src/app-data-folder/native/android/ProfileStorage.java",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "2e688d47830eab53f796a7b2a6eb8e563a846a73",
+    "sourcePath": "native/android/ProfileStorage.java",
+    "sourceSha256": "b40e3a1c11873038cbeb85d1f7918cc719e83aa3cfdfe0dfa664144c37b4288c",
+    "unchangedBytes": false,
+    "adaptation": "Template with the application names. Soundfont, instrument and project operations stay in the application. New options are off by default."
+  },
+  {
+    "package": "karatala-ts",
+    "file": "src/app-data-folder/native/android/NativeProfilePlugin.java",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "2e688d47830eab53f796a7b2a6eb8e563a846a73",
+    "sourcePath": "native/android/NativeProfilePlugin.java",
+    "sourceSha256": "c6719ae6f7ddf282aa94f390f368ae7a65c2180e96252820bd8ab0cf98862a14",
+    "unchangedBytes": false,
+    "adaptation": "Template with the application names. Soundfont, instrument and project operations stay in the application. New options are off by default."
+  },
+  {
+    "package": "karatala-ts",
+    "file": "src/app-data-folder/native/android/NativeSettingsPlugin.java",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "2e688d47830eab53f796a7b2a6eb8e563a846a73",
+    "sourcePath": "native/android/NativeSettingsPlugin.java",
+    "sourceSha256": "17d42a10f258daacc76ce016b04ead70ac3578586e82c3dbd705eaab8d182b89",
+    "unchangedBytes": false,
+    "adaptation": "Template with the application names. Soundfont, instrument and project operations stay in the application. New options are off by default."
+  },
+  {
+    "package": "karatala-ts",
+    "file": "src/app-data-folder/native/ios/NativeProfile.swift",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "2e688d47830eab53f796a7b2a6eb8e563a846a73",
+    "sourcePath": "native/ios/NativeProfile.swift",
+    "sourceSha256": "4d166b04245eff4546f52248fba7f6f8ae7d5156095221b0aa22458530bc755c",
+    "unchangedBytes": false,
+    "adaptation": "Template with the application names. Soundfont and project operations stay in the application."
+  },
+  {
+    "package": "karatala-ts",
+    "file": "src/app-data-folder/native/ios/NativeSettings.swift",
+    "sourceRepository": "karatala/Komprohit",
+    "sourceRevision": "2e688d47830eab53f796a7b2a6eb8e563a846a73",
+    "sourcePath": "native/ios/NativeSettings.swift",
+    "sourceSha256": "6f6e9b0d5bfdfe4fea3e6bdf2e8916e85aa3a5820e253d94414105a7a72dfab8",
+    "unchangedBytes": false,
+    "adaptation": "Template with the application names. Soundfont and project operations stay in the application."
   }
 ]
