@@ -54,4 +54,4 @@ const profile = await openNativeProfile(Capacitor.Plugins.NativeProfile, questio
 
 4. Native code of the application reads and writes with `ProfileStorage.current(context).read("library.json")` and `.write("library.json", bytes)` on `ProfileStorage.writer`.
 
-An application that keeps a private working copy makes a subclass of `NativeProfilePlugin` with its own `@CapacitorPlugin(name = "NativeProfile")` and overrides `beforeSelect`, `opened`, `unavailable`, `beforeInspection` and `transferEnded`.
+An application whose native code also owns files of the profile, for example a playback service, makes a subclass of `NativeProfilePlugin` with its own `@CapacitorPlugin(name = "NativeProfile")` and overrides `beforeSelect`, `opened`, `beforeInspection` and `transferEnded`.

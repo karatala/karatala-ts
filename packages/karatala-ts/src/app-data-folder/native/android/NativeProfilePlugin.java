@@ -26,13 +26,11 @@ public class NativeProfilePlugin extends Plugin {
     private Uri temporaryGrant;
     private final Map<String, String> inspected = new HashMap<>();
 
-    // An application that keeps working copies of its files outside the profile overrides these methods.
-    /** Before a folder is selected: put existing private data into files/__APP__, so a new profile receives it. */
+    // An application whose native code also owns files of the profile overrides these methods.
+    /** Before a folder or the storage inside the app is selected: put existing private data into files/__APP__, so a new profile receives it. */
     protected void beforeSelect() throws Exception { }
     /** After a profile opens and before the page reads it. An error keeps the storage choice on screen. */
     protected void opened(ProfileStorage profile) throws Exception { }
-    /** The saved folder cannot be opened. Return a ready status to continue without it, or null to ask for a folder. */
-    protected JSObject unavailable(Exception failure) { return null; }
     /** Before the files of the current profile are listed for a transfer: save everything and stop changing them. */
     protected void beforeInspection() throws Exception { }
     /** After a transfer finished, failed or was cancelled. */
@@ -52,7 +50,7 @@ public class NativeProfilePlugin extends Plugin {
             catch (Exception error) { call.reject(error.getMessage(), error); return; }
             JSObject status;
             try { status = this.status(); }
-            catch (Exception error) { status = this.unavailable(error); if (status == null) status = new JSObject().put("ready", false).put("configured", ProfileStorage.configured(this.getContext())); }
+            catch (Exception error) { status = new JSObject().put("ready", false).put("configured", ProfileStorage.configured(this.getContext())); }
             if (!opened) status.put("notice", unavailableTransfer);
             call.resolve(status);
         });
@@ -60,7 +58,7 @@ public class NativeProfilePlugin extends Plugin {
     @PluginMethod
     public void useInternalProfile(PluginCall call) {
         this.getBridge().execute(() -> {
-            try { this.foundTree = null; ProfileStorage.useInternal(this.getContext()); call.resolve(this.status()); }
+            try { this.foundTree = null; this.beforeSelect(); ProfileStorage.useInternal(this.getContext()); call.resolve(this.status()); }
             catch (Exception error) { call.reject(error.getMessage(), error); }
         });
     }
