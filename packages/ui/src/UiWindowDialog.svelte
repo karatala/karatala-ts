@@ -9,7 +9,7 @@
   import UiIcon from "./UiIcon.svelte";
   import UiWindowTitleBar from "./UiWindowTitleBar.svelte";
 
-  let { title, titleContent, titleActions, titleButtons, stateKey, initialSize, layer = 0, nonModal = false, blocked = false, closeDisabled = false, topmost = true, toolbarEditing = false, children, onClose, onOpenWindow, onFocusReturn, onActivate, onMoveEnd }: { title: string; titleContent?: Snippet; titleActions?: Snippet; titleButtons?: Snippet; stateKey?: string; initialSize?: { width: number; height: number }; layer?: number; nonModal?: boolean; blocked?: boolean; closeDisabled?: boolean; topmost?: boolean; toolbarEditing?: boolean; children: Snippet; onClose(): void; onOpenWindow?(): void; onFocusReturn?(): void; onActivate?(): void; onMoveEnd?(event: PointerEvent): void } = $props();
+  let { title, titleContent, titleActions, titleButtons, stateKey, initialSize, autoHeight = false, layer = 0, nonModal = false, blocked = false, closeDisabled = false, topmost = true, toolbarEditing = false, children, onClose, onOpenWindow, onFocusReturn, onActivate, onMoveEnd }: { title: string; titleContent?: Snippet; titleActions?: Snippet; titleButtons?: Snippet; stateKey?: string; initialSize?: { width: number; height?: number }; autoHeight?: boolean; layer?: number; nonModal?: boolean; blocked?: boolean; closeDisabled?: boolean; topmost?: boolean; toolbarEditing?: boolean; children: Snippet; onClose(): void; onOpenWindow?(): void; onFocusReturn?(): void; onActivate?(): void; onMoveEnd?(event: PointerEvent): void } = $props();
   const titleId = $props.id();
   let body = $state<HTMLDivElement>();
   let floatingWindow = $state<HTMLDivElement>();
@@ -17,8 +17,12 @@
   let viewport = $state({ left: 0, top: 0, width: innerWidth, height: innerHeight, scale: 1 });
   let normal = $state({ left: 40, top: 35, width: 1100, height: 760 });
   let compact = $derived(viewport.width < 700 || viewport.height < 500);
+  // autoHeight: the window is as high as its content, up to the viewport, until the user changes the height. The chosen height is not restored on the next opening.
+  let manualHeight = $state(false);
+  let contentHeight = $state(0);
+  let fitsContent = $derived(autoHeight && !manualHeight && !maximized && !compact);
   let bounds = $derived(fit(normal));
-  let geometry = $derived(`left:${bounds.left}px;top:${bounds.top}px;width:${bounds.width}px;height:${bounds.height}px`);
+  let geometry = $derived(`left:${bounds.left}px;top:${bounds.top}px;width:${bounds.width}px;${fitsContent ? `height:auto;max-height:${workArea().height}px` : `height:${bounds.height}px`}`);
   let gesture: { id: number; clientX: number; clientY: number; rect: typeof normal; resize: boolean } | null = null;
   let geometryChanged = false;
   let savedGeometry = "";
@@ -35,14 +39,17 @@
   function toggleMaximized(): void { maximized = !maximized; rememberGeometry(); }
   function close(): void { if (closeDisabled) return; if (geometryChanged) rememberGeometry(); onClose(); }
 
-  function fit(rect: typeof normal): typeof normal {
+  function workArea(): { inset: number; top: number; height: number } {
     const inset = compact ? 0 : 8;
-    const width = maximized || compact ? viewport.width - inset * 2 : Math.min(Math.max(360, rect.width), viewport.width - inset * 2);
     const toolbarOffset = toolbarEditing ? (document.querySelector(".file-manager-layout-toolbar")?.getBoundingClientRect().bottom ?? 0) / viewport.scale - viewport.top : 0;
-    const minTop = viewport.top + inset + Math.max(0, Math.min(toolbarOffset, viewport.height - inset * 2 - 80));
-    const availableHeight = viewport.height + viewport.top - minTop - inset;
+    const top = viewport.top + inset + Math.max(0, Math.min(toolbarOffset, viewport.height - inset * 2 - 80));
+    return { inset, top, height: viewport.height + viewport.top - top - inset };
+  }
+  function fit(rect: typeof normal): typeof normal {
+    const { inset, top: minTop, height: availableHeight } = workArea();
+    const width = maximized || compact ? viewport.width - inset * 2 : Math.min(Math.max(360, rect.width), viewport.width - inset * 2);
     const fillHeight = maximized || compact;
-    const height = fillHeight ? availableHeight : Math.min(Math.max(240, rect.height), availableHeight);
+    const height = fillHeight ? availableHeight : Math.min(fitsContent ? contentHeight : Math.max(240, rect.height), availableHeight);
     return { width, height, left: maximized || compact ? viewport.left + inset : Math.max(viewport.left + inset, Math.min(rect.left, viewport.left + viewport.width - width - inset)), top: fillHeight ? minTop : Math.max(minTop, Math.min(rect.top, viewport.top + viewport.height - height - inset)) };
   }
   export function focusContent(): void {
@@ -58,6 +65,7 @@
     if (!gesture || gesture.id !== event.pointerId) return;
     const deltaX = (event.clientX - gesture.clientX) / viewport.scale;
     const deltaY = (event.clientY - gesture.clientY) / viewport.scale;
+    if (gesture.resize && deltaY) manualHeight = true;
     normal = fit(gesture.resize ? { ...gesture.rect, width: gesture.rect.width + deltaX, height: gesture.rect.height + deltaY } : { ...gesture.rect, left: gesture.rect.left + deltaX, top: gesture.rect.top + deltaY });
   }
   function end(event: PointerEvent): void {
@@ -77,6 +85,7 @@
     const step = event.shiftKey ? 1 : 16;
     const deltaX = event.key === "ArrowLeft" ? -step : event.key === "ArrowRight" ? step : 0;
     const deltaY = event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0;
+    if (resize && deltaY) manualHeight = true;
     normal = fit(resize ? { ...bounds, width: bounds.width + deltaX, height: bounds.height + deltaY } : { ...bounds, left: bounds.left + deltaX, top: bounds.top + deltaY });
     rememberGeometry();
   }
@@ -183,6 +192,7 @@
     {#if !nonModal}<div class="window-shade" aria-hidden="true"></div>{/if}
     <div
       class="window-dialog"
+      class:auto-height={autoHeight}
       role="dialog"
       aria-labelledby={titleId}
       aria-modal={!nonModal && topmost ? true : undefined}
@@ -190,6 +200,7 @@
       data-window-non-modal={nonModal ? "" : undefined}
       style={geometry}
       bind:this={floatingWindow}
+      bind:offsetHeight={contentHeight}
       onpointerdowncapture={onActivate}>
       {@render frame()}
     </div>
@@ -205,6 +216,7 @@
   .window-move:focus-visible { outline: none; color: var(--karatala-color-accent); }
   .window-move strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--ui-weight-strong); }
   .window-content { flex: 1; min-width: 0; min-height: 0; overflow: hidden; container: tool-page / inline-size; }
+  .auto-height > .window-content { display: flex; flex: 1 1 auto; flex-direction: column; }
   .window-resize { position: absolute; right: 0; bottom: 0; width: 15px; height: 15px; min-height: 0; padding: 0; border: 0; background: linear-gradient(135deg, transparent 55%, var(--karatala-color-muted) 56% 61%, transparent 62% 75%, var(--karatala-color-muted) 76% 81%, transparent 82%); cursor: nwse-resize; touch-action: none; }
   @media (max-width: 700px), (max-height: 500px) { :global(.window-dialog) { border-radius: 0; } .window-move { cursor: default; } }
 </style>

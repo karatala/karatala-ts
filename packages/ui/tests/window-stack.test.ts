@@ -23,7 +23,7 @@ afterAll(async () => {
 
 // Popups attach after a tick and move the focus in an animation frame.
 async function settle() { flushSync(); await Bun.sleep(40); flushSync(); }
-async function fixture(props: { names?: string[]; nonModal?: boolean; closeDisabled?: boolean } = {}) {
+async function fixture(props: { names?: string[]; nonModal?: boolean; closeDisabled?: boolean; autoHeight?: boolean } = {}) {
   const root = window.document.createElement("div"), closed: string[] = [];
   window.document.body.append(root);
   const component = mount(Fixture, { target: root as never, props: { ...props, report: (name: string) => { closed.push(name); } } });
@@ -120,5 +120,28 @@ test("Tab stays in the top modal window in both directions", async () => {
     state.find("First-field").focus();
     state.key("Tab", state.find("First-field"));
     expect(isActive(first)).toBe(true);
+  } finally { await state.close(); }
+});
+
+test("autoHeight follows the content until the user changes the height", async () => {
+  const state = await fixture({ names: ["First"], autoHeight: true });
+  try {
+    const dialog = window.document.querySelector(".window-dialog")!;
+    const handle = window.document.querySelector(".window-resize")! as never;
+    expect(dialog.getAttribute("style")).toContain("; height: auto");
+    state.key("ArrowRight", handle);
+    expect(dialog.getAttribute("style")).toContain("; height: auto");
+    state.key("ArrowDown", handle);
+    expect(dialog.getAttribute("style")).not.toContain("; height: auto");
+  } finally { await state.close(); }
+});
+
+test("popup header actions come before the close cross", async () => {
+  const state = await fixture({ names: ["First"] });
+  try {
+    state.component.openPopup(); await settle();
+    const buttons = [...state.find("popup-help").parentElement!.querySelectorAll("button")];
+    expect(buttons.length).toBe(2);
+    expect(buttons[0]!.id).toBe("popup-help");
   } finally { await state.close(); }
 });

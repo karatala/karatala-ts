@@ -17,7 +17,7 @@
   const { message } = useKomandirUiHost();
 
   // One anchored popup for KoMandir and Rachana (UiMiniPopup wraps it). The caller mounts it while it is open.
-  let { id, title, trigger, anchorPoint, side = "bottom", align = "start", sideOffset = 6, viewportPadding = 12, width, pending = false, draggable = false, showHeader = true, initialFocus, portalTarget = "body", translate, class: className = "", children, onClose, onFocusReturn, ...dataAttributes }: {
+  let { id, title, trigger, anchorPoint, side = "bottom", align = "start", sideOffset = 6, viewportPadding = 12, width, pending = false, draggable = false, showHeader = true, initialFocus, portalTarget = "body", translate, class: className = "", headerActions, children, onClose, onFocusReturn, ...dataAttributes }: {
     /** Element id of the popup; a generated id by default. */
     id?: string;
     /** Names the dialog; the header shows it when showHeader is true. */
@@ -43,6 +43,8 @@
     /** Translation for the header texts; the KoMandir host message by default. */
     translate?: (text: string) => string;
     class?: string;
+    /** Header buttons before the close cross, for example one Help button. */
+    headerActions?: Snippet;
     children: Snippet;
     /** Return false to keep the popup open. */
     onClose(reason: MiniPopupCloseReason): boolean | void;
@@ -162,6 +164,7 @@
     onFocusReturn={() => { if (restoreFocus && document.activeElement === document.body) onFocusReturn(); }}>
     {#if showHeader}<header class="mini-popup-heading" use:dragPopup={draggable} role={draggable ? "group" : undefined} aria-label={draggable ? text("Move popup") : undefined}>
       <strong id={`${popupId}-title`}>{title}</strong>
+      {@render headerActions?.()}
       <ButtonBody variant="icon" filled={false} tone="close" class="mini-popup-close" label={text("Close")} disabled={pending} onclick={() => close("button")}>
         <UiIcon name="sharedControls.remove" size={16} />
       </ButtonBody>
