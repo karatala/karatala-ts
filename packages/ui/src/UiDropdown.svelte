@@ -24,6 +24,8 @@
   let selected = $derived(options.find(option => option.value === value));
   let pointerOrigin: HTMLElement | null = null;
   let pointerOpened = false;
+  // UiButton releases its pointer focus one frame after pointerup. While that frame is pending, the open list keeps the focus on its field.
+  let releasingPointer = false;
   let focusFrame = 0;
   let searchText = "";
   let searchedAt = 0;
@@ -187,8 +189,12 @@
   disabled={disabled || !options.length}
   onpointerdown={() => { if (!expanded) pointerOrigin = document.activeElement instanceof HTMLElement ? document.activeElement : null; }}
   onclick={event => { trigger = event.currentTarget; if (expanded) close(event.detail > 0); else show(false, event.detail > 0); }}
+  onpointerup={() => { releasingPointer = true; requestAnimationFrame(() => requestAnimationFrame(() => releasingPointer = false)); }}
   onfocus={event => trigger = event.currentTarget}
-  onblur={event => { if (!(event.relatedTarget instanceof Node) || !popupContains(listbox, event.relatedTarget)) close(); }}
+  onblur={event => {
+    if (expanded && releasingPointer && !(event.relatedTarget instanceof Node)) { event.currentTarget.focus({ preventScroll: true }); return; }
+    if (!(event.relatedTarget instanceof Node) || !popupContains(listbox, event.relatedTarget)) close();
+  }}
   onkeydown={navigate}>
   <span>{selected?.label ?? placeholder}</span>
   <DropdownChevron />
