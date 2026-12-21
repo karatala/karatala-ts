@@ -33,7 +33,7 @@ New shared presentation can use background: var(--karatala-color-background) and
 | tab, tab-text | not mapped | --theme-tabs-background, --theme-tabs-foreground |
 | editor | not mapped | --theme-editor-background |
 
-Popup shells use popup-field locally to separate editable fields from their background. They restate the field alias at that boundary. This derived color never reads field, so the local mapping has no variable cycle. Windows with a different shell background derive the same 24% mix from that background.
+Popup shells use popup-field locally to separate editable fields from their background. They restate the field alias at that boundary. This derived color never reads field, so the local mapping has no variable cycle. Windows use the page background, so their fields keep the theme field color.
 
 The popup role describes the MiniPopup shell. KoMandir uses workbench-surface for that shell and workbench-raised for default controls. Both Dropdown variants now use the native field surface through the shared Rachana presentation. Focus and accent share a source; primary button text uses the workbench background. Rachana can use different focus/accent/on-accent values. Selection and accent remain distinct roles. The /themes demo shows these contracts, with explicit preview adjustments that keep buttons visible against popup surfaces.
 
