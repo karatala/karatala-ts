@@ -380,7 +380,8 @@
       [document, "pointerdown", untracked(pointer), true],
       [document, "pointermove", move, true],
       [document, "pointerup", release, true],
-      [document, "pointercancel", close, true],
+      // A finger that scrolls a pinned help popup cancels its pointer; that must not close the popup.
+      [document, "pointercancel", (event: PointerEvent) => { if (!(event.target instanceof Node && popup?.contains(event.target))) close(); }, true],
       [document, "click", untracked(click), true],
       [document, "contextmenu", untracked(context), true],
       // On the root element: after application menus on inner elements, before the document listener that suppresses the native page menu.
