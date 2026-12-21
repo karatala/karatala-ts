@@ -1,0 +1,8 @@
+/* One column of /theme-matrix. Rows have no outer margin, so the parent can align the row labels with the measured heights. */
+/* :root raises the weight above the Rachana .app-shell grid and its full-window height. */
+:root .matrix-case.theme-case { display: block; height: auto; min-height: 0; overflow: visible; padding: 0 10px; }
+.matrix-case .matrix-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding-block: 6px; box-sizing: border-box; }
+.matrix-case .matrix-row .ui-text-input, .matrix-case .matrix-row .ui-textarea, .matrix-case .matrix-row textarea { width: 100%; max-width: 220px; }
+.matrix-case .matrix-row .ui-select, .matrix-case .matrix-row .ui-dropdown { max-width: 200px; }
+.matrix-case .matrix-row.theme-popup-sample.ui-mini-popup { position: static; width: auto; max-width: none; max-height: none; margin: 0; padding: 8px; visibility: visible; }
+.matrix-case .matrix-row > .ui-checkbox-button.ui-button.is-control.ui-button { width: auto; }
