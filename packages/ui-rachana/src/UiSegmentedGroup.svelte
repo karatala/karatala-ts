@@ -16,6 +16,8 @@
   .ui-segmented-group { flex: 0 0 auto; align-items: center; }
   /* The legacy segmented rule clips its content; a group must not cut the 2 px rise of its buttons and tabs. */
   .ui-segmented-group.ui-segmented-group { overflow: visible; }
+  /* Without a gap the buttons cover the whole group, so a group surface would only show as a light ring at the rounded corners. Primary groups keep it: their buttons have no fill of their own. */
+  .ui-segmented-group.ui-segmented-group:not(.is-primary, [style*="gap"]) { background: transparent; }
   .ui-segmented-group.is-plain { --ui-segment-group-surface: transparent; --ui-segment-surface: transparent; --ui-segment-hover: transparent; --ui-segment-active: transparent; --ui-segment-active-hover: transparent; --ui-segment-text: var(--ui-text-muted); --ui-on-accent: var(--ui-accent); --karatala-color-on-accent: var(--ui-accent); --ui-control-hover-text: var(--ui-accent); --ui-focus-line: var(--ui-accent); }
   .ui-segmented-group.is-primary { --ui-segment-group-surface: var(--ui-primary-fill); --ui-segment-text: var(--ui-on-accent); --ui-segment-hover: var(--ui-primary-hover-fill); --ui-control-hover-text: var(--ui-on-accent); }
   .ui-segmented-group > :global(*) { flex: 0 0 auto; }

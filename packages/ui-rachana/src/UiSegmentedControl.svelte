@@ -84,7 +84,8 @@
 </div>
 
 <style>
-  .ui-segmented-control:not(.is-compact) { overflow: visible; }
+  /* Tabs that are not compact each have their own fill and corners, so the control has no surface: it would only show as a light ring at the rounded corners. */
+  .ui-segmented-control.ui-segmented-control:not(.is-compact) { overflow: visible; background: transparent; }
   .ui-segmented-control:not(.is-compact) > :global(.ui-button:first-child) { border-start-start-radius: var(--karatala-radius-control, 4px); border-end-start-radius: var(--karatala-radius-control, 4px); }
   .ui-segmented-control:not(.is-compact) > :global(.ui-button:last-child) { border-start-end-radius: var(--karatala-radius-control, 4px); border-end-end-radius: var(--karatala-radius-control, 4px); }
   .ui-segmented-control.is-vertical { flex-direction: column; }
@@ -96,6 +97,8 @@
   .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:is([aria-pressed="true"], [aria-current="page"]):not(:disabled)) { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
   .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:is([aria-pressed="true"], [aria-current="page"]):hover:where([data-ui-hover="true"] *):not(:disabled)) { background: color-mix(in srgb, var(--karatala-color-accent) 82%, #fff); }
   .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:active:not(:disabled)) { transform: none; box-shadow: none; }
+  /* A disabled tab uses the disabled button roles, so it does not look like an enabled tab with no selection. */
+  .ui-segmented-control:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:disabled) { color: var(--karatala-button-disabled-text, var(--karatala-color-muted)); background: var(--karatala-button-disabled-surface, var(--karatala-color-tool, color-mix(in srgb, var(--karatala-color-text) 6%, transparent))); }
   /* Vertical tabs rise sideways: 2 px to the left, away from the content on their right, with the 2 px edge on their right side. */
   .ui-segmented-control.is-vertical:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:hover:where([data-ui-hover="true"] *):not(:disabled)) { transform: translateX(-2px); box-shadow: 2px 0 0 var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
   .ui-segmented-control.is-vertical:not(.is-compact) > :global(.ui-button.ui-button.ui-button.ui-button.ui-segmented-button:hover:where([data-ui-hover="true"] *):not(:disabled)::after) { top: 0; bottom: 0; left: auto; right: -2px; width: 2px; height: auto; animation: none; }

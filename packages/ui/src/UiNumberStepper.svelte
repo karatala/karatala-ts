@@ -189,6 +189,8 @@
   .ui-number-stepper input:focus-visible { outline: none; }
   :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step) { flex: 0 0 26px; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 2px; color: var(--ui-text, var(--karatala-color-field-text, var(--karatala-color-text))); font: inherit; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none; }
   :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:disabled) { opacity: .4; }
+  /* A disabled stepper also fades its value and unit, like its step buttons. */
+  .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) > :global(:not(.ui-number-step)) { opacity: .4; }
   /* The − and + buttons have no surface: they never rise or get a background; on mouse hover the sign glows in its own color. */
   :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:is(:hover, :active, :focus)) { background: transparent; box-shadow: none; transform: none; }
   :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:hover:not(:disabled)) { text-shadow: 0 0 4px color-mix(in srgb, currentColor 80%, transparent); }
