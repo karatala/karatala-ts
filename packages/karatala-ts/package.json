@@ -17,6 +17,7 @@
     "./file-dialog/windows": "./src/file-dialog/windows.ts",
     "./localization": "./src/localization/index.ts",
     "./preferences": "./src/preferences/index.ts",
+    "./app-theme": "./src/app-theme/index.ts",
     "./dom-input": "./src/dom-input/index.ts",
     "./dom-input/pointer-focus": "./src/dom-input/pointer-focus.ts",
     "./dom-input/hover-input": "./src/dom-input/hover-input.ts",
