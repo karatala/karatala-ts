@@ -89,6 +89,12 @@
     normal = fit(resize ? { ...bounds, width: bounds.width + deltaX, height: bounds.height + deltaY } : { ...bounds, left: bounds.left + deltaX, top: bounds.top + deltaY });
     rememberGeometry();
   }
+  // A button releases its pointer focus after a click, and the focus then goes to the page body. Escape on the page body does not reach this window, so the content area takes that focus while the last press was in this window.
+  let pressedInside = false;
+  function keepKeyTarget(event: FocusEvent): void {
+    if (event.relatedTarget !== null || !pressedInside) return;
+    requestAnimationFrame(() => { if (pressedInside && document.activeElement === document.body && body?.isConnected) body.focus({ preventScroll: true }); });
+  }
   function closeOnEscape(event: KeyboardEvent): boolean | void {
     if (blocked || !(event.target instanceof Node) || !popupContains(floatingWindow ?? null, event.target)) return false;
     close();
@@ -187,6 +193,8 @@
     {/if}
 {/snippet}
 
+<svelte:window onpointerdowncapture={event => pressedInside = event.target instanceof Node && popupContains(floatingWindow ?? null, event.target)} onkeydowncapture={event => { if (event.key === "Tab") pressedInside = false; }} />
+
 <Portal to="body">
   <div class="window-layer" inert={blocked} style:z-index={(nonModal ? 900 : 1800) + layer * 2}>
     {#if !nonModal}<div class="window-shade" aria-hidden="true"></div>{/if}
@@ -201,6 +209,7 @@
       style={geometry}
       bind:this={floatingWindow}
       bind:offsetHeight={contentHeight}
+      onfocusout={keepKeyTarget}
       onpointerdowncapture={onActivate}>
       {@render frame()}
     </div>

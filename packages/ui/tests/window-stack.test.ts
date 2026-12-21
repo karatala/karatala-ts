@@ -59,6 +59,31 @@ test("Escape in a lower window without a modal layer closes that window", async 
   } finally { await state.close(); }
 });
 
+test("after a click releases button focus, the window keeps the key target and Escape closes it", async () => {
+  const state = await fixture({ names: ["First"] });
+  try {
+    const button = state.find("First-button") as unknown as HTMLElement;
+    button.dispatchEvent(new window.PointerEvent("pointerdown", { bubbles: true }));
+    button.focus();
+    button.blur();
+    await settle();
+    const active = window.document.activeElement!;
+    expect(active.classList.contains("window-content")).toBe(true);
+    state.key("Escape", active as never);
+    expect(state.closed).toEqual(["First"]);
+  } finally { await state.close(); }
+  const outside = await fixture({ names: ["First"] });
+  try {
+    const page = outside.find("page") as unknown as HTMLElement;
+    const button = outside.find("First-button") as unknown as HTMLElement;
+    button.focus();
+    page.dispatchEvent(new window.PointerEvent("pointerdown", { bubbles: true }));
+    button.blur();
+    await settle();
+    expect(window.document.activeElement).toBe(window.document.body);
+  } finally { await outside.close(); }
+});
+
 test("a popup opened from a window takes Escape before the window", async () => {
   const state = await fixture({ names: ["First"] });
   try {
