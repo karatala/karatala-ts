@@ -456,6 +456,18 @@ test("dial drag emits one final value and untouched clicks do not start a gestur
   } finally { await state.close(); }
 });
 
+test("a dial follows only its own axis, horizontal by default", async () => {
+  for (const [orientation, along, across] of [[undefined, [34.8, 0], [0, -34.8]], ["horizontal", [34.8, 0], [0, -34.8]], ["vertical", [0, -34.8], [34.8, 0]]] as const) {
+    const state = fixture({ kind: "dial", orientation });
+    try {
+      state.pointer("pointerdown"); state.pointer("pointermove", across[0], across[1]); state.pointer("pointerup", across[0], across[1]);
+      expect(state.events).toEqual([]);
+      state.pointer("pointerdown"); state.pointer("pointermove", along[0], along[1]); state.pointer("pointerup", along[0], along[1]);
+      expect(state.events).toEqual([["start", 0.5], ["change", 0.8], ["commit", 0.8]]);
+    } finally { await state.close(); }
+  }
+});
+
 test("dial fractional steps use the minimum as their origin", async () => {
   const state = fixture({ kind: "dial", minimum: 0.05, initial: 0.15, step: 0.1 });
   try { state.key("ArrowRight"); expect(state.events).toEqual([["start", 0.15], ["change", 0.25], ["commit", 0.25]]); }

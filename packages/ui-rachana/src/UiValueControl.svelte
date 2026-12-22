@@ -26,6 +26,7 @@
     resetValue,
     disabled = false,
     dial = false,
+    orientation = "horizontal",
     center,
     class: className = "",
     sections,
@@ -48,6 +49,8 @@
     resetValue: number;
     disabled?: boolean;
     dial?: boolean;
+    /** The direction of the drag and of the scale: to the right or up increases the value. Movement across it changes nothing. */
+    orientation?: "horizontal" | "vertical";
     center?: number;
     class?: string;
     sections?: readonly ControlColorSection[];
@@ -64,7 +67,7 @@
   function inCancel(event: PointerEvent) { return !!cancelRegion && insidePrecisionCancel(event.clientX, event.clientY, cancelRegion.getBoundingClientRect()); }
   function armCancel(armed: boolean) { if (cancelArmed === armed) return; cancelArmed = armed; oncancelarmed?.(armed); }
   let dragging = $state(false);
-  let session: { pointerId: number; target: HTMLElement; startX: number; startY: number; startValue: number; moved: boolean; threshold: number } | null = null;
+  let session: { pointerId: number; target: HTMLElement; startX: number; startY: number; startValue: number; moved: boolean; engaged: boolean; threshold: number } | null = null;
   let gesture: { current: number } | null = null;
   let lastTap = 0;
   onDestroy(cancelInteraction);
@@ -123,7 +126,7 @@
     const target = event.currentTarget as HTMLElement;
     target.focus();
     target.setPointerCapture(event.pointerId);
-    session = { pointerId: event.pointerId, target, startX: event.clientX, startY: event.clientY, startValue: value, moved: false, threshold: event.pointerType === "touch" ? 10 : 4 };
+    session = { pointerId: event.pointerId, target, startX: event.clientX, startY: event.clientY, startValue: value, moved: false, engaged: false, threshold: event.pointerType === "touch" ? 10 : 4 };
     dragging = true;
   }
   function pointerMove(event: PointerEvent) {
@@ -134,7 +137,9 @@
     session.moved = true;
     armCancel(inCancel(event));
     if (cancelArmed) return;
-    const pixels = Math.abs(deltaX) >= Math.abs(deltaY) ? deltaX : -deltaY;
+    const pixels = orientation === "vertical" ? -deltaY : deltaX;
+    if (!session.engaged && Math.abs(pixels) <= session.threshold) return;
+    session.engaged = true;
     change(session.startValue + (pixels / 116) * (max - min));
   }
   function release(event: PointerEvent) {
@@ -205,6 +210,7 @@
       class:is-centered={centered}
       {disabled}
       aria-label={label}
+      aria-orientation={orientation}
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={value}
@@ -222,8 +228,8 @@
       <span class="ui-dial-ring track-dial-ring" aria-hidden="true"></span>
     </button>
     {#if dragging}
-      <div class="ui-dial-editor track-dial-editor" aria-hidden="true">
-        <div class="ui-slider mixer-slider track-dial-slider" class:is-bipolar={center !== undefined} class:is-centered={centered} style={controlStyle}>
+      <div class="ui-dial-editor track-dial-editor" class:is-vertical={orientation === "vertical"} aria-hidden="true">
+        <div class="ui-slider mixer-slider track-dial-slider" class:is-vertical={orientation === "vertical"} class:is-bipolar={center !== undefined} class:is-centered={centered} style={controlStyle}>
           <span class="ui-slider-track mixer-slider-track"><span class="ui-slider-fill mixer-slider-fill"></span></span>
         </div>
       </div>
@@ -236,7 +242,9 @@
     class={`ui-slider mixer-slider ${className}`}
     class:is-disabled={disabled}
     class:is-dragging={dragging}
+    class:is-vertical={orientation === "vertical"}
     aria-label={label}
+    aria-orientation={orientation}
     aria-valuemin={min}
     aria-valuemax={max}
     aria-valuenow={value}
@@ -256,3 +264,11 @@
     <span class="ui-slider-track mixer-slider-track"><span class="ui-slider-fill mixer-slider-fill"></span></span>
   </div>
 {/if}
+
+<style>
+  /* The held scale of a vertical dial stands over the dial instead of lying across it. */
+  .ui-dial-editor.track-dial-editor.is-vertical { top: 50%; width: 22px; height: 116px; transform: translate(-50%, -50%); }
+  .ui-dial-editor.is-vertical > .ui-slider.mixer-slider.track-dial-slider { min-width: 0; }
+  .ui-dial-editor.is-vertical > .ui-slider.mixer-slider.track-dial-slider .mixer-slider-track { width: 18px; height: 100%; }
+  .ui-dial-editor.is-vertical > .ui-slider.is-centered .mixer-slider-track::after { top: auto; bottom: var(--control-center); left: 0; width: 100%; height: 2px; }
+</style>
