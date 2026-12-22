@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import { provideKomandirUiHost } from "@karatala/ui/host.ts";
   import UiCheckButton from "@karatala/ui/UiCheckButton.svelte";
-  import { defaultMatrixState, matrixRows, type MatrixState } from "./matrix-frame";
+  import { defaultMatrixState, matrixRows, matrixToggles, type MatrixState } from "./matrix-frame";
   provideKomandirUiHost({});
   // Each column is its own document, so the global styles of the two variants never mix.
   const columns = [
@@ -13,7 +13,6 @@
     { variant: "komandir", palette: "dark", title: "Dark" },
     { variant: "komandir", palette: "light", title: "Light" },
   ];
-  const toggles: { key: keyof MatrixState; label: string }[] = [{ key: "disabled", label: "Disabled" }, { key: "readonly", label: "Read only" }, { key: "invalid", label: "Invalid / conflict" }, { key: "on", label: "Checked / selected" }, { key: "empty", label: "Empty fields" }];
   let states = $state<MatrixState>({ ...defaultMatrixState });
   let frames = $state<HTMLIFrameElement[]>([]);
   let frameHeights = $state<number[]>(columns.map(() => 0));
@@ -49,7 +48,7 @@
 <div class="matrix-page">
   <div class="matrix-states" role="group" aria-label="States for all themes">
     <span>States for all themes:</span>
-    {#each toggles as item}<UiCheckButton label={item.label} checked={states[item.key]} onChange={next => toggle(item.key, next)} />{/each}
+    {#each matrixToggles as item}<UiCheckButton label={item.label} checked={states[item.key]} onChange={next => toggle(item.key, next)} />{/each}
   </div>
   <div class="matrix-scroll">
     <div class="matrix-grid" style:grid-template-columns={`150px repeat(${columns.length}, minmax(280px, 1fr))`}>

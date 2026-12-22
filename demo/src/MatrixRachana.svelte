@@ -30,8 +30,11 @@
   import { uiIcons } from "@karatala/ui-rachana/icons.ts";
   import type { KeyboardShortcut } from "@karatala/ui/shortcut-codec.ts";
   import { themeEditing } from "./theme-editing";
+  import { SHARED_THEME_COLORS, appThemeRoles } from "@karatala/karatala-ts/app-theme";
   import { rachanaPalettes, themePalette } from "./theme-preview";
+  import { crossThemeSource } from "./theme-sources";
   import { defaultMatrixState, matrixFrame, type MatrixState } from "./matrix-frame";
+  import StateSamples from "./StateSamples.svelte";
   import "./theme-review.css";
   import "./theme-matrix.css";
   let { palette }: { palette: string } = $props();
@@ -48,30 +51,47 @@
   let bindings = $state<KeyboardShortcut[]>([{ ctrl: true, key: "s" }]);
   const options = [{ value: "all", label: "All" }, { value: "files", label: "Files" }, { value: "folders", label: "Folders" }];
   const sourceColors = $derived(rachanaPalettes[palette] ?? rachanaPalettes.original);
-  const colors = $derived({ ...sourceColors, "--karatala-color-popup-field": sourceColors["--ui-field-surface"] });
+  // Light and Dark are the shared themes: all colors come from the app-theme roles, as in the applications.
+  // KoMandir has no Rachana palette: this column shows it through the shared roles made from its source colors (theme-sources.ts).
+  const shared = $derived(palette === "light" || palette === "dark" ? SHARED_THEME_COLORS[palette] : palette === "komandir" ? crossThemeSource(palette) : undefined);
+  const colors = $derived(shared ? { "--theme-background": shared.background, "--theme-panels": shared.panels, "--theme-text": shared.text, "--theme-accent": shared.accent, ...appThemeRoles(shared, palette === "light" ? "light" : "dark") } : { ...sourceColors, "--karatala-color-popup-field": sourceColors["--ui-field-surface"] });
   let checked = $state(true);
   let switched = $state(true);
   function applyState(next: MatrixState) { states = next; checked = switched = next.on; text = next.empty ? "" : text || "Sample"; note = next.empty ? "" : note || "Multiline sample"; }
-  const field = $derived({ disabled: states.disabled, readonly: states.readonly, "aria-invalid": states.invalid || undefined, placeholder: "Placeholder" });
+  const field = $derived({ readonly: states.readonly, "aria-invalid": states.invalid || undefined, placeholder: "Placeholder" });
 </script>
 
-<div class="app-shell theme-case matrix-case" data-appearance="rachana-dark" use:themePalette={{ variant: "rachana", colors, mode: palette === "light" ? "light" : "dark" }} use:themeEditing={{ variant: "rachana", palette }} use:matrixFrame={applyState}>
-  <div class="matrix-row" data-row="buttons"><UiButton label="Save" text="Save" tone="primary" disabled={states.disabled} /><UiButton label="Action" text="Action" disabled={states.disabled} /><UiButton label="Remove" text="Remove" tone="danger" disabled={states.disabled} /><UiButton label="Close" variant="icon" tone="close" path={uiIcons.close} disabled={states.disabled} /></div>
-  <div class="matrix-row" data-row="checks"><UiCheckboxButton label="Include folders" {checked} disabled={states.disabled} onchange={next => checked = next} /><UiSwitch label="Automatic" checked={switched} disabled={states.disabled} onchange={next => switched = next} /></div>
-  <div class="matrix-row" data-row="select"><UiSelect label="File scope" bind:value={choice} disabled={states.disabled}>{#each options as option}<option value={option.value}>{option.label}</option>{/each}</UiSelect></div>
+<div class="app-shell theme-case matrix-case" data-appearance="rachana-dark" use:themePalette={{ variant: "rachana", colors, mode: palette === "light" ? "light" : "dark", roles: !!shared }} use:themeEditing={{ variant: "rachana", palette: shared ? "shared" : palette }} use:matrixFrame={applyState}>
+  {#snippet buttonsRow(off: boolean)}<UiButton label="Save" text="Save" tone="primary" disabled={off} /><UiButton label="Action" text="Action" disabled={off} /><UiButton label="Remove" text="Remove" tone="danger" disabled={off} /><UiButton label="Close" variant="icon" tone="close" path={uiIcons.close} disabled={off} />{/snippet}
+  <div class="matrix-row" data-row="buttons">{@render buttonsRow(states.disabled)}<StateSamples controls={buttonsRow} /></div>
+  {#snippet checksRow(off: boolean)}<UiCheckboxButton label="Include folders" {checked} disabled={off} onchange={next => checked = next} /><UiSwitch label="Automatic" checked={switched} disabled={off} onchange={next => switched = next} />{/snippet}
+  <div class="matrix-row" data-row="checks">{@render checksRow(states.disabled)}<StateSamples controls={checksRow} /></div>
+  {#snippet selectRow(off: boolean)}<UiSelect label="File scope" bind:value={choice} disabled={off}>{#each options as option}<option value={option.value}>{option.label}</option>{/each}</UiSelect>{/snippet}
+  <div class="matrix-row" data-row="select">{@render selectRow(states.disabled)}<StateSamples controls={selectRow} /></div>
   <div data-appearance="shared-fields" style="--ui-accent-fill:var(--karatala-color-accent)">
-    <div class="matrix-row" data-row="text"><UiTextInput aria-label="Name" bind:value={text} {...field} /></div>
-    <div class="matrix-row" data-row="textarea"><UiTextArea aria-label="Note" rows={2} bind:value={note} {...field} /></div>
-    <div class="matrix-row" data-row="number"><UiNumberStepper label="Amount" value={amount} min={0} max={100} suffix="%" disabled={states.disabled} onchange={value => amount = value} /></div>
-    <div class="matrix-row" data-row="slider"><UiPositionSlider label="Position" value={position} max={100} disabled={states.disabled} onchange={value => position = value} /></div>
+    {#snippet textRow(off: boolean)}<UiTextInput aria-label="Name" bind:value={text} {...field} disabled={off} />{/snippet}
+    <div class="matrix-row" data-row="text">{@render textRow(states.disabled)}<StateSamples controls={textRow} /></div>
+    {#snippet textareaRow(off: boolean)}<UiTextArea aria-label="Note" rows={2} bind:value={note} {...field} disabled={off} />{/snippet}
+    <div class="matrix-row" data-row="textarea">{@render textareaRow(states.disabled)}<StateSamples controls={textareaRow} /></div>
+    {#snippet numberRow(off: boolean)}<UiNumberStepper label="Amount" value={amount} min={0} max={100} suffix="%" disabled={off} onchange={value => amount = value} />{/snippet}
+    <div class="matrix-row" data-row="number">{@render numberRow(states.disabled)}<StateSamples controls={numberRow} /></div>
+    {#snippet sliderRow(off: boolean)}<UiPositionSlider label="Position" value={position} max={100} disabled={off} onchange={value => position = value} />{/snippet}
+    <div class="matrix-row" data-row="slider">{@render sliderRow(states.disabled)}<StateSamples controls={sliderRow} wide /></div>
   </div>
-  <div class="matrix-row" data-row="segments"><UiSegmentedControl label="Scope" value={states.on ? choice : ""} {options} labelMode="all" disabled={states.disabled} onchange={next => choice = next} /><UiSegmentedGroup label="Plain segments" appearance="plain">{#each options as option}<UiSegmentedButton label={`Plain ${option.label}`} text={option.label} active={states.on && choice === option.value} disabled={states.disabled} onclick={() => choice = option.value} />{/each}</UiSegmentedGroup></div>
-  <div class="matrix-row" data-row="values"><UiValueControl label="Volume" value={amount} max={100} resetValue={75} disabled={states.disabled} onchange={value => amount = value} /><UiZoomSelect label="Zoom" value={zoom} disabled={states.disabled} onchange={value => zoom = value} /><UiComboButton label="Scope grid" value={choice} {options} disabled={states.disabled} onchange={next => choice = next} /></div>
+  {#snippet segmentsRow(off: boolean)}<UiSegmentedControl label="Scope" value={states.on ? choice : ""} {options} labelMode="all" disabled={off} onchange={next => choice = next} /><UiSegmentedControl label="Scope, split" split value={states.on ? choice : ""} {options} labelMode="all" disabled={off} onchange={next => choice = next} /><UiSegmentedGroup label="Plain segments" appearance="plain">{#each options as option}<UiSegmentedButton label={`Plain ${option.label}`} text={option.label} active={states.on && choice === option.value} disabled={off} onclick={() => choice = option.value} />{/each}</UiSegmentedGroup>{/snippet}
+  <div class="matrix-row" data-row="segments">{@render segmentsRow(states.disabled)}<StateSamples controls={segmentsRow} wide /></div>
+  {#snippet valuesRow(off: boolean)}<UiValueControl label="Volume" value={amount} max={100} resetValue={75} disabled={off} onchange={value => amount = value} /><UiZoomSelect label="Zoom" value={zoom} disabled={off} onchange={value => zoom = value} /><UiComboButton label="Scope grid" value={choice} {options} disabled={off} onchange={next => choice = next} />{/snippet}
+  <div class="matrix-row" data-row="values">{@render valuesRow(states.disabled)}<StateSamples controls={valuesRow} /></div>
   <div class="matrix-row" data-row="color"><UiColorPicker label="Item color" value={itemColor} onchange={next => itemColor = next} /></div>
-  <div class="matrix-row" data-row="keys"><UiKeycap text="Ctrl" disabled={states.disabled} /><UiKeycap text="K" disabled={states.disabled} /><UiKeycap text="Gray" tone="gray" disabled={states.disabled} /><UiKeycap text="Conflict" tone="red" disabled={states.disabled} /><UiHotkeyHint value="Save: Ctrl+S" /></div>
-  <div class="matrix-row" data-row="hotkeys"><UiHotkeyEditor label="Save" {bindings} defaults={[{ ctrl: true, key: "s" }]} disabled={states.disabled} conflict={states.invalid} onchange={next => bindings = [...next]} /></div>
+  {#snippet keysRow(off: boolean)}<UiKeycap text="Ctrl" disabled={off} /><UiKeycap text="K" disabled={off} /><UiKeycap text="Gray" tone="gray" disabled={off} /><UiKeycap text="Conflict" tone="red" disabled={off} /><UiHotkeyHint value="Save: Ctrl+S" />{/snippet}
+  <div class="matrix-row" data-row="keys">{@render keysRow(states.disabled)}<StateSamples controls={keysRow} states={["disabled"]} /></div>
+  {#snippet hotkeysRow(off: boolean)}<UiHotkeyEditor label="Save" {bindings} defaults={[{ ctrl: true, key: "s" }]} disabled={off} conflict={states.invalid} onchange={next => bindings = [...next]} />{/snippet}
+  <div class="matrix-row" data-row="hotkeys">{@render hotkeysRow(states.disabled)}<StateSamples controls={hotkeysRow} /></div>
   <div class="matrix-row" data-row="loading"><UiLoading label="Loading" size={20} /><UiLoading label="Loading dots" kind="dots" size={20} /></div>
-  <div class="matrix-row" data-row="info"><UiTimelineFlag label="Section marker" text="Verse" color={itemColor} /><div data-favorite-item><UiFavoriteButton label="Favorite" active={states.on} onclick={() => {}} /></div></div>
-  <section class="matrix-row theme-popup-sample ui-mini-popup shell-menu" data-row="popup" aria-label="Popup surface"><UiTextInput aria-label="Popup name" bind:value={text} {...field} /><UiButton label="Popup save" text="Save" tone="primary" disabled={states.disabled} /><UiButton label="Popup cancel" text="Cancel" disabled={states.disabled} /></section>
-  <div class="matrix-row" data-row="specific"><UiStepControl label="Step value" caption={String(amount)} upLabel="Increase step" downLabel="Decrease step" disabled={states.disabled} onup={() => amount += 1} ondown={() => amount -= 1} /><UiWheelButton label="Scope wheel" value={choice} {options} wheel disabled={states.disabled} onchange={next => choice = next} /></div>
+  {#snippet infoRow(off: boolean)}<UiTimelineFlag label="Section marker" text="Verse" color={itemColor} /><div data-favorite-item><UiFavoriteButton label="Favorite" active={states.on} onclick={() => {}} /></div>{/snippet}
+  <div class="matrix-row" data-row="info">{@render infoRow(states.disabled)}<StateSamples controls={infoRow} states={["hover", "focus"]} /></div>
+  <section class="matrix-row theme-popup-sample ui-mini-popup shell-menu" data-row="popup" aria-label="Popup surface"><UiTextInput aria-label="Popup name" bind:value={text} {...field} disabled={states.disabled} /><UiButton label="Popup save" text="Save" tone="primary" disabled={states.disabled} /><UiButton label="Popup cancel" text="Cancel" disabled={states.disabled} /></section>
+  <!-- The same containers as the Rachana command palette: its size, surface and hover rules of the wheel and the double buttons apply only inside them. -->
+  {#snippet toolRow(off: boolean)}<UiStepControl label="Step value" caption={String(amount)} upLabel="Increase step" downLabel="Decrease step" disabled={off} onup={() => amount += 1} ondown={() => amount -= 1} /><UiWheelButton toolbar label="Scope wheel" value={choice} {options} wheel disabled={off} onchange={next => choice = next} /><UiStepControl orientation="horizontal" opposite label="Navigation"><span class="command-item"><UiButton toolbar variant="icon" path={uiIcons.arrowLeft} label="Previous" disabled={off} /></span><span class="command-item"><UiButton toolbar variant="icon" path={uiIcons.arrowRight} label="Next" disabled={off} /></span></UiStepControl><UiSegmentedControl label="Pair" compact value={states.on ? "all" : ""} options={options.slice(0, 2)} labelMode="all" disabled={off} onchange={() => {}} />{/snippet}
+  <div class="matrix-row command-palette ui-tool-grid" data-row="specific"><div class="tool-groups"><div class="notation-tools">{@render toolRow(states.disabled)}<StateSamples controls={toolRow} /></div></div></div>
 </div>

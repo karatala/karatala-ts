@@ -65,11 +65,14 @@ export const komandirMacos15Palettes: Record<"dark" | "light", Record<string, st
   },
 };
 
-export function themePalette(node: HTMLElement, value: { variant: "rachana" | "komandir"; colors: Record<string, string>; mode: "dark" | "light" }) {
+export function themePalette(node: HTMLElement, value: { variant: "rachana" | "komandir"; colors: Record<string, string>; mode: "dark" | "light"; roles?: boolean }) {
   const root = node.ownerDocument.documentElement;
   const previousTheme = root.getAttribute("data-karatala-theme");
   const previousMode = root.getAttribute("data-theme-preview-mode");
   const previousButtons = root.getAttribute("data-karatala-buttons");
+  // roles: the colors are the shared app-theme roles; the root gets data-karatala-roles and data-ui-theme as in the applications, so the Rachana tokens take their values from the roles.
+  const previousRoles = root.getAttribute("data-karatala-roles"), previousUiTheme = root.getAttribute("data-ui-theme");
+  function restoreAttribute(name: string, original: string | null) { if (original === null) root.removeAttribute(name); else root.setAttribute(name, original); }
   const previous = new Map<string, { value: string; priority: string }>();
   function remember(property: string) { if (!previous.has(property)) previous.set(property, { value: root.style.getPropertyValue(property), priority: root.style.getPropertyPriority(property) }); }
   function restore() { for (const [property, original] of previous) { if (original.value) root.style.setProperty(property, original.value, original.priority); else root.style.removeProperty(property); } }
@@ -78,10 +81,11 @@ export function themePalette(node: HTMLElement, value: { variant: "rachana" | "k
     root.setAttribute("data-karatala-theme", next.variant);
     root.setAttribute("data-theme-preview-mode", next.mode);
     root.setAttribute("data-karatala-buttons", "");
+    if (next.roles) { root.setAttribute("data-karatala-roles", ""); root.setAttribute("data-ui-theme", next.mode); } else { restoreAttribute("data-karatala-roles", previousRoles); restoreAttribute("data-ui-theme", previousUiTheme); }
     remember("color-scheme");
     root.style.setProperty("color-scheme", next.mode);
     for (const [property, color] of Object.entries(next.colors)) { remember(property); root.style.setProperty(property, color); }
   }
   update(value);
-  return { update, destroy() { restore(); if (previousTheme === null) root.removeAttribute("data-karatala-theme"); else root.setAttribute("data-karatala-theme", previousTheme); if (previousButtons === null) root.removeAttribute("data-karatala-buttons"); else root.setAttribute("data-karatala-buttons", previousButtons); if (previousMode === null) root.removeAttribute("data-theme-preview-mode"); else root.setAttribute("data-theme-preview-mode", previousMode); } };
+  return { update, destroy() { restore(); restoreAttribute("data-karatala-roles", previousRoles); restoreAttribute("data-ui-theme", previousUiTheme); if (previousTheme === null) root.removeAttribute("data-karatala-theme"); else root.setAttribute("data-karatala-theme", previousTheme); if (previousButtons === null) root.removeAttribute("data-karatala-buttons"); else root.setAttribute("data-karatala-buttons", previousButtons); if (previousMode === null) root.removeAttribute("data-theme-preview-mode"); else root.setAttribute("data-theme-preview-mode", previousMode); } };
 }

@@ -5,4 +5,13 @@
 .matrix-case .matrix-row .ui-text-input, .matrix-case .matrix-row .ui-textarea, .matrix-case .matrix-row textarea { width: 100%; max-width: 220px; }
 .matrix-case .matrix-row .ui-select, .matrix-case .matrix-row .ui-dropdown { max-width: 200px; }
 .matrix-case .matrix-row.theme-popup-sample.ui-mini-popup { position: static; width: auto; max-width: none; max-height: none; margin: 0; padding: 8px; visibility: visible; }
-.matrix-case .matrix-row > .ui-checkbox-button.ui-button.is-control.ui-button { width: auto; }
+.matrix-case .matrix-row :is(.matrix-row, .state-controls) > .ui-checkbox-button.ui-button.is-control.ui-button, .matrix-case .matrix-row > .ui-checkbox-button.ui-button.is-control.ui-button { width: auto; }
+/* State samples of fields and switches are narrow, so the states stand side by side. */
+.matrix-case .state-controls :is(.ui-text-input, textarea) { width: 100px; }
+.matrix-case .state-controls .ui-switch { width: auto; }
+.matrix-case .is-wide .state-controls { width: 100%; }
+/* The Rachana command palette in the "Own controls" row: the sizes that the application sets on .command-palette in rachana-dark-palette.css. */
+.matrix-case .command-palette { --palette-control-size: 33px; --palette-control-gap: 3px; --palette-row-gap: 3px; position: static; height: auto; background: transparent; }
+.matrix-case .command-palette .notation-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--palette-control-gap); }
+.matrix-case .command-palette .command-item { display: contents; }
+.matrix-case .command-palette .notation-tools .palette-step-control.is-vertical { width: var(--palette-control-size); height: calc(2 * var(--palette-control-size)); }
