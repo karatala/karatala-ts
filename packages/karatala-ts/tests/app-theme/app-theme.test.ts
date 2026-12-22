@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import presets from "../../../ui-theme/presets.json";
-import { SHARED_THEME_COLORS, appThemeLabel, appThemeRoles, mixThemeColors, appThemeMode, appThemeVariables, parseAppThemeChoice, resolveAppTheme } from "../../src/app-theme/index.ts";
+import { SHARED_THEME_COLORS, appThemeLabel, appThemeRoles, derivedThemeRoles, mixThemeColors, appThemeMode, appThemeVariables, parseAppThemeChoice, resolveAppTheme } from "../../src/app-theme/index.ts";
 
 describe("app theme", () => {
   test("roles of the shared themes match the approved macOS 15 palettes", () => {
-    const light = appThemeRoles(SHARED_THEME_COLORS.light, "light"), dark = appThemeRoles(SHARED_THEME_COLORS.dark, "dark");
+    const light = derivedThemeRoles(SHARED_THEME_COLORS.light, "light"), dark = derivedThemeRoles(SHARED_THEME_COLORS.dark, "dark");
     expect(light["--karatala-color-control"]).toBe("#ffffff");
     expect(light["--karatala-color-control-hover"]).toBe("#f0f0f0");
     expect(light["--karatala-color-edge"]).toBe("#a7a7a7");
