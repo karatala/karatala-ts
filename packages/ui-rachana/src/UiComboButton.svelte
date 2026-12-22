@@ -3,6 +3,7 @@
   import UiButton from "@karatala/ui/UiButton.svelte";
   import { portal as mountPortal } from "./portal";
   import UiIcon from "./UiIcon.svelte";
+  import UiCheckGlyph from "@karatala/ui/UiCheckGlyph.svelte";
   import DropdownChevron from "@karatala/ui/dropdown-chevron.svelte";
   import { chooseComboMenuLayout, measureComboMenuItems } from "./combo-menu-layout";
   import { focusMenuItem, hasEscapePriorityOwner, isMenuArrowKey } from "./menu-keyboard";
@@ -283,6 +284,7 @@
                 </span>
               {/if}
               <span>{option.label}</span>
+              {#if menuStyle === "list" && value === option.value}<span class="ui-combo-option-check"><UiCheckGlyph /></span>{/if}
             </span>
           </button>
         {/each}
@@ -354,6 +356,7 @@
 </div>
 
 <style>
+  .ui-combo-option-check { flex: none; margin-inline-start: auto; }
   .ui-combo-button.is-square :global(.ui-combo-trigger.ui-button) { box-sizing: border-box; width: var(--ui-tab-button-height, 26px); min-width: var(--ui-tab-button-height, 26px); height: var(--ui-tab-button-height, 26px); padding: 3px; gap: 0; }
   .ui-combo-button.is-square :global(.ui-combo-chevron) { display: none; }
   .ui-combo-button.is-square :global(.ui-combo-trigger svg), .ui-combo-button.is-square :global(.ui-combo-trigger .ui-raster-icon) { width: 16px; height: 16px; }

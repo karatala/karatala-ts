@@ -34,7 +34,7 @@ Use the KoMandir color editor for new color fields and replacements of native/sy
 
 - UiSegmentedControl: one choice from a list of options. Give options, value and onchange; it draws the buttons itself and owns reselect (clearValue, returnOnReselect), grid columns, compact labels and swipe. Use it for a mode or a filter. Set flat for command-palette choices that must not rise or draw a lower edge on hover; selection and keyboard behavior stay the same.
 - UiSegmentedButton: one segment button. Use it inside UiSegmentedGroup when the segments are different actions, not one value.
-- UiSegmentedGroup: a container that joins any buttons, fields or controls into one segmented strip. Appearance default, plain (no fills) or primary (joined primary actions). gap sets the space between the parts in pixels; omit it for the joined default.
+- UiSegmentedGroup: a container that joins any buttons, fields or controls into one segmented strip. Appearance default, plain (no fills) or primary (joined primary actions). gap sets the space between the parts in pixels; omit it for the joined default. split cuts the background between the parts with a 1 px gap.
 - KoMandir UiSegmentedControl: the KoMandir radio group with arrow, Home and End keys. It is the base for the RGB/OKLCH choice in the color editor.
 - UiSegmentedControl is not built on UiSegmentedGroup, because it adds the swipe action and grid layout to its own element. Both share the same .ui-segmented-control look.
 
@@ -54,6 +54,7 @@ Optional colorSampler adds a screen eyedropper through a cancellable host callba
 
 ## Text and layout
 
+- Hover rule (user decision 2026-12-22): every control that reacts to the pointer shows it. A control that does not move on hover must have another visible mark: a change of its surface color, or a glow when it has no surface. This includes selected segments, checked switches and the pressed half of a double button. Fields (text, multiline, number, select) have no hover mark (user decision 2026-12-22); they show keyboard focus only. Read-only and disabled controls have no hover mark.
 - Editable fields have no full color outline or surrounding border. Use the reserved bottom line for keyboard focus and a distinct field surface in popups. UiIcon buttons without a background never have a border, outline or bottom focus line, including on hover, press and keyboard focus. Use icon glow for their hover and keyboard focus. Keep the functional focus indicators on filled buttons, sliders and color-wheel handles.
 - Use short labels. Give icon-only buttons accessible action names. Put long explanations in Help.
 - Errors say what failed, quote an invalid value when useful, give a valid example and explain recovery. Keep parser positions and diagnostic codes in developer logs.

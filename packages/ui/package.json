@@ -31,6 +31,7 @@
     "./controls.css": "./src/controls.css",
     "./select-presentation.css": "./src/select-presentation.css",
     "./dropdown-chevron.svelte": "./src/internal/DropdownChevron.svelte",
+    "./UiCheckGlyph.svelte": "./src/UiCheckGlyph.svelte",
     "./popup-drag.ts": "./src/internal/popup-drag.ts",
     "./data-table.css": "./src/data-table.css",
     "./UiDataTable.svelte": "./src/UiDataTable.svelte",

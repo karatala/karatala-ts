@@ -119,11 +119,11 @@
   /* Each shortcut sits on its own flat chip so two shortcuts never read as one. The bottom padding leaves room for the 4 px key edge. In edit mode the remove cross is inside the chip. */
   .shortcut-binding { position: relative; isolation: isolate; gap: 3px; padding: 0 4px 6px; }
   /* The chip background starts 4 px (the key edge height) below the key tops, so the keys stick out a little above it. */
-  .shortcut-binding::before { position: absolute; inset: 4px 0 0; z-index: -1; border-radius: var(--karatala-radius-control, 4px); background: color-mix(in srgb, currentColor 9%, transparent); content: ""; }
+  .shortcut-binding::before { position: absolute; inset: 4px 0 0; z-index: -1; border-radius: var(--karatala-radius-control, 4px); background: color-mix(in srgb, currentColor 22%, transparent); content: ""; }
   .is-editing .shortcut-binding { padding-inline-end: 1px; }
   .shortcut-plus { color: var(--ui-text-muted, var(--karatala-color-muted)); font-size: var(--ui-font-small, 11px); }
   .shortcut-key-button { display: inline-flex; align-items: center; gap: 2px; padding: 0 0 4px; border: none; color: inherit; background: transparent; cursor: pointer; }
-  .shortcut-key-button:disabled { cursor: default; opacity: .5; }
+  .shortcut-key-button:disabled { cursor: not-allowed; opacity: .5; }
   .shortcut-key-button:focus-visible, .shortcut-recording:focus-visible { outline: none; }
   /* Hover and keyboard focus press the key halfway: it moves 2 px down and its 4 px edge becomes 2 px. */
   .shortcut-key-button:focus-visible :global(.ui-keycap), .shortcut-key-button:hover:not(:disabled) :global(.ui-keycap) { transform: translateY(2px); box-shadow: 0 2px 0 var(--keycap-edge); }

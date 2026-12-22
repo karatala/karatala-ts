@@ -18,7 +18,7 @@
     children?: Snippet;
   };
 
-  let { label, caption, orientation = "vertical", equal = false, ...actions }: { label: string; caption?: string; orientation?: "vertical" | "horizontal"; equal?: boolean } & (ArrowPair | { children: Snippet }) = $props();
+  let { label, caption, orientation = "vertical", equal = false, opposite, ...actions }: { label: string; caption?: string; orientation?: "vertical" | "horizontal"; equal?: boolean; /** The two buttons are opposite commands (previous/next, before/after), so they get the rocker look. The own arrows always are. */ opposite?: boolean } & (ArrowPair | { children: Snippet }) = $props();
   const step = $derived("onup" in actions ? actions : undefined);
   let wheelDistance = 0;
 
@@ -32,7 +32,7 @@
   }
 </script>
 
-<div class="ui-compact-action-group palette-step-control" class:is-vertical={orientation === "vertical"} class:is-horizontal={orientation === "horizontal"} class:has-caption={!!caption} class:has-arrows={!!step} class:is-equal={equal} role="group" aria-label={label} onwheel={step ? wheel : undefined}>
+<div class="ui-compact-action-group palette-step-control" class:is-vertical={orientation === "vertical"} class:is-horizontal={orientation === "horizontal"} class:has-caption={!!caption} class:has-arrows={!!step} class:is-equal={equal} class:is-opposite={opposite ?? !!step} role="group" aria-label={label} onwheel={step ? wheel : undefined}>
   {#if step && orientation === "horizontal"}
     <!-- Horizontal arrows: decrease (left arrow) on the left, the value in the middle, increase (right arrow) on the right. -->
     <UiButton toolbar variant="icon" label={step.downLabel} data-ui-shortcut={step.downShortcut || undefined} data-ui-shortcut-id={step.downShortcutId} path={uiIcons.arrowLeft} disabled={step.disabled || step.downDisabled} onclick={step.ondown} />

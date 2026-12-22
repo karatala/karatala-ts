@@ -81,3 +81,36 @@ For each one, first show the user where it is used and what replaces it. Remove 
 
 - [ ] Move KoMandir, Rachana and Shravanam imports to `@karatala/ui`, one application at a time, with the user's delivery decision for each pin. ✅ KoMandir: 6648d511. ✅ Rachana common Button, root color adapter and shared helper paths: 2cbad50d. Both pin published shared 979c838. ✅ All three applications use the Ui-prefixed public exports, including UiHotkeyEditor/UiHotkeyHint and UiModalDialog. Shravanam now uses the common button and code editor, root color-role adapter and one application Svelte peer; types, web build and browser Settings/window checks pass. Shared naming is fddc104, with native key/message preservation in d354dea. [ ] Move the remaining Rachana implementations from ui-rachana when their common exports are ready.
 - ✅ KoMandir number inputs use NumberStepper (2026-12-14), 21 of 29. ✅ The three optional fields in the file color rules (empty means "Any") use NumberStepper too (2026-12-14): in field mode it shows the value and the native placeholder when empty, and with bind:value only an emptied field clears the value; the review page Playground keeps its 2 native inputs.
+## Stage 7 - shared themes in all applications (user decision 2026-12-21)
+
+- ✅ Shared Dark and Light themes give one set of roles: app-theme appThemeRoles with the data-karatala-roles attribute, used by KoMandir, Rachana, Shravanam and Haribol.
+- ✅ Named colors red, orange, yellow, green, mint, teal, cyan, blue, indigo, purple, pink and brown (macOS 15) are shared roles.
+- ✅ Demo page /theme-tokens: the user sets each token color of Light and Dark with live Shravanam, Rachana and KoMandir columns, and compares the own themes.
+- [ ] One app-theme function applies the theme to the root element (roles, attributes, color-scheme). Each application only calls it.
+- [ ] Remove the duplicate role mappings and the segment rules from Shravanam theme.css and the duplicates in Rachana; set the segment hover behavior once in ui-rachana. ✅ UiSegmentedGroup and UiSegmentedControl have the prop hover: "lift" (default, button rise) or "color" (surface only), user decision 2026-12-21. [ ] Shravanam passes hover="color" and drops its own segment hover rules.
+- [ ] Move the Shravanam timeline filter colors to the named color roles (selected button filled with the named color, white icon).
+- [ ] KoMandir and Haribol use the same function.
+- [ ] The user tunes the colors on /theme-tokens; then move the token set from demo/src/token-set.ts to app-theme, let the controls read the new names and copy the result to the applications.
+- ✅ Token set without duplicates in the demo (2026-12-22): 25 tokens and 12 named colors, no control-hover, no field-hover.
+- [ ] Remove the old names from the shared controls and the applications: control, control-hover, tool, segment*, button-*, popup-field, field-text and popup-text, and the matching --ui-* and --theme-workbench-* tokens.
+
+- [ ] Shravanam does not track mouse hover (data-ui-hover, hover-input.ts). Start it there before hover="color" is used, because the shared segment hover color needs it.
+
+## Stage 8 - remove legacy.css and finish shared components (user decision 2026-12-21)
+
+- [ ] ui-rachana components read the --karatala-* roles directly. Move each rule from packages/ui-rachana/styles/legacy.css into its component, then remove the --ui-* bridge and legacy.css.
+- ✅ UiKeycap and UiHotkeyHint (2026-12-22): one implementation in @karatala/ui, the ui-rachana files only keep the names.
+- [ ] Next: UiCheckButton and UiCheckboxButton. The KoMandir one is a subset with its own styles; the Rachana one also has mixed, compact, an icon and a table form.
+- [ ] Merge the remaining pairs from ui-rachana and @karatala/ui into one shared component each, by the answers in docs/ui-decisions.json (for example SegmentedControl, NumberStepper, Select and Dropdown). Ask the user only where the file has no answer.
+- [ ] Move the applications to the shared components one at a time: Shravanam, then Rachana, then KoMandir and Haribol, with the user's delivery decision for each pin.
+
+## Stage 9 - shared toolbar customization (user idea 2026-12-22, design not approved)
+
+KoMandir (file-manager/toolbar.ts, FileManagerToolbarEditor) has a two-row ribbon with categories, command groups, an icon and caption style for each command, and named presets. Rachana (toolbar-layout.svelte.ts, WorkspaceCustomizer) has rows on all four sides, floating toolbars, spaces, custom toolbars, and dragging of the real controls between the page and the customize window. Each application has its own model and editor.
+
+- Keep from KoMandir (user, 2026-12-22): a settings form for each button; a button can go to any free place in the toolbar; a drop on another button swaps the two buttons. The user says that the form and the details are not good enough yet, so improve them during the move, do not copy them as they are.
+- [ ] Confirm the base with the user. Proposal: KoMandir placement (free places, swap on drop), button form and named presets; from Rachana the rows on four sides, floating toolbars and the separate customize window with dragging to and from the page.
+- [ ] Before the code, show the user a demo page with the new button form and the drag behavior, and collect the detailed notes there.
+- [ ] Shared layout model without UI in karatala-ts: rows, items, groups, spaces, presets, move and remove operations. Applications give their command list, required items, limits and storage.
+- [ ] Shared customize window and drag behavior in @karatala/ui.
+- [ ] Connect KoMandir first and keep its two-row ribbon, then Rachana.

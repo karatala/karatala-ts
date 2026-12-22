@@ -561,7 +561,7 @@
   /* The wheel actions are icons without a surface: transparent in every state, no rise. Close is red and an active favorite is yellow. Mouse hover and the armed action (the finger is over it) glow in the icon color. */
   .ui-wheel-actions :global(button.ui-button.ui-button.ui-button), .ui-wheel-actions :global(button.ui-button.ui-button.ui-button:is(:hover:where([data-ui-hover="true"] *), :active, :focus, .is-active)) { color: var(--ui-text-muted, var(--karatala-color-muted)); background: transparent; box-shadow: none; transform: none; }
   .ui-wheel-actions :global(button.ui-button.ui-button.ui-button[data-wheel-action="close"]) { color: var(--ui-close, #ff3b36); }
-  .ui-wheel-actions :global(button.ui-button.ui-button.ui-button[data-wheel-action="favorite"].is-active) { color: var(--ui-favorite, #e8bd55); }
+  .ui-wheel-actions :global(button.ui-button.ui-button.ui-button[data-wheel-action="favorite"].is-active) { color: var(--ui-favorite, #ffcc00); }
   .ui-wheel-actions :global(button.ui-button.ui-button.ui-button:is(.is-armed, :hover:where([data-ui-hover="true"] *)):not(:disabled)) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
   .ui-wheel-actions :global(button.ui-button.ui-button.ui-button.is-armed:not([data-wheel-action="close"], [data-wheel-action="favorite"].is-active)) { color: var(--ui-accent, var(--karatala-color-focus)); }
   .ui-wheel-button.has-actions :global(button:disabled) { pointer-events: none; }

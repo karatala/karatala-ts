@@ -8,17 +8,14 @@
   --karatala-button-surface: var(--karatala-color-control);
   --karatala-button-accent: var(--karatala-color-accent);
   --karatala-button-on-accent: var(--karatala-color-on-accent);
-  --karatala-button-disabled-text: var(--karatala-color-text);
-  --karatala-button-disabled-surface: var(--karatala-color-control);
+  --karatala-button-disabled-text: color-mix(in srgb, var(--karatala-color-text) 40%, var(--karatala-color-background));
+  --karatala-button-disabled-surface: color-mix(in srgb, var(--karatala-color-control) 55%, var(--karatala-color-background));
 }
 :where(:root[data-karatala-theme="rachana"][data-karatala-buttons]) {
-  --karatala-button-text: var(--ui-text-muted);
+  --karatala-button-text: var(--ui-text);
   --karatala-button-surface: var(--ui-segment-surface);
   --karatala-button-disabled-text: var(--ui-text-muted);
   --karatala-button-disabled-surface: color-mix(in srgb, var(--ui-segment-surface) 55%, black);
-}
-:root[data-karatala-theme="rachana"][data-karatala-buttons] .ui-button.is-filled:disabled:not(.is-plain *) {
-  background: var(--karatala-button-disabled-surface, color-mix(in srgb, var(--ui-segment-surface) 55%, black));
 }
 :root[data-karatala-theme="rachana"][data-karatala-buttons] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark {
   color: inherit;
@@ -43,17 +40,19 @@
   background: var(--karatala-button-accent);
 }
 :root[data-karatala-buttons] .ui-button.ui-button.ui-button:disabled { color: var(--karatala-button-disabled-text); }
-:root[data-karatala-theme="rachana"][data-karatala-buttons] .ui-button.ui-button.ui-button:disabled:not(.ui-switch, .ui-button-ghost, .ui-icon-button-ghost, .ui-close-button, .is-close) { opacity: 1; }
+/* One disabled look in every theme (user decision 2026-12-22): a control with a surface takes the disabled fill and the disabled text color at full opacity, and the pointer shows that it is not available. A control without a surface fades. */
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button:disabled:not(.ui-switch, :is(.ui-button-ghost, .ui-icon-button-ghost):not(.ui-tool-grid *), :is(.ui-close-button, .is-close):not(.is-filled), .ui-number-step) { opacity: 1; }
+/* A step button of a number field at its limit also has no fill: the field keeps its background and only the sign fades, as in KoMandir (user decision 2026-12-22). */
 /* A button without a surface (ghost icon, close cross) has no disabled fill to show, so when disabled it fades to .4 in every theme, as in KoMandir. */
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:disabled:is(.ui-button-ghost, .ui-icon-button-ghost, .ui-close-button, .is-close) { opacity: .4; }
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:disabled:is(:is(.ui-button-ghost, .ui-icon-button-ghost):not(.ui-tool-grid *), :is(.ui-close-button, .is-close):not(.is-filled)) { opacity: .4; }
 /* A disabled switch has no row fill and looks like the KoMandir one: the whole control, in the normal text color, has opacity .4. */
 :root[data-karatala-buttons] .ui-switch.ui-button.ui-button:disabled { color: var(--karatala-color-text, var(--ui-text)); opacity: .4; }
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button:disabled:not(.ui-switch, .is-plain *, .ui-action-menu *, .ui-shortcut-editor *, .is-table-checkbox, .ui-number-step, .ui-icon-button-ghost, .ui-button-ghost, .ui-close-button, .is-close) { background: var(--karatala-button-disabled-surface); }
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button:disabled:not(.ui-switch, .is-plain *, .ui-action-menu *, .ui-shortcut-editor *, .is-table-checkbox, .ui-number-step, :is(.ui-button-ghost, .ui-icon-button-ghost):not(.ui-tool-grid *), :is(.ui-close-button, .is-close):not(.is-filled)) { background: var(--karatala-button-disabled-surface); }
 :root[data-karatala-buttons] .ui-check-button.ui-button { color: var(--karatala-button-text); background: var(--karatala-button-surface); }
 :root[data-karatala-buttons] .ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark.is-checked { color: var(--karatala-button-accent); }
 :root[data-karatala-buttons] .ui-number-stepper .ui-button.ui-button.ui-button { background: transparent; border-radius: 0; }
-/* Step buttons and the wheel use the reviewed button background in every appearance, so they stay visible on light palettes. */
-:root[data-karatala-theme="rachana"][data-karatala-buttons] :is(.ui-compact-action-group, .ui-wheel-button.is-wheel .ui-combo-trigger) { color: var(--karatala-button-text); background: var(--karatala-button-surface); }
+/* Step buttons and the wheel use the reviewed button background in every appearance, so they stay visible on light palettes. Inside a tool grid (command palette) they keep the tool look. */
+:root[data-karatala-theme="rachana"][data-karatala-buttons] :is(.ui-compact-action-group, .ui-wheel-button.is-wheel .ui-combo-trigger):not(.ui-tool-grid *) { color: var(--karatala-button-text); background: var(--karatala-button-surface); }
 :root[data-karatala-theme="rachana"][data-karatala-buttons] :is(.ui-compact-action-group, .ui-wheel-button.is-wheel .ui-combo-trigger) :is(*, .ui-button.ui-button.ui-button) { color: inherit; }
 
 /* Every enabled button uses one text color, the reviewed button text, also on colored fills (primary, selected segments, checked check buttons and danger). The button fill is chosen to contrast with that text. Primary uses the same accent fill as a checked switch. */
@@ -74,11 +73,16 @@
 }
 /* A checked check button uses the accent fill, as in Rachana, in every palette. */
 :root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:is(.ui-check-button, .ui-checkbox-button):is([aria-pressed="true"], [aria-pressed="mixed"]):not(:disabled) { color: var(--karatala-button-text); background: var(--karatala-button-accent); }
-:root[data-karatala-buttons] .ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"] .ui-check-mark.checked { color: var(--karatala-button-accent); background: white; }
+:root[data-karatala-buttons] .ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"]:not(:disabled) .ui-check-mark.checked { color: var(--karatala-button-accent); background: white; }
 /* A disabled check button is muted in every state: a checked or mixed mark becomes a square in the disabled text color with the glyph in the disabled fill, so it is not brighter than the disabled unchecked marks around it. */
 :root[data-karatala-buttons] :is(.ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark.is-checked, .ui-check-button .ui-check-mark.checked):is(:disabled *) { color: var(--karatala-button-disabled-surface); background: var(--karatala-button-disabled-text); }
 
-/* A disabled number field looks like a disabled dropdown: one disabled fill under the whole field, with no separate fill on the step buttons. Rachana shows the disabled colors at full opacity, as for its buttons. */
+/* An ordinary filled button that is pressed has the same text color and accent fill as every other button. */
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button.is-filled[aria-pressed="true"]:not(:disabled, .is-plain *, .ui-tool-grid *) { color: var(--karatala-button-text); background: var(--karatala-button-accent); }
+
+/* A disabled number field looks like a disabled dropdown: one disabled fill under the whole field, with no separate fill on the step buttons. */
 :root[data-karatala-buttons] .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) { color: var(--karatala-button-disabled-text); background: var(--karatala-button-disabled-surface); }
 :root[data-karatala-buttons] .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) :is(.ui-button.ui-button.ui-button.ui-button, input, .stepper-center, .stepper-value) { color: inherit; background: transparent; }
-:root[data-karatala-theme="rachana"][data-karatala-buttons] .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) > *, :root[data-karatala-theme="rachana"][data-karatala-buttons] .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) .ui-button.ui-button.ui-button.ui-button { opacity: 1; }
+:root[data-karatala-buttons] .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) > *, :root[data-karatala-buttons] .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) .ui-button.ui-button.ui-button.ui-button { opacity: 1; }
+:root[data-karatala-buttons][data-karatala-buttons][data-karatala-buttons][data-karatala-buttons] :is(.ui-text-input, .ui-text-area, .karatala-select-trigger):disabled { color: var(--karatala-button-disabled-text); background: var(--karatala-button-disabled-surface); opacity: 1; cursor: not-allowed; }
+:root[data-karatala-buttons] .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) :is(input, .stepper-value) { cursor: not-allowed; }

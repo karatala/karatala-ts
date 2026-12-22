@@ -1,6 +1,7 @@
 <script lang="ts" generics="Value extends string">
   import { onMount, tick } from "svelte";
   import UiButton from "./UiButton.svelte";
+  import UiCheckGlyph from "./UiCheckGlyph.svelte";
   import DropdownChevron from "./internal/DropdownChevron.svelte";
   import Portal from "./internal/Portal.svelte";
   import { registerOverlay } from "./overlay-focus.ts";
@@ -228,7 +229,7 @@
           onkeydown={navigate}>
           <span>{option.label}</span>
           {#if option.value === value}
-            <span aria-hidden="true">✓</span>
+            <UiCheckGlyph />
           {/if}
         </div>
       {/each}

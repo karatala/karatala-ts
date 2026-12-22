@@ -13,7 +13,7 @@ Cause: three layers set hover styles for the same buttons: `packages/ui/src/butt
 | Icon | no surface | icon glows (as now) | accent icon | header icons, Undo/Redo, track row icons, popup close cross |
 | Text toggle | no surface | text gets the normal text color, no glow, no box | accent text | M, S, A in tracks, Fretboard/Keyboard/Drum kit |
 | Row | not a button look | row background tint | selected row tint | library file rows, timeline clips and markers |
-| Rocker | two halves of one tool | lighter half | the pressed half gets an accent line on its outer edge and an accent gradient that fades to the center, like a physical rocker switch | paired up/down and before/after commands in the palette |
+| Rocker | two halves of one tool | lighter half | the pressed half gets an accent line on its outer edge and an accent gradient that fades to the center, like a physical rocker switch | paired up/down, left/right, less/more and before/after commands in the palette; two buttons that are not opposites are plain tools (2026-12-22) |
 
 Wheel triggers (velocity, duration and other combo values) keep the tool look and animate the value strip: when the value changes, the strip rolls to the new value, like the list in its popup.
 

@@ -6,7 +6,7 @@
 <script lang="ts" generics="Value extends string">
   import "./controls.css";
   import Segments from "./internal/SegmentedControl.svelte";
-  let { label, value, options, disabled = false, onChange }: { label: string; value: Value; options: SegmentOption<Value>[]; disabled?: boolean; onChange(value: Value): void } = $props();
+  let { label, value, options, disabled = false, split = true, onChange }: { label: string; value: Value; options: SegmentOption<Value>[]; disabled?: boolean; /** true cuts the background between the segments with a 1 px gap, false joins them. */ split?: boolean; onChange(value: Value): void } = $props();
 </script>
 
-<Segments {label} {value} {options} {disabled} {onChange} />
+<Segments {label} {value} {options} {disabled} {split} {onChange} />
