@@ -31,11 +31,13 @@ test("a press without movement stays a click, unless clicks are blocked", () => 
 });
 
 test("Escape cancels only a drag, and later events do nothing", () => {
-  const { log, pointer, press, key } = fixture();
+  const { owner, log, pointer, press, key } = fixture();
+  const marked = () => owner.document.documentElement.hasAttribute("data-pointer-drag");
   press();
-  expect(key("Escape")).toBe(true);
+  expect([key("Escape"), marked()]).toEqual([true, false]);
   pointer("pointermove", 9);
-  expect(key("Escape")).toBe(false);
+  expect(marked()).toBe(true);
+  expect([key("Escape"), marked()]).toEqual([false, false]);
   pointer("pointermove", 20); pointer("pointerup", 20);
   expect(log).toEqual(["start", "move 9", "cancel true"]);
 });

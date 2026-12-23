@@ -62,6 +62,6 @@
 
 <style>
   .ui-preset-picker { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; min-width: 0; }
-  .ui-preset-field { display: grid; flex: 1 1 140px; gap: 4px; min-width: 0; }
+  .ui-preset-field { display: grid; flex: 1 1 140px; align-self: stretch; align-content: start; gap: 4px; min-width: 0; }
   .ui-preset-field > span { color: var(--karatala-color-muted); font-size: var(--ui-font-small); }
 </style>

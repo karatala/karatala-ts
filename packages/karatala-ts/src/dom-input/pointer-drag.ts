@@ -10,15 +10,17 @@ export type PointerDragHandlers = {
   end(event: PointerEvent | null, moved: boolean): void;
 };
 
-/** Follows one pressed pointer from its pointerdown event. Escape cancels a drag. The click that follows a drag does not reach the page. Returns the function that cancels it. */
+/** Follows one pressed pointer from its pointerdown event. Escape cancels a drag; data-pointer-drag on the root element tells an open window that this Escape is not for it. The click that follows a drag does not reach the page. Returns the function that cancels it. */
 export function trackPointerDrag(event: PointerEvent, { threshold = 5, blockClick = false, start, move, end }: PointerDragHandlers) {
   const owner = event.view ?? window;
+  const root = owner.document.documentElement;
   let moved = false, active = true;
   function follow(next: PointerEvent) {
     if (next.pointerId !== event.pointerId) return;
     if (!moved) {
       if (Math.hypot(next.clientX - event.clientX, next.clientY - event.clientY) < threshold) return;
       moved = true;
+      root.toggleAttribute("data-pointer-drag", true);
       start?.(next);
     }
     if (active) move(next);
@@ -26,6 +28,7 @@ export function trackPointerDrag(event: PointerEvent, { threshold = 5, blockClic
   function stop(last: PointerEvent | null) {
     if (!active) return;
     active = false;
+    if (moved) root.removeAttribute("data-pointer-drag");
     owner.removeEventListener("pointermove", follow, true);
     owner.removeEventListener("pointerup", release, true);
     owner.removeEventListener("pointercancel", lose, true);
