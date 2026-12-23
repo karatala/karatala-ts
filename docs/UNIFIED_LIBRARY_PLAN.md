@@ -119,3 +119,9 @@ KoMandir (file-manager/toolbar.ts, FileManagerToolbarEditor) has a two-row ribbo
 - ✅ Shared parts of the customize window (2026-12-23): UiCommandAppearance, UiCommandDisplay and UiPresetPicker in @karatala/ui, trackPointerDrag in karatala-ts dom-input. The windows themselves stay in the applications, because KoMandir edits in Settings and Rachana in its own movable window.
 - ✅ KoMandir is connected and keeps its two-row ribbon (2026-12-23).
 - ✅ Rachana uses the same form, named sets and drag in its customize window (2026-12-23). Its buttons got an own tooltip text, and Escape stops a drag without closing the window.
+
+## Stage 10 - theme editor (user request 2026-12-23, for later)
+
+- Keep the colors of theme-colors.json as the user chose them. Do not tune them before the editor exists; the user corrects them there.
+- [ ] Make a theme editor based on the demo page /theme-tokens. The user corrects the colors in it.
+- [ ] Decide with the user before the start: whether own themes can be saved under a name, and whether the editor is also inside the applications.
