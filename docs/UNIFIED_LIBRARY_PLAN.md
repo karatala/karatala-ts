@@ -114,7 +114,7 @@ KoMandir (file-manager/toolbar.ts, FileManagerToolbarEditor) has a two-row ribbo
 
 - Keep from KoMandir (user, 2026-12-22): a settings form for each button; a button can go to any free place in the toolbar; a drop on another button swaps the two buttons. The user says that the form and the details are not good enough yet, so improve them during the move, do not copy them as they are.
 - [ ] Confirm the base with the user. Proposal: KoMandir placement (free places, swap on drop), button form and named presets; from Rachana the rows on four sides, floating toolbars and the separate customize window with dragging to and from the page.
-- [ ] Before the code, show the user a demo page with the new button form and the drag behavior, and collect the detailed notes there.
+- ✅ Demo page /toolbar-editor (2026-12-23): toolbars on four sides and one floating toolbar, 1 or 2 lines each, free places, swap on drop, a form for each button, named sets, undo and keyboard moves. It is a memory-only trial. [ ] The user tries it and gives the detailed notes.
 - [ ] Shared layout model without UI in karatala-ts: rows, items, groups, spaces, presets, move and remove operations. Applications give their command list, required items, limits and storage.
 - [ ] Shared customize window and drag behavior in @karatala/ui.
 - [ ] Connect KoMandir first and keep its two-row ribbon, then Rachana.

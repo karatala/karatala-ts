@@ -14,6 +14,7 @@ Open http://127.0.0.1:3212/. The server is loopback-only and does not open a bro
 - `/compare/buttons`, `/compare/checks`, `/compare/selection`, `/compare/windows`: common pages with independent live variants.
 - `/guide`: common usage rules and the complete prepared list from the existing catalog.
 - `/theme-tokens`: the color editor of the five shared themes. `/theme-matrix`: all themes with all controls side by side.
+- `/toolbar-editor`: a memory-only trial of toolbar customization.
 - `/preview/rachana/UiNumberStepper`: a standalone live example, also used inside the documentation iframe.
 
 - `/bootstrap/StartupScreen`: independent loading and recovery UI, with standalone scenarios at `/startup-preview.html?state=loading`, `?state=error`, `?state=late-error`, and `?state=error&clipboard=denied`. The preview imports no Svelte.

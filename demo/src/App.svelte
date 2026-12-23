@@ -10,13 +10,16 @@
   const themePreview = pathname.startsWith("/theme-preview/");
   const themeMatrix = pathname === "/theme-matrix";
   const themeTokens = pathname === "/theme-tokens";
+  const toolbarEditor = pathname === "/toolbar-editor";
   const matrixFrame = pathname.startsWith("/theme-matrix-frame/");
   let ThemeMatrix = $state<Component>();
   let ThemeMatrixFrame = $state<Component<{ variant: string; palette: string }>>();
   let ThemeTokens = $state<Component>();
+  let ToolbarEditor = $state<Component>();
   onMount(() => {
     if (themeMatrix) void import("./ThemeMatrix.svelte").then(module => ThemeMatrix = module.default);
     if (themeTokens) void import("./ThemeTokens.svelte").then(module => ThemeTokens = module.default);
+    if (toolbarEditor) void import("./ToolbarEditor.svelte").then(module => ToolbarEditor = module.default);
     if (matrixFrame) void import("./ThemeMatrixFrame.svelte").then(module => ThemeMatrixFrame = module.default);
   });
   const guide = pathname === "/guide";
@@ -42,7 +45,7 @@
   }
   let search = $state("");
   const visible = $derived(catalog.filter(item => `${item.name} ${item.variant}`.toLowerCase().includes(search.toLowerCase())));
-  const title = buttonKinds ? "Button kinds" : decisionsPage ? "Решения по karatala-ts" : themeMatrix ? "All themes, all controls" : themeTokens ? "Theme tokens" : guide ? "Component guide" : family ? families[family] : selected?.name ?? "Components";
+  const title = buttonKinds ? "Button kinds" : decisionsPage ? "Решения по karatala-ts" : themeMatrix ? "All themes, all controls" : themeTokens ? "Theme tokens" : toolbarEditor ? "Toolbar editor (trial)" : guide ? "Component guide" : family ? families[family] : selected?.name ?? "Components";
 </script>
 
 <svelte:head><title>{themePreview || matrixFrame ? "Theme preview" : preview ? "Preview" : title} · Karatala</title></svelte:head>
@@ -54,10 +57,10 @@
 {:else if preview}
   <Preview id={route} />
 {:else}
-  <div class="docs" class:is-theme-page={themeMatrix || themeTokens}>
+  <div class="docs" class:is-theme-page={themeMatrix || themeTokens || toolbarEditor}>
     <aside class="sidebar">
       <a class="brand" href="/">karatala<span>Component library</span></a>
-      <nav aria-label="Library guides"><a href="/guide" aria-current={guide ? "page" : undefined}>Component guide</a><a href="/theme-matrix" aria-current={themeMatrix ? "page" : undefined}>All themes, all controls</a><a href="/theme-tokens" aria-current={themeTokens ? "page" : undefined}>Theme tokens</a><a href="/decisions" aria-current={decisionsPage ? "page" : undefined}>Решения</a><a href="/button-kinds" aria-current={buttonKinds ? "page" : undefined}>Button kinds</a></nav>
+      <nav aria-label="Library guides"><a href="/guide" aria-current={guide ? "page" : undefined}>Component guide</a><a href="/theme-matrix" aria-current={themeMatrix ? "page" : undefined}>All themes, all controls</a><a href="/theme-tokens" aria-current={themeTokens ? "page" : undefined}>Theme tokens</a><a href="/toolbar-editor" aria-current={toolbarEditor ? "page" : undefined}>Toolbar editor (trial)</a><a href="/decisions" aria-current={decisionsPage ? "page" : undefined}>Решения</a><a href="/button-kinds" aria-current={buttonKinds ? "page" : undefined}>Button kinds</a></nav>
       <label class="search">Find a component<input type="search" bind:value={search} placeholder="Button, select, window…" /></label>
       <nav aria-label="Compare component families">
         <h2>Compare variants</h2>
@@ -80,6 +83,7 @@
       </header>
       {#if selected}<p><a href={`/compare/${selected.family}`}>Compare all {families[selected.family].toLowerCase()} →</a></p>{/if}
       {#if themeTokens}{#if ThemeTokens}<ThemeTokens />{:else}<p class="preview-loading" role="status">Loading theme tokens…</p>{/if}{:else if themeMatrix}{#if ThemeMatrix}<ThemeMatrix />{:else}<p class="preview-loading" role="status">Loading theme columns…</p>{/if}
+      {:else if toolbarEditor}{#if ToolbarEditor}<ToolbarEditor />{:else}<p class="preview-loading" role="status">Loading the toolbar editor...</p>{/if}
       {:else if decisionsPage}<Decisions />
       {:else if buttonKinds}
         <p class="note">Button kinds chosen by place: key, tool, tab, icon, text toggle, row and rocker, plus the wheel (docs/BUTTON_KINDS_PLAN.md). Hover, press and Tab through the samples. Both frames use the real package components; the Rachana frame also loads the Rachana stylesheet.</p>
