@@ -1,13 +1,14 @@
 <script lang="ts">
   // /theme-tokens: the user sets every token color of each theme. Three live columns (Shravanam samples, Rachana and KoMandir controls) show each change at once.
-  // The tokens are the proposed set without duplicates (token-set.ts). Save writes the changed colors to demo/token-set.json; the applications do not use them yet.
+  // Save writes the colors of all themes to app-theme theme-colors.json. An application gets them with the next update of its shared package.
   import { onMount } from "svelte";
   import { provideKomandirUiHost } from "@karatala/ui/host.ts";
   import UiButton from "@karatala/ui/UiButton.svelte";
   import UiCheckButton from "@karatala/ui/UiCheckButton.svelte";
   import UiColorPicker from "@karatala/ui/UiColorPicker.svelte";
   import { defaultMatrixState, matrixToggles, type MatrixState } from "./matrix-frame";
-  import { themeTokens, tokenGroups, tokenThemes, type ThemeTokenColors, type TokenTheme } from "./token-set";
+  import { THEME_COLORS, completeThemeTokens, type AppThemePalette, type ThemeTokenColors } from "@karatala/karatala-ts/app-theme";
+  import { appPalette, tokenGroups, tokenThemes, type TokenTheme } from "./token-set";
   import "./theme-tokens-page.css";
 
   provideKomandirUiHost({});
@@ -19,15 +20,17 @@
   const firstMode = "light";
   const noEdits = (): Record<TokenTheme, ThemeTokenColors> => ({ light: {}, dark: {}, original: {}, shravanam: {}, komandir: {} });
   let mode = $state<TokenTheme>(firstMode);
+  /** The saved colors of all themes, and the changes since the last save. */
+  let base = $state<Record<AppThemePalette, ThemeTokenColors>>({ ...THEME_COLORS });
   let edits = $state(noEdits());
-  let saved = $state(JSON.stringify(noEdits()));
   let loaded = $state(false);
   let frames = $state<HTMLIFrameElement[]>([]);
   let frameHeights = $state<number[]>([]);
   let status = $state("");
   let states = $state<MatrixState>({ ...defaultMatrixState });
-  const colors = $derived(themeTokens(mode, edits[mode]));
-  const changed = $derived(loaded && JSON.stringify(edits) !== saved);
+  const colors = $derived(themeTokens(edits[mode]));
+  const changed = $derived(loaded && tokenThemes.some(theme => Object.keys(edits[theme]).length > 0));
+  function themeTokens(changes: ThemeTokenColors) { return completeThemeTokens({ ...base[appPalette(mode)], ...changes }); }
 
   function valueOf(name: string) { return colors[name] ?? ""; }
   type SortMode = "groups" | "color" | "group-color";
@@ -55,7 +58,7 @@
   function setMode(next: TokenTheme) { if (next === mode) return; mode = next; status = ""; send({ type: "karatala-matrix-palette", palette: next }); }
   function toggleState(key: keyof MatrixState, value: boolean) { states = { ...states, [key]: value }; send({ type: "karatala-matrix-state", state: $state.snapshot(states) }); }
   /** A draft color of the open picker. The hover and pressed colors that follow it change too. */
-  function preview(name: string, color: string) { sendTokens(themeTokens(mode, { ...edits[mode], [name]: color })); }
+  function preview(name: string, color: string) { sendTokens(themeTokens({ ...edits[mode], [name]: color })); }
   function setToken(name: string, color: string) { edits[mode] = { ...edits[mode], [name]: color }; status = ""; sendTokens(colors); }
   function resetToken(name: string) { const { [name]: _removed, ...rest } = edits[mode]; edits[mode] = rest; status = ""; sendTokens(colors); }
   function receive(event: MessageEvent) {
@@ -72,8 +75,7 @@
     try {
       const response = await fetch("/api/theme-tokens");
       if (!response.ok) throw new Error(await response.text());
-      edits = { ...noEdits(), ...await response.json() };
-      saved = JSON.stringify(edits);
+      base = await response.json();
       loaded = true;
       sendTokens(colors);
     } catch (error) {
@@ -83,11 +85,14 @@
   async function save() {
     status = "Saving…";
     try {
-      const text = JSON.stringify(edits);
-      const response = await fetch("/api/theme-tokens", { method: "POST", headers: { "content-type": "application/json" }, body: text });
+      const sent = $state.snapshot(edits), next = $state.snapshot(base);
+      for (const theme of tokenThemes) next[appPalette(theme)] = { ...next[appPalette(theme)], ...sent[theme] };
+      const response = await fetch("/api/theme-tokens", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(next) });
       if (!response.ok) throw new Error(await response.text());
-      saved = text;
-      status = "Saved to demo/token-set.json. The applications do not use these colors yet.";
+      base = next;
+      // A color that changed again while the save ran stays as a change.
+      for (const theme of tokenThemes) edits[theme] = Object.fromEntries(Object.entries(edits[theme]).filter(([name, color]) => sent[theme][name] !== color));
+      status = "Saved to the shared theme. An application gets the colors with the next update of its shared package.";
     } catch (error) {
       status = `Could not save the token colors: ${error instanceof Error ? error.message : String(error)}. Check that the demo server runs (bun run demo) and try again.`;
     }
@@ -111,7 +116,7 @@
           <div class="token-row" class:is-edited={token.name in edits[mode]}>
             <span class="token-swatch" role="presentation" onpointerenter={() => highlight(token.name, true)} onpointerleave={() => highlight(token.name, false)}><UiColorPicker label={`${token.name}: ${token.note}`} value={valueOf(token.name)} onPreview={color => preview(token.name, color)} onChange={color => setToken(token.name, color)} /></span>
             <span class="token-name" title={`${token.name}: ${token.note}`}>{token.name}</span>
-            <UiButton label="Reset to default" disabled={!(token.name in edits[mode])} onclick={() => resetToken(token.name)}>↺</UiButton>
+            <UiButton label="Back to the saved color" disabled={!(token.name in edits[mode])} onclick={() => resetToken(token.name)}>↺</UiButton>
           </div>
         {/each}
       {/each}

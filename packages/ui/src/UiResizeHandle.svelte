@@ -172,12 +172,12 @@
   /* Base look with zero specificity, so an application stylesheet (for example Rachana legacy.css) can set its own size, cursor and highlight. */
   :where(.ui-resize-handle) { box-sizing: border-box; flex: 0 0 auto; width: 6px; margin: 0; padding: 0; border: none; background: transparent; outline: none; touch-action: none; user-select: none; cursor: ew-resize; }
   :where(.ui-resize-handle.is-vertical) { width: auto; height: 6px; cursor: ns-resize; }
-  :where(.ui-resize-handle:not(.has-grip)):is(:hover, :focus-visible, .is-resizing) { background: var(--karatala-color-accent, var(--ui-accent-fill, currentColor)); }
+  :where(.ui-resize-handle:not(.has-grip)):is(:hover:where(:global(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *)), :focus-visible, .is-resizing) { background: var(--karatala-color-accent, var(--ui-accent-fill, currentColor)); }
   /* Optional grip: a short rounded line centered on the handle. It is muted at rest, gets lighter (the text color) on hover and keyboard focus like the other grip buttons, takes the primary (accent) color only while resizing, and gets thicker (6 px) while pressed or dragged. */
   .ui-resize-handle.has-grip { display: flex; align-items: center; justify-content: center; overflow: visible; color: var(--ui-text-muted, var(--karatala-color-muted)); }
   .ui-resize-grip { display: block; flex: 0 0 auto; width: 4px; height: 22px; border-radius: 999px; background: currentColor; pointer-events: none; }
   .ui-resize-handle.is-vertical .ui-resize-grip { width: 22px; height: 4px; }
-  .ui-resize-handle.has-grip:is(:hover, :focus-visible) { color: var(--ui-text, var(--karatala-color-text)); }
+  .ui-resize-handle.has-grip:is(:hover:where(:global(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *)), :focus-visible) { color: var(--ui-text, var(--karatala-color-text)); }
   .ui-resize-handle.has-grip.is-resizing { color: var(--ui-accent-fill, var(--karatala-color-accent)); }
   /* While pressed or dragged the grip gets thicker. */
   .ui-resize-grip { transition: width 80ms ease-out, height 80ms ease-out; }

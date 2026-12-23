@@ -27,14 +27,14 @@
   color: var(--ui-accent-fill);
   background: white;
 }
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger[role="combobox"], .ui-wheel-button .ui-combo-trigger, .ui-dropdown, .is-table-checkbox, .ui-switch):not(.is-plain *, .ui-number-stepper *, .ui-compact-action-group *, .favorite-slot *, .ui-help-button, .floating-toolbar *, .ui-tool-grid *, .ui-icon-button-ghost, .ui-button-ghost, .ui-button-flat:is(:hover, :active), .is-flat:is(:hover, :active), .ui-context-surface *, .ui-action-menu *, .ui-shortcut-editor *, .dialog-header *, .ui-notification:not(.is-neutral) *, .ui-wheel-actions *, .ui-tab *, .scale-presets > .ui-button:not(.is-filled)) {
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button:not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, .is-active, [aria-pressed="true"], .ui-segmented-button[aria-current="page"], [aria-checked="true"], :disabled, .ui-color-picker, .is-close, .ui-close-button, .ui-combo-trigger[role="combobox"], .ui-wheel-button .ui-combo-trigger, .ui-dropdown, .is-table-checkbox, .ui-switch):not(.is-plain *, .ui-number-stepper *, .ui-compact-action-group *, .favorite-slot *, .ui-help-button, .floating-toolbar *, .ui-tool-grid *, .ui-icon-button-ghost, .ui-button-ghost, .ui-button-flat:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active), .is-flat:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active), .ui-context-surface *, .ui-action-menu *, .ui-shortcut-editor *, .dialog-header *, .ui-notification:not(.is-neutral) *, .ui-wheel-actions *, .ui-tab *, .scale-presets > .ui-button:not(.is-filled)) {
   color: var(--karatala-button-text);
   background: var(--karatala-button-surface);
 }
-/* A flat button lets the package change its background on hover and press, but keeps the reviewed text color. */[data-karatala-buttons] .ui-button.ui-button.ui-button:is(.ui-button-flat, .is-flat):not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, [aria-pressed="true"], :disabled):is(:hover, :active) { color: var(--karatala-button-text); }
+/* A flat button lets the package change its background on hover and press, but keeps the reviewed text color. */[data-karatala-buttons] .ui-button.ui-button.ui-button:is(.ui-button-flat, .is-flat):not([data-tone="primary"], [data-tone="danger"], .is-primary, .is-danger, [aria-pressed="true"], :disabled):is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active) { color: var(--karatala-button-text); }
 :root[data-karatala-buttons] .ui-button.ui-button.ui-button:is([data-tone="primary"], .is-primary),
 :root[data-karatala-buttons] .ui-segmented > .ui-button[aria-checked="true"],
-:root[data-karatala-buttons] .ui-segmented-control .ui-button[aria-pressed="true"]:not(.is-plain *),
+:root[data-karatala-buttons] .ui-segmented-control .ui-button:is([aria-pressed="true"], [aria-current="page"]):not(.is-plain *),
 :root[data-karatala-buttons] .ui-checkbox-button:is([aria-pressed="true"], [aria-pressed="mixed"]) {
   color: var(--karatala-button-on-accent);
   background: var(--karatala-button-accent);
@@ -58,7 +58,7 @@
 /* Every enabled button uses one text color, the reviewed button text, also on colored fills (primary, selected segments, checked check buttons and danger). The button fill is chosen to contrast with that text. Primary uses the same accent fill as a checked switch. */
 :root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:is([data-tone="primary"], .is-primary):not(:disabled, .is-plain *, .ui-button-ghost),
 :root[data-karatala-buttons] .ui-segmented > .ui-button.ui-button.ui-button.ui-button[aria-checked="true"]:not(:disabled),
-:root[data-karatala-buttons] .ui-segmented-control .ui-button.ui-button.ui-button.ui-button[aria-pressed="true"]:not(:disabled, .is-plain *, .ui-button-ghost) {
+:root[data-karatala-buttons] .ui-segmented-control .ui-button.ui-button.ui-button.ui-button:is([aria-pressed="true"], [aria-current="page"]):not(:disabled, .is-plain *, .ui-button-ghost) {
   color: var(--karatala-button-text);
   background: var(--karatala-button-accent);
 }
@@ -78,7 +78,7 @@
 :root[data-karatala-buttons] :is(.ui-checkbox-button:not(.is-table-checkbox) .checkbox-mark.is-checked, .ui-check-button .ui-check-mark.checked):is(:disabled *) { color: var(--karatala-button-disabled-surface); background: var(--karatala-button-disabled-text); }
 
 /* An ordinary filled button that is pressed has the same text color and accent fill as every other button. */
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button.is-filled[aria-pressed="true"]:not(:disabled, .is-plain *, .ui-tool-grid *) { color: var(--karatala-button-text); background: var(--karatala-button-accent); }
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:is(.is-filled[aria-pressed="true"], .ui-segmented-button[aria-current="page"]):not(:disabled, .is-plain *, .ui-tool-grid *) { color: var(--karatala-button-text); background: var(--karatala-button-accent); }
 
 /* A disabled number field looks like a disabled dropdown: one disabled fill under the whole field, with no separate fill on the step buttons. */
 :root[data-karatala-buttons] .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) { color: var(--karatala-button-disabled-text); background: var(--karatala-button-disabled-surface); }

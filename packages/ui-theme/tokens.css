@@ -1,0 +1,35 @@
+@import "./buttons.css";
+/* The shared token set (app-theme setThemeTokens sets the tokens and data-karatala-tokens on the root). These rules cover the places where the controls still mix a hover, pressed or text color themselves. When the controls read the tokens, the rules move into them and this file goes away. !important is needed because the package rules have a very high weight. */
+
+/* Text on a fill always comes from the pair of that fill. */
+:root[data-karatala-tokens] .ui-button:is([data-tone="primary"], .is-primary, .is-filled[aria-pressed="true"], .ui-segmented-button[aria-current="page"], .ui-check-button[aria-pressed="true"], .ui-checkbox-button:is([aria-pressed="true"], [aria-pressed="mixed"])):not(:disabled, .is-plain *, .ui-button-ghost, .ui-tool-grid *),
+:root[data-karatala-tokens] .ui-segmented > .ui-button[aria-checked="true"]:not(:disabled) { color: var(--karatala-color-on-accent) !important; }
+:root[data-karatala-tokens] .ui-button:is([data-tone="danger"], .is-danger):not(:disabled, .is-plain *, .ui-button-ghost) { color: var(--karatala-color-on-danger) !important; }
+
+/* Tools: one flat fill for each state. A pair of opposite commands (.is-opposite) keeps the rocker gradient of button.css, which reads the tokens itself; the wheel keeps its own shading. */
+:root[data-karatala-tokens] .ui-tool-grid .ui-button:not(.ui-close-button, .ui-switch, .is-primary, .is-danger, .ui-help-button, :disabled) { color: var(--karatala-color-on-neutral) !important; }
+:root[data-karatala-tokens] .ui-tool-grid :is(.ui-segmented-control.is-compact, .ui-compact-action-group):not(.is-opposite) .ui-button { box-shadow: none !important; }
+:root[data-karatala-tokens] .ui-tool-grid .ui-button:not(.ui-close-button, .ui-switch, .is-primary, .is-danger, .ui-help-button, :disabled, .ui-wheel-button *, .is-opposite *):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) { background: var(--karatala-color-neutral-hover) !important; }
+:root[data-karatala-tokens] .ui-tool-grid .ui-button:not(.ui-close-button, .ui-switch, .is-primary, .is-danger, .ui-help-button, :disabled, .ui-wheel-button *, .is-opposite *):active { background: var(--karatala-color-neutral-pressed) !important; }
+:root[data-karatala-tokens] .ui-tool-grid .ui-button:not(.ui-close-button, .ui-switch, .is-primary, .is-danger, .ui-help-button, :disabled, .ui-wheel-button *, .is-opposite *):is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"]) { color: var(--karatala-color-on-accent) !important; background: var(--karatala-color-accent) !important; }
+:root[data-karatala-tokens] .ui-tool-grid .ui-button:not(.ui-close-button, .ui-switch, .is-primary, .is-danger, .ui-help-button, :disabled, .ui-wheel-button *, .is-opposite *):is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"]):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) { background: var(--karatala-color-accent-hover) !important; }
+:root[data-karatala-tokens] .ui-tool-grid .ui-button:not(.ui-close-button, .ui-switch, .is-primary, .is-danger, .ui-help-button, :disabled, .ui-wheel-button *, .is-opposite *):is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"]):active { background: var(--karatala-color-accent-pressed) !important; }
+
+/* The step control and the wheel are neutral tools too: the step buttons lie on the surface of their group, and the wheel gets darker toward its ends. */
+:root[data-karatala-tokens] .ui-tool-grid .ui-compact-action-group.is-vertical { color: var(--karatala-color-on-neutral) !important; background: var(--karatala-color-neutral) !important; }
+:root[data-karatala-tokens] .ui-tool-grid .ui-compact-action-group.is-vertical:has(:disabled) { color: var(--karatala-color-on-disabled) !important; background: var(--karatala-color-disabled) !important; }
+:root[data-karatala-tokens] .ui-tool-grid .ui-wheel-button.is-wheel .ui-combo-trigger:not(:disabled) { --wheel-surface: linear-gradient(to bottom, var(--karatala-color-neutral-pressed), var(--karatala-color-neutral) 42%, var(--karatala-color-neutral) 58%, var(--karatala-color-neutral-pressed)) !important; }
+/* Segments: the tabs of UiSegmentedControl and the groups with hover="color". A segment with its own named color keeps the tint of that color. */
+:root[data-karatala-tokens] .ui-segmented-control:not(.is-plain, .ui-tool-grid *):is(:not(.is-compact), .is-hover-color) > .ui-button:not(:disabled, [style*="--ui-segment-active"]):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) { background: var(--karatala-color-neutral-hover) !important; }
+:root[data-karatala-tokens] .ui-segmented-control:not(.is-plain, .ui-tool-grid *):is(:not(.is-compact), .is-hover-color) > .ui-button:not(:disabled, [style*="--ui-segment-active"]):active { background: var(--karatala-color-neutral-pressed) !important; }
+:root[data-karatala-tokens] .ui-segmented-control:not(.is-plain, .ui-tool-grid *):is(:not(.is-compact), .is-hover-color) > .ui-button:is([aria-pressed="true"], [aria-current="page"]):not(:disabled, [style*="--ui-segment-active"]):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) { background: var(--karatala-color-accent-hover) !important; }
+:root[data-karatala-tokens] .ui-segmented-control:not(.is-plain, .ui-tool-grid *):is(:not(.is-compact), .is-hover-color) > .ui-button:is([aria-pressed="true"], [aria-current="page"]):not(:disabled, [style*="--ui-segment-active"]):active { background: var(--karatala-color-accent-pressed) !important; }
+:root[data-karatala-tokens] .ui-segmented-control.is-hover-color:not(.is-plain) > .ui-button:not(:disabled, :focus-visible, [style*="--ui-segment-active"]):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) { box-shadow: none !important; }
+
+/* Switch */
+:root[data-karatala-tokens] .ui-switch:not([aria-checked="true"]) .ui-switch-track { background: var(--karatala-color-neutral) !important; }
+:root[data-karatala-tokens] .ui-switch:not([aria-checked="true"], :disabled):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) .ui-switch-track { background: var(--karatala-color-neutral-hover) !important; }
+:root[data-karatala-tokens] .ui-switch[aria-checked="true"]:not(:disabled):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) .ui-switch-track { background: var(--karatala-color-accent-hover) !important; }
+
+/* Banners: a tint of the message color on the window background, with the normal text color. */
+:root[data-karatala-tokens] { --ui-notice-surface: color-mix(in srgb, var(--karatala-color-info) 22%, var(--karatala-color-background)) !important; --ui-error-surface: color-mix(in srgb, var(--karatala-color-danger) 22%, var(--karatala-color-background)) !important; }

@@ -126,17 +126,17 @@
   .shortcut-key-button:disabled { cursor: not-allowed; opacity: .5; }
   .shortcut-key-button:focus-visible, .shortcut-recording:focus-visible { outline: none; }
   /* Hover and keyboard focus press the key halfway: it moves 2 px down and its 4 px edge becomes 2 px. */
-  .shortcut-key-button:focus-visible :global(.ui-keycap), .shortcut-key-button:hover:not(:disabled) :global(.ui-keycap) { transform: translateY(2px); box-shadow: 0 2px 0 var(--keycap-edge); }
+  .shortcut-key-button:focus-visible :global(.ui-keycap), .shortcut-key-button:hover:where(:global(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *)):not(:disabled) :global(.ui-keycap) { transform: translateY(2px); box-shadow: 0 2px 0 var(--keycap-edge); }
   /* A press works like a button press: the key moves down and its edge goes away. */
   .shortcut-key-button :global(.ui-keycap) { transition: transform 90ms ease-out, box-shadow 90ms ease-out; }
   .shortcut-key-button:active:not(:disabled) :global(.ui-keycap) { transform: translateY(4px); box-shadow: none; }
   @media (prefers-reduced-motion: reduce) { .shortcut-key-button :global(.ui-keycap) { transition: none; } }
   .shortcut-recording { display: inline-flex; outline: none; }
   /* Icon actions have no surface: transparent in every state, no rise, and they glow in their own color on mouse hover. */
-  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action), .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:is(:hover, :active, :focus, :disabled)) { width: 20px; height: 20px; min-width: 20px; min-height: 20px; padding: 0; background: transparent; box-shadow: none; transform: none; color: var(--ui-text-muted, var(--karatala-color-muted)); }
+  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action), .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active, :focus, :disabled)) { width: 20px; height: 20px; min-width: 20px; min-height: 20px; padding: 0; background: transparent; box-shadow: none; transform: none; color: var(--ui-text-muted, var(--karatala-color-muted)); }
   .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:is(.shortcut-remove, .shortcut-reset)) { color: var(--ui-close, var(--delete, #ff3b36)); }
   /* The visible chip starts 4 px below the keys and has a larger bottom padding for the key edge, so the cross moves down to sit in the middle of the visible chip. */
   .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action.shortcut-remove) { position: relative; top: 5px; }
   .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action.shortcut-edit[aria-pressed="true"]) { color: var(--ui-accent, var(--karatala-color-focus)); }
-  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:hover:not(:disabled)) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
+  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled)) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
 </style>

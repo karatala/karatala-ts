@@ -94,8 +94,9 @@
   /* A chapter is a list row with the surface of a marker card, not a button: it does not rise, and hover changes only its background (user decision 2026-12-22). */
   .chapter-row :global(.chapter-item) { gap: 8px; width: 100%; min-height: 30px; padding: 4px 6px; border-radius: 4px; background: var(--ui-subtle-surface); }
   .chapter-row :global(.chapter-item:is(:hover, :active):not(:disabled)) { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--karatala-color-text) 12%, transparent); }
-  .chapter-row :global(.chapter-item[aria-current="true"]) { color: var(--karatala-button-text); background: var(--karatala-button-accent); }
-  .chapter-row :global(.chapter-item[aria-current="true"]:is(:hover, :active):not(:disabled)) { box-shadow: none; background: color-mix(in srgb, var(--karatala-button-accent) 84%, white); }
+  .chapter-row :global(.chapter-item[aria-current="true"]) { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
+  .chapter-row :global(.chapter-item[aria-current="true"]:is(:hover, :active):not(:disabled)) { box-shadow: none; background: var(--karatala-color-accent-hover); }
+  .chapter-row :global(.chapter-item[aria-current="true"]:active:not(:disabled)) { background: var(--karatala-color-accent-pressed); }
   /* Every time badge has the surface and text of an ordinary button. Two sizes: medium (20 px) in chapter rows and marker cards, small in recording cards (user decisions 2026-12-22). */
   .chapter-time, .facts { color: var(--karatala-button-text); background: var(--karatala-button-surface); font-variant-numeric: tabular-nums; }
   .chapter-time { box-sizing: border-box; flex: 0 0 auto; height: 20px; padding: 0 5px; border-radius: 4px; line-height: 20px; }

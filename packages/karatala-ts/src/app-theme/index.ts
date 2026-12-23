@@ -1,5 +1,7 @@
 import { SHARED_THEME_TOKENS } from "./shared-tokens";
-export { SHARED_THEME_TOKENS };
+import { mixThemeColors } from "./mix-colors";
+export { SHARED_THEME_TOKENS, mixThemeColors };
+export { THEME_COLORS, applyThemePalette, completeThemeTokens, setThemeTokens, type AppThemePalette, type ThemeTokenColors } from "./theme-tokens";
 
 /** The theme choice of every application: its own theme, the shared dark and light themes, or Auto (light when the system is light, otherwise the own theme). */
 export type AppThemeChoice = "system" | "own" | "dark" | "light";
@@ -39,12 +41,6 @@ export function appThemeVariables(colors: Readonly<AppThemeColors>, prefix = "--
   return Object.fromEntries(Object.entries(colors).map(([key, color]) => [`${prefix}-${key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}`, color]));
 }
 
-/** Mixes two #rrggbb colors like CSS color-mix(in srgb, base, other percent%) and gives #rrggbb, so the roles can also be shown and edited as plain colors. */
-export function mixThemeColors(base: string, other: string, percent: number): string {
-  const channels = (color: string) => { if (!/^#[0-9a-f]{6}$/i.test(color)) throw new Error(`Theme color "${color}" is not a 6-digit hex color. Use the form #rrggbb, for example #262626.`); return [1, 3, 5].map(offset => parseInt(color.slice(offset, offset + 2), 16)); };
-  const from = channels(base), to = channels(other);
-  return `#${from.map((channel, idx) => Math.round(channel + ((to[idx] ?? channel) - channel) * percent / 100).toString(16).padStart(2, "0")).join("")}`;
-}
 /** Name of the root attribute that tells application styles to take their own tokens from the roles that appThemeRoles gives. */
 export const APP_THEME_ROLES_ATTRIBUTE = "data-karatala-roles";
 

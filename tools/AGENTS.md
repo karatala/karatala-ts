@@ -12,6 +12,8 @@
 
 - project-setup.ts owns the one-command setup of an application clone: it initializes missing submodules at the recorded commits, moves a clean submodule forward to a newer recorded commit, keeps and reports a submodule that has local commits or changed files, then runs bun install --frozen-lockfile --force with the options that the application passes. Each application keeps an equal copy (scripts/setup.ts, package script setup, VS Code task "<Application>: Setup"), because the shared repository is not present before the first run. Change this file first, then copy it to the applications.
 
+- check-hover-styles.ts finds :hover rules that also work after a touch, in source CSS, startup HTML and compiled Svelte styles (moved from the Rachana test, user request 2026-12-23). An application runs it from its folder: bun vendor/shared/tools/check-hover-styles.ts src index.html. An application rule uses :hover:where([data-ui-hover="true"] *). A rule of a shared package uses :hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), because KoMandir does not track the mouse. In a scoped Svelte style the part inside :where() is in :global(). bun run check:hover checks the shared packages and the tool. A failure must not stop an application build; it only prints a warning.
+
 ## Local Contracts
 
 - Register local project paths in the user's private config directory. Discover initialized karatala GitHub submodules recursively; inspect every physical checkout, including repeated clones of the same repository. Do not change third-party checkouts.

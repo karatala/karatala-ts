@@ -192,8 +192,8 @@
   /* A disabled stepper also fades its value and unit, like its step buttons. */
   .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) > :global(:not(.ui-number-step)) { opacity: .4; }
   /* The − and + buttons have no surface: they never rise or get a background; on mouse hover the sign glows in its own color. */
-  :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:is(:hover, :active, :focus)) { background: transparent; box-shadow: none; transform: none; }
-  :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:hover:not(:disabled)) { text-shadow: 0 0 4px color-mix(in srgb, currentColor 80%, transparent); }
+  :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active, :focus)) { background: transparent; box-shadow: none; transform: none; }
+  :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled)) { text-shadow: 0 0 4px color-mix(in srgb, currentColor 80%, transparent); }
   :global(:root .ui-number-stepper.ui-number-stepper.ui-number-stepper input.ui-number-stepper-input.ui-number-stepper-input.ui-number-stepper-input) { box-shadow: none; box-sizing: border-box; flex: 1 1 36px; width: 36px; min-width: 0; height: 26px; min-height: 0; margin: 0; padding: 2px; text-align: center; font-variant-numeric: tabular-nums; color: var(--ui-text, var(--karatala-color-field-text, var(--karatala-color-text))); appearance: textfield; background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
   :global(:root .ui-number-stepper.ui-number-stepper.ui-number-stepper input.ui-number-stepper-input.ui-number-stepper-input.ui-number-stepper-input:focus-visible) { outline: none; border-bottom-color: transparent; }
   .stepper-center { position: relative; display: flex; flex: 1 1 56px; min-width: 0; height: 26px; }

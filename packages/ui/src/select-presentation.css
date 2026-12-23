@@ -22,7 +22,7 @@
   cursor: pointer;
 }
 /* A select field looks like a text field: it never rises like a button and mouse hover does not change it. Keyboard focus and the open list show its bottom line. */
-:root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger[role="combobox"]:is(:focus-visible, :hover, [aria-expanded="true"]) { transform: none; box-shadow: none; text-shadow: none; }
+:root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger[role="combobox"]:is(:focus-visible, :hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), [aria-expanded="true"]) { transform: none; box-shadow: none; text-shadow: none; }
 :root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger[role="combobox"]:is(:focus-visible, [aria-expanded="true"]) { border-bottom-color: var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
 :root .karatala-select-trigger > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger:disabled:disabled { opacity: .42; cursor: not-allowed; }

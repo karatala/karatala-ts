@@ -27,7 +27,7 @@
   border-top-color: var(--karatala-color-accent);
 }
 
-.ui-tab:is(:hover, :focus-within) {
+.ui-tab:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :focus-within) {
   background-image: linear-gradient(to bottom, var(--karatala-color-control-hover), transparent);
 }
 
@@ -45,7 +45,7 @@
   cursor: pointer;
 }
 
-.ui-tab > button:hover {
+.ui-tab > button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) {
   background: transparent;
 }
 
@@ -83,7 +83,7 @@
   opacity: 0;
 }
 
-.ui-tab:is(:hover, :focus-within) > .ui-icon-button:not(:disabled) {
+.ui-tab:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :focus-within) > .ui-icon-button:not(:disabled) {
   opacity: 1;
 }
 

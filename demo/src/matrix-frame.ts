@@ -1,4 +1,5 @@
-import { applyTokenSet } from "./token-set";
+import { setThemeTokens } from "@karatala/karatala-ts/app-theme";
+import "@karatala/ui-theme/tokens.css";
 // One theme column of /theme-matrix. The parent page sends the shared control states and the common row heights; the column reports its own natural row heights.
 export type MatrixState = { disabled: boolean; readonly: boolean; invalid: boolean; on: boolean; empty: boolean; hover: boolean; pressed: boolean; focus: boolean };
 export const defaultMatrixState: MatrixState = { disabled: false, readonly: false, invalid: false, on: true, empty: false, hover: false, pressed: false, focus: false };
@@ -52,8 +53,8 @@ export function matrixFrame(node: HTMLElement, onState: (state: MatrixState) => 
   function receive(event: MessageEvent) {
     if (event.source !== view.parent || event.origin !== view.location.origin || !event.data || typeof event.data !== "object") return;
     if (event.data.type === "karatala-matrix-state") { const state = { ...defaultMatrixState, ...event.data.state }; onState(state); forceStates(state); schedule(); }
-    // /theme-tokens: the column takes the token set of token-set.ts.
-    if (event.data.type === "karatala-theme-tokens" && event.data.tokens && typeof event.data.tokens === "object") { applyTokenSet(root, event.data.tokens); schedule(); }
+    // /theme-tokens: the column takes the shared token set.
+    if (event.data.type === "karatala-theme-tokens" && event.data.tokens && typeof event.data.tokens === "object") { setThemeTokens(root, event.data.tokens); schedule(); }
     if (event.data.type === "karatala-matrix-heights") { for (const row of rows()) { const height = event.data.heights?.[row.dataset.row!]; row.style.minHeight = typeof height === "number" ? `${height}px` : ""; } schedule(); }
   }
   view.addEventListener("message", receive);

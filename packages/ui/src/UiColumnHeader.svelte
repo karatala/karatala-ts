@@ -133,7 +133,7 @@
     flex: 0 0 11px;
     width: 11px;
   }
-  .column-sort:hover {
+  .column-sort:hover:where(:global(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *)) {
     background: var(--karatala-color-control-hover);
   }
   .column-resizer {
@@ -154,8 +154,8 @@
   /* The 7 px hit area reaches 3 px into the next column, but only a 2 px line on the column edge is drawn, so it never covers the next column's text. */
   .column-resizer::after { position: absolute; inset-block: 0; right: 3px; width: 2px; content: ""; pointer-events: none; }
   .column-resizer.from-start::after { right: auto; left: 0; }
-  .column-resizer:is(:hover, :focus-visible, .resizing) { outline: none; }
-  .column-resizer:is(:hover, :focus-visible, .resizing)::after {
+  .column-resizer:is(:hover:where(:global(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *)), :focus-visible, .resizing) { outline: none; }
+  .column-resizer:is(:hover:where(:global(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *)), :focus-visible, .resizing)::after {
     background: color-mix(in srgb, var(--karatala-color-accent) 65%, transparent);
   }
 </style>

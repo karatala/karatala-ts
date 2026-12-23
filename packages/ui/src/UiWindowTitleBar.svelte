@@ -50,7 +50,7 @@
   .window-heading-spacer { margin-inline-start: auto; }
   .window-heading-trailing-drag { display: flex; flex: 1; min-width: 0; align-self: stretch; }
   /* Header buttons are icons without a surface: transparent in every state, no rise, and they glow on mouse hover. The close cross is red. */
-  .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button), .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button:is(:hover, :active, :focus)) { background: transparent; box-shadow: none; transform: none; }
-  .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button:hover:not(:disabled)) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
+  .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button), .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active, :focus)) { background: transparent; box-shadow: none; transform: none; }
+  .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled)) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
   .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button.window-heading-close) { color: var(--ui-close, var(--delete, #ff3b36)); }
 </style>

@@ -15,10 +15,10 @@
 [data-karatala-startup] button svg { width: 20px; height: 20px; fill: currentColor; }
 [data-karatala-startup] .startup-window-actions button { width: 26px; height: 26px; padding: 5px; background: transparent; }
 [data-karatala-startup] .startup-window-actions svg { width: 16px; height: 16px; }
-[data-karatala-startup] button:hover { background: var(--startup-control-hover, #3a3a48); }
+[data-karatala-startup] button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) { background: var(--startup-control-hover, #3a3a48); }
 [data-karatala-startup] button:focus-visible, [data-karatala-startup] textarea:focus-visible { outline: 2px solid var(--startup-accent, #8995ff); outline-offset: 2px; }
 [data-karatala-startup] textarea { display: block; box-sizing: border-box; width: 100%; height: min(55dvh, 480px); min-height: 180px; padding: 14px; border: none; border-radius: 8px; resize: vertical; color: var(--startup-text, #d8dbe3); background: var(--startup-field-surface, #20212a); font: 13px/1.5 ui-monospace, monospace; }
 @keyframes startup-gradient-pulse { from { opacity: .72; } to { opacity: 1; } }
 @keyframes startup-logo-glow { 50% { filter: drop-shadow(0 0 28px rgb(254 201 101 / 50%)); } }
 @media (prefers-reduced-motion: reduce) { [data-karatala-startup]::before, [data-karatala-startup] .startup-loading img { animation: none; } }
-@media (hover: none) { [data-karatala-startup] button:hover { background: var(--startup-control-surface, #2b2b36); } }
+@media (hover: none) { [data-karatala-startup] button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) { background: var(--startup-control-surface, #2b2b36); } }

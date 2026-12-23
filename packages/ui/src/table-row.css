@@ -8,7 +8,7 @@
   background: var(--ui-table-row-background, var(--karatala-color-table));
 }
 
-.ui-table-row:hover {
+.ui-table-row:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) {
   background: var(--karatala-color-table-hover);
 }
 
@@ -18,7 +18,7 @@
 }
 
 .ui-table-row.selected,
-.ui-table-row.selected:hover {
+.ui-table-row.selected:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) {
   color: var(--karatala-color-on-selection);
   background: var(--karatala-color-selection);
 }
