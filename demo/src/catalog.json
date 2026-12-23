@@ -235,7 +235,7 @@
     "name": "UiSegmentedButton",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiSegmentedButton.svelte",
-    "props": "let { label, text, path, iconUrl, active, current, labelMode = \"all\", fillWidth = false, filled = true, class: className = \"\", ...buttonProps }: Omit<ComponentProps<typeof UiButton>, \"variant\"> & { current?: \"page\"; labelMode?: \"all\" | \"icons\" | \"active\"; fillWidth?: boolean } = $props()",
+    "props": "",
     "source": "packages/ui-rachana/src/UiSegmentedButton.svelte",
     "usage": "<UiSegmentedGroup label=\"Pages\">{#each options as option}<UiSegmentedButton label={option.label} text={option.label} active={choice===option.value} {disabled} onclick={()=>select(option.value)} />{/each}</UiSegmentedGroup>"
   },
@@ -245,7 +245,7 @@
     "name": "UiSegmentedControl",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiSegmentedControl.svelte",
-    "props": "let { label, options, value, clearValue, disabled = false, toolbar = false, compact = false, flat = false, vertical = false, columns, fillWidth = false, showLabels = false, labelMode, current, swipe = false, returnOnReselect = false, icons = {}, iconUrls = {}, texts = {}, split, hover = \"lift\", onchange }: {\n    label: string;\n    options: readonly { label: string; value: string }[];\n    value: string | null;\n    clearValue?: string;\n    disabled?: boolean;\n    toolbar?: boolean;\n    compact?: boolean;\n    flat?: boolean;\n    vertical?: boolean;\n    columns?: number;\n    fillWidth?: boolean;\n    showLabels?: boolean;\n    labelMode?: \"all\" | \"icons\" | \"active\";\n    current?: \"page\";\n    swipe?: boolean;\n    returnOnReselect?: boolean;\n    icons?: Readonly<Record<string, string>>;\n    iconUrls?: Readonly<Record<string, string>>;\n    texts?: Readonly<Record<string, string>>;\n    /** true cuts the background between the segments, false joins them. */\n    split?: boolean;\n    /** \"lift\" raises a hovered segment like a button; \"color\" only changes its surface. */\n    hover?: \"lift\" | \"color\";\n    onchange: (value: string) => void;\n  } = $props()",
+    "props": "let { options, icons = {}, iconUrls = {}, texts = {}, showLabels = false, labelMode, split, onchange, ...props }: Omit<ComponentProps<typeof SharedSegmentedControl<string>>, \"options\" | \"split\" | \"arrowKeys\" | \"scrollable\" | \"onChange\"> & {\n    options: readonly { label: string; value: string }[];\n    icons?: Readonly<Record<string, string>>;\n    iconUrls?: Readonly<Record<string, string>>;\n    texts?: Readonly<Record<string, string>>;\n    showLabels?: boolean;\n    split?: boolean;\n    onchange: (value: string) => void;\n  } = $props()",
     "source": "packages/ui-rachana/src/UiSegmentedControl.svelte",
     "usage": "<UiSegmentedControl label=\"Scope\" value={choice} {options} {disabled} labelMode=\"all\" onchange={select} /><UiSegmentedControl flat label=\"Flat palette choices\" value={choice} {options} {disabled} labelMode=\"all\" onchange={select} />"
   },
@@ -255,7 +255,7 @@
     "name": "UiSegmentedGroup",
     "family": "selection",
     "importPath": "@karatala/ui-rachana/UiSegmentedGroup.svelte",
-    "props": "let { label, children, appearance = \"default\", gap, split, hover = \"lift\", class: className = \"\" }: { label: string; children: Snippet; appearance?: \"default\" | \"plain\" | \"primary\"; gap?: number; /** true cuts the background between the segments, false joins them. */ split?: boolean; hover?: \"lift\" | \"color\"; class?: string } = $props()",
+    "props": "",
     "source": "packages/ui-rachana/src/UiSegmentedGroup.svelte",
     "usage": "<UiSegmentedGroup label=\"Actions\"><UiButton label=\"Add\" text=\"Add\" {disabled} /><UiButton label=\"Remove\" text=\"Remove\" {disabled} /></UiSegmentedGroup><UiSegmentedGroup label=\"Plain pages\" appearance=\"plain\">{#each options as option}<UiSegmentedButton label={option.label} text={option.label} active={choice===option.value} {disabled} onclick={()=>select(option.value)} />{/each}</UiSegmentedGroup><UiSegmentedGroup label=\"Primary action and options\" appearance=\"primary\"><UiButton label=\"Primary action\" text=\"Action\" tone=\"primary\" size={40} width={112} {disabled} onclick={()=>status=\"Primary action\"} /><UiButton label=\"Primary options\" variant=\"icon\" path={uiIcons.arrowDown} tone=\"primary\" size={40} {disabled} onclick={()=>status=\"Primary options\"} /></UiSegmentedGroup>"
   },
@@ -505,7 +505,7 @@
     "name": "UiHelpButton",
     "family": "help",
     "importPath": "@karatala/ui/UiHelpButton.svelte",
-    "props": "let { message, sections, label, class: className = \"\" }: { message?: string; sections?: { title: string; text: string }[]; label?: string; class?: string } = $props()",
+    "props": "let { message, sections, label }: { message?: string; sections?: { title: string; text: string }[]; label?: string } = $props()",
     "source": "packages/ui/src/UiHelpButton.svelte",
     "usage": "<UiHelpButton message=\"A real pinned help tooltip. First Escape closes help.\" /><UiHelpButton label=\"Help with sections\" sections={[{ title: \"First part\", text: \"Each part has a title.\" }, { title: \"Second part\", text: \"Escape closes pinned help.\" }]} />"
   },
@@ -640,14 +640,34 @@
     "usage": "<UiRowSweepHandle label=\"Mark sample row\" pressed={checked} onclick={()=>checked=!checked} />"
   },
   {
+    "id": "komandir/UiSegmentedButton",
+    "variant": "komandir",
+    "name": "UiSegmentedButton",
+    "family": "selection",
+    "importPath": "@karatala/ui/UiSegmentedButton.svelte",
+    "props": "let { label, text, icon, path, iconUrl, active, current, labelMode = \"all\", fillWidth = false, filled = true, class: className = \"\", ...buttonProps }: Omit<ComponentProps<typeof UiButton>, \"variant\" | \"children\"> & { /** An icon name of the host icon service; path and iconUrl are the other icon sources. */ icon?: IconName; current?: \"page\"; labelMode?: \"all\" | \"icons\" | \"active\"; fillWidth?: boolean } = $props()",
+    "source": "packages/ui/src/UiSegmentedButton.svelte",
+    "usage": "<UiSegmentedGroup label=\"Pages\" split>{#each options as option}<UiSegmentedButton label={option.label} text={option.label} active={value===option.value} {disabled} onclick={()=>select(option.value)} />{/each}</UiSegmentedGroup>"
+  },
+  {
     "id": "komandir/UiSegmentedControl",
     "variant": "komandir",
     "name": "UiSegmentedControl",
     "family": "selection",
     "importPath": "@karatala/ui/UiSegmentedControl.svelte",
-    "props": "let { label, value, options, disabled = false, split = true, onChange }: { label: string; value: Value; options: SegmentOption<Value>[]; disabled?: boolean; /** true cuts the background between the segments with a 1 px gap, false joins them. */ split?: boolean; onChange(value: Value): void } = $props()",
+    "props": "let { label, options, value, clearValue, disabled = false, toolbar = false, compact = false, flat = false, vertical = false, columns, fillWidth = false, labelMode, current, swipe = false, returnOnReselect = false, split = true, hover = \"lift\", arrowKeys = true, scrollable = true, onChange }: {\n    label: string;\n    options: readonly SegmentOption<Value>[];\n    value: Value | null;\n    clearValue?: Value;\n    disabled?: boolean;\n    toolbar?: boolean;\n    compact?: boolean;\n    flat?: boolean;\n    vertical?: boolean;\n    columns?: number;\n    fillWidth?: boolean;\n    labelMode?: \"all\" | \"icons\" | \"active\";\n    current?: \"page\";\n    swipe?: boolean;\n    returnOnReselect?: boolean;\n    /** true cuts the background between the segments with a 1 px gap, false joins them, null keeps the gap of the container. */\n    split?: boolean | null;\n    /** \"lift\" raises a hovered segment like a button; \"color\" only changes its surface. */\n    hover?: \"lift\" | \"color\";\n    /** true: a radio group with one Tab stop, where arrows, Home and End choose. false: ordinary toggle buttons, for an application that uses the arrow keys itself. */\n    arrowKeys?: boolean;\n    /** true scrolls the segments sideways when the place is too narrow. */\n    scrollable?: boolean;\n    onChange: (value: Value) => void;\n  } = $props()",
     "source": "packages/ui/src/UiSegmentedControl.svelte",
-    "usage": "<UiSegmentedControl label=\"File scope\" {value} {options} {disabled} onChange={select} />"
+    "usage": "<UiSegmentedControl label=\"File scope\" {value} {options} {disabled} onChange={select} /><UiSegmentedControl label=\"File scope, joined\" split={false} {value} {options} {disabled} onChange={select} /><UiSegmentedControl label=\"File scope, color hover\" hover=\"color\" {value} {options} {disabled} onChange={select} />"
+  },
+  {
+    "id": "komandir/UiSegmentedGroup",
+    "variant": "komandir",
+    "name": "UiSegmentedGroup",
+    "family": "selection",
+    "importPath": "@karatala/ui/UiSegmentedGroup.svelte",
+    "props": "let { label, children, appearance = \"default\", gap, split, hover = \"lift\", class: className = \"\" }: { label: string; children: Snippet; appearance?: \"default\" | \"plain\" | \"primary\"; gap?: number; /** true cuts the background between the segments, false joins them. */ split?: boolean; hover?: \"lift\" | \"color\"; class?: string } = $props()",
+    "source": "packages/ui/src/UiSegmentedGroup.svelte",
+    "usage": "<UiSegmentedGroup label=\"Actions\"><UiSegmentedButton label=\"Add\" text=\"Add\" {disabled} /><UiSegmentedButton label=\"Remove\" text=\"Remove\" {disabled} /></UiSegmentedGroup>"
   },
   {
     "id": "komandir/UiSplitButton",

@@ -768,16 +768,6 @@
   },
   {
     "package": "ui-komandir",
-    "file": "internal/SegmentedControl.svelte",
-    "sourceRepository": "KoMandir Bun utilities repository",
-    "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",
-    "sourcePath": "folder-sync/src/web/ui/SegmentedControl.svelte",
-    "sourceSha256": "6472d7a2936e9c2fcfa94c4824ea74bc1e6b4386a59b2ee0970809669a4be5d0",
-    "unchangedBytes": false,
-    "adaptation": "private renderer/core derived from the recorded KoMandir source; no document-wide controls stylesheet; shared by public wrappers"
-  },
-  {
-    "package": "ui-komandir",
     "file": "internal/ColorPickerCore.svelte",
     "sourceRepository": "KoMandir Bun utilities repository",
     "sourceRevision": "ffb699e5b5d31007932ebe912dc5e20d3d77cad4",

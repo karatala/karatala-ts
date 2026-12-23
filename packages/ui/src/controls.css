@@ -16,9 +16,6 @@
   border-top-right-radius: var(--karatala-radius-control, var(--ui-corner-radius, 6px));
   border-bottom-right-radius: var(--karatala-radius-control, var(--ui-corner-radius, 6px));
 }
-/* The scroll box keeps 2 px above and 3 px below without moving the layout, so a raised segment and its shadow are not cut off. */
-.ui-choice { min-width: 0; max-width: 100%; overflow-x: auto; align-self: start; }
-.ui-choice > .ui-button { flex: 1 0 auto; white-space: nowrap; }
 .ui-choice-field { display: grid; gap: 4px; min-width: 0; }
 .ui-choice-field > span { color: var(--karatala-color-muted); font-size: var(--ui-font-small); }
 /* SplitButton uses the .ui-segmented group, so the corners and the 1 px gap match SegmentedControl. */

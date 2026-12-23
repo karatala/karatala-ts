@@ -12,7 +12,7 @@
 :is(.color-picker-toolbar, .color-picker-tools) input.color-picker-hex { flex: 1 1 0; width: 0; min-width: 0; padding-inline: 4px; font-variant-numeric: tabular-nums; }
 :is(.color-picker-toolbar, .color-picker-tools) .color-picker-icon.ui-button.ui-button.ui-button { display: inline-flex; flex: 0 0 26px; align-items: center; justify-content: center; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 0; }
 .color-picker-icon svg { display: block; width: 16px; height: 16px; fill: currentColor; }
-.color-picker-toolbar .ui-choice > .ui-button.ui-button.ui-button { min-width: 0; padding-inline: 5px; }
+.color-picker-toolbar .ui-segmented-control > .ui-button.ui-button.ui-button { min-width: 0; padding-inline: 5px; }
 .color-picker-scroll { display: grid; grid-auto-rows: max-content; align-content: start; gap: 9px; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--karatala-color-muted) transparent; }
 .color-picker-wheel { position: relative; width: clamp(96px, calc(100dvh - 200px), 184px); aspect-ratio: 1; max-width: 100%; margin: 0 auto; }
 .color-picker-form .color-picker-wheel button { position: absolute; display: block; box-sizing: border-box; height: auto; min-height: 0; padding: 0; border: 0; color: inherit; background: transparent; touch-action: none; user-select: none; cursor: crosshair; }
@@ -38,9 +38,9 @@
 .color-picker-body > .color-picker-wheel { grid-column: 1; grid-row: 1 / span 2; width: clamp(96px, calc(100dvh - 170px), 160px); }
 .color-picker-body > .color-picker-toolbar { grid-column: 2; grid-row: 1; padding-bottom: 6px; }
 .color-picker-side { --color-picker-label: 10px; grid-column: 2; grid-row: 2; display: grid; align-content: center; gap: 6px; width: 136px; min-width: 0; }
-.color-picker-side > :is(.color-picker-tools, .ui-choice) { margin-inline-start: calc(var(--color-picker-label) + 4px); }
-.color-picker-side .ui-choice { display: flex; }
-.color-picker-side .ui-choice > .ui-button.ui-button.ui-button { flex: 1 1 0; min-width: 0; padding-inline: 4px; }
+.color-picker-side > :is(.color-picker-tools, .ui-segmented-control) { margin-inline-start: calc(var(--color-picker-label) + 4px); }
+.color-picker-side .ui-segmented-control { display: flex; }
+.color-picker-side .ui-segmented-control > .ui-button.ui-button.ui-button { flex: 1 1 0; min-width: 0; padding-inline: 4px; }
 .color-picker-side .ui-number-stepper input { font-variant-numeric: tabular-nums; }
 .color-picker-channels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 /* Channel values use the shared number field, sized to the grid column. */
@@ -104,25 +104,6 @@
   opacity: .4;
   cursor: default;
 }
-
-.color-picker-form .ui-segmented {
-  display: inline-flex;
-  flex: 0 0 auto;
-  gap: 1px;
-}
-.color-picker-form .ui-segmented > .ui-button.ui-button {
-  border-radius: 0;
-}
-.color-picker-form .ui-segmented > .ui-button:first-child {
-  border-top-left-radius: var(--karatala-radius-control, var(--ui-corner-radius, 6px));
-  border-bottom-left-radius: var(--karatala-radius-control, var(--ui-corner-radius, 6px));
-}
-.color-picker-form .ui-segmented > .ui-button:last-child {
-  border-top-right-radius: var(--karatala-radius-control, var(--ui-corner-radius, 6px));
-  border-bottom-right-radius: var(--karatala-radius-control, var(--ui-corner-radius, 6px));
-}
-.color-picker-form .ui-choice { min-width: 0; max-width: 100%; overflow-x: auto; align-self: start; }
-.color-picker-form .ui-choice > .ui-button { flex: 1 0 auto; white-space: nowrap; }
 
 .color-picker-form .color-picker-input { box-sizing: border-box; min-width: 0; min-height: 26px; padding: 4px 7px; color: var(--karatala-color-text); background: var(--karatala-color-field); border: 0; border-bottom: 2px solid transparent; border-radius: var(--karatala-radius-field, 4px); outline: none; }
 .color-picker-form .color-picker-input:focus-visible { border-bottom-color: var(--karatala-color-accent); outline: none; }

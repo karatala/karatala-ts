@@ -9,7 +9,7 @@
   import type { ColorSampler } from "../color-sampler.ts";
   import { oklchToRgb, parseHexColor, rgbToHex, rgbToOklch, type OklchColor, type SrgbColor } from "../color-space.ts";
   import UiButton from "../UiButton.svelte";
-  import UiSegmentedControl from "./SegmentedControl.svelte";
+  import UiSegmentedControl from "../UiSegmentedControl.svelte";
   import UiNumberStepper from "../UiNumberStepper.svelte";
   import { dragPopup } from "./popup-drag.ts";
 

@@ -35,7 +35,7 @@ Use the KoMandir color editor for new color fields and replacements of native/sy
 - UiSegmentedControl: one choice from a list of options. Give options, value and onchange; it draws the buttons itself and owns reselect (clearValue, returnOnReselect), grid columns, compact labels and swipe. Use it for a mode or a filter. Set flat for command-palette choices that must not rise or draw a lower edge on hover; selection and keyboard behavior stay the same.
 - UiSegmentedButton: one segment button. Use it inside UiSegmentedGroup when the segments are different actions, not one value.
 - UiSegmentedGroup: a container that joins any buttons, fields or controls into one segmented strip. Appearance default, plain (no fills) or primary (joined primary actions). gap sets the space between the parts in pixels; omit it for the joined default. split cuts the background between the parts with a 1 px gap.
-- KoMandir UiSegmentedControl: the KoMandir radio group with arrow, Home and End keys. It is the base for the RGB/OKLCH choice in the color editor.
+- The three segment components are in @karatala/ui. UiSegmentedControl is a radio group with arrow, Home and End keys (arrowKeys, on by default) and scrolls sideways in a narrow place (scrollable, on by default). The ui-rachana names are thin wrappers: there the segments are toggle buttons, because Rachana and Shravanam use the arrow keys as editor shortcuts.
 - UiSegmentedControl is not built on UiSegmentedGroup, because it adds the swipe action and grid layout to its own element. Both share the same .ui-segmented-control look.
 
 ## Selected control rules, 2026-11-29
