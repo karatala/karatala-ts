@@ -18,7 +18,8 @@ KoMandir and Haribol use komandir.css and data-karatala-theme="komandir". Each d
 | text, muted, edge, focus | normal text, secondary text, edge under a raised button, focus mark |
 | neutral, on-neutral, neutral-hover, neutral-pressed | ordinary buttons and segments |
 | accent, on-accent, accent-hover, accent-pressed | primary buttons, selected segments, checked marks |
-| danger, on-danger | delete buttons, close crosses, errors |
+| danger, on-danger | delete buttons, close crosses, error icons |
+| danger-text | error text on a window, panel or popup; readable in every theme |
 | disabled, on-disabled | disabled controls that have a surface |
 | selection, on-selection | selected table and list rows |
 | success, warning, info | messages |

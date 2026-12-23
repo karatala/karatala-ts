@@ -18,7 +18,7 @@
 .ui-section-title > small { color: var(--karatala-color-muted); font-size: 11px; font-weight: normal; }
 .ui-section-actions { justify-content: flex-end; flex-wrap: wrap; margin-inline-start: auto; }
 :root [data-appearance] .ui-inline-message { margin: 6px 0; font: inherit; }
-:root .ui-inline-message[role="alert"] { color: var(--karatala-color-danger); }
+:root .ui-inline-message[role="alert"] { color: var(--karatala-color-danger-text); }
 .ui-notice { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; box-sizing: border-box; min-height: 36px; padding: 7px 11px; color: var(--karatala-color-text); background: var(--ui-notice-surface); border-radius: 7px; box-shadow: 0 5px 16px rgb(0 0 0 / 38%); }
 .ui-notice.is-error { color: var(--karatala-color-text); background: var(--ui-error-surface); }
 .ui-notice > :is(span, p) { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }

@@ -15,6 +15,13 @@ describe("app theme", () => {
     expect(tokens.neutral).toBe(neutral!);
   });
 
+  test("error text is readable on every surface of every theme", () => {
+    const luminance = (color: string) => { const [red, green, blue] = [1, 3, 5].map(offset => { const channel = parseInt(color.slice(offset, offset + 2), 16) / 255; return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4; }); return .2126 * red! + .7152 * green! + .0722 * blue!; };
+    for (const colors of Object.values(THEME_COLORS)) {
+      const tokens = completeThemeTokens(colors);
+      for (const surface of ["background", "surface", "popup"]) { const values = [luminance(tokens["danger-text"]!), luminance(tokens[surface]!)]; expect((Math.max(...values) + .05) / (Math.min(...values) + .05)).toBeGreaterThanOrEqual(4.5); }
+    }
+  });
   test("color mixing checks its input", () => {
     expect(mixThemeColors("#000000", "#ffffff", 50)).toBe("#808080");
     expect(() => mixThemeColors("red", "#ffffff", 50)).toThrow('Theme color "red" is not a 6-digit hex color');
