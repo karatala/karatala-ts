@@ -23,7 +23,7 @@
   background: var(--karatala-color-background);
   border: none;
   border-radius: 6px;
-  box-shadow: 0 16px 64px rgb(0 0 0 / 30%);
+  box-shadow: var(--ui-window-edge, 0 0 transparent), 0 16px 64px rgb(0 0 0 / 30%);
   font-size: 12px;
   line-height: 1.45;
 }

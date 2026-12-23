@@ -1,6 +1,9 @@
 @import "./buttons.css";
 /* The shared token set (app-theme setThemeTokens sets the tokens and data-karatala-tokens on the root). These rules cover the places where the controls still mix a hover, pressed or text color themselves. When the controls read the tokens, the rules move into them and this file goes away. !important is needed because the package rules have a very high weight. */
 
+/* A window inside the page has a thin light edge in a dark theme, so it does not merge with the page or another window. Native windows do not use it. */
+:root[data-ui-theme="dark"] { --ui-window-edge: 0 0 0 1px color-mix(in srgb, var(--karatala-color-text) 28%, transparent); }
+
 /* Text on a fill always comes from the pair of that fill. */
 :root[data-karatala-tokens] .ui-button:is([data-tone="primary"], .is-primary, .is-filled[aria-pressed="true"], .ui-segmented-button[aria-current="page"], .ui-check-button:is([aria-pressed="true"], [aria-pressed="mixed"])):not(:disabled, .is-plain *, .ui-button-ghost, .ui-tool-grid *) { color: var(--karatala-color-on-accent) !important; }
 :root[data-karatala-tokens] .ui-button:is([data-tone="danger"], .is-danger):not(:disabled, .is-plain *, .ui-button-ghost) { color: var(--karatala-color-on-danger) !important; }

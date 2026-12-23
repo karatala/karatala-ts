@@ -580,7 +580,7 @@
   :global([data-appearance]) .ui-wheel-popup :global(.ui-wheel-options.is-horizontal) { cursor: ew-resize; }
   :global([data-appearance]) .ui-wheel-popup :global(.ui-wheel-options.is-horizontal .ui-combo-items) { display: flex; flex-direction: row; width: max-content; padding-block: 0; padding-inline: var(--wheel-edge-space); }
   :global([data-appearance]) .ui-wheel-popup :global(.ui-wheel-options.is-horizontal .ui-combo-option) { flex: 0 0 var(--wheel-cell-width, auto); width: var(--wheel-cell-width, auto); padding: 4px 6px; justify-content: center; }
-  :global([data-appearance]) .ui-wheel-button.is-inline :global(.ui-combo-trigger.ui-button) { width: auto; min-width: 0; height: var(--ui-tab-button-height, 26px); min-height: var(--ui-tab-button-height, 26px); padding: 3px 6px; background: transparent; border-radius: 0; }
+  :global([data-appearance]) .ui-wheel-button.is-inline :global(.ui-combo-trigger.ui-button) { width: auto; min-width: 0; height: var(--ui-tab-button-height, 26px); min-height: var(--ui-tab-button-height, 26px); padding: 3px 6px; background: transparent; border-radius: var(--wheel-inline-radius, 0); }
   :global([data-appearance]) .ui-wheel-button.is-inline :global(.ui-wheel-strip) { position: static; width: auto; height: 20px; transform: none; mask-image: none; }
   .ui-wheel-button.is-inline :global(.ui-wheel-entry:first-child), .ui-wheel-button.is-inline :global(.ui-wheel-entry:last-child) { display: none; }
   .ui-wheel-button.is-inline :global(.ui-wheel-entry) { font-size: 12px; font-weight: 400; }
