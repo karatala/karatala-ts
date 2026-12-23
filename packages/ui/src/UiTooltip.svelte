@@ -123,7 +123,7 @@
     const label = element.querySelector<HTMLElement>("[data-tooltip-text]") ?? element;
     const clipped = label.scrollWidth > label.clientWidth + 1 || label.scrollHeight > label.clientHeight + 1;
     if (element.hasAttribute("data-tooltip-when-clipped") && !clipped) return close();
-    const extra = formatted || commandId || targets.length || help.length || hint || touchGap || clipped || element.hasAttribute("data-tooltip-always") || element.closest(".ui-segmented");
+    const extra = formatted || commandId || targets.length || help.length || hint || touchGap || clipped || element.hasAttribute("data-tooltip-always");
     if (!caption || !extra && caption.trim() === element.textContent?.trim()) return close();
     target = element;
     flushSync(() => {

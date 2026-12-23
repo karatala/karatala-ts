@@ -665,7 +665,7 @@
     "name": "UiSegmentedGroup",
     "family": "selection",
     "importPath": "@karatala/ui/UiSegmentedGroup.svelte",
-    "props": "let { label, children, appearance = \"default\", gap, split, hover = \"lift\", class: className = \"\" }: { label: string; children: Snippet; appearance?: \"default\" | \"plain\" | \"primary\"; gap?: number; /** true cuts the background between the segments, false joins them. */ split?: boolean; hover?: \"lift\" | \"color\"; class?: string } = $props()",
+    "props": "let { label, children, appearance = \"default\", gap, split, hover = \"lift\", scrollable = false, class: className = \"\" }: { label: string; children: Snippet; appearance?: \"default\" | \"plain\" | \"primary\"; gap?: number; /** true cuts the background between the segments, false joins them. */ split?: boolean; hover?: \"lift\" | \"color\"; scrollable?: boolean; class?: string } = $props()",
     "source": "packages/ui/src/UiSegmentedGroup.svelte",
     "usage": "<UiSegmentedGroup label=\"Actions\"><UiSegmentedButton label=\"Add\" text=\"Add\" {disabled} /><UiSegmentedButton label=\"Remove\" text=\"Remove\" {disabled} /></UiSegmentedGroup>"
   },

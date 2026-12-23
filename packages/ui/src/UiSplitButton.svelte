@@ -2,6 +2,7 @@
   import type { Snippet } from "svelte";
   import UiButton from "./UiButton.svelte";
   import UiIcon from "./UiIcon.svelte";
+  import UiSegmentedGroup from "./UiSegmentedGroup.svelte";
 
   interface Props {
     label: string;
@@ -20,11 +21,15 @@
   let { label, menuLabel, tooltip, shortcutCommand, children, class: className = "", pressed, expanded, disabled = false, menuDisabled = false, onAction, onMenu }: Props = $props();
 </script>
 
-<div class={`ui-segmented ui-split-button ${className}`} role="group" aria-label={label}>
+<UiSegmentedGroup class={`ui-split-button ${className}`} {label} split>
   <UiButton class="ui-split-action" aria-label={label} data-tooltip={tooltip ?? label} data-shortcut-command={shortcutCommand} aria-pressed={pressed} {disabled} onclick={event => onAction(event.currentTarget)}>
     {@render children()}
   </UiButton>
   <UiButton class="ui-split-menu" aria-label={menuLabel} data-tooltip={menuLabel} aria-expanded={expanded} aria-haspopup="menu" disabled={menuDisabled} onclick={event => onMenu(event.currentTarget)}>
     <UiIcon name="sharedControls.dropdown" size={12} />
   </UiButton>
-</div>
+</UiSegmentedGroup>
+
+<style>
+  :global(.ui-split-button .ui-button.ui-split-menu) { width: 20px; min-width: 20px; padding: 0; }
+</style>
