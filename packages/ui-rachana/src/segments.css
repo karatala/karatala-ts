@@ -1,6 +1,4 @@
 /* UiSegmentedControl and the action group of UiStepControl in the Rachana look. */
-/* A pressed toggle button (aria-pressed) with its own surface, such as Free mode, shows the accent fill with on-accent text, like an active segment. Segments, check box buttons and tools keep their own active look. */
-[data-appearance="rachana-dark"] .ui-button.is-filled[aria-pressed="true"]:not(.ui-segmented-button, .ui-check-button, .ui-tool-grid *, .is-primary) { color: var(--karatala-color-on-accent); background: var(--karatala-color-focus); }
 [data-appearance="rachana-dark"] .ui-compact-action-group { display: grid; overflow: hidden; background: var(--karatala-color-surface); border-radius: 6px; gap: 3px; }
 [data-appearance="rachana-dark"] .ui-compact-action-group.is-horizontal { grid-auto-flow: column; }
 [data-appearance="rachana-dark"] .ui-compact-action-group.is-vertical { grid-auto-flow: row; }
