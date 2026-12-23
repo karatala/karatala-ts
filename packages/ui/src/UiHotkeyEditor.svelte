@@ -121,7 +121,7 @@
   /* The chip background starts 4 px (the key edge height) below the key tops, so the keys stick out a little above it. */
   .shortcut-binding::before { position: absolute; inset: 4px 0 0; z-index: -1; border-radius: var(--karatala-radius-control, 4px); background: color-mix(in srgb, currentColor 22%, transparent); content: ""; }
   .is-editing .shortcut-binding { padding-inline-end: 1px; }
-  .shortcut-plus { color: var(--ui-text-muted, var(--karatala-color-muted)); font-size: var(--ui-font-small, 11px); }
+  .shortcut-plus { color: var(--karatala-color-muted); font-size: var(--ui-font-small, 11px); }
   .shortcut-key-button { display: inline-flex; align-items: center; gap: 2px; padding: 0 0 4px; border: none; color: inherit; background: transparent; cursor: pointer; }
   .shortcut-key-button:disabled { cursor: not-allowed; opacity: .5; }
   .shortcut-key-button:focus-visible, .shortcut-recording:focus-visible { outline: none; }
@@ -133,10 +133,10 @@
   @media (prefers-reduced-motion: reduce) { .shortcut-key-button :global(.ui-keycap) { transition: none; } }
   .shortcut-recording { display: inline-flex; outline: none; }
   /* Icon actions have no surface: transparent in every state, no rise, and they glow in their own color on mouse hover. */
-  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action), .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active, :focus, :disabled)) { width: 20px; height: 20px; min-width: 20px; min-height: 20px; padding: 0; background: transparent; box-shadow: none; transform: none; color: var(--ui-text-muted, var(--karatala-color-muted)); }
-  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:is(.shortcut-remove, .shortcut-reset)) { color: var(--ui-close, var(--delete, #ff3b36)); }
+  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action), .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active, :focus, :disabled)) { width: 20px; height: 20px; min-width: 20px; min-height: 20px; padding: 0; background: transparent; box-shadow: none; transform: none; color: var(--karatala-color-muted); }
+  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:is(.shortcut-remove, .shortcut-reset)) { color: var(--karatala-color-danger); }
   /* The visible chip starts 4 px below the keys and has a larger bottom padding for the key edge, so the cross moves down to sit in the middle of the visible chip. */
   .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action.shortcut-remove) { position: relative; top: 5px; }
-  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action.shortcut-edit[aria-pressed="true"]) { color: var(--ui-accent, var(--karatala-color-focus)); }
+  .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action.shortcut-edit[aria-pressed="true"]) { color: var(--karatala-color-focus); }
   .ui-shortcut-editor :global(.shortcut-action.shortcut-action.shortcut-action:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled)) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
 </style>

@@ -32,11 +32,11 @@
 .ui-dropdown, .ui-dropdown-options {
   --select-radius-field: var(--ui-corner-radius, 6px);
   --select-radius-menu: var(--ui-corner-radius, 6px);
-  --select-text: var(--karatala-color-field-text, var(--karatala-color-text));
+  --select-text: var(--karatala-color-text);
   --select-field: var(--karatala-color-field);
   --select-active: var(--karatala-color-accent);
-  --select-on-active: var(--karatala-color-on-accent, var(--karatala-color-background));
-  --select-hover: var(--karatala-color-control-hover);
+  --select-on-active: var(--karatala-color-on-accent);
+  --select-hover: var(--karatala-color-neutral-hover);
   --select-hover-text: var(--karatala-color-text);
 }
 .ui-dropdown-options {
@@ -52,17 +52,17 @@
   border-bottom: 2px solid transparent;
   outline: none;
   border-radius: var(--karatala-radius-field, var(--ui-corner-radius, 6px));
-  color: var(--karatala-color-field-text, var(--karatala-color-text));
+  color: var(--karatala-color-text);
   background: var(--karatala-color-field);
 }
 
 :root :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea):not(.monaco-editor *):focus-visible {
   outline: none;
-  border-bottom-color: var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080));
+  border-bottom-color: var(--karatala-color-edge);
 }
 
 :root :is(input, select, textarea)[aria-invalid="true"] {
-  background: color-mix(in srgb, var(--delete) 12%, var(--karatala-color-field));
+  background: color-mix(in srgb, var(--karatala-color-danger) 12%, var(--karatala-color-field));
 }
 
 :root input:is([type="checkbox"], [type="radio"]) {

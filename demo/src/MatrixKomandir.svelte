@@ -23,21 +23,14 @@
   import UiPathLabel from "@karatala/ui/UiPathLabel.svelte";
   import UiRowSweepHandle from "@karatala/ui/UiRowSweepHandle.svelte";
   import type { KeyboardShortcut } from "@karatala/ui/shortcut-codec.ts";
-  import { themeEditing } from "./theme-editing";
-  import palettes from "./palettes.json";
-  import { SHARED_THEME_COLORS, appThemeRoles } from "@karatala/karatala-ts/app-theme";
-  import { komandirMacos15Palettes, themePalette } from "./theme-preview";
-  import { crossThemeSource } from "./theme-sources";
+  import { themePalette } from "./theme-preview";
   import { defaultMatrixState, matrixFrame, type MatrixState } from "./matrix-frame";
   import StateSamples from "./StateSamples.svelte";
   import "./theme-review.css";
   import "./theme-matrix.css";
-  let { palette: paletteName }: { palette: string } = $props();
+  let { palette }: { palette: string } = $props();
   provideKomandirUiHost({});
   onMount(() => installHoverInput(window));
-  // Rachana and Shravanam have no KoMandir palette: this column shows them through the shared roles made from their source colors (theme-sources.ts).
-  const cross = $derived(paletteName === "original" || paletteName === "shravanam" ? crossThemeSource(paletteName) : undefined);
-  const palette = $derived((cross ? "dark" : paletteName in palettes ? paletteName : "komandir") as keyof typeof palettes);
   let states = $state<MatrixState>(defaultMatrixState);
   let text = $state("Sample");
   let note = $state("Multiline sample");
@@ -47,30 +40,20 @@
   let itemColor = $state("#e08040");
   let bindings = $state<KeyboardShortcut[]>([{ ctrl: true, key: "s" }]);
   const options = [{ value: "all", label: "All" }, { value: "files", label: "Files" }, { value: "folders", label: "Folders" }];
-  // The same color set as KomandirTheme.svelte on /themes.
-  const sourceColors = $derived({ ...palettes.komandir, ...palettes[palette] });
-  // Dark and Light are the shared themes: the KoMandir workbench colors come from the app-theme roles, as in KoMandir appearance.ts.
-  const sharedColors = $derived.by(() => {
-    if (palette !== "dark" && palette !== "light") return {};
-    const shared = cross ?? SHARED_THEME_COLORS[palette], roles = appThemeRoles(shared, palette);
-    return { "--theme-workbench-background": shared.background, "--theme-workbench-surface": shared.popup, "--theme-workbench-raised": roles["--karatala-color-control"], "--theme-workbench-hover": roles["--karatala-color-control-hover"], "--theme-workbench-foreground": shared.text, "--theme-workbench-muted": roles["--karatala-color-muted"], "--theme-workbench-accent": shared.accent, "--theme-workbench-input": shared.field, ...roles };
-  });
-  const colors = $derived({ ...sourceColors, "--theme-workbench-raised": `color-mix(in srgb, ${sourceColors["--theme-workbench-surface"]}, ${sourceColors["--theme-workbench-foreground"]} ${palette === "light" ? 16 : 12}%)`, "--theme-workbench-hover": `color-mix(in srgb, ${sourceColors["--theme-workbench-surface"]}, ${sourceColors["--theme-workbench-foreground"]} ${palette === "light" ? 24 : 18}%)`, ...(palette !== "light" ? { "--karatala-color-popup-field": sourceColors["--theme-workbench-input"], "--karatala-color-on-accent": "#ffffff" } : {}), ...(palette === "komandir" ? {} : komandirMacos15Palettes[palette]), ...sharedColors });
-  const fieldStyle = "--ui-text:var(--karatala-color-text);--ui-field-surface:var(--karatala-color-field);--ui-accent:var(--karatala-color-focus)";
   let checked = $state(true);
   let switched = $state(true);
   function applyState(next: MatrixState) { states = next; checked = switched = next.on; text = next.empty ? "" : text || "Sample"; note = next.empty ? "" : note || "Multiline sample"; }
-  const field = $derived({ readonly: states.readonly, "aria-invalid": states.invalid || undefined, placeholder: "Placeholder", style: fieldStyle });
+  const field = $derived({ readonly: states.readonly, "aria-invalid": states.invalid || undefined, placeholder: "Placeholder" });
 </script>
 
-<div class="theme-case matrix-case" class:macos15={palette !== "komandir"} use:themePalette={{ variant: "komandir", colors, mode: palette === "light" ? "light" : "dark", roles: palette !== "komandir" }} use:themeEditing={{ variant: "komandir", palette: palette === "komandir" ? palette : "shared" }} use:matrixFrame={applyState} style="--ui-text:var(--theme-workbench-foreground);--ui-text-muted:var(--theme-workbench-muted);--ui-segment-surface:var(--theme-workbench-raised);--ui-accent-fill:var(--theme-workbench-accent);--ui-accent:var(--theme-workbench-accent);--ui-field-surface:var(--theme-workbench-input)">
+<div class="theme-case matrix-case" use:themePalette={{ variant: "komandir", palette }} use:matrixFrame={applyState}>
   {#snippet buttonsRow(off: boolean)}<UiButton tone="primary" disabled={off}>Save</UiButton><UiButton disabled={off}>Action</UiButton><UiButton tone="danger" disabled={off}>Remove</UiButton><UiButton variant="icon" filled label="Close" class="ui-close-button" disabled={off}><UiIcon name="sharedControls.remove" size={16} /></UiButton>{/snippet}
   <div class="matrix-row" data-row="buttons">{@render buttonsRow(states.disabled)}<StateSamples controls={buttonsRow} /></div>
   {#snippet checksRow(off: boolean)}<UiCheckButton label="Include folders" {checked} disabled={off} onChange={next => checked = next} /><UiSwitch label="Automatic" checked={switched} disabled={off} onChange={next => switched = next} />{/snippet}
   <div class="matrix-row" data-row="checks">{@render checksRow(states.disabled)}<StateSamples controls={checksRow} /></div>
   {#snippet selectRow(off: boolean)}<UiDropdown label="File scope" value={choice} {options} disabled={off} onChange={next => choice = next} />{/snippet}
   <div class="matrix-row" data-row="select">{@render selectRow(states.disabled)}<StateSamples controls={selectRow} /></div>
-  <div data-appearance="shared-fields" style="--ui-accent-fill:var(--karatala-color-accent)">
+  <div data-appearance="shared-fields">
     {#snippet textRow(off: boolean)}<UiTextInput aria-label="Name" bind:value={text} {...field} disabled={off} />{/snippet}
     <div class="matrix-row" data-row="text">{@render textRow(states.disabled)}<StateSamples controls={textRow} /></div>
     {#snippet textareaRow(off: boolean)}<UiTextArea aria-label="Note" rows={2} bind:value={note} {...field} disabled={off} />{/snippet}

@@ -1,5 +1,5 @@
 // Names, groups and notes of the shared token set for /theme-tokens. The colors and the function that applies them are in @karatala/karatala-ts/app-theme (theme-tokens.ts, theme-colors.json).
-import { SHARED_NAMED_COLORS, type AppThemePalette } from "@karatala/karatala-ts/app-theme";
+import type { AppThemePalette } from "@karatala/karatala-ts/app-theme";
 
 export const tokenThemes = ["light", "dark", "original", "shravanam", "komandir"] as const;
 /** The demo calls the own Rachana theme "original", as in the other theme pages. */
@@ -13,5 +13,5 @@ export const tokenGroups: { title: string; tokens: { name: string; note: string 
   { title: "Accent fill", tokens: [{ name: "accent", note: "Primary button, selected segment, checked mark" }, { name: "on-accent", note: "Text and icons on the accent fill" }, { name: "accent-hover", note: "Accent surface on hover, when the control does not move" }, { name: "accent-pressed", note: "Accent surface while pressed" }] },
   { title: "Danger fill", tokens: [{ name: "danger", note: "Delete button, close cross, errors" }, { name: "on-danger", note: "Text and icons on the danger fill" }] },
   { title: "Other", tokens: [{ name: "disabled", note: "Disabled button fill" }, { name: "on-disabled", note: "Text on the disabled fill" }, { name: "selection", note: "Selected table or list row" }, { name: "on-selection", note: "Text on the selected row" }, { name: "success", note: "Success message" }, { name: "warning", note: "Warning message" }, { name: "info", note: "Information message" }] },
-  { title: "Named colors", tokens: Object.keys(SHARED_NAMED_COLORS.dark).map(name => ({ name, note: name === "yellow" ? "Named color, also the favorite star" : "Named color for things that are colored by kind" })) },
+  { title: "Named colors", tokens: ["red", "orange", "yellow", "green", "mint", "teal", "cyan", "blue", "indigo", "purple", "pink", "brown"].map(name => ({ name, note: name === "yellow" ? "Named color, also the favorite star" : "Named color for things that are colored by kind" })) },
 ];

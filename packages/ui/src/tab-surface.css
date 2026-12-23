@@ -28,7 +28,7 @@
 }
 
 .ui-tab:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :focus-within) {
-  background-image: linear-gradient(to bottom, var(--karatala-color-control-hover), transparent);
+  background-image: linear-gradient(to bottom, var(--karatala-color-neutral-hover), transparent);
 }
 
 .ui-tab > button {
@@ -78,7 +78,7 @@
   height: 21px;
   min-height: 21px;
   padding: 0;
-  color: var(--delete);
+  color: var(--karatala-color-danger);
   background: transparent;
   opacity: 0;
 }

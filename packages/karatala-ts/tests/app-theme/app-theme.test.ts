@@ -1,20 +1,18 @@
 import { describe, expect, test } from "bun:test";
-import presets from "../../../ui-theme/presets.json";
-import { SHARED_THEME_COLORS, appThemeLabel, appThemeRoles, derivedThemeRoles, mixThemeColors, appThemeMode, appThemeVariables, parseAppThemeChoice, resolveAppTheme } from "../../src/app-theme/index.ts";
+import { THEME_COLORS, appThemeLabel, appThemeMode, completeThemeTokens, mixThemeColors, parseAppThemeChoice, resolveAppTheme } from "../../src/app-theme/index.ts";
 
 describe("app theme", () => {
-  test("roles of the shared themes match the approved macOS 15 palettes", () => {
-    const light = derivedThemeRoles(SHARED_THEME_COLORS.light, "light"), dark = derivedThemeRoles(SHARED_THEME_COLORS.dark, "dark");
-    expect(light["--karatala-color-control"]).toBe("#ffffff");
-    expect(light["--karatala-color-control-hover"]).toBe("#f0f0f0");
-    expect(light["--karatala-color-edge"]).toBe("#a7a7a7");
-    expect(dark["--karatala-color-control"]).toBe("#535353");
-    expect(dark["--karatala-color-control-hover"]).toBe("#636363");
-    expect(light["--karatala-button-surface"]).toBe("#8c8c8c");
-    expect(light["--karatala-color-segment-rest"]).toBe("#9f9f9f");
-    expect(light["--karatala-color-segment-hover"]).toBe("#ababab");
-    expect(light["--karatala-color-danger"]).toBe("#ff3b30");
-    for (const roles of [light, dark]) for (const value of Object.values(roles)) expect(value).toMatch(/^#[0-9a-f]{6}$/);
+  test("every theme has the same tokens with full hex colors", () => {
+    const themes = Object.values(THEME_COLORS).map(colors => completeThemeTokens(colors));
+    const names = Object.keys(themes[0]!).sort();
+    expect(names).toContain("neutral-hover");
+    for (const theme of themes) { expect(Object.keys(theme).sort()).toEqual(names); for (const value of Object.values(theme)) expect(value).toMatch(/^#[0-9a-f]{6}$/); }
+  });
+  test("a changed base color gives its own derived colors", () => {
+    const { background, text, neutral, accent } = THEME_COLORS.dark;
+    const tokens = completeThemeTokens({ ...THEME_COLORS.komandir, background: background!, text: text!, neutral: neutral!, accent: accent! });
+    expect(tokens.accent).toBe(accent!);
+    expect(tokens.neutral).toBe(neutral!);
   });
 
   test("color mixing checks its input", () => {
@@ -32,16 +30,8 @@ describe("app theme", () => {
     expect(parseAppThemeChoice("light")).toBe("light");
     expect(parseAppThemeChoice("blue")).toBeUndefined();
   });
-  test("labels and variables", () => {
+  test("labels", () => {
     expect(appThemeLabel("own", "Shravanam", true)).toBe("Shravanam");
     expect(appThemeLabel("light", "Shravanam", true)).toBe("Светлая");
-    expect(appThemeVariables(SHARED_THEME_COLORS.dark)["--app-theme-on-accent"]).toBe("#ffffff");
-  });
-  test("shared colors match the approved presets", () => {
-    const pairs = [["dark", presets["komandir/dark"].colors], ["light", presets["komandir/light"].colors]] as const;
-    for (const [mode, source] of pairs) {
-      const colors = SHARED_THEME_COLORS[mode];
-      expect([colors.accent, colors.onAccent, colors.background, colors.text, colors.field, colors.popup, colors.button, colors.buttonText, colors.disabled, colors.disabledText]).toEqual([source["accent-background"], source["accent-text"], source["panel-background"], source["panel-text"], source["input-background"], source["popup-background"], source["button-background"], source["button-text"], source["disabled-background"], source["disabled-text"]]);
-    }
   });
 });

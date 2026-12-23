@@ -14,8 +14,8 @@
   border-bottom: 2px solid transparent;
   border-radius: var(--karatala-radius-field, var(--select-radius-field, 4px));
   outline: none;
-  color: var(--select-text, var(--ui-text));
-  background: var(--select-field, var(--ui-field-surface, var(--ui-control-surface)));
+  color: var(--select-text, var(--karatala-color-text));
+  background: var(--select-field, var(--karatala-color-field));
   box-shadow: none;
   font: inherit;
   text-align: start;
@@ -23,7 +23,7 @@
 }
 /* A select field looks like a text field: it never rises like a button and mouse hover does not change it. Keyboard focus and the open list show its bottom line. */
 :root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger[role="combobox"]:is(:focus-visible, :hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), [aria-expanded="true"]) { transform: none; box-shadow: none; text-shadow: none; }
-:root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger[role="combobox"]:is(:focus-visible, [aria-expanded="true"]) { border-bottom-color: var(--karatala-color-edge, color-mix(in srgb, currentColor 35%, #808080)); }
+:root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger[role="combobox"]:is(:focus-visible, [aria-expanded="true"]) { border-bottom-color: var(--karatala-color-edge); }
 :root .karatala-select-trigger > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 :root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger:disabled:disabled { opacity: .42; cursor: not-allowed; }
 :root .karatala-select-menu.karatala-select-menu.karatala-select-menu {
@@ -31,14 +31,14 @@
   padding: 3px;
   border: none;
   border-radius: var(--karatala-radius-menu, var(--select-radius-menu, 4px));
-  color: var(--select-text, var(--ui-text));
-  background: var(--select-field, var(--ui-field-surface, var(--ui-control-surface)));
+  color: var(--select-text, var(--karatala-color-text));
+  background: var(--select-field, var(--karatala-color-field));
   box-shadow: var(--ui-popup-shadow, 0 6px 20px rgb(0 0 0 / 45%));
   overflow: auto;
   overscroll-behavior: contain;
 }
 :root .karatala-select-menu .ui-combo-items { gap: 0; }
-:root .karatala-select-menu.is-toolbar { --select-field: var(--ui-segment-surface); }
+:root .karatala-select-menu.is-toolbar { --select-field: var(--karatala-color-neutral); }
 :root .karatala-select-menu .karatala-select-option.karatala-select-option.karatala-select-option {
   box-sizing: border-box;
   display: flex;
@@ -63,16 +63,16 @@
   cursor: pointer;
 }
 :root .karatala-select-menu .karatala-select-option:is(.is-current, [data-highlighted]):not(:disabled, [data-disabled]) {
-  color: var(--select-on-active, var(--ui-on-accent));
-  background: var(--select-active, var(--ui-segment-active));
+  color: var(--select-on-active, var(--karatala-color-on-accent));
+  background: var(--select-active, var(--karatala-color-accent));
 }
 :root .karatala-select-menu .karatala-select-option:not(.is-current, [data-highlighted]):is(.is-selected, :focus-visible):not(:disabled, [data-disabled]) {
-  color: var(--select-hover-text, var(--ui-control-hover-text));
-  background: var(--select-hover, var(--ui-segment-hover));
+  color: var(--select-hover-text, var(--karatala-color-on-neutral));
+  background: var(--select-hover, var(--karatala-color-neutral-hover));
 }
 :root .karatala-select-menu .karatala-select-option:is(:disabled, [data-disabled]) { opacity: .42; cursor: not-allowed; }
 :root .karatala-select-menu .karatala-select-option > span:first-child { flex: 1; }
 :root .karatala-select-menu .karatala-select-option:not(.is-current, [data-highlighted]):hover:where([data-ui-hover="true"] *):not(:disabled, [data-disabled]) {
-  color: var(--select-hover-text, var(--ui-control-hover-text));
-  background: var(--select-hover, var(--ui-segment-hover));
+  color: var(--select-hover-text, var(--karatala-color-on-neutral));
+  background: var(--select-hover, var(--karatala-color-neutral-hover));
 }

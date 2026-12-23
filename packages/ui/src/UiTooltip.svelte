@@ -449,7 +449,7 @@
 {/if}
 
 <style>
-  :global(.ui-tooltip) { position: fixed; z-index: 4000; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; max-width: min(280px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto; padding: 6px 8px; border: 0; border-radius: var(--ui-corner-radius, 6px); color: var(--karatala-color-text); background: var(--karatala-color-control); box-shadow: var(--ui-popup-shadow, 0 3px 12px rgb(0 0 0 / 35%)); font-size: var(--ui-font-small); line-height: 1.35; pointer-events: none; overflow-wrap: anywhere; }
+  :global(.ui-tooltip) { position: fixed; z-index: 4000; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; max-width: min(280px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto; padding: 6px 8px; border: 0; border-radius: var(--ui-corner-radius, 6px); color: var(--karatala-color-text); background: var(--karatala-color-neutral); box-shadow: var(--ui-popup-shadow, 0 3px 12px rgb(0 0 0 / 35%)); font-size: var(--ui-font-small); line-height: 1.35; pointer-events: none; overflow-wrap: anywhere; }
   :global(.ui-command-tooltip) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; pointer-events: auto; }
   :global(.ui-tooltip.is-help) { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
   :global(.ui-tooltip.tooltip-formatted) { display: block; padding: 9px 10px; overscroll-behavior: contain; pointer-events: auto; }

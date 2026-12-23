@@ -1,5 +1,7 @@
 # Theme roles and guide
 
+This is the history of the first theme trials. The current rules are in [app-theme](../packages/karatala-ts/src/app-theme/AGENTS.md) and [ui-theme](../packages/ui-theme/README.md); the /themes page, the presets and the color aliases were removed on 2026-12-23.
+
 Owner: karatala-ts owns the CSS alias contract and memory examples. Application plans own palette policy, root connection and device acceptance.
 
 ## First color layer

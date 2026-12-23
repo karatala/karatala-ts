@@ -13,6 +13,6 @@ table.ui-data-table .ui-button.ui-table-cell-control { box-sizing: border-box; d
 .ui-data-table [data-align="end"] :is(.ui-table-cell-content, .ui-table-cell-control) { justify-content: flex-end; }
 .ui-data-table .ui-table-pin-start { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--ui-table-row-surface, var(--ui-table-surface, Canvas)); }
 .ui-data-table thead .ui-table-pin-start { z-index: 2; background: var(--ui-table-surface, Canvas); }
-.ui-data-table tbody tr[aria-selected="true"] { --ui-table-row-surface: var(--ui-table-selected-surface, Highlight); color: var(--ui-table-selected-text, HighlightText); background: var(--ui-table-row-surface); }
+.ui-data-table tbody tr[aria-selected="true"] { --ui-table-row-surface: var(--karatala-color-selection); color: var(--karatala-color-on-selection); background: var(--ui-table-row-surface); }
 .ui-data-table tbody tr[data-ui-row-interactive]:hover:where([data-ui-hover="true"] *):not([aria-selected="true"]) { --ui-table-row-surface: var(--ui-table-hover-surface, Canvas); background: var(--ui-table-row-surface); }
 .ui-data-table thead .ui-table-cell-control[aria-pressed="true"] { color: var(--ui-table-sort-color, Highlight); }

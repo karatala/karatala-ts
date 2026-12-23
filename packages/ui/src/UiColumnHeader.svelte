@@ -134,7 +134,7 @@
     width: 11px;
   }
   .column-sort:hover:where(:global(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *)) {
-    background: var(--karatala-color-control-hover);
+    background: var(--karatala-color-neutral-hover);
   }
   .column-resizer {
     position: absolute;

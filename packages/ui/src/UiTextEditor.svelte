@@ -92,7 +92,7 @@
 <div bind:this={container} class={`ui-text-editor ${className}`} class:fill class:disabled role="group" aria-label={label} aria-disabled={disabled} style:height={height}></div>
 
 <style>
-  .ui-text-editor { width: 100%; min-width: 0; box-sizing: border-box; overflow: hidden; border: none; background: var(--karatala-color-editor, var(--ui-field-surface, #000)); }
+  .ui-text-editor { width: 100%; min-width: 0; box-sizing: border-box; overflow: hidden; border: none; background: var(--karatala-color-editor, var(--karatala-color-field)); }
   .ui-text-editor.fill { height: var(--ui-text-editor-height, 100%); min-height: 0; }
   .disabled { opacity: .42; }
 </style>

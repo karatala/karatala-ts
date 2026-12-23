@@ -551,19 +551,19 @@
 </div>
 
 <style>
-  .ui-wheel-popup { position: fixed; z-index: 150; display: flex; gap: 4px; max-width: calc(100vw - 16px); color: var(--ui-text, var(--karatala-color-text)); background: var(--ui-menu-surface, var(--karatala-color-popup)); border-radius: 5px; box-shadow: 0 6px 20px rgb(0 0 0 / 45%); touch-action: none; }
+  .ui-wheel-popup { position: fixed; z-index: 150; display: flex; gap: 4px; max-width: calc(100vw - 16px); color: var(--karatala-color-text); background: var(--karatala-color-popup); border-radius: 5px; box-shadow: 0 6px 20px rgb(0 0 0 / 45%); touch-action: none; }
   :global([data-appearance]) .ui-wheel-popup .ui-combo-options { position: static; flex: 0 1 auto; min-width: 0; box-shadow: none; }
   .ui-wheel-actions { display: flex; flex: 0 0 auto; flex-direction: column; align-self: flex-start; gap: 4px; }
   /* Mouse hover lights a wheel from its middle line (the current value) toward both ends, up and down for a vertical wheel and left and right for a horizontal one. The light lies over the rest surface: a theme can give its own wheel shading in --wheel-surface, otherwise the tool surface. */
-  .ui-wheel-button.is-wheel :global(.ui-combo-trigger.ui-button.ui-button.ui-button:hover:where([data-ui-hover="true"] *):not(:disabled, [aria-expanded="true"])) { background: linear-gradient(var(--wheel-hover-direction, to bottom), transparent, color-mix(in srgb, var(--karatala-color-text, var(--ui-text)) 18%, transparent) 50%, transparent), var(--wheel-surface, var(--karatala-color-tool, color-mix(in srgb, var(--karatala-color-text, var(--ui-text)) 6%, transparent))); }
+  .ui-wheel-button.is-wheel :global(.ui-combo-trigger.ui-button.ui-button.ui-button:hover:where([data-ui-hover="true"] *):not(:disabled, [aria-expanded="true"])) { background: linear-gradient(var(--wheel-hover-direction, to bottom), transparent, color-mix(in srgb, var(--karatala-color-text) 18%, transparent) 50%, transparent), var(--wheel-surface, var(--karatala-color-neutral)); }
   .ui-wheel-button.is-wheel.is-horizontal { --wheel-hover-direction: to right; }
   .ui-wheel-actions :global(button.ui-button) { width: var(--wheel-action-size); min-width: var(--wheel-action-size); height: var(--wheel-action-size); min-height: var(--wheel-action-size); }
   /* The wheel actions are icons without a surface: transparent in every state, no rise. Close is red and an active favorite is yellow. Mouse hover and the armed action (the finger is over it) glow in the icon color. */
-  .ui-wheel-actions :global(button.ui-button.ui-button.ui-button), .ui-wheel-actions :global(button.ui-button.ui-button.ui-button:is(:hover:where([data-ui-hover="true"] *), :active, :focus, .is-active)) { color: var(--ui-text-muted, var(--karatala-color-muted)); background: transparent; box-shadow: none; transform: none; }
-  .ui-wheel-actions :global(button.ui-button.ui-button.ui-button[data-wheel-action="close"]) { color: var(--ui-close, #ff3b36); }
-  .ui-wheel-actions :global(button.ui-button.ui-button.ui-button[data-wheel-action="favorite"].is-active) { color: var(--ui-favorite, #ffcc00); }
+  .ui-wheel-actions :global(button.ui-button.ui-button.ui-button), .ui-wheel-actions :global(button.ui-button.ui-button.ui-button:is(:hover:where([data-ui-hover="true"] *), :active, :focus, .is-active)) { color: var(--karatala-color-muted); background: transparent; box-shadow: none; transform: none; }
+  .ui-wheel-actions :global(button.ui-button.ui-button.ui-button[data-wheel-action="close"]) { color: var(--karatala-color-danger); }
+  .ui-wheel-actions :global(button.ui-button.ui-button.ui-button[data-wheel-action="favorite"].is-active) { color: var(--karatala-color-yellow); }
   .ui-wheel-actions :global(button.ui-button.ui-button.ui-button:is(.is-armed, :hover:where([data-ui-hover="true"] *)):not(:disabled)) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
-  .ui-wheel-actions :global(button.ui-button.ui-button.ui-button.is-armed:not([data-wheel-action="close"], [data-wheel-action="favorite"].is-active)) { color: var(--ui-accent, var(--karatala-color-focus)); }
+  .ui-wheel-actions :global(button.ui-button.ui-button.ui-button.is-armed:not([data-wheel-action="close"], [data-wheel-action="favorite"].is-active)) { color: var(--karatala-color-focus); }
   .ui-wheel-button.has-actions :global(button:disabled) { pointer-events: none; }
   .ui-wheel-button.is-wheel.is-vertical :global(.ui-combo-trigger:not(:disabled)) { cursor: ns-resize; }
   /* A wheel with an icon: the icon sits at the start, and the value strip is centered in the rest of the trigger. */

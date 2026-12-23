@@ -48,7 +48,7 @@ Use the KoMandir color editor for new color fields and replacements of native/sy
 - [ ] Review a full redesign of the close and checkbox buttons separately. The current fix does not approve a new shape or layout for them.
 - [ ] Check the selected behavior in the native WebView and on touch devices after consumer connection.
 
-Theme authoring can opt into UiColorPicker onPreview or UiColorPicker onpreview. Keep draft rendering separate from saved values: valid edits preview immediately, while explicit Cancel or Discard restores the opening color and Apply commits. Optional draggable tool rows support pointer and keyboard movement without changing default placement. The /themes experiment uses these mechanisms without updating application settings or pins. Review trial colors and behavior before adopting them in a product.
+Theme authoring can opt into UiColorPicker onPreview or UiColorPicker onpreview. Keep draft rendering separate from saved values: valid edits preview immediately, while explicit Cancel or Discard restores the opening color and Apply commits. Optional draggable tool rows support pointer and keyboard movement without changing default placement. The demo page /theme-tokens uses these mechanisms. Review trial colors and behavior before adopting them in a product.
 
 Optional colorSampler adds a screen eyedropper through a cancellable host callback. Use the browserColorSampler helper at a browser boundary, or supply a native implementation through the same contract. Sampling updates the draft; cancellation keeps it and Apply still owns the commit. Unsupported hosts show a disabled action with guidance. See the [sampling contract](../packages/ui/README.md#optional-screen-color-sampling).
 
@@ -82,9 +82,9 @@ Use [semantic color roles](../packages/ui-theme/README.md) for new shared presen
 
 Install the adapter on the document root so portals receive the same theme. Use a separate document or restate aliases for a subtree with local source overrides. Never feed an alias back into its own source token.
 
-Accent, focus and selection are separate roles. KoMandir couples accent/focus; its UiMiniPopup uses the panel surface, while default controls use the raised surface. Both UiDropdown variants use their native field surface and the shared Rachana presentation, with KoMandir's outlined chevron. Their behavior remains separate. /themes shows all three palettes for each variant. Notation, playback, track, file-status and syntax colors stay with their applications. Dimensions, opacity and focus policy are not color roles.
+Accent, focus and selection are separate tokens with the same names in every theme. Both UiDropdown variants use their native field surface and the shared Rachana presentation, with KoMandir's outlined chevron. Their behavior remains separate. /theme-matrix shows every theme. Notation, playback, track, file-status and syntax colors stay with their applications. Dimensions, opacity and focus policy are not color roles.
 
-Corner radii are separate theme settings. Use the documented --karatala-radius-control, -field, -popup, -menu, -option and -mark roles; keep Rachana and KoMandir presets distinct. Do not add a new feature radius when a prepared control reads the theme setting. Joined edges and functional circles keep their shape. See the [corner settings](../packages/ui-theme/README.md#corner-settings).
+Corner radii are separate theme settings. Use the documented --karatala-radius-control, -field, -popup, -menu, -option and -mark roles; keep Rachana and KoMandir sizes distinct. Do not add a new feature radius when a prepared control reads the theme setting. Joined edges and functional circles keep their shape. See the [corner settings](../packages/ui-theme/README.md#corner-settings).
 
 ## Extend a control
 

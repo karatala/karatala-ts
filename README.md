@@ -5,7 +5,7 @@ Shared TypeScript packages for Rachana, KoMandir, Shravanam and future applicati
 | Package | Scope | Status |
 | --- | --- | --- |
 | [@karatala/ui-bootstrap](packages/ui-bootstrap/README.md) | Static loading, emergency and window controls without Svelte | Derived from Rachana DOM startup UI; caller owns language, failures and actions |
-| [@karatala/ui-theme](packages/ui-theme/README.md) | Optional semantic color aliases and separate corner presets | CSS only; demo connection, application roots remain separate |
+| [@karatala/ui-theme](packages/ui-theme/README.md) | Button color rules and control sizes for the shared themes | CSS only; used by all applications |
 | [@karatala/karatala-ts/offline-shell](packages/karatala-ts/src/offline-shell/README.md) | Standalone worker generators with three preserved cache policies | Connected to Rachana and Shravanam; no worker registration on import |
 | [@karatala/karatala-ts/browser-files](packages/karatala-ts/src/browser-files/README.md) | Read-only browser picker and drop capture | Connected to Shravanam with caller-owned media filters |
 | [@karatala/karatala-ts/date-format](packages/karatala-ts/src/date-format/README.md) | Common date and time pattern with KoMandir variables | Default YYYY MMM DD HH:ii(:ss), current year hidden; applications own the setting |
@@ -19,7 +19,7 @@ See [first consumer connection](docs/m01-connection.md). Applications keep comma
 
 The optional [repository synchronization tool](docs/REPOSITORY_SYNC.md) checks all registered project and karatala submodule copies, preserves application pins on startup and publishes active dependency branches before applications on an explicit user handoff. It uses Bun only as a developer command; runtime packages do not import it.
 
-The [component guide](docs/UI_GUIDE.md) defines prepared control use for new features. The [theme contract](packages/ui-theme/README.md) and [status](docs/THEME_STATUS.md) separate color aliases from application palettes. Inspect /guide and /themes in the running demo.
+The [component guide](docs/UI_GUIDE.md) defines prepared control use for new features. The [theme contract](packages/ui-theme/README.md) lists the color tokens. Inspect /guide, /theme-tokens and /theme-matrix in the running demo.
 
 [UI connection](docs/ui-connection.md) maps the application callbacks, mount points and overlay ownership needed by both UI packages. Source transfer and memory examples are complete. Consumer repositories own their current connection and acceptance records.
 

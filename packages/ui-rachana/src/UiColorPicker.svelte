@@ -50,13 +50,6 @@
 <style>
   .picker-content { display: flex; flex-direction: column; min-height: 0; }
   :global(.rachana-color-picker) {
-    --karatala-color-background: var(--ui-surface);
-    --karatala-color-surface: var(--ui-menu-surface);
-    --karatala-color-text: var(--ui-text);
-    --karatala-color-muted: var(--ui-text-muted);
-    --karatala-color-control: var(--ui-segment-surface);
-    --karatala-color-control-hover: var(--ui-segment-hover);
-    --karatala-color-accent: var(--ui-accent-fill);
     --ui-font-normal: 12px;
     --ui-font-small: 11px;
   }

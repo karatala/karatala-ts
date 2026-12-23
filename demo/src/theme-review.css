@@ -1,23 +1,2 @@
-@import "@karatala/ui-theme/buttons.css";
-/* Demo-only rules for the /themes previews. The theme editor (theme-editing.ts) sets the --karatala-* roles directly on the preview root, and the package components read them. Application palettes stay with their owners. */
-
-/* Rachana controls still read their --ui-* tokens first. In the previews these tokens follow the edited roles. The rule is on body, so the roles keep their root values and there is no variable cycle. */
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] body {
-  --ui-text: var(--karatala-color-text);
-  --ui-field-surface: var(--karatala-color-field);
-  --ui-menu-surface: var(--karatala-color-popup);
-  --ui-menu-text: var(--karatala-color-popup-text);
-  --ui-accent-fill: var(--karatala-color-accent);
-  --ui-on-accent: var(--karatala-color-on-accent);
-}
-:root[data-karatala-theme="rachana"][data-theme-preview-mode] :is(input, textarea) { --ui-text: var(--karatala-color-field-text); }
-/* Plain segment groups use the edited accent for their text and focus line. */
-:root[data-theme-preview-mode] .ui-segmented-group.is-plain { --ui-accent: var(--karatala-color-accent); }
-:root[data-theme-preview-mode] .theme-case { color: var(--karatala-color-text); background: var(--karatala-color-background); }
-
-/* Opaque macOS 15 samples keep white marks and switch thumbs in both appearances. */
-.theme-case.macos15 .ui-check-mark.checked { color: var(--karatala-color-on-accent); }
-.theme-case.macos15 .ui-switch .ui-switch-track > span { background: var(--karatala-color-on-accent); }
-
-/* Light palettes use one fixed grey for field lines, focus lines and the raised button edge, the same as the light presets in @karatala/ui-theme/presets.css. */
-:root[data-theme-preview-mode="light"] { --karatala-color-edge: #a6a6a6; }
+/* The doubled class raises the weight above the Rachana .app-shell[data-appearance] background in every load order. */
+:root .theme-case.theme-case { color: var(--karatala-color-text); background: var(--karatala-color-background); }

@@ -17,10 +17,10 @@
 </div>
 
 <style>
-  .ui-loading { display: grid; place-items: center; min-height: 64px; height: 100%; min-width: 0; color: var(--ui-accent-fill, currentColor); }
+  .ui-loading { display: grid; place-items: center; min-height: 64px; height: 100%; min-width: 0; color: var(--karatala-color-accent); }
   .ui-loading.is-inline { display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 0; height: auto; vertical-align: middle; }
   .ui-loading.is-current { color: currentColor; }
-  .ui-loading.is-muted { color: var(--ui-text-muted, currentColor); }
+  .ui-loading.is-muted { color: var(--karatala-color-muted); }
   .is-spin { animation: loading-spin 800ms linear infinite; }
   .is-dots circle { animation: loading-dot 1s ease-in-out infinite; }
   .is-dots circle:nth-child(2) { animation-delay: 160ms; }

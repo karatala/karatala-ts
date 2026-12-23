@@ -1,8 +1,8 @@
-/* Page palette of /theme-tokens. The color picker popup opens in this document, so it needs the stable dark editor palette, the same as /themes. This is a plain file: the dev server can serve a stale component style after an edit, and then the popup had no surface. */
-:root:has(.tokens-page) {
-  --karatala-color-background: #15181e; --karatala-color-surface: #252b35; --karatala-color-popup: #252b35; --karatala-color-text: #e6e9ef; --karatala-color-muted: #aab3c3;
-  --karatala-color-control: #353d4a; --karatala-color-control-hover: #414c5d; --karatala-color-field: #11151b; --karatala-color-accent: #58a6ff; --karatala-color-focus: #58a6ff; --karatala-color-on-accent: #15181e;
-  --ui-text: #e6e9ef; --ui-text-muted: #aab3c3; --ui-segment-surface: #353d4a; --ui-field-surface: #11151b; --ui-accent: #58a6ff;
+/* Page palette of /theme-tokens and /theme-matrix. The color picker popup opens in this document, so it needs a stable dark palette that does not follow the edited theme. This is a plain file: the dev server can serve a stale component style after an edit, and then the popup had no surface. */
+:root:has(.tokens-page, .matrix-page) {
+  --karatala-color-background: #15181e; --karatala-color-surface: #252b35; --karatala-color-popup: #252b35; --karatala-color-field: #11151b; --karatala-color-text: #e6e9ef; --karatala-color-muted: #aab3c3; --karatala-color-edge: #5d6470;
+  --karatala-color-neutral: #353d4a; --karatala-color-on-neutral: #e6e9ef; --karatala-color-neutral-hover: #414c5d; --karatala-color-neutral-pressed: #2a313b; --karatala-color-disabled: #2a313b; --karatala-color-on-disabled: #6d7584;
+  --karatala-color-accent: #58a6ff; --karatala-color-on-accent: #15181e; --karatala-color-accent-hover: #73b4ff; --karatala-color-accent-pressed: #4a8bd6; --karatala-color-focus: #58a6ff; --karatala-color-selection: #58a6ff; --karatala-color-on-selection: #15181e; --karatala-color-danger: #ff453a; --karatala-color-on-danger: #ffffff;
 }
 /* The page fills the window: the title, theme buttons and state bar stay in place, and the token list and the columns scroll separately. */
 .docs .content:has(.tokens-page) { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }

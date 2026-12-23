@@ -1,5 +1,6 @@
 <script lang="ts">
-  const roles = ["background", "control", "control-hover", "field", "popup", "popup-field", "text", "muted", "accent", "on-accent", "focus", "selection", "on-selection"];
+  import { THEME_COLORS, completeThemeTokens } from "@karatala/karatala-ts/app-theme";
+  const roles = Object.keys(completeThemeTokens(THEME_COLORS.dark));
 </script>
 
 <details><summary>Resolved shared color roles</summary>

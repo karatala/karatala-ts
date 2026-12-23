@@ -21,7 +21,7 @@
     </section>
   {/each}
 </div>
-<details><summary>Choosing a variant</summary><p>Use the shared NumberStepper (UiNumberStepper in Rachana) for bounded numeric input; native number inputs are not allowed. Both segment-button and KoMandir segment variants are allowed. Keep Dropdown focus policies, shortcut confirmation and color commit/cancel behavior distinct. Use the component's live page and props before choosing; further comparison is needed only when replacing one contract with another.</p><p><a href="/themes">Inspect theme roles and dynamic palettes →</a></p></details>
+<details><summary>Choosing a variant</summary><p>Use the shared NumberStepper (UiNumberStepper in Rachana) for bounded numeric input; native number inputs are not allowed. Both segment-button and KoMandir segment variants are allowed. Keep Dropdown focus policies, shortcut confirmation and color commit/cancel behavior distinct. Use the component's live page and props before choosing; further comparison is needed only when replacing one contract with another.</p><p><a href="/theme-tokens">Inspect the theme colors →</a></p></details>
 
 <style>
   .guide-rules { max-width: 840px; padding-left: 24px; line-height: 1.7; }

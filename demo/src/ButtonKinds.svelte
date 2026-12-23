@@ -130,12 +130,12 @@
   .kinds { display: grid; gap: 14px; padding: 12px; }
   section { display: grid; gap: 6px; }
   h3 { margin: 0; font-size: var(--ui-font-normal, 12px); }
-  p { margin: 0; max-width: 70ch; color: var(--karatala-color-muted, inherit); font-size: var(--ui-font-small, 11px); }
+  p { margin: 0; max-width: 70ch; color: var(--karatala-color-muted); font-size: var(--ui-font-small, 11px); }
   .samples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .rows { display: grid; gap: 4px; max-width: 420px; }
   .rows :global(.sample-row) { width: 100%; padding: 4px 8px; }
   .row-text { display: grid; min-width: 0; }
-  .row-text small { color: var(--karatala-color-muted, inherit); font-size: var(--ui-font-small, 11px); }
+  .row-text small { color: var(--karatala-color-muted); font-size: var(--ui-font-small, 11px); }
   .clip-lane { display: flex; gap: 4px; padding: 3px; background: color-mix(in srgb, var(--karatala-color-text) 4%, transparent); }
   .clip-lane :global(.sample-clip) { width: 160px; height: 44px; padding: 4px 9px; align-items: start; color: white; background: #4e7aff; }
   .clip-lane :global(.sample-clip.is-red) { background: #6b2a2f; }

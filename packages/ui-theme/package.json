@@ -7,8 +7,6 @@
     "./rachana.css": "./rachana.css",
     "./komandir.css": "./komandir.css",
     "./buttons.css": "./buttons.css",
-    "./tokens.css": "./tokens.css",
-    "./presets.css": "./presets.css",
-    "./presets.json": "./presets.json"
+    "./tokens.css": "./tokens.css"
   }
 }

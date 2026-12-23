@@ -1,4 +1,4 @@
-/* Read existing theme values. Do not assign application or control tokens here. */
+/* Rachana sizes. The colors are the shared tokens (app-theme applyThemePalette). */
 :root[data-karatala-theme="rachana"] {
   --karatala-radius-control: 5px;
   --karatala-radius-field: 4px;
@@ -6,26 +6,6 @@
   --karatala-radius-menu: 4px;
   --karatala-radius-option: 2px;
   --karatala-radius-mark: 4px;
-  --karatala-color-background: var(--ui-surface);
-  --karatala-color-control: var(--ui-control-surface);
-  --karatala-color-control-hover: var(--ui-control-hover);
-  --karatala-color-field: var(--ui-field-surface, var(--ui-control-surface));
-  --karatala-color-surface: var(--ui-shell-surface, var(--ui-surface));
-  --karatala-color-popup: var(--ui-menu-surface);
-  --karatala-color-popup-field: color-mix(in srgb, var(--ui-menu-surface), var(--ui-menu-text) 24%);
-  --karatala-color-text: var(--ui-text);
-  --karatala-color-field-text: var(--ui-text);
-  --karatala-color-popup-text: var(--ui-menu-text, var(--ui-text));
-  --karatala-color-muted: var(--ui-text-muted);
-  --karatala-color-accent: var(--ui-accent-fill);
-  --karatala-color-on-accent: var(--ui-on-accent);
-  --karatala-color-focus: var(--ui-accent);
-  --karatala-color-selection: var(--ui-table-selected-surface, Highlight);
-  --karatala-color-on-selection: var(--ui-table-selected-text, HighlightText);
-  --karatala-color-segment: var(--ui-segment-surface);
-  --karatala-color-segment-hover: var(--ui-segment-hover);
-  --karatala-color-segment-active: var(--ui-segment-active);
-  --karatala-color-segment-active-hover: var(--ui-segment-active-hover);
   --karatala-glow-strength: var(--ui-glow-strength);
   --karatala-font-weight-normal: 400;
   --karatala-font-weight-strong: 600;

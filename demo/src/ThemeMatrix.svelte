@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import { provideKomandirUiHost } from "@karatala/ui/host.ts";
   import UiCheckButton from "@karatala/ui/UiCheckButton.svelte";
+  import "./theme-tokens-page.css";
   import { defaultMatrixState, matrixRows, matrixToggles, type MatrixState } from "./matrix-frame";
   provideKomandirUiHost({});
   // Each column is its own document, so the global styles of the two variants never mix.
@@ -74,8 +75,4 @@
   .matrix-labels > div { display: flex; align-items: center; box-sizing: border-box; padding-inline-end: 8px; color: var(--karatala-color-muted); }
   iframe { display: block; width: 100%; border: none; }
   .note { margin-block: 12px; }
-  :global(:root:has(.matrix-page)) {
-    --karatala-color-background: #15181e; --karatala-color-surface: #252b35; --karatala-color-popup: #252b35; --karatala-color-text: #e6e9ef; --karatala-color-muted: #aab3c3;
-    --karatala-color-control: #353d4a; --karatala-color-control-hover: #414c5d; --karatala-color-field: #11151b; --karatala-color-accent: #58a6ff; --karatala-color-focus: #58a6ff; --karatala-color-on-accent: #15181e;
-  }
 </style>

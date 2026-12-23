@@ -5,30 +5,23 @@
   import "@karatala/ui-rachana/styles.css";
   import "@karatala/ui-theme/rachana.css";
   import { installHoverInput } from "@karatala/karatala-ts/dom-input";
-  import { SHARED_NAMED_COLORS, SHARED_THEME_COLORS, appThemeRoles } from "@karatala/karatala-ts/app-theme";
   import UiButton from "@karatala/ui/UiButton.svelte";
   import UiSegmentedButton from "@karatala/ui-rachana/UiSegmentedButton.svelte";
   import UiSegmentedGroup from "@karatala/ui-rachana/UiSegmentedGroup.svelte";
   import UiSegmentedControl from "@karatala/ui-rachana/UiSegmentedControl.svelte";
   import UiPositionSlider from "@karatala/ui-rachana/UiPositionSlider.svelte";
   import { defaultMatrixState, matrixFrame, type MatrixState } from "./matrix-frame";
-  import { rachanaPalettes, themePalette } from "./theme-preview";
-  import { crossThemeSource } from "./theme-sources";
+  import { themePalette } from "./theme-preview";
   import StateSamples from "./StateSamples.svelte";
   import "./theme-review.css";
   import "./theme-matrix.css";
 
   let { palette }: { palette: string } = $props();
   onMount(() => installHoverInput(window));
-  // light and dark are the shared themes with roles; original (Rachana) and shravanam are the own dark themes with their source colors, as in /theme-matrix.
-  const own = $derived(palette === "original" || palette === "shravanam");
   const mode = $derived(palette === "light" ? "light" : "dark");
-  // KoMandir has no Rachana palette: it comes through the shared roles made from its source colors (theme-sources.ts).
-  const shared = $derived(palette === "komandir" ? crossThemeSource(palette) ?? SHARED_THEME_COLORS.dark : SHARED_THEME_COLORS[mode]);
   // Shravanam theme.css marker colors: the base set for Dark, the deeper set for Light.
   const markers = $derived(mode === "light" ? { bookmark: "#e5304a", chapter: "#d99500", sleep: "#4f5ff0", signal: "#9248e6", pause: "#5cb021", rewind: "#00a88a" } : { bookmark: "#ef7a82", chapter: "#f2c65d", sleep: "#9ba3f2", signal: "#c3a2f0", pause: "#a3d97c", rewind: "#5fcfa0" });
-  const ownColors = $derived(own ? { ...rachanaPalettes[palette], "--karatala-color-popup-field": rachanaPalettes[palette]?.["--ui-field-surface"] ?? "", ...Object.fromEntries(Object.entries(SHARED_NAMED_COLORS.dark).map(([name, color]) => [`--karatala-color-${name}`, color])), "--app-filter-text-share": "70%", "--app-filter-fill-share": "24%" } : undefined);
-  const colors = $derived(ownColors ?? { "--theme-background": shared.background, "--theme-panels": shared.panels, "--theme-text": shared.text, "--theme-accent": shared.accent, ...appThemeRoles(shared, mode), "--app-filter-text-share": mode === "light" ? "100%" : "70%", "--app-filter-fill-share": mode === "light" ? "30%" : "24%" });
+  const filterShares = $derived(mode === "light" ? { text: "100%", fill: "30%" } : { text: "70%", fill: "24%" });
   let states = $state<MatrixState>(defaultMatrixState);
   let page = $state("player");
   let filters = $state<string[]>(["bookmark", "chapter", "sleep", "signal", "pause", "rewind"]);
@@ -53,13 +46,13 @@
   const markerOptions = $derived([{ value: "bookmark", label: "Bookmark", icon: icons.bookmark }, { value: "chapter", label: "Chapters", icon: icons.library }, { value: "sleep", label: "Sleep pause", icon: icons.pause }, { value: "signal", label: "Signal", icon: icons.settings }, { value: "pause", label: "Pause", icon: icons.pause }, { value: "rewind", label: "Rewind", icon: icons.rewind }].map(option => ({ ...option, color: markers[option.value as keyof typeof markers], named: filterColors[option.value as keyof typeof filterColors] })));
   // The selected filter button takes a named shared color as its fill; the icon stays white (user request 2026-12-21). An unselected button keeps the marker color on its icon.
   const filterColors = { bookmark: "red", chapter: "orange", sleep: "indigo", signal: "purple", pause: "green", rewind: "teal" };
-  function filterStyle(color: string, named: string) { const fill = `var(--karatala-color-${named})`; return `${optionColors(color)};--ui-segment-active:${fill};--ui-segment-active-hover:color-mix(in srgb, ${fill}, #ffffff 12%);--karatala-button-accent:${fill};--karatala-button-on-accent:#ffffff;--ui-on-accent:#ffffff`; }
+  function filterStyle(color: string, named: string) { const fill = `var(--karatala-color-${named})`; return `${optionColors(color)};--ui-segment-active:${fill};--ui-segment-active-hover:color-mix(in srgb, ${fill}, #ffffff 12%);--karatala-color-accent:${fill};--karatala-color-on-accent:#ffffff`; }
   /** The same per-button colors as Shravanam SegmentedFilter optionColors. */
-  function optionColors(color: string) { return `--ui-segment-text:color-mix(in srgb, ${color} var(--app-filter-text-share, 70%), var(--ui-segment-surface));--ui-control-hover-text:${color};--ui-text-muted:${color};--ui-on-accent:${color};--ui-segment-active:color-mix(in srgb, ${color} var(--app-filter-fill-share, 24%), var(--ui-segment-surface));--ui-segment-active-hover:color-mix(in srgb, ${color} calc(var(--app-filter-fill-share, 24%) + 10%), var(--ui-segment-surface))`; }
+  function optionColors(color: string) { return `--ui-segment-text:color-mix(in srgb, ${color} var(--app-filter-text-share, 70%), var(--karatala-color-neutral));--karatala-color-on-neutral:${color};--karatala-color-muted:${color};--karatala-color-on-accent:${color};--ui-segment-active:color-mix(in srgb, ${color} var(--app-filter-fill-share, 24%), var(--karatala-color-neutral));--ui-segment-active-hover:color-mix(in srgb, ${color} calc(var(--app-filter-fill-share, 24%) + 10%), var(--karatala-color-neutral))`; }
   const chapters = [{ time: "01:26", title: "Chapter that was played" }, { time: "06:52", title: "Current chapter", current: true }, { time: "09:54", title: "Next chapter with a longer title that wraps to a second line in a narrow column" }];
 </script>
 
-<div class="app-shell theme-case matrix-case shravanam-samples" style:--ui-canvas="var(--karatala-color-background)" style:--ui-font-heading="14px" data-appearance="rachana-dark" use:themePalette={{ variant: "rachana", colors, mode, roles: !own }} use:matrixFrame={next => { states = next; }}>
+<div class="app-shell theme-case matrix-case shravanam-samples" style:--ui-font-heading="14px" data-appearance="rachana-dark" style:--app-filter-text-share={filterShares.text} style:--app-filter-fill-share={filterShares.fill} use:themePalette={{ variant: "rachana", palette }} use:matrixFrame={next => { states = next; }}>
   {#snippet stripRow(off: boolean)}<UiSegmentedGroup label="Pages" class="is-compact" hover="color">{#each pages as item (item.value)}<UiSegmentedButton size={26} label={item.label} path={item.icon} labelMode="icons" active={states.on && page === item.value} disabled={off} onclick={() => { page = item.value; }} />{/each}</UiSegmentedGroup>{/snippet}
   <section class="matrix-row" data-row="strip" aria-label="Page strip">{@render stripRow(states.disabled)}<StateSamples controls={stripRow} /></section>
   {#snippet headerRow(off: boolean)}<UiButton label="Open recording" variant="icon" filled path={icons.folder} disabled={off} /><UiButton label="Open in Browser" variant="icon" filled path={icons.globe} disabled={off} /><span class="player-status">105 MB <UiButton label="Description" variant="icon" path={icons.text} disabled={off} /><UiButton label="Chapters" variant="icon" path={icons.library} disabled={off} /></span><UiSegmentedGroup label="Playback mode" class="is-compact" hover="color"><UiSegmentedButton label="Listen" path={icons.volume} labelMode="icons" active={states.on && listen} disabled={off} onclick={() => { listen = true; }} /><UiSegmentedButton label="Watch" path={icons.video} labelMode="icons" active={states.on && !listen} disabled={off} onclick={() => { listen = false; }} /></UiSegmentedGroup>{/snippet}
@@ -92,13 +85,13 @@
   .marker-filter { overflow-x: auto; padding-top: 2px; margin-top: -2px; }
   .chapters { display: grid !important; gap: 4px; }
   /* A chapter is a list row with the surface of a marker card, not a button: it does not rise, and hover changes only its background (user decision 2026-12-22). */
-  .chapter-row :global(.chapter-item) { gap: 8px; width: 100%; min-height: 30px; padding: 4px 6px; border-radius: 4px; background: var(--ui-subtle-surface); }
+  .chapter-row :global(.chapter-item) { gap: 8px; width: 100%; min-height: 30px; padding: 4px 6px; border-radius: 4px; background: var(--karatala-color-surface); }
   .chapter-row :global(.chapter-item:is(:hover, :active):not(:disabled)) { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--karatala-color-text) 12%, transparent); }
   .chapter-row :global(.chapter-item[aria-current="true"]) { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
   .chapter-row :global(.chapter-item[aria-current="true"]:is(:hover, :active):not(:disabled)) { box-shadow: none; background: var(--karatala-color-accent-hover); }
   .chapter-row :global(.chapter-item[aria-current="true"]:active:not(:disabled)) { background: var(--karatala-color-accent-pressed); }
   /* Every time badge has the surface and text of an ordinary button. Two sizes: medium (20 px) in chapter rows and marker cards, small in recording cards (user decisions 2026-12-22). */
-  .chapter-time, .facts { color: var(--karatala-button-text); background: var(--karatala-button-surface); font-variant-numeric: tabular-nums; }
+  .chapter-time, .facts { color: var(--karatala-color-on-neutral); background: var(--karatala-color-neutral); font-variant-numeric: tabular-nums; }
   .chapter-time { box-sizing: border-box; flex: 0 0 auto; height: 20px; padding: 0 5px; border-radius: 4px; line-height: 20px; }
   .banners { display: grid !important; gap: 6px; }
   /* Library cards: the same rules as Shravanam RecordingCard.svelte and the collection stack. */
@@ -106,33 +99,33 @@
   .collection-stack { position: relative; isolation: isolate; min-width: 0; }
   .collection-stack:has(.stack-count) { padding: 0 12px 12px 0; }
   .collection-stack:has(.stack-count)::before, .collection-stack:has(.stack-count)::after { content: ""; position: absolute; z-index: -1; border-radius: 12px; }
-  .collection-stack:has(.stack-count)::before { inset: 12px 0 0 12px; background: color-mix(in srgb, var(--ui-accent) 30%, var(--ui-canvas)); }
-  .collection-stack:has(.stack-count)::after { inset: 6px; background: color-mix(in srgb, var(--ui-accent) 55%, var(--ui-canvas)); }
+  .collection-stack:has(.stack-count)::before { inset: 12px 0 0 12px; background: color-mix(in srgb, var(--karatala-color-focus) 30%, var(--karatala-color-background)); }
+  .collection-stack:has(.stack-count)::after { inset: 6px; background: color-mix(in srgb, var(--karatala-color-focus) 55%, var(--karatala-color-background)); }
   /* The count sits inside the front card, centered under the 28 px menu button: 12 px of the stack and 8 px of the card padding, the same gap below and at the right. The text of the card keeps clear of it. */
   .stack-count { position: absolute; z-index: 2; inset-block-end: 20px; inset-inline-end: 20px; display: flex; }
   .collection-stack:has(.stack-count) .recording-card > :is(h3, .card-meta) { padding-inline-end: 34px; }
   .stack-count :global(.ui-button) { min-width: 28px; height: 24px; padding: 0 3px; border-radius: 12px; font-size: var(--ui-font-small); font-weight: 700; font-variant-numeric: tabular-nums; }
   /* The Rachana subtle surface is a transparent white, so the card has the page color under it: the stack behind must not show through. */
-  .recording-card { display: grid; gap: 4px; padding: 8px; border-radius: 12px; background: linear-gradient(var(--ui-subtle-surface), var(--ui-subtle-surface)) var(--ui-canvas); }
+  .recording-card { display: grid; gap: 4px; padding: 8px; border-radius: 12px; background: linear-gradient(var(--karatala-color-surface), var(--karatala-color-surface)) var(--karatala-color-background); }
   .card-overview { display: grid; grid-template-columns: minmax(0, 96px) minmax(0, 1fr) auto; gap: 3px 6px; align-items: start; }
   .artwork { grid-area: 1 / 1 / span 2; aspect-ratio: 16 / 9; border-radius: 8px; background: linear-gradient(135deg, #6d3b1f, #d9a441 55%, #2b4c7e); }
   .recording-info { grid-area: 1 / 2; display: grid; align-content: start; gap: 2px; min-width: 0; }
   .resources { display: flex; gap: 0 2px; }
   .recording-actions { grid-area: 1 / 3; display: flex; align-items: center; gap: 2px; }
   .facts { justify-self: start; padding: 1px 7px; border-radius: 10px; font-size: var(--ui-font-small); white-space: nowrap; }
-  .meta-row { grid-area: 2 / 2 / auto / -1; display: flex; gap: 0 8px; color: var(--ui-text-muted); }
+  .meta-row { grid-area: 2 / 2 / auto / -1; display: flex; gap: 0 8px; color: var(--karatala-color-muted); }
   .listened { margin-inline-start: auto; }
   .recording-card h3 { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: var(--ui-font-heading); line-height: 1.35; font-weight: 600; }
-  .card-meta { color: var(--ui-text-muted); }
+  .card-meta { color: var(--karatala-color-muted); }
   .player-row, .player-row :global(.state-controls) { justify-content: space-between; }
   .chapters :global(.state-controls) { display: grid; gap: 4px; }
-  .player-status { display: inline-flex; align-items: center; gap: 2px; color: var(--ui-text-muted); }
+  .player-status { display: inline-flex; align-items: center; gap: 2px; color: var(--karatala-color-muted); }
   .transport { display: inline-flex; align-items: center; gap: 10px; }
-  .speed, .time { color: var(--ui-text-muted); }
+  .speed, .time { color: var(--karatala-color-muted); }
   [data-row="position"] :global(.ui-position-slider), [data-row="position"] > :global(:not(.time, .state-samples)), [data-row="position"] :global(.state-controls > :not(.time)) { flex: 1; }
-  .marker-tools-filter { flex: 1; text-align: center; color: var(--ui-text-muted); }
+  .marker-tools-filter { flex: 1; text-align: center; color: var(--karatala-color-muted); }
   .marker-cards { display: grid !important; gap: 4px; }
-  .marker-cards article { display: flex; align-items: center; gap: 8px; min-height: 30px; padding-inline-start: 6px; border-radius: 4px; background: linear-gradient(to right, var(--marker-color) 3px, var(--ui-subtle-surface) 3px); }
+  .marker-cards article { display: flex; align-items: center; gap: 8px; min-height: 30px; padding-inline-start: 6px; border-radius: 4px; background: linear-gradient(to right, var(--marker-color) 3px, var(--karatala-color-surface) 3px); }
   .banners aside { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px; padding: 6px; border-radius: 7px; }
   .banners p { margin: 0; }
   .status-samples span { padding: 4px 8px; border-radius: 4px; }

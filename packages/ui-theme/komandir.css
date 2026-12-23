@@ -1,4 +1,4 @@
-/* KoMandir maps its --theme-* palette to the shared roles. @karatala/ui components read only the roles. Radii follow the KoMandir corner radius setting (--ui-corner-radius). MiniPopup uses surface; Dropdown uses raised. */
+/* KoMandir sizes and the colors that only KoMandir has: table, tabs and editor. All other colors are the shared tokens (app-theme applyThemePalette). Radii follow the KoMandir corner radius setting (--ui-corner-radius). */
 :root[data-karatala-theme="komandir"] {
   --karatala-radius-control: var(--ui-corner-radius, 6px);
   --karatala-radius-field: var(--ui-corner-radius, 6px);
@@ -6,22 +6,6 @@
   --karatala-radius-menu: var(--ui-corner-radius, 6px);
   --karatala-radius-option: 2px;
   --karatala-radius-mark: min(3px, var(--ui-corner-radius, 6px));
-  --karatala-color-background: var(--theme-workbench-background);
-  --karatala-color-control: var(--theme-workbench-raised);
-  --karatala-color-control-hover: var(--theme-workbench-hover);
-  --karatala-color-field: var(--theme-workbench-input);
-  --karatala-color-surface: var(--theme-workbench-surface);
-  --karatala-color-popup: var(--theme-workbench-surface);
-  --karatala-color-popup-field: color-mix(in srgb, var(--theme-workbench-surface), var(--theme-workbench-foreground) 24%);
-  --karatala-color-text: var(--theme-workbench-foreground);
-  --karatala-color-field-text: var(--theme-workbench-foreground);
-  --karatala-color-popup-text: var(--theme-workbench-foreground);
-  --karatala-color-muted: var(--theme-workbench-muted);
-  --karatala-color-accent: var(--theme-workbench-accent);
-  --karatala-color-on-accent: var(--theme-workbench-background);
-  --karatala-color-focus: var(--theme-workbench-accent);
-  --karatala-color-selection: var(--theme-list-selection-background);
-  --karatala-color-on-selection: var(--theme-list-selection-foreground);
   --karatala-color-table: var(--theme-list-background);
   --karatala-color-table-text: var(--theme-list-foreground);
   --karatala-color-table-header: var(--theme-list-header-background);
@@ -32,10 +16,6 @@
   --karatala-color-tab: var(--theme-tabs-background);
   --karatala-color-tab-text: var(--theme-tabs-foreground);
   --karatala-color-editor: var(--theme-editor-background);
-  --karatala-color-segment: var(--theme-workbench-raised);
-  --karatala-color-segment-hover: var(--theme-workbench-hover);
-  --karatala-color-segment-active: var(--theme-workbench-accent);
-  --karatala-color-segment-active-hover: color-mix(in srgb, var(--theme-workbench-accent), white 12%);
   --karatala-glow-strength: 1.8;
   --karatala-font-weight-normal: 400;
   --karatala-font-weight-strong: 600;

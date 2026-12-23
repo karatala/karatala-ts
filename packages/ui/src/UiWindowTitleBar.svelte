@@ -52,5 +52,5 @@
   /* Header buttons are icons without a surface: transparent in every state, no rise, and they glow on mouse hover. The close cross is red. */
   .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button), .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active, :focus)) { background: transparent; box-shadow: none; transform: none; }
   .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled)) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
-  .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button.window-heading-close) { color: var(--ui-close, var(--delete, #ff3b36)); }
+  .window-heading :global(.ui-icon-button.ui-icon-button.ui-icon-button.window-heading-close) { color: var(--karatala-color-danger); }
 </style>

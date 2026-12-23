@@ -18,6 +18,6 @@
   /* Colors follow the Rachana and Shravanam checkbox button: unchecked, the button keeps its own fill and the empty mark is a dim square in the text color (45%); checked, the button takes the accent fill and the mark becomes a white square with an accent check. */
   /* The empty mark has no glyph, so it keeps the button text color: setting a transparent color here would make currentColor transparent and hide the square. */
   :global(.ui-check-button.ui-button.ui-button.ui-button .ui-check-mark:not(.checked)) { color: inherit; background: color-mix(in srgb, currentColor 45%, transparent); }
-  :global(.ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"]:not(:disabled)) { color: var(--karatala-color-on-accent, #fff); background: var(--karatala-color-accent); }
-  :global(.ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"] .ui-check-mark.checked) { color: var(--karatala-color-accent); background: var(--karatala-color-on-accent, #fff); }
+  :global(.ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"]:not(:disabled)) { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
+  :global(.ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"] .ui-check-mark.checked) { color: var(--karatala-color-accent); background: var(--karatala-color-on-accent); }
 </style>

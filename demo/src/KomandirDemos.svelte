@@ -87,7 +87,7 @@ import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
   {:else if name==="UiNumberStepper"}<UiNumberStepper label="Size" min={0} max={100} suffix="%" {disabled} value={stepperValue} onchange={next=>{stepperValue=next; status=`Size ${next}%`;}} /><UiNumberStepper label="Opacity" min={0} max={1} step={0.05} allowFractionalInput decimalPlaces={2} {disabled} value={0.5} />
   
 {:else if name==="UiLoading"}<UiLoading label="UiLoading sample" /><span>Inline <UiLoading label="UiLoading inline" size={14} inline /> dots <UiLoading label="UiLoading dots" size={14} inline tone="muted" kind="dots" /></span>
-{:else if name==="UiResizeHandle"}<div style="display:flex;height:80px"><div style:width={width+"px"} style="background:var(--karatala-color-control,#333)">Panel {width}px</div><UiResizeHandle label="Resize panel" value={width} minimum={80} maximum={320} onchange={(next)=>width=next} onreset={()=>width=180} /><div style="flex:1"></div></div><div style="display:flex;height:80px"><div style:width={width+"px"}>With grip</div><UiResizeHandle label="Resize panel with grip" grip value={width} minimum={80} maximum={320} onchange={(next)=>width=next} /></div>
+{:else if name==="UiResizeHandle"}<div style="display:flex;height:80px"><div style:width={width+"px"} style="background:var(--karatala-color-neutral)">Panel {width}px</div><UiResizeHandle label="Resize panel" value={width} minimum={80} maximum={320} onchange={(next)=>width=next} onreset={()=>width=180} /><div style="flex:1"></div></div><div style="display:flex;height:80px"><div style:width={width+"px"}>With grip</div><UiResizeHandle label="Resize panel with grip" grip value={width} minimum={80} maximum={320} onchange={(next)=>width=next} /></div>
 {:else if name==="UiHotkeyEditor"}<UiHotkeyEditor label="Save" bindings={saveShortcuts} defaults={[{ctrl:true,key:"s"}]} {disabled} onchange={next=>{saveShortcuts=next;status="Save: "+next.length+" shortcut(s)";}} /><span class="status">{status}</span>
   {:else if name==="UiKeycap"}<UiKeycap text="Ctrl" pulsing={keycapPulsing} /><UiKeycap text="Enter" tone="gray" /><UiKeycap text="Esc" tone="red" /><UiKeycap text="Ctrl" large pulsing={keycapPulsing} /><UiKeycap text="F5" tone="red" large /><UiSwitch label="Animate" checked={keycapPulsing} onChange={next => keycapPulsing = next} />
   {:else if name==="UiHotkeyHint"}<UiHotkeyHint bindings={[{ctrl:true,key:"s"},{meta:true,key:"s"}]} />
@@ -124,10 +124,10 @@ import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
   <UiTooltip {bindings} {defaults} commands={["sample.save"]} ready={true} validate={()=>""} onAssign={async(command,shortcuts)=>{bindings={...bindings,[command]:shortcuts};status="Shortcut assigned";}} />
 </div>
 <style>
-  .preview-host { min-height:100vh; padding:18px; font:var(--ui-font-normal) var(--ui-font-family); color:var(--theme-workbench-foreground); background:var(--theme-workbench-background); }
+  .preview-host { min-height:100vh; padding:18px; font:var(--ui-font-normal) var(--ui-font-family); color:var(--karatala-color-text); background:var(--karatala-color-background); }
   .preview-tools { margin-bottom:18px; }
   .sample { display:flex; flex-wrap:wrap; align-items:center; gap:10px; min-height:40px; }
-  .demo-status { display:block; block-size:3em; margin-top:22px; color:var(--theme-workbench-muted); overflow:auto; }
+  .demo-status { display:block; block-size:3em; margin-top:22px; color:var(--karatala-color-muted); overflow:auto; }
   /* KoMandir draws menu separators with a faint border color. */
   :global(:root) { --chrome-border: color-mix(in srgb, var(--theme-workbench-border) 45%, transparent); }
   .title-stage { width:100%; }
@@ -138,5 +138,5 @@ import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
   .tab-toggle { display:flex; align-items:center; gap:6px; margin-top:10px; }
   .demo-window-content { display:flex; flex-direction:column; align-items:start; height:100%; padding:12px; gap:12px; }
   .window-actions { display:flex; justify-content:end; gap:8px; align-self:stretch; margin-top:auto; }
-  :global(.demo-overlay) { position:fixed; z-index:2000; inset:40px 20px auto; padding:18px; background:var(--theme-workbench-raised); color:var(--theme-workbench-foreground); border-radius:6px; display:flex; flex-direction:column; align-items:start; gap:12px; }
+  :global(.demo-overlay) { position:fixed; z-index:2000; inset:40px 20px auto; padding:18px; background:var(--karatala-color-neutral); color:var(--karatala-color-text); border-radius:6px; display:flex; flex-direction:column; align-items:start; gap:12px; }
 </style>

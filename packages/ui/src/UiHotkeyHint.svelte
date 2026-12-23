@@ -34,8 +34,8 @@
 <style>
   .shortcut-hint { display: inline-grid; gap: 6px; min-width: 0; max-width: 100%; padding-bottom: 4px; font-size: var(--ui-font-small, 11px); }
   .shortcut-group { display: grid; gap: 3px; min-width: 0; }
-  .shortcut-label { color: var(--ui-text-muted, var(--karatala-color-muted)); line-height: 1.35; }
+  .shortcut-label { color: var(--karatala-color-muted); line-height: 1.35; }
   .shortcut-alternatives { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; }
   .shortcut-chord { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px 2px; max-width: 100%; }
-  .shortcut-separator { color: var(--ui-text-muted, var(--karatala-color-muted)); }
+  .shortcut-separator { color: var(--karatala-color-muted); }
 </style>

@@ -3,8 +3,8 @@
   padding: 3px;
   border-radius: 4px;
 }
-[data-appearance] .ui-combo-options.is-list { color: var(--ui-text, var(--karatala-color-text)); background: var(--ui-field-surface, var(--ui-control-surface, var(--karatala-color-control))); }
-[data-appearance] .ui-combo-options.is-list.is-toolbar { background: var(--ui-segment-surface, var(--karatala-color-segment)); }
+[data-appearance] .ui-combo-options.is-list { color: var(--karatala-color-text); background: var(--karatala-color-field); }
+[data-appearance] .ui-combo-options.is-list.is-toolbar { background: var(--karatala-color-neutral); }
 [data-appearance] .shell-menu.ui-action-menu {
   display: grid;
   gap: 0;
@@ -31,13 +31,13 @@
 }
 [data-appearance] .ui-combo-options.is-list .ui-combo-option-content { white-space: normal; overflow-wrap: anywhere; }
 [data-appearance] .ui-combo-options.is-list .ui-combo-option-content > span { min-width: 0; }
-[data-appearance] .ui-combo-options.is-list .ui-combo-option.is-current { color: var(--ui-on-accent, var(--karatala-color-on-accent)); background: var(--ui-segment-active, var(--karatala-color-segment-active)); }
+[data-appearance] .ui-combo-options.is-list .ui-combo-option.is-current { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
 [data-appearance] :is(.ui-combo-options.is-list .ui-combo-option:not(.is-current), .shell-menu.ui-action-menu > .ui-button):is(.is-selected, :focus-visible):not(:disabled) {
-  color: var(--ui-control-hover-text);
-  background: var(--ui-segment-hover, var(--karatala-color-segment-hover));
+  color: var(--karatala-color-on-neutral);
+  background: var(--karatala-color-neutral-hover);
 }
 [data-appearance] :is(.ui-combo-options.is-list .ui-combo-option, .shell-menu.ui-action-menu > .ui-button):disabled { opacity: .42; }
 [data-appearance] :is(.ui-combo-options.is-list .ui-combo-option:not(.is-current), .shell-menu.ui-action-menu > .ui-button):hover:where([data-ui-hover="true"] *):not(:disabled) {
-  color: var(--ui-control-hover-text);
-  background: var(--ui-segment-hover, var(--karatala-color-segment-hover));
+  color: var(--karatala-color-on-neutral);
+  background: var(--karatala-color-neutral-hover);
 }

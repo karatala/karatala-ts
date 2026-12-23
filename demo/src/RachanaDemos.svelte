@@ -114,19 +114,19 @@
   <UiTooltip delayMs={350} />
 </div>
 <style>
-  .preview-host { display:block; min-height:100vh; padding:18px; font:12px Tahoma,"Segoe UI",sans-serif; color:var(--ui-text); background:var(--ui-surface); }
+  .preview-host { display:block; min-height:100vh; padding:18px; font:12px Tahoma,"Segoe UI",sans-serif; color:var(--karatala-color-text); background:var(--karatala-color-background); }
   .preview-tools { margin-bottom:18px; }
   .sample { display:flex; align-items:center; flex-wrap:wrap; gap:10px; min-height:40px; }
   .sample :global(.ui-select),.sample :global(.ui-text-input) { max-width:260px; }
-  .demo-status { display:block; block-size:3em; overflow:auto; margin-top:22px; color:var(--ui-text-muted); }
+  .demo-status { display:block; block-size:3em; overflow:auto; margin-top:22px; color:var(--karatala-color-muted); }
   .favorite-stage { display:flex; align-items:center; gap:10px; }
   .toolbar-stage { position:relative; width:100%; min-height:100px; }
-  .resize-stage { display:flex; min-height:50px; justify-content:space-between; background:var(--ui-control-surface); padding:8px; }
+  .resize-stage { display:flex; min-height:50px; justify-content:space-between; background:var(--karatala-color-neutral); padding:8px; }
   .loading-variants { display:flex; flex-wrap:wrap; align-items:center; gap:16px; }
   .field-variants { display:grid; gap:12px; width:min(320px, 100%); }
   .parameter-tile-stage { width:48px; height:30px; margin:40px 0 0 40px; }
   .parameter-tile-stage.is-wide { width:96px; }
   .swipe-stage { width: min(100%, 320px); }
-  .swipe-card { display: flex; align-items: center; gap: 8px; padding: 12px; background: var(--ui-control-surface); }
+  .swipe-card { display: flex; align-items: center; gap: 8px; padding: 12px; background: var(--karatala-color-neutral); }
   .swipe-card span { min-width: 0; }
 </style>

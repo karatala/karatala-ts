@@ -22,8 +22,8 @@
   .ui-segmented-group.ui-segmented-group { overflow: visible; }
   /* Without a gap the buttons cover the whole group, so a group surface would only show as a light ring at the rounded corners. Primary groups keep it: their buttons have no fill of their own. */
   .ui-segmented-group.ui-segmented-group:not(.is-primary, [style*="gap"]) { background: transparent; }
-  .ui-segmented-group.is-plain { --ui-segment-group-surface: transparent; --ui-segment-surface: transparent; --ui-segment-hover: transparent; --ui-segment-active: transparent; --ui-segment-active-hover: transparent; --ui-segment-text: var(--ui-text-muted); --ui-on-accent: var(--ui-accent); --karatala-color-on-accent: var(--ui-accent); --ui-control-hover-text: var(--ui-accent); --ui-focus-line: var(--ui-accent); }
-  .ui-segmented-group.is-primary { --ui-segment-group-surface: var(--ui-primary-fill); --ui-segment-text: var(--ui-on-accent); --ui-segment-hover: var(--ui-primary-hover-fill); --ui-control-hover-text: var(--ui-on-accent); }
+  .ui-segmented-group.is-plain { --ui-segment-group-surface: transparent; --ui-segment-surface: transparent; --ui-segment-hover: transparent; --ui-segment-active: transparent; --ui-segment-active-hover: transparent; --ui-segment-text: var(--karatala-color-muted); --karatala-color-on-accent: var(--karatala-color-focus); --karatala-color-on-neutral: var(--karatala-color-focus); --ui-focus-line: var(--karatala-color-focus); }
+  .ui-segmented-group.is-primary { --ui-segment-group-surface: var(--karatala-color-accent); --ui-segment-text: var(--karatala-color-on-accent); --ui-segment-hover: var(--karatala-color-accent-hover); --karatala-color-on-neutral: var(--karatala-color-on-accent); }
   .ui-segmented-group > :global(*) { flex: 0 0 auto; }
   /* hover="color": the hovered segment keeps its place and only changes its surface (Shravanam). The default "lift" uses the shared button rise with its edge. */
   :global(.ui-segmented-control.is-hover-color .ui-button.ui-button.ui-button:not(:disabled)) { transform: none; translate: none; box-shadow: none; }
