@@ -13,7 +13,7 @@ Svelte 5, @karatala/ui and @karatala/karatala-ts are peers: the application list
 
 ## Host boundary
 
-UiIcon toolbars can pass `size` (20 to 64 pixels) and `iconSize` (12 to 48 pixels) to UiButton and UiSegmentedButton. Omit both for the original sizes. UiHelp also accepts an explicit icon path and the same optional sizes; its default question mark is unchanged.
+UiIcon toolbars can pass `size` (20 to 64 pixels) and `iconSize` (12 to 48 pixels) to UiButton and UiSegmentedButton. Omit both for the original sizes. UiHelp is a thin wrapper over the shared UiHelpButton with one icon and one size.
 
 UiSegmentedGroup accepts `appearance="plain"` for a toolbar without button or group backgrounds. Selected segments, hover and keyboard focus use the accent color. Omit the prop for the original filled segment appearance. Geometry, labels, disabled state and callbacks do not change.
 

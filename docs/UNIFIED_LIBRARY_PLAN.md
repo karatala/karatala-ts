@@ -101,7 +101,8 @@ For each one, first show the user where it is used and what replaces it. Remove 
 
 - [ ] ui-rachana components read the --karatala-* roles directly. Move each rule from packages/ui-rachana/styles/legacy.css into its component, then remove the --ui-* bridge and legacy.css.
 - ✅ UiKeycap and UiHotkeyHint (2026-12-22): one implementation in @karatala/ui, the ui-rachana files only keep the names.
-- ✅ UiCheckButton and UiCheckboxButton (2026-12-23): one implementation, UiCheckButton in @karatala/ui, with mixed, compact, dense, fill, an icon and the table form. UiCheckboxButton keeps only the Rachana name and defaults (centered caption, full width). [ ] Next: UiHelp and UiHelpButton, then the segmented controls.
+- ✅ UiCheckButton and UiCheckboxButton (2026-12-23): one implementation, UiCheckButton in @karatala/ui, with mixed, compact, dense, fill, an icon and the table form. UiCheckboxButton keeps only the Rachana name and defaults (centered caption, full width).
+- ✅ UiHelp and UiHelpButton (2026-12-23): one implementation, UiHelpButton in @karatala/ui, with a plain message or titled sections. The icon is muted and takes the text color on hover in every app. UiHelp keeps only the Rachana name. [ ] Next: the segmented controls.
 - [ ] Merge the remaining pairs from ui-rachana and @karatala/ui into one shared component each, by the answers in docs/ui-decisions.json (for example SegmentedControl, NumberStepper, Select and Dropdown). Ask the user only where the file has no answer.
 - [ ] Move the applications to the shared components one at a time: Shravanam, then Rachana, then KoMandir and Haribol, with the user's delivery decision for each pin.
 

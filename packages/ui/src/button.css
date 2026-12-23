@@ -86,9 +86,6 @@
 /* An icon button without a surface (ghost, or the popup close cross) never gets a background: not on hover, press, pressed state or focus. On mouse hover or keyboard focus its icon glows in the icon color instead; the filter is on the button because masked icons would cut off their own glow. */
 .ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .mini-popup-close), .ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .mini-popup-close):is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active, :focus, [aria-pressed="true"], [aria-expanded="true"], [aria-checked="true"], .active) { background: transparent; }
 .ui-button.ui-icon-button.ui-icon-button:is(.ui-icon-button-ghost, .ui-button-ghost, .is-close, .mini-popup-close):not(.ui-tool-grid *):is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :focus-visible):not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
-.ui-button.ui-icon-button.ui-help-button,
-.ui-button.ui-icon-button.ui-help-button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) { background: transparent; }
-.ui-help-button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) { color: var(--karatala-color-accent); }
 
 
 .ui-button-ghost,
