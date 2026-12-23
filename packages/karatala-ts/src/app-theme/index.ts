@@ -1,29 +1,28 @@
 export { mixThemeColors } from "./mix-colors";
+import type { AppThemePalette } from "./theme-tokens";
 export { THEME_COLORS, applyThemePalette, completeThemeTokens, setThemeTokens, type AppThemePalette, type ThemeTokenColors } from "./theme-tokens";
 
-/** The theme choice of every application: its own theme, the shared dark and light themes, or Auto (light when the system is light, otherwise the own theme). */
-export type AppThemeChoice = "system" | "own" | "dark" | "light";
-export type AppThemeName = "own" | "dark" | "light";
+/** The theme choice of every application: one of the shared themes, or Auto (light when the system is light, otherwise the theme that belongs to the application). */
+export type AppThemeChoice = "system" | AppThemePalette;
 export type AppThemeMode = "dark" | "light";
-export const APP_THEME_CHOICES: readonly AppThemeChoice[] = ["system", "own", "dark", "light"];
+export const APP_THEME_CHOICES: readonly AppThemeChoice[] = ["system", "komandir", "rachana", "shravanam", "dark", "light"];
 
 export function parseAppThemeChoice(value: unknown): AppThemeChoice | undefined {
   return APP_THEME_CHOICES.includes(value as AppThemeChoice) ? value as AppThemeChoice : undefined;
 }
 
-/** Auto gives the light theme when the system is light, otherwise the own theme. */
-export function resolveAppTheme(choice: AppThemeChoice, systemLight: boolean): AppThemeName {
-  return choice === "system" ? systemLight ? "light" : "own" : choice;
+/** Auto gives the light theme when the system is light, otherwise ownPalette, the theme that belongs to the application. */
+export function resolveAppTheme(choice: AppThemeChoice, systemLight: boolean, ownPalette: AppThemePalette): AppThemePalette {
+  return choice === "system" ? systemLight ? "light" : ownPalette : choice;
 }
 
-export function appThemeMode(name: AppThemeName, ownMode: AppThemeMode = "dark"): AppThemeMode {
-  return name === "own" ? ownMode : name;
+export function appThemeMode(palette: AppThemePalette): AppThemeMode {
+  return palette === "light" ? "light" : "dark";
 }
 
-/** Visible name of a choice. ownName is the application theme name, for example "Shravanam". */
-export function appThemeLabel(choice: AppThemeChoice, ownName: string, russian: boolean): string {
-  if (choice === "own") return ownName;
-  const labels: Record<Exclude<AppThemeChoice, "own">, [string, string]> = { system: ["Auto", "Авто"], dark: ["Dark", "Тёмная"], light: ["Light", "Светлая"] };
+/** Visible name of a choice. */
+export function appThemeLabel(choice: AppThemeChoice, russian: boolean): string {
+  const labels: Record<AppThemeChoice, [string, string]> = { system: ["Auto", "Авто"], komandir: ["KoMandir", "KoMandir"], rachana: ["Rachana", "Rachana"], shravanam: ["Shravanam", "Shravanam"], dark: ["Dark", "Тёмная"], light: ["Light", "Светлая"] };
   return labels[choice][russian ? 1 : 0];
 }
 

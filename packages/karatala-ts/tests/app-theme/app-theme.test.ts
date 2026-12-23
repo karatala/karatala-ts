@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { THEME_COLORS, appThemeLabel, appThemeMode, completeThemeTokens, mixThemeColors, parseAppThemeChoice, resolveAppTheme } from "../../src/app-theme/index.ts";
+import { APP_THEME_CHOICES, THEME_COLORS, appThemeLabel, appThemeMode, completeThemeTokens, mixThemeColors, parseAppThemeChoice, resolveAppTheme } from "../../src/app-theme/index.ts";
 
 describe("app theme", () => {
   test("every theme has the same tokens with full hex colors", () => {
@@ -23,18 +23,19 @@ describe("app theme", () => {
     expect(() => mixThemeColors("red", "#ffffff", 50)).toThrow('Theme color "red" is not a 6-digit hex color');
   });
   test("Auto follows the system", () => {
-    expect(resolveAppTheme("system", true)).toBe("light");
-    expect(resolveAppTheme("system", false)).toBe("own");
-    expect(resolveAppTheme("dark", true)).toBe("dark");
-    expect(appThemeMode("own", "dark")).toBe("dark");
+    expect(resolveAppTheme("system", true, "rachana")).toBe("light");
+    expect(resolveAppTheme("system", false, "rachana")).toBe("rachana");
+    expect(resolveAppTheme("dark", true, "rachana")).toBe("dark");
+    expect(appThemeMode("shravanam")).toBe("dark");
     expect(appThemeMode("light")).toBe("light");
   });
   test("checks stored values", () => {
     expect(parseAppThemeChoice("light")).toBe("light");
     expect(parseAppThemeChoice("blue")).toBeUndefined();
+    expect(APP_THEME_CHOICES.filter(choice => choice !== "system").sort()).toEqual(Object.keys(THEME_COLORS).sort() as typeof APP_THEME_CHOICES[number][]);
   });
   test("labels", () => {
-    expect(appThemeLabel("own", "Shravanam", true)).toBe("Shravanam");
-    expect(appThemeLabel("light", "Shravanam", true)).toBe("Светлая");
+    expect(appThemeLabel("shravanam", true)).toBe("Shravanam");
+    expect(appThemeLabel("light", true)).toBe("Светлая");
   });
 });
