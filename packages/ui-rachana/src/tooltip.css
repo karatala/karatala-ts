@@ -1,0 +1,10 @@
+/* UiTooltip surface and the UiHelp text. */
+.ui-tooltip { z-index: 150; display: grid; gap: 8px; min-width: 0; max-width: 280px; padding: 6px 8px; color: var(--karatala-color-text); background: var(--karatala-color-popup); border: none; border-radius: 3px; box-shadow: 0 3px 12px rgb(0 0 0 / 35%); font: 12px/1.35 Tahoma, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+.ui-tooltip .tooltip-caption { min-width: 0; white-space: pre-line; }
+.ui-tooltip .tooltip-shortcut-controls { display: grid; min-width: 0; gap: 8px; }
+.ui-tooltip .tooltip-shortcut-controls > div { display: grid; min-width: 0; gap: 3px; }
+.ui-tooltip .tooltip-shortcut-controls small { font-size: 10px; }
+.ui-tooltip.is-help { white-space: normal; line-height: 1.5; padding: 14px 16px; font-size: 13px; }
+.ui-tooltip.is-help section + section { margin-top: 12px; }
+.ui-tooltip.is-help strong { display: block; color: var(--karatala-color-text); }
+.ui-tooltip.is-help p { margin: 4px 0 0; }

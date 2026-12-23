@@ -9,7 +9,7 @@ import UiSelect from "@karatala/ui-rachana/UiSelect.svelte";
 import "@karatala/ui-rachana/styles.css";
 ```
 
-Svelte 5, @karatala/ui and @karatala/karatala-ts are peers: the application lists all three in its own dependencies, so it has only one copy of each. @karatala/karatala-ts/dom-input supplies the shared pointer helper. There is no Bun/native runtime or install hook. The consumer compiles source and supplies the existing theme roles. styles.css is an opt-in bundle of existing UI selectors/tokens in original cascade order; it does not import music layout, audio or application services. Retain existing application theme styles while reconnecting consumers, then remove duplicates as a separate style-owner change.
+Svelte 5, @karatala/ui and @karatala/karatala-ts are peers: the application lists all three in its own dependencies, so it has only one copy of each. @karatala/karatala-ts/dom-input supplies the shared pointer helper. There is no Bun/native runtime or install hook. The consumer compiles source and supplies the existing theme roles. styles.css imports the Rachana look of all components in cascade order. An application that needs only some of them can import their files instead, for example @karatala/ui-rachana/value-control.css. Do not keep a second copy of these rules in the application.
 
 ## Host boundary
 
@@ -69,7 +69,7 @@ UiTooltip measures intrinsic content width within its existing caption/help limi
 
 ## Source and status
 
-See ../../docs/ui-provenance.json for every component path, source revision, hash and adaptation status. Source: karatala/Komprohit at 02e63ce9827dc1d267e1a13758901f83da87f72a. Helpers come from src/frontend/ui. UI styling is selected from src/themes/base.css imports in their original order; selectors and declarations are retained in styles/legacy.css. UI fragments that own notation, projects, MIDI or playback remain in Rachana.
+See ../../docs/ui-provenance.json for every component path, source revision, hash and adaptation status. Source: karatala/Komprohit at 02e63ce9827dc1d267e1a13758901f83da87f72a. Helpers come from src/frontend/ui. UI styling is selected from src/themes/base.css imports in their original order; the rules that belong to a component are now next to it in src/*.css. UI fragments that own notation, projects, MIDI or playback remain in Rachana.
 
 - ✅ Extracted 32 Rachana-derived components and their local dependencies; added UiColorPicker over the common KoMandir core.
 - ✅ Shared demo type/Svelte check and browser mounting completed; representative interactions recorded in ../../docs/UI_TRANSFER_STATUS.md.

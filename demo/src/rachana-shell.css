@@ -1,0 +1,9 @@
+/* The frame of a Rachana preview: the application font and the sizes that its palette reads. */
+.app-shell[data-appearance="rachana-dark"] {
+  --palette-control-gap: 3px;
+  --resize-highlight: #69a9ff;
+  display: grid;
+  font-family: Tahoma, "Segoe UI", sans-serif;
+  font-size: 12px;
+  background: #171920;
+}

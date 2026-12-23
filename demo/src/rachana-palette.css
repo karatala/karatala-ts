@@ -1,0 +1,45 @@
+/* Sample of the notation palette of the Rachana application. The demo keeps its own copy, because these rules belong to the application. */
+[data-appearance="rachana-dark"] .ui-segmented-control:not(:where(.command-palette *)) .ui-button.ui-segmented-button.is-icon:not(:disabled) :is(svg, .ui-raster-icon) { opacity: 1; }
+[data-appearance="rachana-dark"] .notation-tools .ui-field { display: flex; flex: 0 1 auto; flex-direction: column; align-items: flex-start; gap: var(--palette-control-gap); width: auto; max-width: 100%; }
+[data-appearance="rachana-dark"] .notation-tools .ui-field-caption { flex: none; max-width: 100%; font-size: 11px; }
+[data-appearance="rachana-dark"] .notation-tools .ui-segmented-control.is-compact.has-many-options { max-width: 100%; }
+[data-appearance="rachana-dark"] .notation-tools .ui-combo-button.has-compact-caption { display: flex; flex: 0 1 auto; flex-direction: column; align-items: stretch; gap: var(--palette-control-gap); width: max-content; max-width: 100%; }
+[data-appearance="rachana-dark"] .notation-tools .has-compact-caption > .ui-combo-caption { font-size: 11px; }
+[data-appearance="rachana-dark"] .notation-tools .has-compact-caption .ui-combo-trigger.ui-button { display: flex; align-items: center; gap: 5px; padding: 3px 5px; }
+[data-appearance="rachana-dark"] .notation-tools .has-compact-caption .ui-combo-value { flex: 1 1 auto; }
+[data-appearance="rachana-dark"] .command-item > .ui-button { max-width: 100%; }
+[data-appearance="rachana-dark"] .command-palette .ui-button:not(:disabled).is-icon :is(svg, .ui-raster-icon) { opacity: .86; }
+[data-appearance="rachana-dark"] .command-palette .ui-button:disabled { opacity: .25; color: var(--karatala-color-muted); background: transparent; text-shadow: none; box-shadow: none; }
+[data-appearance="rachana-dark"] .command-palette .ui-button:disabled :is(svg, .ui-raster-icon) { opacity: .65; filter: none; }
+[data-appearance="rachana-dark"] .command-palette .ui-button[aria-haspopup]:not(.ui-wheel-button *) { position: relative; }
+[data-appearance="rachana-dark"] .command-palette .ui-button[aria-haspopup]:not(.ui-wheel-button *)::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 7px; height: 7px; background: linear-gradient(135deg, var(--karatala-color-text), var(--karatala-color-focus)); clip-path: polygon(100% 0, 100% 100%, 0 100%); pointer-events: none; }
+[data-appearance="rachana-dark"] .notation-tools :is(.ui-field-caption, .ui-combo-caption, .notation-choice-row > span, .palette-number-field > span) { display: block; contain: inline-size; width: 100%; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 400; text-align: center; text-transform: lowercase; }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-segmented-control, .ui-compact-action-group) { gap: 0; background: transparent; border-radius: 6px; }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-compact-action-group.is-horizontal, .ui-segmented-control.is-compact:not(.is-vertical, .is-grid)):not(:where(.favorite-palette-grid.is-active *)) { column-gap: var(--palette-control-gap); }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-compact-action-group.is-horizontal .ui-segmented-control { overflow: visible; }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-compact-action-group.is-horizontal, .ui-segmented-control.is-compact:not(.is-vertical, .is-grid)) .ui-button:not(:where(.favorite-palette-grid.is-active *)) { position: relative; }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-compact-action-group.is-horizontal, .ui-segmented-control.is-compact:not(.is-vertical, .is-grid)) .ui-button:not(:where(.favorite-palette-grid.is-active *))::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 100%; inline-size: var(--palette-control-gap); background-color: inherit; pointer-events: none; }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-segmented-control, .ui-compact-action-group) .ui-button { padding: 3px; color: var(--karatala-color-text); border-radius: 0; text-shadow: none; }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-segmented-control, .ui-compact-action-group) .ui-button[aria-pressed="true"]:not(:disabled) { color: #fff; background: var(--ui-segment-active, var(--karatala-color-accent)); }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-button[aria-haspopup]:not(:disabled, :where(.ui-segmented-control *, .ui-compact-action-group *)) { border-radius: 4px; }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-button:not(:disabled, .is-primary) { background: var(--karatala-color-surface); }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-button:disabled { background: transparent; }
+[data-appearance="rachana-dark"] .notation-tools .ui-button[aria-haspopup="dialog"] { width: auto; min-width: 32px; padding-inline: 5px; }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-segmented-control, .ui-compact-action-group) .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-button[aria-haspopup]:hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--karatala-color-on-neutral); background: var(--karatala-color-surface); }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools :is(.ui-segmented-control, .ui-compact-action-group) .ui-button[aria-pressed="true"]:hover:where([data-ui-hover="true"] *):not(:disabled) { color: #fff; background: var(--ui-segment-active-hover, var(--karatala-color-accent-hover)); }
+@media (pointer: coarse) {
+  [data-appearance="rachana-dark"] .command-palette .ui-button { min-height: 36px; }
+}
+[data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-button, [data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-combo-trigger.ui-button { box-sizing: border-box; min-width: var(--palette-control-size); min-height: var(--palette-control-size); height: var(--palette-control-size); }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-button.is-icon:not([aria-haspopup="listbox"]) { width: var(--palette-control-size); padding: 3px; flex: 0 0 var(--palette-control-size); }
+[data-appearance="rachana-dark"] .command-palette .ui-field:not(:has(button:not(:disabled))) > .ui-field-caption { opacity: .55; }
+[data-appearance="rachana-dark"] .notation-tools .ui-segmented-control.is-vertical { flex-direction: column; flex-wrap: nowrap; }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools .palette-step-control .ui-button { height: var(--palette-control-size); min-height: 0; min-width: var(--palette-control-size); width: var(--palette-control-size); padding: 2px; }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-wheel-button.is-wheel .ui-combo-trigger.ui-button { width: var(--palette-control-size); min-width: var(--palette-control-size); height: calc(2 * var(--palette-control-size)); padding: 0; }
+[data-appearance="rachana-dark"] .tool-groups .notation-tools .ui-wheel-button.is-wheel .ui-combo-trigger.ui-button:not(:disabled) { --wheel-surface: linear-gradient(to bottom, var(--karatala-color-field), var(--karatala-color-surface) 42%, var(--karatala-color-surface) 58%, var(--karatala-color-field)); background: var(--wheel-surface); }
+[data-appearance="rachana-dark"] .notation-tools .ui-wheel-button.is-wheel .ui-wheel-strip { height: 64px; mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent); }
+[data-appearance="rachana-dark"] .notation-tools .ui-wheel-entry { flex-basis: 16px; font-size: 10px; line-height: 16px; opacity: .5; }
+[data-appearance="rachana-dark"] .notation-tools .ui-wheel-entry :is(svg, .ui-raster-icon) { width: 14px; height: 14px; }
+[data-appearance="rachana-dark"] .notation-tools .ui-wheel-entry:nth-child(2) { flex-basis: 32px; font-size: 12px; line-height: 32px; opacity: 1; }
+[data-appearance="rachana-dark"] .notation-tools .ui-wheel-entry:nth-child(2) :is(svg, .ui-raster-icon) { width: 22px; height: 22px; }
+:root[data-ui-theme="light"] [data-appearance="rachana-dark"] .command-palette :is(.ui-button, input):disabled { opacity: .45; }

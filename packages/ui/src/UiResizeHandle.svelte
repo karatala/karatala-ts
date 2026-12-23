@@ -169,7 +169,7 @@
   ondblclick={onreset}>{#if grip}<span class="ui-resize-grip" aria-hidden="true"></span>{/if}</div>
 
 <style>
-  /* Base look with zero specificity, so an application stylesheet (for example Rachana legacy.css) can set its own size, cursor and highlight. */
+  /* Base look with zero specificity, so an application stylesheet (for example presentation.css of @karatala/ui-rachana) can set its own size, cursor and highlight. */
   :where(.ui-resize-handle) { box-sizing: border-box; flex: 0 0 auto; width: 6px; margin: 0; padding: 0; border: none; background: transparent; outline: none; touch-action: none; user-select: none; cursor: ew-resize; }
   :where(.ui-resize-handle.is-vertical) { width: auto; height: 6px; cursor: ns-resize; }
   :where(.ui-resize-handle:not(.has-grip)):is(:hover:where(:global(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *)), :focus-visible, .is-resizing) { background: var(--karatala-color-accent); }

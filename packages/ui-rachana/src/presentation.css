@@ -3,7 +3,7 @@
 [data-appearance="rachana-dark"] .ui-resize-handle.is-vertical { cursor: ns-resize; }
 [data-appearance="rachana-dark"] .ui-resize-handle.has-shadow { box-shadow: 4px 0 10px rgb(0 0 0 / 30%); }
 [data-appearance="rachana-dark"] .ui-resize-handle.has-shadow.is-vertical { box-shadow: 0 -4px 10px rgb(0 0 0 / 30%); }
-[data-appearance="rachana-dark"] .ui-resize-handle:not(.has-grip):is(:hover:where([data-ui-hover="true"] *), :focus-visible, .is-resizing) { background: var(--resize-highlight); } /* A grip handle shows only its colored grip line. */
+[data-appearance="rachana-dark"] .ui-resize-handle:not(.has-grip):is(:hover:where([data-ui-hover="true"] *), :focus-visible, .is-resizing) { background: var(--resize-highlight, var(--karatala-color-focus)); } /* A grip handle shows only its colored grip line. */
 [data-appearance="rachana-dark"] .ui-list-card { --list-card-detail: var(--karatala-color-muted); min-width: 0; padding: 6px 8px; border-radius: 5px; background: var(--karatala-color-surface); color: var(--karatala-color-text); font-size: 12px; }
 [data-appearance="rachana-dark"] .ui-list-card:is(.is-current, [aria-pressed="true"]) { --list-card-detail: color-mix(in srgb, var(--karatala-color-on-accent) 82%, transparent); background: var(--karatala-color-accent); color: var(--karatala-color-on-accent); }
 [data-appearance="rachana-dark"] .ui-list-card :is(strong, .ui-list-card-title) { font-size: 12px; font-weight: 700; }
@@ -18,7 +18,7 @@
 .ui-section-title > small { color: var(--karatala-color-muted); font-size: 11px; font-weight: normal; }
 .ui-section-actions { justify-content: flex-end; flex-wrap: wrap; margin-inline-start: auto; }
 :root [data-appearance] .ui-inline-message { margin: 6px 0; font: inherit; }
-:root .ui-inline-message[role="alert"] { color: var(--color-danger); }
+:root .ui-inline-message[role="alert"] { color: var(--karatala-color-danger); }
 .ui-notice { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; box-sizing: border-box; min-height: 36px; padding: 7px 11px; color: var(--karatala-color-text); background: var(--ui-notice-surface); border-radius: 7px; box-shadow: 0 5px 16px rgb(0 0 0 / 38%); }
 .ui-notice.is-error { color: var(--karatala-color-text); background: var(--ui-error-surface); }
 .ui-notice > :is(span, p) { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }

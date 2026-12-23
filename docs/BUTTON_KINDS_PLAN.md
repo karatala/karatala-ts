@@ -2,7 +2,7 @@
 
 Problem (user review 2026-12-15): in Rachana many elements that are not buttons became UiButton and now rise or glow on hover. In one toolbar some buttons rise, some glow and some only change the background. The glow of a text button without a surface draws a glowing box around an invisible background.
 
-Cause: three layers set hover styles for the same buttons: `packages/ui/src/button.css` (rise and glow), `packages/ui-theme/buttons.css` (colors), and Rachana `src/themes/rachana-dark.css` and `styles/legacy.css` (more hover colors, text glow and icon glow). The kind of hover depends on props that callers set by chance (variant, filled, flat), not on the place of the button.
+Cause: three layers set hover styles for the same buttons: `packages/ui/src/button.css` (rise and glow), `packages/ui-theme/buttons.css` (colors), and Rachana `src/themes/rachana-dark.css` and the Rachana look of this package (`packages/ui-rachana/src/button-base.css`, more hover colors, text glow and icon glow). The kind of hover depends on props that callers set by chance (variant, filled, flat), not on the place of the button.
 
 ## Target: six kinds, chosen by place
 

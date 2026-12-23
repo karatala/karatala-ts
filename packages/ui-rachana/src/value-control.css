@@ -1,0 +1,25 @@
+/* UiValueControl: slider and dial. */
+[data-appearance="rachana-dark"] .ui-slider { min-width: 58px; }
+[data-appearance="rachana-dark"] .ui-dial-button, [data-appearance="rachana-dark"] .ui-dial-button:hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-dial-button:focus-visible, [data-appearance="rachana-dark"] .ui-dial-button:active { padding: 0; background: transparent; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
+[data-appearance="rachana-dark"] .ui-dial-button:focus-visible .ui-dial-ring { filter: drop-shadow(0 0 calc(4px * var(--ui-glow-strength, var(--karatala-glow-strength))) var(--control-color)); }
+.track-dial { position: relative; display: inline-grid; width: 26px; height: 26px; place-items: center; }
+.track-dial-button { position: relative; display: grid; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: inherit; touch-action: none; place-items: center; }
+.track-dial-ring { width: 20px; height: 20px; border-radius: 50%; background: conic-gradient(from 225deg, transparent 0 var(--control-fill-start), var(--control-color) var(--control-fill-start) var(--control-fill-end), transparent var(--control-fill-end) 360deg), conic-gradient(from 225deg, #343840 0 270deg, transparent 270deg); /* filter: drop-shadow(0 0 3px color-mix(in srgb, var(--control-color) 75%, transparent)); */ -webkit-mask: radial-gradient(circle, transparent 47%, #000 51%); mask: radial-gradient(circle, transparent 47%, #000 51%); }
+.track-dial-button.is-centered::after { content: ""; position: absolute;  top: 2px; width: 2px; height: 5px; background: var(--control-color); border-radius: 1px; }
+.track-dial-button.is-centered .track-dial-ring { filter: none; }
+.track-dial-editor { position: absolute; left: 50%; top: 1px; z-index: 10; display: flex; width: 116px; height: 22px; transform: translateX(-50%); align-items: center; pointer-events: none; }
+.track-dial-editor .mixer-slider-track { border-radius: 0; height: 18px; }
+.track-dial-slider.is-centered .mixer-slider-track::after { content: ""; position: absolute; left: var(--control-center); top: 0; width: 2px; height: 100%; background: var(--control-color); border-radius: 1px; box-shadow: 0 0 5px #fff; }
+.track-dial.is-dragging { z-index: 9; }
+.track-dial.is-disabled { opacity: 0.45; cursor: not-allowed; }
+.mixer-slider { position: relative; display: flex; width: 116px; height: 22px; align-items: center; outline: none; touch-action: none; user-select: none; }
+.mixer-slider span { min-width: 0; }
+.mixer-slider-track { position: relative; display: block; width: 100%; height: 5px; overflow: visible; background: #22262d; border-radius: 2px; }
+.mixer-slider-fill { position: absolute; left: 0; top: 0; width: var(--control-ratio); height: 100%; background: var(--control-color); border-radius: inherit; }
+.mixer-slider.is-bipolar .mixer-slider-fill { left: min(var(--control-center), var(--control-ratio)); width: calc(max(var(--control-center), var(--control-ratio)) - min(var(--control-center), var(--control-ratio))); }
+.mixer-slider.is-vertical { width: 22px; height: 116px; justify-content: center; }
+.mixer-slider.is-vertical .mixer-slider-track { width: 3px; height: 100%; }
+.mixer-slider.is-vertical .mixer-slider-fill { left: 0; top: auto; bottom: 0; width: 100%; height: var(--control-ratio); }
+.mixer-slider.is-vertical.is-bipolar .mixer-slider-fill { top: min(calc(100% - var(--control-center)), calc(100% - var(--control-ratio))); bottom: auto; height: calc(max(var(--control-center), var(--control-ratio)) - min(var(--control-center), var(--control-ratio))); }
+.mixer-slider.is-disabled { opacity: 0.42; cursor: not-allowed; }
+.mixer-slider:focus-visible { outline: none; }

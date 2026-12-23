@@ -3,6 +3,7 @@
   // Only the Shravanam color tokens (--app-marker-*, filter shares) are copied from Shravanam theme.css; its own segment rules are not, so the column shows what the shared theme gives.
   import { onMount } from "svelte";
   import "@karatala/ui-rachana/styles.css";
+  import "./rachana-shell.css";
   import "@karatala/ui-theme/rachana.css";
   import { installHoverInput } from "@karatala/karatala-ts/dom-input";
   import UiButton from "@karatala/ui/UiButton.svelte";

@@ -1,0 +1,74 @@
+/* UiModalDialog: window, header, content, actions and the first-start folder window. */
+.modal-dialog {
+  position: fixed;
+  z-index: 101;
+  inset: calc(50% + (var(--app-inset-top) - var(--app-inset-bottom)) / 2) auto auto calc(50% + (var(--app-inset-left) - var(--app-inset-right)) / 2);
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  display: flex;
+  width: min(560px, calc(100vw - 24px));
+  height: min(680px, calc(100dvh - 24px));
+  --dialog-max-width: min(var(--dialog-viewport-width, 100000px), calc(100vw / var(--app-fullscreen-scale) - var(--app-inset-left) - var(--app-inset-right) - 24px));
+  --dialog-min-width: 360px;
+  min-width: min(var(--dialog-min-width), var(--dialog-max-width));
+  max-width: var(--dialog-max-width);
+  max-height: min(var(--dialog-viewport-height, 100000px), calc(var(--app-viewport-height) - 24px));
+  min-height: 0;
+  overflow: hidden;
+  flex-direction: column;
+  --dialog-inset: var(--popup-inset, 8px);
+  padding: var(--dialog-inset);
+  gap: var(--popup-gap, 6px);
+  color: var(--karatala-color-text);
+  background: var(--karatala-color-background);
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 16px 64px rgb(0 0 0 / 30%);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.modal-content { min-height: 0; flex: 0 1 auto; overflow: auto; }
+.modal-dialog.has-stretch-content > .modal-content { flex: 1; }
+.modal-dialog.profile-storage-intro { width: min(440px, calc(100vw - 24px)); height: auto; }
+.profile-storage-intro .modal-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+.profile-storage-intro .modal-actions .ui-button { height: auto; min-height: 30px; white-space: normal; }
+.modal-overlay { position: fixed; z-index: 100; inset: 0; background: rgb(0 0 0 / 45%); }
+.modal-dialog h2:not(.modal-title) { margin: 0 0 10px; font-size: 16px; line-height: 30px; }
+.modal-dialog h3 { margin: 14px 0 6px; font-size: 14px; }
+.modal-dialog p { margin: 8px 0; }
+.modal-dialog a { color: var(--karatala-color-focus); text-decoration: underline; }
+.modal-dialog .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 28px; height: 28px; padding: 3px 8px; color: var(--karatala-color-muted); background: transparent; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
+.modal-dialog .ui-button.is-rounded { border-radius: var(--karatala-radius-control, 5px); }
+.modal-dialog .ui-button.is-circle { border-radius: 50%; }
+.modal-dialog .ui-button:not(.is-filled):hover:where([data-ui-hover="true"] *):not(:disabled), .modal-dialog .ui-button:not(.is-filled):focus-visible, .modal-dialog .ui-button:not(.is-filled)[aria-pressed="true"] { color: var(--karatala-color-focus); background: transparent; outline: 0; text-shadow: var(--ui-hover-glow); }
+.modal-dialog .ui-button.is-primary { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
+.modal-dialog .ui-button.modal-close { display: grid; box-sizing: border-box; place-items: center; width: var(--ui-tab-button-height, 26px); min-width: var(--ui-tab-button-height, 26px); height: var(--ui-tab-button-height, 26px); padding: 0; }
+/* The window close cross has no surface: red, transparent in every state, and it glows on mouse hover, as the UiMiniPopup close. */
+.modal-dialog .dialog-title-end .ui-button.ui-button.ui-button.modal-close.modal-close, .modal-dialog .dialog-title-end .ui-button.ui-button.ui-button.modal-close.modal-close:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active, :focus) { color: var(--karatala-color-danger); background: transparent; box-shadow: none; transform: none; }
+.modal-dialog .dialog-title-end .ui-button.ui-button.ui-button.modal-close.modal-close:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
+.modal-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; justify-content: end; gap: var(--popup-gap, 6px); }
+.modal-dialog > footer.modal-actions { margin-block-start: auto; }
+.dialog-header, .dialog-move-handle { cursor: move; touch-action: none; user-select: none; }
+/* Keyboard focus on the move handle shows one bottom line, not an outline. */
+.dialog-move-handle:focus { outline: none; }
+.dialog-move-handle:focus-visible { box-shadow: inset 0 -2px 0 var(--karatala-color-edge); }
+.dialog-header.is-moving, .dialog-move-handle.is-moving { cursor: grabbing; }
+.dialog-header { display: grid; flex: 0 0 auto; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center; gap: 4px; margin: calc(-1 * var(--dialog-inset)) calc(-1 * var(--dialog-inset)) 0; padding: var(--dialog-inset) var(--dialog-inset) 0; }
+.dialog-title-start { grid-column: 1; justify-self: start; }
+.dialog-move-handle { grid-column: 2; display: grid; align-items: center; min-width: var(--ui-tab-button-height, 26px); min-height: var(--ui-tab-button-height, 26px); }
+.dialog-title-end { grid-column: 3; display: flex; justify-self: end; align-items: center; gap: 4px; }
+.modal-title { margin: 0; font-size: 16px; line-height: var(--ui-tab-button-height, 26px); text-align: center; overflow-wrap: anywhere; }
+.modal-dialog .dialog-title-end .ui-button { flex: 0 0 auto; }
+.modal-dialog .dialog-header .ui-button { height: var(--ui-tab-button-height, 26px); min-height: var(--ui-tab-button-height, 26px); }
+.modal-dialog .dialog-header .ui-button.is-icon { box-sizing: border-box; width: var(--ui-tab-button-height, 26px); min-width: var(--ui-tab-button-height, 26px); }
+.dialog-header.is-title-start { grid-template-columns: max-content minmax(0, 1fr) max-content; }
+.dialog-header.is-title-start .modal-title { text-align: start; }
+/* Header buttons are icons without a surface: transparent in every state, no rise, and they glow on mouse hover. */
+.modal-dialog .dialog-header .ui-button.ui-button.ui-button.is-icon:not(.is-active), .modal-dialog .dialog-header .ui-button.ui-button.ui-button.is-icon:not(.is-active):is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :active, :focus) { background: transparent; box-shadow: none; transform: none; }
+.modal-dialog .dialog-header .ui-button.ui-button.ui-button.is-icon:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 80%, transparent)); }
+.dialog-resize-handle { position: absolute; z-index: 3; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; touch-action: none; background: transparent; }
+.dialog-resize-handle:is(:hover:where([data-ui-hover="true"] *), :focus-visible, .is-resizing) { background: var(--resize-highlight, var(--karatala-color-focus)); }
+[data-appearance="rachana-dark"] .modal-dialog {
+  font-family: Tahoma, "Segoe UI", sans-serif;
+}
+[data-ui-theme] :is(.modal-dialog, .shell-menu, .ui-tooltip, .floating-instrument-panel) { color: var(--karatala-color-text); background-color: var(--karatala-color-popup); }

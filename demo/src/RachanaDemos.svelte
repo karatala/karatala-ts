@@ -5,6 +5,8 @@
   import { uiIcons } from "@karatala/ui-rachana/icons.ts";
   import { browserColorSampler } from "@karatala/ui/color-sampler.ts";
   import "@karatala/ui-rachana/styles.css";
+  import "./rachana-shell.css";
+  import "./rachana-palette.css";
   import UiModalDialog from "@karatala/ui-rachana/UiModalDialog.svelte";
   import UiTimelineFlag from "@karatala/ui-rachana/UiTimelineFlag.svelte";
   import UiTimelineMarkerName from "@karatala/ui-rachana/UiTimelineMarkerName.svelte";

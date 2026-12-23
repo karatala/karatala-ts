@@ -1,0 +1,16 @@
+/* UiSegmentedControl and the action group of UiStepControl in the Rachana look. */
+/* A pressed toggle button (aria-pressed) with its own surface, such as Free mode, shows the accent fill with on-accent text, like an active segment. Segments, check box buttons and tools keep their own active look. */
+[data-appearance="rachana-dark"] .ui-button.is-filled[aria-pressed="true"]:not(.ui-segmented-button, .ui-check-button, .ui-tool-grid *, .is-primary) { color: var(--karatala-color-on-accent); background: var(--karatala-color-focus); }
+[data-appearance="rachana-dark"] .ui-compact-action-group { display: grid; overflow: hidden; background: var(--karatala-color-surface); border-radius: 6px; gap: 3px; }
+[data-appearance="rachana-dark"] .ui-compact-action-group.is-horizontal { grid-auto-flow: column; }
+[data-appearance="rachana-dark"] .ui-compact-action-group.is-vertical { grid-auto-flow: row; }
+:is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control { display: inline-flex; overflow: hidden; border-radius: var(--karatala-radius-control, 4px); background: var(--ui-segment-group-surface, var(--karatala-color-surface)); }
+:is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button { flex: 1 1 auto; min-width: 26px; height: 26px; padding: 2px 8px; color: var(--ui-segment-text, var(--karatala-color-text)); background: transparent; border: none; border-radius: 0; box-shadow: none; text-shadow: none; }
+:is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:not(.is-filled):hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--karatala-color-on-neutral); background: var(--ui-segment-hover, var(--karatala-color-neutral-hover)); text-shadow: none; }
+:is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:is([aria-pressed="true"], [aria-current="page"]) { color: var(--karatala-color-on-accent); background: var(--ui-segment-active, var(--karatala-color-accent)); text-shadow: none; }
+:is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control .ui-button:not(.is-filled):is([aria-pressed="true"], [aria-current="page"]):hover:where([data-ui-hover="true"] *):not(:disabled) { color: var(--karatala-color-on-accent); background: var(--ui-segment-active-hover, var(--karatala-color-accent-hover)); text-shadow: none; }
+:is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control.is-compact { display: flex; flex-wrap: wrap; flex: 0 1 auto; gap: 2px; max-width: 100%; }
+:is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control.is-compact .ui-button { flex: 0 0 auto; min-width: var(--ui-tab-button-height); height: var(--ui-tab-button-height); padding: 3px; white-space: nowrap; }
+:is([data-appearance="rachana-dark"], .modal-dialog) .ui-segmented-control.is-compact.has-many-options { max-width: 110px; }
+:is([data-appearance], .modal-dialog) .ui-segmented-control:not(.is-compact) .ui-button { height: var(--ui-tab-button-height); min-height: var(--ui-tab-button-height); }
+[data-ui-theme] :is(.ui-segmented-control .ui-button[aria-pressed="true"], .settings-control.ui-button[aria-pressed="true"], .ui-button.is-primary, .ui-segmented-control .ui-button[aria-current="page"]) { color: var(--karatala-color-on-accent); }

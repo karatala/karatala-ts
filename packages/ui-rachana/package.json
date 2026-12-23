@@ -61,7 +61,17 @@
     "./UiWheelButton.svelte": "./src/UiWheelButton.svelte",
     "./UiZoomSelect.svelte": "./src/UiZoomSelect.svelte",
     "./wheel-command-actions.ts": "./src/wheel-command-actions.ts",
-    "./styles.css": "./styles/legacy.css",
+    "./theme-base.css": "./src/theme-base.css",
+    "./modal-dialog.css": "./src/modal-dialog.css",
+    "./tooltip.css": "./src/tooltip.css",
+    "./popup.css": "./src/popup.css",
+    "./button-base.css": "./src/button-base.css",
+    "./segments.css": "./src/segments.css",
+    "./combo-button.css": "./src/combo-button.css",
+    "./wheel-button.css": "./src/wheel-button.css",
+    "./native-fields.css": "./src/native-fields.css",
+    "./value-control.css": "./src/value-control.css",
+    "./styles.css": "./src/styles.css",
     "./UiColorPicker.svelte": "./src/UiColorPicker.svelte"
   },
   "peerDependencies": {

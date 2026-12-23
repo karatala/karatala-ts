@@ -1,0 +1,6 @@
+/* The menu surface of UiMiniPopup and UiContextMenu. */
+[data-appearance="rachana-dark"] .shell-menu { max-height: calc(100dvh - 54px); overflow-y: auto; color: var(--karatala-color-text); background: var(--karatala-color-popup); border: none; border-radius: 6px; box-shadow: 0 8px 28px rgb(0 0 0 / 45%); }
+[data-appearance="rachana-dark"] .shell-menu kbd { color: #aeb3be; }
+[data-appearance="rachana-dark"] .shell-menu { width: auto; padding: 4px; overflow: hidden auto; }
+/* A context menu keeps its content width. With auto width it shrinks near the right edge, and each new placement makes it a little wider, so it crawled in from the edge. */
+[data-appearance="rachana-dark"] .shell-menu.ui-context-surface { width: max-content; }

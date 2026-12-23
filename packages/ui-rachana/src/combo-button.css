@@ -1,0 +1,22 @@
+/* UiComboButton: button, options and caption. The list form is in combo-list.css and menu-list.css. */
+[data-appearance="rachana-dark"] .ui-combo-button { position: relative; display: inline-flex; }
+[data-appearance="rachana-dark"] .ui-combo-trigger { touch-action: none; user-select: none; }
+[data-appearance="rachana-dark"] .ui-combo-options { display: block; box-sizing: border-box; position: fixed; inset: auto; z-index: 150; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); margin: 0; padding: 6px; overflow: auto; color: var(--karatala-color-text); background: var(--karatala-color-popup); border: none; border-radius: 5px; box-shadow: 0 6px 20px rgb(0 0 0 / 45%); pointer-events: auto; overscroll-behavior: contain; }
+[data-appearance="rachana-dark"] .ui-combo-items { display: grid; grid-template-columns: repeat(var(--combo-columns, 1), minmax(0, 1fr)); gap: 4px; min-width: 0; }
+[data-appearance="rachana-dark"] .ui-combo-option { appearance: none; -webkit-appearance: none; display: block; box-sizing: border-box; width: 100%; min-width: 0; height: auto; min-height: var(--combo-item-size, 36px); padding: 6px; white-space: normal; color: inherit; background: var(--ui-segment-surface, var(--karatala-color-neutral)); border: none; border-radius: 4px; box-shadow: none; text-align: center; font-size: 11px; line-height: 1.15; }
+[data-appearance="rachana-dark"] .ui-combo-option-content { display: flex; flex-direction: column; width: 100%; min-width: 0; align-items: center; justify-content: center; gap: 4px; white-space: normal; overflow-wrap: anywhere; }
+[data-appearance="rachana-dark"] .ui-combo-option-icon { display: flex; flex: 0 0 auto; align-items: center; justify-content: center; }
+/* Grid menu items that are not the current value have no background; hover, keyboard focus and the current value keep their fills. */
+[data-appearance="rachana-dark"] .ui-combo-options:not(.is-list) .ui-combo-option:not(.is-current, .is-selected, :focus-visible, :hover:where([data-ui-hover="true"] *)) { background: transparent; }
+[data-appearance="rachana-dark"] .ui-combo-option.is-current { color: #fff; background: var(--ui-segment-active, var(--karatala-color-accent)); }
+[data-appearance="rachana-dark"] .ui-combo-option.is-selected:not(.is-current) { color: var(--karatala-color-on-neutral); background: var(--ui-segment-hover, var(--karatala-color-neutral-hover)); }
+[data-appearance="rachana-dark"] .ui-combo-option:hover:where([data-ui-hover="true"] *):not(.is-current) { color: var(--karatala-color-on-neutral); background: var(--ui-segment-hover, var(--karatala-color-neutral-hover)); }
+[data-appearance="rachana-dark"] .ui-combo-button.has-caption { width: 100%; min-width: 0; }
+[data-appearance="rachana-dark"] .ui-combo-button.has-caption .ui-combo-trigger.ui-button { touch-action: pan-y; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 6px; width: 100%; min-width: 0; min-height: 28px; height: auto; padding: 4px 5px; text-align: left; background: var(--karatala-color-surface); border-radius: 5px; }
+[data-appearance="rachana-dark"] .ui-combo-caption { display: flex; align-items: center; gap: 4px; grid-column: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 14px; color: var(--karatala-color-muted); font-size: 10px; }
+[data-appearance="rachana-dark"] .ui-combo-value { grid-column: 1; min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 16px; color: var(--karatala-color-text); }
+[data-appearance="rachana-dark"] .has-caption .ui-combo-trigger > span:last-child { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+[data-appearance="rachana-dark"] .ui-combo-option:focus-visible:not(.is-current) { color: var(--karatala-color-on-neutral); background: var(--ui-segment-hover, var(--karatala-color-neutral-hover)); }
+@media (pointer: coarse) {
+  [data-appearance="rachana-dark"] .ui-combo-button.has-caption .ui-combo-trigger.ui-button { min-height: 36px; }
+}

@@ -1,0 +1,35 @@
+/* UiButton in the Rachana look, and the settings-control size. */
+[data-appearance="rachana-dark"] .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 28px; height: 28px; padding: 3px 8px; color: var(--karatala-color-muted); background: transparent; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
+[data-appearance="rachana-dark"] .ui-button :is(svg, .ui-raster-icon) { display: block; flex: 0 0 auto; fill: currentColor; }
+[data-appearance="rachana-dark"] .ui-button.is-circle { width: 32px; min-width: 32px; height: 32px; padding: 0; }
+[data-appearance="rachana-dark"] .ui-button.is-icon { padding: 3px; }
+/* Only an icon without a button fill is dimmed. On a filled button, and in the shared themes everywhere, the icon shows exactly the color of its token. */
+[data-appearance="rachana-dark"] .ui-button.is-icon:not(.is-primary) :is(svg, .ui-raster-icon) { transition: opacity 100ms ease, filter 100ms ease; }
+[data-appearance="rachana-dark"]:not(:where([data-karatala-roles], [data-karatala-roles] *)) .ui-button.is-icon:not(.is-primary):where(:not(.is-filled)) :is(svg, .ui-raster-icon) { opacity: .58; }
+[data-appearance="rachana-dark"] .ui-button.is-filled { background: var(--ui-segment-surface, var(--karatala-color-neutral)); }
+[data-appearance="rachana-dark"] .ui-button:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; text-shadow: none; }
+[data-appearance="rachana-dark"] .ui-button:disabled :is(svg, .ui-raster-icon) { filter: none; }
+[data-appearance="rachana-dark"] .ui-button:not(.is-filled, .color-picker-form *):hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-button:not(.is-filled):focus-visible { color: var(--karatala-color-focus); outline: 0; text-shadow: none; }
+[data-appearance="rachana-dark"] .ui-button:is(:hover:where([data-ui-hover="true"] *), :focus-visible, [aria-pressed="true"], [aria-expanded="true"]):not(:disabled, .is-filled, .ui-button-ghost, .color-picker-form *) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
+[data-appearance="rachana-dark"] .ui-button[aria-pressed="true"] { color: var(--karatala-color-focus); text-shadow: none; }
+[data-appearance="rachana-dark"] .ui-button.is-primary { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
+[data-appearance="rachana-dark"] .ui-button.is-primary:not(.is-filled):hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-button.is-primary[aria-pressed="true"] { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent-hover); }
+[data-appearance="rachana-dark"] .ui-button.is-danger { color: var(--karatala-color-on-accent); background: var(--karatala-color-danger); }
+[data-appearance="rachana-dark"] .ui-button.is-close { overflow: hidden; color: var(--karatala-color-danger); background: var(--ui-segment-surface, var(--karatala-color-neutral)); }
+[data-appearance="rachana-dark"] .ui-button.is-close:is(:hover:where([data-ui-hover="true"] *), :focus-visible):not(:disabled) { color: var(--karatala-color-danger); background: var(--ui-segment-surface, var(--karatala-color-neutral)); }
+[data-appearance="rachana-dark"] .ui-button.is-close:is(:hover:where([data-ui-hover="true"] *), :focus-visible):not(:disabled) svg { filter: drop-shadow(0 0 calc(7px * var(--ui-glow-strength)) currentColor); }
+[data-appearance="rachana-dark"] .ui-button.is-rounded { border-radius: var(--karatala-radius-control, 5px); }
+[data-appearance="rachana-dark"] .ui-button.is-circle { border-radius: 50%; }
+[data-appearance="rachana-dark"] .settings-control.ui-button, .modal-dialog .settings-control.ui-button {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  min-width: 24px; height: 24px; padding: 2px 7px; gap: 3px;
+  color: #f5f5fb; background: var(--settings-control, var(--ui-segment-surface, var(--karatala-color-neutral))); border: none; border-radius: 5px; text-shadow: none; box-shadow: none;
+}
+.settings-control.ui-button.is-icon { width: 24px; min-width: 24px; padding: 3px; }
+[data-appearance="rachana-dark"] .settings-control.ui-button:hover:where([data-ui-hover="true"] *):not(:disabled), .modal-dialog .settings-control.ui-button:hover:where([data-ui-hover="true"] *):not(:disabled), .settings-control.ui-button:focus-visible { color: var(--karatala-color-on-neutral); background: var(--ui-segment-hover, var(--karatala-color-neutral-hover)); text-shadow: none; }
+[data-appearance="rachana-dark"] .settings-control.ui-button:is([aria-pressed="true"], .is-primary), .modal-dialog .settings-control.ui-button:is([aria-pressed="true"], .is-primary) { color: #fff; background: var(--settings-accent, var(--karatala-color-accent)); text-shadow: none; }
+.settings-control.ui-button:disabled { opacity: .45; }
+[data-appearance="rachana-dark"] .settings-control.ui-button.is-icon:not(.is-filled):not([aria-pressed="true"]) { background: transparent; }
+[data-appearance="rachana-dark"] .settings-control.ui-button svg { opacity: 1; filter: none; }
+[data-appearance="rachana-dark"] .settings-control.ui-button.is-danger, .modal-dialog .settings-control.ui-button.is-danger { background: #983e49; color: #fff; }
+[data-ui-theme] .settings-control.ui-button { color: var(--karatala-color-text); }
