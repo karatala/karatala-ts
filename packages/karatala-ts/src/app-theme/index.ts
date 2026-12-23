@@ -1,5 +1,7 @@
 export { mixThemeColors } from "./mix-colors";
 import type { AppThemePalette } from "./theme-tokens";
+export * from "./own-themes";
+export { THEME_TOKEN_GROUPS, type ThemeColorGroup, type ThemeColorItem } from "./token-groups";
 export { THEME_COLORS, applyThemePalette, completeThemeTokens, setThemeTokens, type AppThemePalette, type ThemeTokenColors } from "./theme-tokens";
 
 /** The theme choice of every application: one of the shared themes, or Auto (light when the system is light, otherwise the theme that belongs to the application). */

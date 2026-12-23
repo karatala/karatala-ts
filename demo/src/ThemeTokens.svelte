@@ -5,14 +5,13 @@
   import { provideKomandirUiHost } from "@karatala/ui/host.ts";
   import UiButton from "@karatala/ui/UiButton.svelte";
   import UiCheckButton from "@karatala/ui/UiCheckButton.svelte";
-  import UiColorPicker from "@karatala/ui/UiColorPicker.svelte";
+  import UiThemeColorList from "@karatala/ui/UiThemeColorList.svelte";
   import { defaultMatrixState, matrixToggles, type MatrixState } from "./matrix-frame";
-  import { THEME_COLORS, completeThemeTokens, type AppThemePalette, type ThemeTokenColors } from "@karatala/karatala-ts/app-theme";
-  import { appPalette, tokenGroups, tokenThemes, type TokenTheme } from "./token-set";
+  import { THEME_COLORS, THEME_TOKEN_GROUPS, completeThemeTokens, type AppThemePalette, type ThemeTokenColors } from "@karatala/karatala-ts/app-theme";
+  import { appPalette, tokenThemes, type TokenTheme } from "./token-set";
   import "./theme-tokens-page.css";
 
   provideKomandirUiHost({});
-  type Token = { name: string; note: string };
   const themeLabels: Record<TokenTheme, string> = { light: "Light", dark: "Dark", original: "Rachana", shravanam: "Shravanam", komandir: "KoMandir" };
   // Every theme shows all three columns with the same tokens.
   const columns = [{ variant: "shravanam", title: "Shravanam samples" }, { variant: "rachana", title: "Rachana controls" }, { variant: "komandir", title: "KoMandir controls" }];
@@ -32,26 +31,8 @@
   const changed = $derived(loaded && tokenThemes.some(theme => Object.keys(edits[theme]).length > 0));
   function themeTokens(changes: ThemeTokenColors) { return completeThemeTokens({ ...base[appPalette(mode)], ...changes }); }
 
-  function valueOf(name: string) { return colors[name] ?? ""; }
-  type SortMode = "groups" | "color" | "group-color";
-  const sortModes: { value: SortMode; label: string }[] = [{ value: "groups", label: "Groups" }, { value: "color", label: "Color" }, { value: "group-color", label: "Group + color" }];
-  let sortMode = $state<SortMode>("groups");
-  /** Sort key of a #rrggbb color: greys first by lightness, then colors by hue and lightness. */
-  function colorKey(color: string) {
-    const [red, green, blue] = [1, 3, 5].map(offset => parseInt(color.slice(offset, offset + 2), 16) / 255) as [number, number, number];
-    const high = Math.max(red, green, blue), low = Math.min(red, green, blue), lightness = (high + low) / 2, delta = high - low;
-    if (delta < 0.08) return [0, lightness, 0];
-    const hue = high === red ? ((green - blue) / delta + 6) % 6 : high === green ? (blue - red) / delta + 2 : (red - green) / delta + 4;
-    return [1, hue, lightness];
-  }
-  function byColor(left: Token, right: Token) { const leftKey = colorKey(valueOf(left.name)), rightKey = colorKey(valueOf(right.name)); for (let idx = 0; idx < 3; idx++) { const diff = (leftKey[idx] ?? 0) - (rightKey[idx] ?? 0); if (diff) return diff; } return 0; }
-  const sections = $derived.by(() => {
-    if (sortMode === "color") return [{ title: "All tokens by color", tokens: tokenGroups.flatMap(group => group.tokens).sort(byColor) }];
-    if (sortMode === "group-color") return tokenGroups.map(group => ({ title: group.title, tokens: [...group.tokens].sort(byColor) }));
-    return tokenGroups;
-  });
-  /** While the pointer is on a swatch, its token is #ff00ff in every column, so the elements that use it are easy to find. Not while a picker is open. */
-  function highlight(name: string, on: boolean) { if (on && document.querySelector(".ui-color-picker[aria-expanded='true']")) return; sendTokens(on ? { ...colors, [name]: "#ff00ff" } : colors); }
+  /** While the pointer is on a swatch, its token is #ff00ff in every column, so the elements that use it are easy to find. */
+  function highlight(name: string | null) { sendTokens(name ? { ...colors, [name]: "#ff00ff" } : colors); }
   function send(message: unknown) { for (const frame of frames) frame?.contentWindow?.postMessage(message, window.location.origin); }
   function sendTokens(tokens: ThemeTokenColors) { send({ type: "karatala-theme-tokens", tokens: { ...tokens } }); }
   /** The columns stay loaded and change their theme by message; each one answers with karatala-matrix-ready and then gets the tokens and states. */
@@ -109,17 +90,7 @@
   <div class="tokens-states" role="group" aria-label="States of all controls">{#each matrixToggles as item}<UiCheckButton label={item.label} checked={states[item.key]} onChange={next => toggleState(item.key, next)} />{/each}</div>
   <div class="tokens-layout">
     <div class="tokens-list">
-      <div class="tokens-sort" role="group" aria-label="Sort tokens">{#each sortModes as item}<UiButton tone={item.value === sortMode ? "primary" : "default"} aria-pressed={item.value === sortMode} onclick={() => { sortMode = item.value; }}>{item.label}</UiButton>{/each}</div>
-      {#each sections as group (group.title)}
-        <h2>{group.title}</h2>
-        {#each group.tokens as token (token.name)}
-          <div class="token-row" class:is-edited={token.name in edits[mode]}>
-            <span class="token-swatch" role="presentation" onpointerenter={() => highlight(token.name, true)} onpointerleave={() => highlight(token.name, false)}><UiColorPicker label={`${token.name}: ${token.note}`} value={valueOf(token.name)} onPreview={color => preview(token.name, color)} onChange={color => setToken(token.name, color)} /></span>
-            <span class="token-name" title={`${token.name}: ${token.note}`}>{token.name}</span>
-            <UiButton label="Back to the saved color" disabled={!(token.name in edits[mode])} onclick={() => resetToken(token.name)}>↺</UiButton>
-          </div>
-        {/each}
-      {/each}
+      <UiThemeColorList groups={THEME_TOKEN_GROUPS} values={colors} changed={edits[mode]} onPreview={preview} onChange={setToken} onReset={resetToken} onHighlight={highlight} />
     </div>
     <div class="tokens-preview">
       {#each columns as column, idx}<div class="tokens-column"><strong>{column.title}</strong><iframe bind:this={frames[idx]} title={`${column.title}, ${mode} theme`} src={`/theme-matrix-frame/${column.variant}/${firstMode}`} style:height={`${frameHeights[idx] || 600}px`}></iframe></div>{/each}
@@ -132,16 +103,8 @@
   .tokens-bar { display: flex; align-items: center; gap: 12px; }
   .tokens-modes, .tokens-states { display: flex; flex-wrap: wrap; gap: 4px; }
   .tokens-status { flex: 1; min-height: 1.5em; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .tokens-layout { display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 16px; min-height: 0; }
+  .tokens-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 16px; min-height: 0; }
   .tokens-list { display: grid; align-content: start; gap: 2px; overflow: auto; overscroll-behavior: contain; }
-  .tokens-list h2 { margin: 12px 0 4px; font-size: inherit; }
-  .token-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px; padding: 1px 2px; border-radius: 4px; }
-  .token-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--ui-font-small, 12px); }
-  .tokens-list :global(.ui-button:not(.ui-color-picker)) { padding-inline: 4px; }
-  .token-row.is-edited { background: color-mix(in srgb, currentColor 8%, transparent); }
-  .token-swatch { display: inline-flex; }
-  .tokens-sort { display: flex; flex-wrap: wrap; gap: 2px; }
-  .tokens-sort :global(.ui-button) { padding-inline: 4px; }
   .tokens-preview { display: grid; grid-template-columns: repeat(3, minmax(245px, 1fr)); align-content: start; gap: 12px; overflow: auto; overscroll-behavior: contain; }
   .tokens-column { display: grid; align-content: start; gap: 4px; }
   .tokens-column strong { position: sticky; top: 0; z-index: 1; background: var(--karatala-color-background); }

@@ -435,7 +435,7 @@
     "name": "UiCommandAppearance",
     "family": "layout",
     "importPath": "@karatala/ui/UiCommandAppearance.svelte",
-    "props": "let { value, fallbackLabel, showLabel = true, showDisplay = true, requiredDisplay = false, arrowKeys = true, icon, onChange }: { value: Appearance; fallbackLabel: string; showLabel?: boolean; showDisplay?: boolean; requiredDisplay?: boolean; arrowKeys?: boolean; icon?: Snippet; onChange(change: Appearance): void } = $props()",
+    "props": "let { value, fallbackLabel, showLabel = true, showTooltip = true, showDisplay = true, requiredDisplay = false, arrowKeys = true, icon, onChange }: { value: Appearance; fallbackLabel: string; showLabel?: boolean; showTooltip?: boolean; showDisplay?: boolean; requiredDisplay?: boolean; arrowKeys?: boolean; icon?: Snippet; onChange(change: Appearance): void } = $props()",
     "source": "packages/ui/src/UiCommandAppearance.svelte",
     "usage": "<div style=\"display:grid;gap:8px;width:300px;max-width:100%\"><UiCommandAppearance value={appearance} fallbackLabel=\"Copy\" onChange={change=>{appearance={...appearance,...change};status=JSON.stringify(appearance);}} /></div>"
   },
@@ -778,6 +778,36 @@
     "props": "let { value = $bindable(\"\"), input = $bindable(), type = \"text\", path, class: className = \"\", ...attributes }: Omit<HTMLInputAttributes, \"value\" | \"class\" | \"type\"> & { value?: string; input?: HTMLInputElement; type?: \"text\" | \"search\" | \"email\" | \"password\" | \"url\" | \"time\"; path?: string; class?: string } = $props()",
     "source": "packages/ui/src/UiTextInput.svelte",
     "usage": "<div style=\"width:240px;max-width:100%\"><UiTextInput aria-label=\"File name\" placeholder=\"For example report.txt\" oninput={(event: Event)=>status=\"Text: \"+(event.currentTarget as HTMLInputElement).value} /></div>"
+  },
+  {
+    "id": "komandir/UiThemeColorList",
+    "variant": "komandir",
+    "name": "UiThemeColorList",
+    "family": "layout",
+    "importPath": "@karatala/ui/UiThemeColorList.svelte",
+    "props": "let { groups, values, changed, russian = false, onPreview, onChange, onReset, onHighlight }: { groups: readonly ThemeColorGroup[]; values: Readonly<Record<string, string>>; changed: Readonly<Record<string, string>>; russian?: boolean; onPreview(name: string, color: string): void; onChange(name: string, color: string): void; onReset(name: string): void; onHighlight(name: string | null): void } = $props()",
+    "source": "packages/ui/src/UiThemeColorList.svelte",
+    "usage": "<ThemeEditorDemo part=\"UiThemeColorList\" />"
+  },
+  {
+    "id": "komandir/UiThemeEditor",
+    "variant": "komandir",
+    "name": "UiThemeEditor",
+    "family": "layout",
+    "importPath": "@karatala/ui/UiThemeEditor.svelte",
+    "props": "let { selection, modes, paletteOf, modeFor, list, groups = THEME_TOKEN_GROUPS, colorsOf = ownThemeTokens, russian = false, stateKey, canExport = true, onPreview, onChange, onClose }: {\n    selection: AppThemeSelection<Mode>;\n    modes: readonly { value: Mode; label: string }[];\n    /** The theme that a mode shows now, also for Auto. */\n    paletteOf(mode: Mode): AppThemePalette;\n    modeFor(palette: AppThemePalette): Mode;\n    list: ThemeList;\n    groups?: readonly ThemeColorGroup[];\n    /** All colors of a base theme with the changed colors over them, also the colors of the application's own groups. */\n    colorsOf?(base: AppThemePalette, colors: Readonly<ThemeTokenColors>): ThemeTokenColors;\n    russian?: boolean;\n    stateKey?: string;\n    /** False where the application cannot save a downloaded file, for example in an Android web view. */\n    canExport?: boolean;\n    onPreview(selection: AppThemeSelection<Mode> | null): void;\n    onChange(selection: AppThemeSelection<Mode>): void;\n    onClose(): void;\n  } = $props()",
+    "source": "packages/ui/src/UiThemeEditor.svelte",
+    "usage": "<ThemeEditorDemo part=\"UiThemeEditor\" />"
+  },
+  {
+    "id": "komandir/UiThemeSelect",
+    "variant": "komandir",
+    "name": "UiThemeSelect",
+    "family": "selection",
+    "importPath": "@karatala/ui/UiThemeSelect.svelte",
+    "props": "let { label, selection, modes, modeFor, list, russian = false, onChange }: { label: string; selection: AppThemeSelection<Mode>; modes: readonly { value: Mode; label: string }[]; modeFor(palette: AppThemePalette): Mode; list: ThemeList; russian?: boolean; onChange(selection: AppThemeSelection<Mode>): void } = $props()",
+    "source": "packages/ui/src/UiThemeSelect.svelte",
+    "usage": "<ThemeEditorDemo part=\"UiThemeSelect\" />"
   },
   {
     "id": "komandir/UiTooltip",

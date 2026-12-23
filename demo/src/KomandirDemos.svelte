@@ -44,6 +44,7 @@ import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
   import UiCommandAppearance from "@karatala/ui/UiCommandAppearance.svelte";
   import UiCommandDisplay, { type CommandDisplay } from "@karatala/ui/UiCommandDisplay.svelte";
   import UiPresetPicker, { type NamedPreset } from "@karatala/ui/UiPresetPicker.svelte";
+  import ThemeEditorDemo from "./ThemeEditorDemo.svelte";
   import UiTextInput from "@karatala/ui/UiTextInput.svelte";
   import UiTableRow from "@karatala/ui/UiTableRow.svelte";
   import UiTabSurface from "@karatala/ui/UiTabSurface.svelte";
@@ -99,6 +100,9 @@ import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
   {:else if name==="UiSegmentedButton"}<UiSegmentedGroup label="Pages" split>{#each options as option}<UiSegmentedButton label={option.label} text={option.label} active={value===option.value} {disabled} onclick={()=>select(option.value)} />{/each}</UiSegmentedGroup>
   {:else if name==="UiTabSurface"}<div class="tab-stage"><span class="tab-note">Folder tabs above a file panel. The selected tab has the accent line only in the active panel.</span><div class="ui-tab-row tab-row" role="tablist" aria-label="Folder tabs">{#each demoTabs as tab}<UiTabSurface selected={demoTab===tab} accented={!checked}><button type="button" class="tab-label" role="tab" aria-selected={demoTab===tab} onclick={()=>{demoTab=tab;status="Opened tab "+tab;}}><UiIcon name="fileEntries.file" value="theme:memory/icons/folder.svg" size={13} /><span>{tab}</span></button><UiButton variant="unstyled" filled label={"Close "+tab} {disabled} onclick={()=>status="Close requested: "+tab}><UiIcon name="sharedControls.remove" size={12} /></UiButton></UiTabSurface>{/each}</div><div class="tab-panel ui-tab-content-header" style={checked ? "--ui-tab-edge:transparent" : undefined}>C:\Users\{demoTab}</div><label class="tab-toggle"><input type="checkbox" bind:checked /> Show as inactive panel</label></div>
   {:else if name==="UiTextInput"}<div style="width:240px;max-width:100%"><UiTextInput aria-label="File name" placeholder="For example report.txt" oninput={(event: Event)=>status="Text: "+(event.currentTarget as HTMLInputElement).value} /></div>
+  {:else if name==="UiThemeEditor"}<ThemeEditorDemo part="UiThemeEditor" />
+  {:else if name==="UiThemeSelect"}<ThemeEditorDemo part="UiThemeSelect" />
+  {:else if name==="UiThemeColorList"}<ThemeEditorDemo part="UiThemeColorList" />
   {:else if name==="UiCommandDisplay"}<UiCommandDisplay value={appearance.display} onChange={display=>{appearance={...appearance,display};status="Format: "+(display??"default");}} /><UiCommandDisplay required value={appearance.display} onChange={display=>appearance={...appearance,display}} />
   {:else if name==="UiCommandAppearance"}<div style="display:grid;gap:8px;width:300px;max-width:100%"><UiCommandAppearance value={appearance} fallbackLabel="Copy" onChange={change=>{appearance={...appearance,...change};status=JSON.stringify(appearance);}} /></div>
   {:else if name==="UiPresetPicker"}<div style="display:grid;gap:8px;width:520px;max-width:100%"><UiCommandDisplay required value={presetLayout.display} onChange={display=>presetLayout={display:display??"icons"}} /><UiPresetPicker current={presetLayout} builtIn={[{name:"Icons only",layout:{display:"icons" as CommandDisplay}}]} {presets} onChange={(next,list)=>{presetLayout=next;presets=list;status=list.length+" own presets";}} /></div>

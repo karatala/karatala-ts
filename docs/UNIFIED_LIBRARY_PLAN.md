@@ -87,12 +87,12 @@ For each one, first show the user where it is used and what replaces it. Remove 
 - ✅ Named colors red, orange, yellow, green, mint, teal, cyan, blue, indigo, purple, pink and brown (macOS 15) are shared roles.
 - ✅ Demo page /theme-tokens: the user sets each token color of Light and Dark with live Shravanam, Rachana and KoMandir columns, and compares the own themes.
 - ✅ One app-theme function, applyThemePalette, applies the theme to the root element (tokens, attributes, color-scheme) (2026-12-22). Each application only calls it. ✅ Shravanam. ✅ Rachana (2026-12-23). ✅ KoMandir and Haribol (2026-12-23).
-- [ ] Remove the duplicate role mappings and the segment rules from Shravanam theme.css and the duplicates in Rachana; set the segment hover behavior once in ui-rachana. ✅ UiSegmentedGroup and UiSegmentedControl have the prop hover: "lift" (default, button rise) or "color" (surface only), user decision 2026-12-21. ✅ Shravanam has no own color mappings, and its segment groups pass hover="color" (2026-12-22). [ ] Player.svelte does not pass it yet, so theme.css keeps two hover rules for its groups. ✅ Rachana duplicates (2026-12-23).
+- ✅ Remove the duplicate role mappings and the segment rules from Shravanam theme.css and the duplicates in Rachana; set the segment hover behavior once in ui-rachana. ✅ UiSegmentedGroup and UiSegmentedControl have the prop hover: "lift" (default, button rise) or "color" (surface only), user decision 2026-12-21. ✅ Shravanam has no own color mappings, and its segment groups pass hover="color" (2026-12-22). ✅ Player.svelte passes it too, and the two hover rules in theme.css are removed (2026-12-23). ✅ Rachana duplicates (2026-12-23).
 - ✅ Move the Shravanam timeline filter colors to the named color roles (selected button filled with the named color, white icon).
 - ✅ KoMandir and Haribol use the same function (2026-12-23).
 - ✅ The user tuned the colors on /theme-tokens; the token set and the colors are in app-theme (2026-12-22). ✅ The controls read the new names (2026-12-23).
 - ✅ Token set without duplicates in the demo (2026-12-22): 25 tokens and 12 named colors, no control-hover, no field-hover.
-- ✅ Remove the old names from the shared controls and the applications (2026-12-23): control, control-hover, tool, segment*, button-*, popup-field, field-text and popup-text, and the matching --ui-* and --theme-workbench-* names. The old /themes page, presets.json, presets.css and appThemeRoles are removed too. [ ] Shravanam Player.svelte still reads the old names; theme.css has a small block for it until the file is free.
+- ✅ Remove the old names from the shared controls and the applications (2026-12-23): control, control-hover, tool, segment*, button-*, popup-field, field-text and popup-text, and the matching --ui-* and --theme-workbench-* names. The old /themes page, presets.json, presets.css and appThemeRoles are removed too. ✅ Shravanam Player.svelte reads the new names, and the temporary block in theme.css is removed (2026-12-23).
 
 - ✅ Every application offers all five themes: KoMandir, Rachana, Shravanam, Dark and Light (2026-12-23). Rachana, Shravanam and Haribol also have Auto. KoMandir and Haribol keep the table, tab and editor colors of each theme in their palette-*.json files.
 - ✅ Error text uses the danger color without a change (user decision 2026-12-23).
@@ -122,8 +122,12 @@ KoMandir (file-manager/toolbar.ts, FileManagerToolbarEditor) has a two-row ribbo
 - ✅ KoMandir is connected and keeps its two-row ribbon (2026-12-23).
 - ✅ Rachana uses the same form, named sets and drag in its customize window (2026-12-23). Its buttons got an own tooltip text, and Escape stops a drag without closing the window.
 
-## Stage 10 - theme editor (user request 2026-12-23, for later)
+## Stage 10 - theme editor (user request 2026-12-23)
 
 - Keep the colors of theme-colors.json as the user chose them. Do not tune them before the editor exists; the user corrects them there.
-- [ ] Make a theme editor based on the demo page /theme-tokens. The user corrects the colors in it.
-- [ ] Decide with the user before the start: whether own themes can be saved under a name, and whether the editor is also inside the applications.
+- User decision 2026-12-23: the editor is a separate window in each application, a color changes at once, and own themes are saved in separate ini files.
+- ✅ Shared part: own themes, ini files and token groups in app-theme; UiThemeEditor, UiThemeSelect and UiThemeColorList in @karatala/ui (2026-12-23).
+- ✅ KoMandir: own window (page /theme), files in settings/themes of the profile (2026-12-23).
+- [ ] Rachana.
+- [ ] Shravanam.
+- [ ] Haribol.
