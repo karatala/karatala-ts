@@ -54,7 +54,9 @@
   const problem = $derived($list.problems.join("\n"));
 
   onMount(() => () => onPreview(null));
-  function change(next: AppThemeSelection<Mode>): void { status = ""; failed = false; onChange(next); }
+  /** The last draft of a color picker must not stay over the chosen theme. */
+  function commit(next: AppThemeSelection<Mode>): void { onChange(next); onPreview(null); }
+  function change(next: AppThemeSelection<Mode>): void { status = ""; failed = false; commit(next); }
   /** Own colors belong to one base theme, so Auto becomes the theme that it shows now. */
   function withColors(colors: ThemeTokenColors): AppThemeSelection<Mode> { return { ...selection, mode: modeFor(base), colors }; }
   function reset(colorName: string): void {
@@ -78,7 +80,7 @@
     const theme = { name: trimmedName, base, colors: { ...selection.colors } };
     void run(async () => {
       await list.save(theme);
-      onChange({ mode: modeFor(base), colors: theme.colors, name: theme.name });
+      commit({ mode: modeFor(base), colors: theme.colors, name: theme.name });
       return translate(`Theme "${theme.name}" is saved.`, `Тема «${theme.name}» сохранена.`);
     });
   }
@@ -92,7 +94,7 @@
     if (removed) void run(async () => {
       await list.remove(removed);
       const { name: _name, ...rest } = selection;
-      onChange(rest);
+      commit(rest);
       name = "";
       return translate(`Theme "${removed}" is deleted. Its colors stay until you choose another theme.`, `Тема «${removed}» удалена. Её цвета останутся, пока вы не выберете другую тему.`);
     });

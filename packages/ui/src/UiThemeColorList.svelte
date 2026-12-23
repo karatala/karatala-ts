@@ -39,7 +39,7 @@
     {#each section.colors as item (item.name)}
       {@const title = item.text ? pick(item.text) : item.name}
       <div class="ui-theme-color" class:is-changed={item.name in changed} title={`${item.name}: ${pick(item.note)}`}>
-        <span class="ui-theme-swatch" role="presentation" onpointerenter={event => { if (event.pointerType === "mouse") highlight(item.name); }} onpointerleave={event => { if (event.pointerType === "mouse") highlight(null); }}><UiColorPicker label={`${title}: ${pick(item.note)}`} value={values[item.name] ?? "#000000"} onPreview={color => onPreview(item.name, color)} onChange={color => onChange(item.name, color)} /></span>
+        <span class="ui-theme-swatch" role="presentation" onpointerdown={() => highlight(null)} onpointerenter={event => { if (event.pointerType === "mouse") highlight(item.name); }} onpointerleave={event => { if (event.pointerType === "mouse") highlight(null); }}><UiColorPicker label={`${title}: ${pick(item.note)}`} value={values[item.name] ?? "#000000"} onPreview={color => onPreview(item.name, color)} onChange={color => onChange(item.name, color)} /></span>
         <span class="ui-theme-color-name">{title}</span>
         <span class="ui-theme-color-note">{pick(item.note)}</span>
         <UiButton label={russian ? `Вернуть цвет: ${title}` : `Reset color: ${title}`} disabled={!(item.name in changed)} onclick={() => onReset(item.name)}>↺</UiButton>

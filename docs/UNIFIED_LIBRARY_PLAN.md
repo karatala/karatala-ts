@@ -128,6 +128,6 @@ KoMandir (file-manager/toolbar.ts, FileManagerToolbarEditor) has a two-row ribbo
 - User decision 2026-12-23: the editor is a separate window in each application, a color changes at once, and own themes are saved in separate ini files.
 - ✅ Shared part: own themes, ini files and token groups in app-theme; UiThemeEditor, UiThemeSelect and UiThemeColorList in @karatala/ui (2026-12-23).
 - ✅ KoMandir: own window (page /theme), files in settings/themes of the profile (2026-12-23).
-- [ ] Rachana.
-- [ ] Shravanam.
-- [ ] Haribol.
+- ✅ Rachana: window over the editor, files in themes of the profile folder, storage entries on the web (2026-12-23).
+- ✅ Shravanam: window over the player, files in themes of the profile, storage entries on the web and Android (2026-12-23).
+- ✅ Haribol: window over the settings page, files in themes beside config.ini, colors in use in theme.ini (2026-12-23).
