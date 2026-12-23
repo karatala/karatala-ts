@@ -1,13 +1,13 @@
 <script lang="ts">
   import UiCheckGlyph from "../UiCheckGlyph.svelte";
   // The check uses the same stroked line and thickness as the Rachana checkbox button, not an icon-theme glyph.
-  let { checked, size = 18 }: { checked: boolean; size?: 14 | 16 | 18 } = $props();
+  let { checked, mixed = false, size = 18 }: { checked: boolean; mixed?: boolean; size?: 14 | 16 | 18 } = $props();
   const checkSize = $derived(size === 18 ? 14 : 12);
 </script>
 
-<span class="ui-check-mark" class:checked aria-hidden="true" style:--check-mark-size={`${size}px`}>
-  {#if checked}
-    <UiCheckGlyph size={checkSize} />
+<span class="ui-check-mark" class:checked={checked || mixed} aria-hidden="true" style:--check-mark-size={`${size}px`}>
+  {#if checked || mixed}
+    <UiCheckGlyph size={checkSize} {mixed} />
   {/if}
 </span>
 

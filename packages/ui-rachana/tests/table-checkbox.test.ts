@@ -41,7 +41,7 @@ test("disabled table marks do not change and existing button appearance retains 
       const button = root.querySelector<HTMLButtonElement>("button")!; button.click(); flushSync();
       expect(changes).toEqual([]);
       expect(button.getAttribute(appearance === "table" ? "aria-checked" : "aria-pressed")).toBe("false");
-      expect(button.querySelectorAll("svg")).toHaveLength(appearance === "table" ? 0 : 1);
+      expect(button.querySelectorAll("svg")).toHaveLength(0);
     } finally { await unmount(component); root.remove(); }
   }
 });

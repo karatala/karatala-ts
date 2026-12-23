@@ -7,6 +7,9 @@
   import UiButton from "@karatala/ui/UiButton.svelte";
   import ButtonKinds from "./ButtonKinds.svelte";
   import UiCheckButton from "@karatala/ui/UiCheckButton.svelte";
+  import UiCheckGlyph from "@karatala/ui/UiCheckGlyph.svelte";
+  import UiTextEditMenu from "@karatala/ui/UiTextEditMenu.svelte";
+  import { textEditTarget, type TextEditTarget } from "@karatala/karatala-ts/dom-input";
   import UiColorPicker from "@karatala/ui/UiColorPicker.svelte";
   import { browserColorSampler } from "@karatala/ui/color-sampler.ts";
   import UiColumnHeader from "@karatala/ui/UiColumnHeader.svelte";
@@ -48,6 +51,7 @@ import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
   let iconValue=$state<string>(); let keycapPulsing=$state(true); let stepperValue=$state(75);
   let editorText=$state("A local, editable document.\nNo files or network are used by this example.");
   let editorReadOnly=$state(false);
+  let editMenu=$state<{target:TextEditTarget;left:number;top:number}>();
   let textEditor: ReturnType<typeof UiTextEditor> | undefined = $state();
   const loadEditor = () => import("./text-editor-runtime").then(module => module.engine);
   const defaults={"sample.save":[{ctrl:true,key:"s"}]};
@@ -74,7 +78,9 @@ import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
   {#if name==="ButtonKinds"}<ButtonKinds />
   {:else if name==="UiTextEditor"}<div class="preview-tools"><UiButton disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||"text";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</UiButton><UiCheckButton label="Read only" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style="width:100%;height:320px"><UiTextEditor bind:this={textEditor} label="Example document" language="markdown" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status="Cannot start the local editor"} /></div>
   {:else if name==="UiButton"}<UiButton {disabled} onclick={()=>status="Default clicked"}>Default</UiButton><UiButton tone="primary" {disabled} onclick={()=>status="Saved"}>Save</UiButton><UiButton tone="danger" {disabled}>Remove</UiButton><UiButton flat {disabled}>Flat</UiButton><UiButton variant="icon" filled label="Close example" {disabled} onclick={()=>status="Close requested"}><UiIcon name="sharedControls.remove" /></UiButton><UiButton variant="icon" filled={false} label="Ghost close example" {disabled}><UiIcon name="sharedControls.remove" /></UiButton>
-    {:else if name==="UiCheckButton"}<UiCheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} />
+    {:else if name==="UiCheckButton"}<UiCheckButton label="Include folders" {checked} {disabled} onChange={next=>checked=next} /><UiCheckButton label="Mixed state" checked={false} mixed {disabled} onChange={next=>checked=next} /><UiCheckButton dense label="Dense option" {checked} {disabled} onChange={next=>checked=next} /><UiCheckButton label="Icon-only option" text="" {checked} {disabled} onChange={next=>checked=next} /><UiCheckButton appearance="table" label="Table selection" text="" {checked} {disabled} onChange={next=>checked=next} /><UiCheckButton compact={false} fill label="Centered caption, full width" {checked} {disabled} onChange={next=>checked=next} />
+  {:else if name==="UiTextEditMenu"}<input aria-label="Text with an edit menu" value="Right-click this text" oncontextmenu={event=>{const target=textEditTarget(event.target);if(!target)return;event.preventDefault();editMenu={target,left:event.clientX,top:event.clientY};}} />{#if editMenu}<UiTextEditMenu {...editMenu} onClose={()=>editMenu=undefined} />{/if}
+  {:else if name==="UiCheckGlyph"}<UiCheckGlyph size={16} /><UiCheckGlyph size={16} mixed />
   
   {:else if name==="UiSwitch"}<UiSwitch label="Automatic mode" {checked} {disabled} onChange={next=>checked=next} /><UiSwitch label="Automatic mode without text" compact {checked} {disabled} onChange={next=>checked=next} />
   {:else if name==="UiColorPicker"}<UiColorPicker label="Item color" value={color} colorSampler={browserColorSampler()} draggable onChange={next=>{color=next;status="Committed color: "+next;}} />

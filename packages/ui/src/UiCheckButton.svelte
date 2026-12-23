@@ -1,23 +1,62 @@
 <script lang="ts">
+  import type { ComponentProps } from "svelte";
   import UiButton from "./UiButton.svelte";
+  import UiIcon from "./UiIcon.svelte";
   import CheckMark from "./internal/CheckMark.svelte";
 
-  let { checked, label, title, disabled = false, dense = false, fill = false, onChange }: { checked: boolean; label: string; title?: string; disabled?: boolean; dense?: boolean; fill?: boolean; onChange(checked: boolean): void } = $props();
+  type Props = {
+    label: string;
+    checked: boolean;
+    mixed?: boolean;
+    /** The caption; an empty text shows only the mark, and label keeps the accessible name. */
+    text?: string;
+    /** false centers the caption between the mark and the icon. */
+    compact?: boolean;
+    dense?: boolean;
+    fill?: boolean;
+    /** table: only the mark, without a button surface, for a table cell. */
+    appearance?: "button" | "table";
+    onChange(checked: boolean, event: MouseEvent): void;
+  } & Omit<ComponentProps<typeof UiButton>, "active" | "children" | "label" | "onclick" | "text">;
+  let { checked, mixed = false, label, text = label, title, path, compact = true, dense = false, fill = false, appearance = "button", disabled = false, class: className = "", onChange, ...buttonProps }: Props = $props();
+  const table = $derived(appearance === "table");
+  const iconOnly = $derived(!table && !text && !path);
 </script>
 
-<UiButton class={`ui-check-button${dense ? " dense" : ""}${fill ? " fill" : ""}`} aria-pressed={checked} {title} {disabled} onclick={() => onChange(!checked)}>
-  <CheckMark {checked} size={dense ? 16 : 18} />
+<UiButton
+  {...buttonProps}
+  class={`ui-check-button ${compact ? "is-compact-check" : ""} ${dense ? "is-dense-check" : ""} ${fill && !iconOnly ? "is-fill-check" : ""} ${iconOnly ? "is-icon-only-check" : ""} ${table ? "is-table-check" : ""} ${className}`}
   {label}
+  {title}
+  {disabled}
+  {text}
+  variant={table ? "icon" : buttonProps.variant}
+  role={table ? "checkbox" : buttonProps.role}
+  aria-checked={table ? mixed ? "mixed" : checked : buttonProps["aria-checked"]}
+  active={table ? undefined : mixed ? "mixed" : checked}
+  onclick={event => onChange(!checked, event)}>
+  <CheckMark {checked} {mixed} size={table ? 14 : dense ? 16 : 18} />
+  {#if path}<span class="ui-check-icon" aria-hidden="true"><UiIcon {path} size={16} /></span>{/if}
 </UiButton>
 
 <style>
-  /* The same gap on the left, top and bottom of the mark, as in the Rachana checkbox button. */
-  :global(.ui-check-button.ui-button.ui-button.ui-button) { --check-gap: 4px; display: inline-flex; align-items: center; padding: var(--check-gap) 8px var(--check-gap) var(--check-gap); }
-  :global(.ui-check-button.dense.ui-button.ui-button.ui-button) { --check-gap: 5px; }
-  :global(.ui-check-button.fill.ui-button.ui-button.ui-button) { width: 100%; }
-  /* Colors follow the Rachana and Shravanam checkbox button: unchecked, the button keeps its own fill and the empty mark is a dim square in the text color (45%); checked, the button takes the accent fill and the mark becomes a white square with an accent check. */
-  /* The empty mark has no glyph, so it keeps the button text color: setting a transparent color here would make currentColor transparent and hide the square. */
-  :global(.ui-check-button.ui-button.ui-button.ui-button .ui-check-mark:not(.checked)) { color: inherit; background: color-mix(in srgb, currentColor 45%, transparent); }
-  :global(.ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"]:not(:disabled)) { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
-  :global(.ui-check-button.ui-button.ui-button.ui-button[aria-pressed="true"] .ui-check-mark.checked) { color: var(--karatala-color-accent); background: var(--karatala-color-on-accent); }
+  /* The same gap on the left, top and bottom of the mark. The repeated class keeps this geometry above application rules for ordinary buttons. */
+  :global(.ui-check-button.ui-button.ui-button.ui-button) { --check-mark: 18px; --check-height: 28px; --check-gap: calc((var(--check-height) - var(--check-mark)) / 2); display: inline-grid; box-sizing: border-box; grid-template-columns: var(--check-mark) minmax(0, 1fr) var(--check-mark); align-items: center; gap: 6px; width: auto; max-width: 100%; min-height: var(--check-height); height: auto; padding: var(--check-gap) 6px var(--check-gap) var(--check-gap); font-size: var(--ui-font-normal, 12px); line-height: 1.35; font-weight: 400; white-space: normal; overflow-wrap: anywhere; text-shadow: none; }
+  :global(.ui-check-button.ui-button.ui-button.ui-button.is-dense-check) { --check-mark: 16px; padding-block: 4px; }
+  :global(.ui-check-button.ui-button.ui-button.ui-button > span:first-child:not(.ui-check-mark)) { grid-column: 2; grid-row: 1; min-width: 0; text-align: center; }
+  :global(.ui-check-button.ui-button.ui-button.ui-button > .ui-check-mark) { grid-column: 1; grid-row: 1; }
+  :global(.ui-check-button.ui-button.ui-button.ui-button > .ui-check-icon) { display: grid; grid-column: 3; grid-row: 1; place-items: center; }
+  /* Compact: mark, caption, then icon in one row. A long word does not make the caption one letter wide. */
+  :global(.ui-check-button.ui-button.ui-button.ui-button.is-compact-check) { --check-height: var(--ui-tab-button-height, 26px); display: inline-flex; justify-content: flex-start; overflow-wrap: break-word; }
+  :global(.ui-check-button.ui-button.ui-button.ui-button.is-compact-check > .ui-check-mark) { order: -1; }
+  :global(.ui-check-button.ui-button.ui-button.ui-button.is-fill-check) { display: grid; width: 100%; }
+  :global(.ui-check-button.ui-button.ui-button.ui-button.is-fill-check.is-compact-check) { display: flex; }
+  :global(.ui-check-button.ui-button.ui-button.ui-button.is-icon-only-check) { display: inline-grid; grid-template-columns: var(--check-mark); place-content: center; place-items: center; width: var(--check-height); min-width: var(--check-height); height: var(--check-height); padding: 0; }
+  /* Off: a dim square in the button text color. On or mixed: a white square with an accent glyph on the accent fill. buttons.css owns the button colors. */
+  :global(.ui-check-button.ui-button.ui-button.ui-button:not(.is-table-check) .ui-check-mark:not(.checked)) { color: inherit; background: color-mix(in srgb, currentColor 45%, transparent); }
+  :global(.ui-check-button.ui-button.ui-button.ui-button:not(.is-table-check) .ui-check-mark.checked) { color: var(--karatala-color-accent); background: white; }
+  /* Table cells: no button surface around the mark in any state; the mark alone carries contrast. */
+  :global(.ui-check-button.ui-button.ui-button.ui-button.is-table-check) { display: inline-grid; grid-template-columns: none; place-items: center; width: 22px; min-width: 22px; height: 22px; min-height: 0; padding: 0; background: transparent; }
+  :global(.ui-check-button.ui-button.is-table-check .ui-check-mark.checked) { color: var(--karatala-color-on-accent); }
+  :global(.ui-check-button.ui-button.is-table-check:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) .ui-check-mark:not(.checked)) { background: color-mix(in srgb, var(--karatala-color-text) 75%, var(--karatala-color-field)); }
 </style>

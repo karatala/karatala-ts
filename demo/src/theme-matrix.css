@@ -5,7 +5,7 @@
 .matrix-case .matrix-row .ui-text-input, .matrix-case .matrix-row .ui-textarea, .matrix-case .matrix-row textarea { width: 100%; max-width: 220px; }
 .matrix-case .matrix-row .ui-select, .matrix-case .matrix-row .ui-dropdown { max-width: 200px; }
 .matrix-case .matrix-row.theme-popup-sample.ui-mini-popup { position: static; width: auto; max-width: none; max-height: none; margin: 0; padding: 8px; visibility: visible; }
-.matrix-case .matrix-row :is(.matrix-row, .state-controls) > .ui-checkbox-button.ui-button.is-control.ui-button, .matrix-case .matrix-row > .ui-checkbox-button.ui-button.is-control.ui-button { width: auto; }
+.matrix-case .matrix-row :is(.matrix-row, .state-controls) > .ui-check-button.ui-button.is-control.ui-button, .matrix-case .matrix-row > .ui-check-button.ui-button.is-control.ui-button { width: auto; }
 /* State samples of fields and switches are narrow, so the states stand side by side. */
 .matrix-case .state-controls :is(.ui-text-input, textarea) { width: 100px; }
 .matrix-case .state-controls .ui-switch { width: auto; }

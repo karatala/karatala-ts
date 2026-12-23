@@ -43,7 +43,7 @@
 }
 
 /* A pressed toggle button (aria-pressed) with its own surface is a toggle key: accent fill with on-accent text. Segments, check box buttons and tools keep their own active look. */
-.ui-button.is-filled[aria-pressed="true"]:not(.ui-segmented-button, .ui-checkbox-button, .ui-tool-grid *) { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
+.ui-button.is-filled[aria-pressed="true"]:not(.ui-segmented-button, .ui-check-button, .ui-tool-grid *) { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
 
 .ui-button[data-tone="primary"] {
   color: var(--karatala-color-on-accent);

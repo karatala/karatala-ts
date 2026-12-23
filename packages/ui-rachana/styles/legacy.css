@@ -375,7 +375,7 @@
 [data-appearance="rachana-dark"] .ui-button:is(:hover:where([data-ui-hover="true"] *), :focus-visible, [aria-pressed="true"], [aria-expanded="true"]):not(:disabled, .is-filled, .ui-button-ghost, .color-picker-form *) :is(svg, .ui-raster-icon) { opacity: 1; filter: var(--ui-control-icon-glow); }
 [data-appearance="rachana-dark"] .ui-button[aria-pressed="true"] { color: var(--karatala-color-focus); text-shadow: none; }
 /* A pressed toggle button (aria-pressed) with its own surface, such as Free mode, shows the accent fill with on-accent text, like an active segment. Segments, check box buttons and tools keep their own active look. */
-[data-appearance="rachana-dark"] .ui-button.is-filled[aria-pressed="true"]:not(.ui-segmented-button, .ui-checkbox-button, .ui-tool-grid *, .is-primary) { color: var(--karatala-color-on-accent); background: var(--karatala-color-focus); }
+[data-appearance="rachana-dark"] .ui-button.is-filled[aria-pressed="true"]:not(.ui-segmented-button, .ui-check-button, .ui-tool-grid *, .is-primary) { color: var(--karatala-color-on-accent); background: var(--karatala-color-focus); }
 [data-appearance="rachana-dark"] .ui-button.is-primary { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
 [data-appearance="rachana-dark"] .ui-button.is-primary:not(.is-filled):hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-button.is-primary[aria-pressed="true"] { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent-hover); }
 [data-appearance="rachana-dark"] .ui-button.is-danger { color: var(--karatala-color-on-accent); background: var(--karatala-color-danger); }
@@ -516,7 +516,7 @@ table.ui-data-table .ui-button.ui-table-cell-control { box-sizing: border-box; d
 /* src/themes/rachana-dark-tracks.css */
 [data-appearance="rachana-dark"] .track-panel-splitter.ui-resize-handle { position: absolute; left: calc(var(--track-split, 340px) - 5px); top: 0; bottom: 0; width: 10px; z-index: 4; cursor: ew-resize; }
 [data-appearance="rachana-dark"] .track-panel-resizer.ui-resize-handle { position: absolute; top: -5px; left: 0; right: 0; width: auto; height: 10px; z-index: 4; cursor: ns-resize; touch-action: none; }
-[data-appearance="rachana-dark"] .track-heading-order > .ui-checkbox-button { margin-inline-end: auto; }
+[data-appearance="rachana-dark"] .track-heading-order > .ui-check-button { margin-inline-end: auto; }
 [data-appearance="rachana-dark"] .track-option .ui-button { appearance: none; -webkit-appearance: none; outline: 0; }
 [data-appearance="rachana-dark"] .track-option .ui-button:hover:where([data-ui-hover="true"] *):not(:disabled) { color: #fff; }
 [data-appearance="rachana-dark"] .track-heading-order .ui-button { width: 17px; min-width: 17px; }
