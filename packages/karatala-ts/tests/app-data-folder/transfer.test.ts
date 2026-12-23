@@ -93,6 +93,19 @@ test("backup-only plugin recovery stays in the same merge conflict as the other 
   expect(plan.files).toEqual([{ side: "current", path: `${path}.backup`, target: `${path}.backup`, hash: "recovery" }, { side: "selected", path, target: `profile-conflicts/selected/${path}`, hash: "current" }]);
 });
 
+test("a root file and its backup are one merge item when the application says so", () => {
+  const pairRules: ProfileRules = { ...rules, itemKey: parts => parts.length === 1 && /^sound-library\.json\.backup$/i.test(parts[0]!) ? "sound-library.json" : rules.itemKey!(parts) };
+  const current = [{ path: "sound-library.json", hash: "a" }, { path: "sound-library.json.backup", hash: "b" }];
+  const selected = [{ path: "sound-library.json", hash: "c" }, { path: "sound-library.json.backup", hash: "d" }];
+  const prepared = prepare("merge", { current, selected }, pairRules);
+  expect(prepared.conflicts).toEqual([{ id: "group:sound-library.json", name: "sound-library.json", setting: false }]);
+  const plan = prepared.plan(new Map([["group:sound-library.json", "selected"]]));
+  expect(plan.files.map(file => `${file.side} ${file.target}`)).toEqual(["selected sound-library.json", "selected sound-library.json.backup", "current profile-conflicts/current/sound-library.json", "current profile-conflicts/current/sound-library.json.backup"]);
+  // Without the rule each file is a separate question, so a person could choose a file from one folder and its backup from the other.
+  expect(prepare("merge", { current, selected }, rules).conflicts).toHaveLength(2);
+  expect(prepare("merge", { current, selected: current }, pairRules).conflicts).toEqual([]);
+});
+
 test("an application can combine one file and keep another without a question", () => {
   const appRules: ProfileRules = { settingPrefix: "app", keepCurrent: ["state.json"], merge: { "library.json": (current, selected) => `${current}+${selected}` } };
   const current = [{ path: "library.json", hash: "a", text: "books" }, { path: "state.json", hash: "b", text: "{}" }];

@@ -16,7 +16,7 @@ export interface ProfileRules {
   identified?: readonly string[];
   /** Collections of files with an extension: a second copy is named "Piano (2).sf2", not "Piano.sf2 (2)". */
   fileCollections?: readonly string[];
-  /** Gives one item name to files that belong together, for example a file and its .backup. Return undefined for the usual name. */
+  /** Gives one item name to files that belong together, for example a file and its .backup. Return undefined for the usual name. For a root file outside the collections it returns the whole item path, for example "sound-library.json" for "sound-library.json.backup". */
   itemKey?: (parts: readonly string[]) => string | undefined;
   /** Settings that never need a question, for example a storage marker. The current value stays. */
   quietSettings?: readonly string[];
@@ -41,8 +41,9 @@ function groups(files: ProfileFile[], rules: ProfileRules) {
     if (settingsNames.includes(file.path)) continue;
     const parts = file.path.split("/");
     const [area, entry] = parts;
-    const key = rules.itemKey?.(parts) ?? entry;
-    const path = rules.collections?.includes(area!) && key ? `${area}/${key}` : area!;
+    const custom = rules.itemKey?.(parts);
+    const key = custom ?? entry;
+    const path = rules.collections?.includes(area!) && key ? `${area}/${key}` : custom ?? area!;
     const group = paths.get(path) ?? { path, name: key ?? path, files: [] };
     group.files.push(file);
     paths.set(path, group);
