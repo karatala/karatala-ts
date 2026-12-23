@@ -6,7 +6,7 @@
 
   type Appearance = { label?: string; tooltip?: string; display?: CommandDisplay };
   // The settings of one toolbar button. The fields are laid out by the container of the application. icon is the icon choice of the application. A change has only the changed field; undefined returns the standard value.
-  let { value, fallbackLabel, showLabel = true, showDisplay = true, requiredDisplay = false, arrowKeys = true, icon, onChange }: { value: Appearance; fallbackLabel: string; showLabel?: boolean; showDisplay?: boolean; requiredDisplay?: boolean; arrowKeys?: boolean; icon?: Snippet; onChange(change: Appearance): void } = $props();
+  let { value, fallbackLabel, showLabel = true, showTooltip = true, showDisplay = true, requiredDisplay = false, arrowKeys = true, icon, onChange }: { value: Appearance; fallbackLabel: string; showLabel?: boolean; showTooltip?: boolean; showDisplay?: boolean; requiredDisplay?: boolean; arrowKeys?: boolean; icon?: Snippet; onChange(change: Appearance): void } = $props();
   const { message } = useKomandirUiHost();
   const text = (event: Event) => (event.currentTarget as HTMLInputElement).value || undefined;
 </script>
@@ -18,10 +18,12 @@
   </label>
 {/if}
 {@render icon?.()}
-<label class="ui-command-field">
-  <span>{message("Tooltip")}</span>
-  <UiTextInput value={value.tooltip ?? ""} placeholder={value.label || fallbackLabel} maxlength={500} oninput={(event: Event) => onChange({ tooltip: text(event) })} />
-</label>
+{#if showTooltip}
+  <label class="ui-command-field">
+    <span>{message("Tooltip")}</span>
+    <UiTextInput value={value.tooltip ?? ""} placeholder={value.label || fallbackLabel} maxlength={500} oninput={(event: Event) => onChange({ tooltip: text(event) })} />
+  </label>
+{/if}
 {#if showDisplay}
   <div class="ui-command-field is-start">
     <span>{message("Toolbar button format")}</span>
