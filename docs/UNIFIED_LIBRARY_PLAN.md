@@ -94,6 +94,8 @@ For each one, first show the user where it is used and what replaces it. Remove 
 - ✅ Token set without duplicates in the demo (2026-12-22): 25 tokens and 12 named colors, no control-hover, no field-hover.
 - ✅ Remove the old names from the shared controls and the applications (2026-12-23): control, control-hover, tool, segment*, button-*, popup-field, field-text and popup-text, and the matching --ui-* and --theme-workbench-* names. The old /themes page, presets.json, presets.css and appThemeRoles are removed too. [ ] Shravanam Player.svelte still reads the old names; theme.css has a small block for it until the file is free.
 
+- ✅ Every application offers all five themes: KoMandir, Rachana, Shravanam, Dark and Light (2026-12-23). Rachana, Shravanam and Haribol also have Auto. KoMandir and Haribol keep the table, tab and editor colors of each theme in their palette-*.json files.
+- ✅ Error text uses the danger color without a change (user decision 2026-12-23).
 - ✅ Shravanam tracks mouse hover (data-ui-hover, installHoverInput in main.ts).
 - ✅ The touch-safe hover check is a shared tool, and all shared packages pass it (2026-12-23). ✅ Rachana and Shravanam run the shared tool instead of an own test. ✅ KoMandir and Haribol (2026-12-23).
 
