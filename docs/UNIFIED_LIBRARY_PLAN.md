@@ -86,7 +86,7 @@ For each one, first show the user where it is used and what replaces it. Remove 
 - ✅ Shared Dark and Light themes give one set of roles: app-theme appThemeRoles with the data-karatala-roles attribute, used by KoMandir, Rachana, Shravanam and Haribol.
 - ✅ Named colors red, orange, yellow, green, mint, teal, cyan, blue, indigo, purple, pink and brown (macOS 15) are shared roles.
 - ✅ Demo page /theme-tokens: the user sets each token color of Light and Dark with live Shravanam, Rachana and KoMandir columns, and compares the own themes.
-- ✅ One app-theme function, applyThemePalette, applies the theme to the root element (tokens, attributes, color-scheme) (2026-12-22). Each application only calls it. ✅ Shravanam. [ ] Rachana, KoMandir and Haribol.
+- ✅ One app-theme function, applyThemePalette, applies the theme to the root element (tokens, attributes, color-scheme) (2026-12-22). Each application only calls it. ✅ Shravanam. ✅ Rachana (2026-12-23). [ ] KoMandir and Haribol.
 - [ ] Remove the duplicate role mappings and the segment rules from Shravanam theme.css and the duplicates in Rachana; set the segment hover behavior once in ui-rachana. ✅ UiSegmentedGroup and UiSegmentedControl have the prop hover: "lift" (default, button rise) or "color" (surface only), user decision 2026-12-21. ✅ Shravanam has no own color mappings, and its segment groups pass hover="color" (2026-12-22). [ ] Player.svelte does not pass it yet, so theme.css keeps two hover rules for its groups. [ ] Rachana duplicates.
 - ✅ Move the Shravanam timeline filter colors to the named color roles (selected button filled with the named color, white icon).
 - [ ] KoMandir and Haribol use the same function.
@@ -95,7 +95,7 @@ For each one, first show the user where it is used and what replaces it. Remove 
 - [ ] Remove the old names from the shared controls and the applications: control, control-hover, tool, segment*, button-*, popup-field, field-text and popup-text, and the matching --ui-* and --theme-workbench-* tokens.
 
 - ✅ Shravanam tracks mouse hover (data-ui-hover, installHoverInput in main.ts).
-- ✅ The touch-safe hover check is a shared tool, and all shared packages pass it (2026-12-23). [ ] Rachana and Shravanam run the shared tool instead of an own test. [ ] KoMandir (40 rules, and it must start installHoverInput) and Haribol (13 rules).
+- ✅ The touch-safe hover check is a shared tool, and all shared packages pass it (2026-12-23). ✅ Rachana and Shravanam run the shared tool instead of an own test. [ ] KoMandir (40 rules, and it must start installHoverInput) and Haribol (13 rules).
 
 ## Stage 8 - remove legacy.css and finish shared components (user decision 2026-12-21)
 

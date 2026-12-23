@@ -15,6 +15,9 @@
 :root[data-karatala-tokens] .ui-tool-grid .ui-button:not(.ui-close-button, .ui-switch, .is-primary, .is-danger, .ui-help-button, :disabled, .ui-wheel-button *, .is-opposite *):is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"]):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) { background: var(--karatala-color-accent-hover) !important; }
 :root[data-karatala-tokens] .ui-tool-grid .ui-button:not(.ui-close-button, .ui-switch, .is-primary, .is-danger, .ui-help-button, :disabled, .ui-wheel-button *, .is-opposite *):is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"]):active { background: var(--karatala-color-accent-pressed) !important; }
 
+/* The buttons of a joined group inherit the group color, so a disabled one needs its own. */
+:root[data-karatala-tokens] .ui-compact-action-group .ui-button:disabled { color: var(--karatala-color-on-disabled) !important; }
+
 /* The step control and the wheel are neutral tools too: the step buttons lie on the surface of their group, and the wheel gets darker toward its ends. */
 :root[data-karatala-tokens] .ui-tool-grid .ui-compact-action-group.is-vertical { color: var(--karatala-color-on-neutral) !important; background: var(--karatala-color-neutral) !important; }
 :root[data-karatala-tokens] .ui-tool-grid .ui-compact-action-group.is-vertical:has(:disabled) { color: var(--karatala-color-on-disabled) !important; background: var(--karatala-color-disabled) !important; }
