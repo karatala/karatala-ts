@@ -55,7 +55,7 @@
 - UiColorPicker exposes optional onpreview and draggable with the same preview/rollback and opt-in tool-row movement as the KoMandir wrapper. Existing consumers that omit them retain their Apply/Cancel behavior and fixed placement.
 - UiColorPicker forwards optional colorSampler to the common core. Sampling is a cancellable host capability with an explicit browser helper; it changes the draft, not the commit policy.
 
-- UiSegmentedGroup and UiSegmentedControl take split (user decision 2026-12-22): true cuts the background between the segments with a 1 px gap, false joins them. Without the prop the ui-rachana controls keep the gap of their container. The @karatala/ui UiSegmentedControl is split by default; split={false} joins it.
+- UiSegmentedGroup and UiSegmentedControl take split (user decision 2026-12-22): true cuts the background between the segments with a 1 px gap, false joins them. Without the prop the ui-rachana controls keep the gap of their container. A compact control has no gap between its segments (2026-12-23), only 2 px between wrapped rows. The @karatala/ui UiSegmentedControl is split by default; split={false} joins it.
 - An icon on a filled button, and every enabled icon in the shared Light and Dark themes, has the full color of its token without opacity. Only an icon without a button fill in the own Rachana theme is dimmed.
 - UiSegmentedGroup and UiSegmentedControl take hover: "lift" (default) raises a hovered segment like a button; "color" keeps it in place and lays an inset fill of 16% of the text color over its surface, also on a selected segment (user decisions 2026-12-21 and 2026-12-22). Applications choose it per group; they do not override segment hover in their own CSS.
 
