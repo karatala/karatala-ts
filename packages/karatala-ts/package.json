@@ -21,6 +21,7 @@
     "./dom-input": "./src/dom-input/index.ts",
     "./dom-input/pointer-focus": "./src/dom-input/pointer-focus.ts",
     "./dom-input/hover-input": "./src/dom-input/hover-input.ts",
+    "./dom-input/pointer-drag": "./src/dom-input/pointer-drag.ts",
     "./dom-input/context-menu": "./src/dom-input/context-menu.ts",
     "./toolbar-cells": "./src/toolbar-cells/index.ts",
     "./browser-files": "./src/browser-files/index.ts",

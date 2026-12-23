@@ -41,6 +41,10 @@ import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
   import UiSplitButton from "@karatala/ui/UiSplitButton.svelte";
   import UiSvgIcon from "@karatala/ui/UiSvgIcon.svelte";
   import UiSwitch from "@karatala/ui/UiSwitch.svelte";
+  import UiCommandAppearance from "@karatala/ui/UiCommandAppearance.svelte";
+  import UiCommandDisplay, { type CommandDisplay } from "@karatala/ui/UiCommandDisplay.svelte";
+  import UiPresetPicker, { type NamedPreset } from "@karatala/ui/UiPresetPicker.svelte";
+  import UiTextInput from "@karatala/ui/UiTextInput.svelte";
   import UiTableRow from "@karatala/ui/UiTableRow.svelte";
   import UiTabSurface from "@karatala/ui/UiTabSurface.svelte";
   import UiTextEditor from "@karatala/ui/UiTextEditor.svelte";
@@ -72,6 +76,8 @@ import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
   const noteSamples:Omit<DemoNote,"id">[]=[{text:"The sample action is complete.",tone:"neutral"},{text:"Settings saved. The new layout is used in all open windows.",tone:"success",timeout:6000},{text:"Information: the folder scan runs in the background. Results appear in the table while the scan continues, and you can keep working in other folders.",tone:"info"},{text:"Low disk space on drive D. Free at least 2 GB before you copy more files.",tone:"warning"},{text:"Could not copy 3 files to “D:\\Backup”. The target folder is read-only. Change the folder permissions or select another target, then try again.",tone:"danger"}];
   let notes=$state<DemoNote[]>([]);
   let noteId=0;
+  let appearance=$state<{label?:string;tooltip?:string;display?:CommandDisplay}>({});
+  let presetLayout=$state<{display:CommandDisplay}>({display:"icons"}); let presets=$state<NamedPreset<{display:CommandDisplay}>[]>([]);
   function addNote(tone:DemoNote["tone"]){const sample=noteSamples.find(item=>item.tone===tone)!;notes.push({...sample,id:++noteId,text:notes.some(item=>item.tone===tone)?sample.text+" ("+(noteId)+")":sample.text});}
   function closeNote(id:number){notes=notes.filter(item=>item.id!==id);}
 </script>
@@ -92,6 +98,10 @@ import UiResizeHandle from "@karatala/ui/UiResizeHandle.svelte";
   {:else if name==="UiSegmentedGroup"}<UiSegmentedGroup label="Actions"><UiSegmentedButton label="Add" text="Add" {disabled} /><UiSegmentedButton label="Remove" text="Remove" {disabled} /></UiSegmentedGroup>
   {:else if name==="UiSegmentedButton"}<UiSegmentedGroup label="Pages" split>{#each options as option}<UiSegmentedButton label={option.label} text={option.label} active={value===option.value} {disabled} onclick={()=>select(option.value)} />{/each}</UiSegmentedGroup>
   {:else if name==="UiTabSurface"}<div class="tab-stage"><span class="tab-note">Folder tabs above a file panel. The selected tab has the accent line only in the active panel.</span><div class="ui-tab-row tab-row" role="tablist" aria-label="Folder tabs">{#each demoTabs as tab}<UiTabSurface selected={demoTab===tab} accented={!checked}><button type="button" class="tab-label" role="tab" aria-selected={demoTab===tab} onclick={()=>{demoTab=tab;status="Opened tab "+tab;}}><UiIcon name="fileEntries.file" value="theme:memory/icons/folder.svg" size={13} /><span>{tab}</span></button><UiButton variant="unstyled" filled label={"Close "+tab} {disabled} onclick={()=>status="Close requested: "+tab}><UiIcon name="sharedControls.remove" size={12} /></UiButton></UiTabSurface>{/each}</div><div class="tab-panel ui-tab-content-header" style={checked ? "--ui-tab-edge:transparent" : undefined}>C:\Users\{demoTab}</div><label class="tab-toggle"><input type="checkbox" bind:checked /> Show as inactive panel</label></div>
+  {:else if name==="UiTextInput"}<div style="width:240px;max-width:100%"><UiTextInput aria-label="File name" placeholder="For example report.txt" oninput={(event: Event)=>status="Text: "+(event.currentTarget as HTMLInputElement).value} /></div>
+  {:else if name==="UiCommandDisplay"}<UiCommandDisplay value={appearance.display} onChange={display=>{appearance={...appearance,display};status="Format: "+(display??"default");}} /><UiCommandDisplay required value={appearance.display} onChange={display=>appearance={...appearance,display}} />
+  {:else if name==="UiCommandAppearance"}<div style="display:grid;gap:8px;width:300px;max-width:100%"><UiCommandAppearance value={appearance} fallbackLabel="Copy" onChange={change=>{appearance={...appearance,...change};status=JSON.stringify(appearance);}} /></div>
+  {:else if name==="UiPresetPicker"}<div style="display:grid;gap:8px;width:520px;max-width:100%"><UiCommandDisplay required value={presetLayout.display} onChange={display=>presetLayout={display:display??"icons"}} /><UiPresetPicker current={presetLayout} builtIn={[{name:"Icons only",layout:{display:"icons" as CommandDisplay}}]} {presets} onChange={(next,list)=>{presetLayout=next;presets=list;status=list.length+" own presets";}} /></div>
   {:else if name==="UiSplitButton"}<UiSplitButton label="Save" menuLabel="More save actions" expanded={open} {disabled} onAction={()=>status="Saved"} onMenu={element=>{trigger=element;open=!open;}}>Save</UiSplitButton>{#if open}<UiContextMenu label="Save actions" {trigger} anchor={trigger} onClose={close} onFocusReturn={focusReturn}><UiButton role="menuitem" onclick={()=>{status="Save as requested";close();}}>Save as</UiButton></UiContextMenu>{/if}
   {:else if name==="UiHelpButton"}<UiHelpButton message="A real pinned help tooltip. First Escape closes help." /><UiHelpButton label="Help with sections" sections={[{ title: "First part", text: "Each part has a title." }, { title: "Second part", text: "Escape closes pinned help." }]} />
   {:else if name==="UiTooltip"}<UiButton title="Save the memory sample" data-shortcut-command="sample.save" {disabled} onclick={()=>status="Save clicked"}>Hover or focus to assign shortcut</UiButton>

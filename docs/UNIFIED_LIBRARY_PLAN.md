@@ -108,13 +108,14 @@ For each one, first show the user where it is used and what replaces it. Remove 
 - ✅ Merge the remaining pairs from ui-rachana and @karatala/ui into one shared component each, by the answers in docs/ui-decisions.json (checked 2026-12-23). Every ui-rachana file that has a twin in @karatala/ui now runs on the shared implementation. UiMiniPopup, UiContextMenu and UiColorPicker keep only the Rachana trigger, gestures and defaults. UiModalDialog and UiWindowDialog are both kept by the user decision.
 - [ ] Move the applications to the shared components one at a time: Shravanam, then Rachana, then KoMandir and Haribol, with the user's delivery decision for each pin.
 
-## Stage 9 - shared toolbar customization (user idea 2026-12-22, design not approved)
+## Stage 9 - shared toolbar customization (user idea 2026-12-22, base accepted 2026-12-23)
 
 KoMandir (file-manager/toolbar.ts, FileManagerToolbarEditor) has a two-row ribbon with categories, command groups, an icon and caption style for each command, and named presets. Rachana (toolbar-layout.svelte.ts, WorkspaceCustomizer) has rows on all four sides, floating toolbars, spaces, custom toolbars, and dragging of the real controls between the page and the customize window. Each application has its own model and editor.
 
 - Keep from KoMandir (user, 2026-12-22): a settings form for each button; a button can go to any free place in the toolbar; a drop on another button swaps the two buttons. The user says that the form and the details are not good enough yet, so improve them during the move, do not copy them as they are.
-- [ ] Confirm the base with the user. Proposal: KoMandir placement (free places, swap on drop), button form and named presets; from Rachana the rows on four sides, floating toolbars and the separate customize window with dragging to and from the page.
+- ✅ Base (the user said to continue on 2026-12-23): KoMandir placement (free places, swap on drop), button form and named presets; from Rachana the rows on four sides, floating toolbars and the separate customize window with dragging to and from the page.
 - ✅ Demo page /toolbar-editor (2026-12-23): toolbars on four sides and one floating toolbar, 1 or 2 lines each, free places, swap on drop, a form for each button, named sets, undo and keyboard moves. It is a memory-only trial. [ ] The user tries it and gives the detailed notes.
-- [ ] Shared layout model without UI in karatala-ts: rows, items, groups, spaces, presets, move and remove operations. Applications give their command list, required items, limits and storage.
-- [ ] Shared customize window and drag behavior in @karatala/ui.
-- [ ] Connect KoMandir first and keep its two-row ribbon, then Rachana.
+- ✅ Shared placement rule without UI: @karatala/karatala-ts/toolbar-cells (2026-12-23), used by the KoMandir ribbon and the Rachana custom toolbars. The saved layouts stay different on purpose: KoMandir has categories and menus, Rachana has rows, groups and floating toolbars.
+- ✅ Shared parts of the customize window (2026-12-23): UiCommandAppearance, UiCommandDisplay and UiPresetPicker in @karatala/ui, trackPointerDrag in karatala-ts dom-input. The windows themselves stay in the applications, because KoMandir edits in Settings and Rachana in its own movable window.
+- ✅ KoMandir is connected and keeps its two-row ribbon (2026-12-23).
+- [ ] Connect the form, the named sets and the drag in Rachana.

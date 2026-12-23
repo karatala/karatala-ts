@@ -4,14 +4,16 @@
   import "@karatala/ui-theme/komandir.css";
   import "@karatala/ui/controls.css";
   import { provideKomandirUiHost } from "@karatala/ui/host.ts";
-  import UiTextInput from "@karatala/ui-rachana/UiTextInput.svelte";
   import UiButton from "@karatala/ui/UiButton.svelte";
   import UiCheckButton from "@karatala/ui/UiCheckButton.svelte";
-  import UiDropdown from "@karatala/ui/UiDropdown.svelte";
+  import UiCommandAppearance from "@karatala/ui/UiCommandAppearance.svelte";
+  import UiCommandDisplay from "@karatala/ui/UiCommandDisplay.svelte";
   import UiIcon from "@karatala/ui/UiIcon.svelte";
+  import UiPresetPicker, { type NamedPreset } from "@karatala/ui/UiPresetPicker.svelte";
   import UiSegmentedControl from "@karatala/ui/UiSegmentedControl.svelte";
+  import { trackPointerDrag } from "@karatala/karatala-ts/dom-input";
   import { themePalette } from "./theme-preview";
-  import { builtInLayouts, canBeLarge, changeItem, dropItem, freePlace, isVerticalSide, itemAt, neighborPlace, removeItem, setLines, toolbarCells, toolbarSides, type ToolbarLook, type ToolbarPlace, type ToolbarSide, type ToolbarTrialItem, type ToolbarTrialLayout } from "./toolbar-trial";
+  import { builtInLayouts, canBeLarge, changeItem, dropItem, freePlace, isVerticalSide, itemAt, neighborPlace, removeItem, setLines, toolbarCells, toolbarSides, type ToolbarPlace, type ToolbarSide, type ToolbarTrialItem, type ToolbarTrialLayout } from "./toolbar-trial";
   provideKomandirUiHost({});
 
   const commands: Record<string, { label: string; path: string }> = {
@@ -34,38 +36,34 @@
     settings: { label: "Settings", path: "M4 6h9v2H4zM15 4h3v6h-3zM20 6h1v2h-1zM4 16h4v2H4zM10 14h3v6h-3zM15 16h6v2h-6z" },
   };
   const sideLabels: Record<ToolbarSide, string> = { top: "Top", left: "Left", right: "Right", bottom: "Bottom", float: "Floating" };
-  const lookOptions: { value: ToolbarLook; label: string }[] = [{ value: "icons", label: "Icon" }, { value: "text", label: "Text" }, { value: "both", label: "Both" }];
   const themes = [{ value: "komandir", label: "KoMandir" }, { value: "original", label: "Rachana" }, { value: "shravanam", label: "Shravanam" }, { value: "dark", label: "Dark" }, { value: "light", label: "Light" }];
-  const firstPreset = Object.keys(builtInLayouts)[0]!;
+  const builtIn = Object.entries(builtInLayouts).map(([name, layout]) => ({ name, layout }));
 
   let palette = $state("komandir");
   let editing = $state(true);
-  let layout = $state.raw<ToolbarTrialLayout>(builtInLayouts[firstPreset]!);
+  let layout = $state.raw<ToolbarTrialLayout>(builtIn[0]!.layout);
   let history = $state.raw<ToolbarTrialLayout[]>([]);
-  let ownPresets = $state.raw<Record<string, ToolbarTrialLayout>>({});
-  let presetName = $state("");
+  let presets = $state.raw<NamedPreset<ToolbarTrialLayout>[]>([]);
   let selected = $state<string | null>("copy");
   let status = $state("Drag a button, or select one and change it in the form.");
   let page = $state<HTMLElement>();
   let desk = $state<HTMLElement>();
   type Drag = { command: string; left: number; top: number; place: ToolbarPlace | null; swap: string | null; remove: boolean };
   let drag = $state.raw<Drag | null>(null);
-  let suppressClick = false;
+  /** The field of the last form change. Letters typed into one field are one step of Undo. */
+  let lastField = "";
 
-  const presets = $derived<Record<string, ToolbarTrialLayout>>({ ...builtInLayouts, ...ownPresets });
-  const currentPreset = $derived(Object.keys(presets).find(name => JSON.stringify(presets[name]) === JSON.stringify(layout)) ?? "");
   const item = $derived(layout.items.find(current => current.command === selected));
   const spare = $derived(Object.keys(commands).filter(command => !layout.items.some(current => current.command === command)));
-  const sameName = $derived(presetName.trim() in builtInLayouts);
 
   const caption = (current: ToolbarTrialItem) => current.caption || commands[current.command]!.label;
   const iconPath = (current: ToolbarTrialItem) => commands[current.icon ?? current.command]!.path;
-  const inputText = (event: Event) => (event.currentTarget as HTMLInputElement).value;
   const samePlace = (first: ToolbarPlace | null, second: ToolbarPlace) => !!first && first.side === second.side && first.line === second.line && first.cell === second.cell;
 
-  function apply(next: ToolbarTrialLayout | null, message: string) {
+  function apply(next: ToolbarTrialLayout | null, message: string, field = "") {
     if (!next) { status = "This toolbar has no free place. Remove a button or use two lines."; return false; }
-    history = [...history.slice(-49), layout];
+    if (!field || field !== lastField) history = [...history.slice(-49), layout];
+    lastField = field;
     layout = next;
     status = message;
     return true;
@@ -74,10 +72,11 @@
     const previous = history.at(-1);
     if (!previous) return;
     history = history.slice(0, -1);
+    lastField = "";
     layout = previous;
     status = "The last change is undone.";
   }
-  function edit(change: Parameters<typeof changeItem>[2]) { if (item) apply(changeItem(layout, item.command, change), `${caption(item)} is changed.`); }
+  function edit(change: Parameters<typeof changeItem>[2]) { if (item) apply(changeItem(layout, item.command, change), `${caption(item)} is changed.`, `${item.command}:${Object.keys(change)}`); }
   function remove(command: string) {
     if (apply(removeItem(layout, command), `${commands[command]!.label} is removed. It is in the list of commands.`) && selected === command) selected = null;
   }
@@ -89,49 +88,33 @@
   }
   /** A click on a command in the list adds it to the first shown toolbar that has a free place. */
   function add(command: string) {
-    if (suppressClick) return;
     const side = [item?.place.side, ...toolbarSides].find(current => current && layout.shown[current] && freePlace(layout, { side: current, line: 0, cell: 0 }));
     if (side) drop(command, freePlace(layout, { side, line: 0, cell: 0 })!);
     else status = "The shown toolbars have no free place. Show one more toolbar or use two lines.";
   }
   function press(command: string) {
-    if (suppressClick) return;
     if (editing) selected = command; else status = `${commands[command]!.label} runs here.`;
   }
 
   function startDrag(event: PointerEvent, command: string) {
-    suppressClick = false;
     if (!editing || event.button !== 0) return;
-    const start = { left: event.clientX, top: event.clientY };
-    const move = (next: PointerEvent) => {
-      if (next.pointerId !== event.pointerId || !drag && Math.hypot(next.clientX - start.left, next.clientY - start.top) < 5) return;
-      const under = document.elementFromPoint(next.clientX, next.clientY);
-      const cell = under?.closest<HTMLElement>("[data-toolbar-cell]");
-      const place = cell ? { side: cell.dataset.side as ToolbarSide, line: Number(cell.dataset.line), cell: Number(cell.dataset.cell) } : null;
-      const other = place ? itemAt(layout, place, command) : undefined;
-      drag = { command, left: next.clientX, top: next.clientY, place, swap: other?.command ?? null, remove: !!under?.closest("[data-command-list]") && layout.items.some(current => current.command === command) };
-    };
-    const finish = (next?: PointerEvent) => {
-      if (next && next.pointerId !== event.pointerId) return;
-      window.removeEventListener("pointermove", move, true);
-      window.removeEventListener("pointerup", finish, true);
-      window.removeEventListener("pointercancel", cancel, true);
-      window.removeEventListener("keydown", escape, true);
-      const result = drag;
-      drag = null;
-      if (!result) return;
-      suppressClick = true;
-      setTimeout(() => suppressClick = false);
-      if (!next) { status = "The drag is cancelled."; return; }
-      if (result.remove) remove(command);
-      else if (result.place) drop(command, result.place);
-    };
-    const cancel = () => finish();
-    const escape = (next: KeyboardEvent) => { if (next.key === "Escape") { next.preventDefault(); next.stopPropagation(); finish(); } };
-    window.addEventListener("pointermove", move, true);
-    window.addEventListener("pointerup", finish, true);
-    window.addEventListener("pointercancel", cancel, true);
-    window.addEventListener("keydown", escape, true);
+    trackPointerDrag(event, {
+      move(next) {
+        const under = document.elementFromPoint(next.clientX, next.clientY);
+        const cell = under?.closest<HTMLElement>("[data-toolbar-cell]");
+        const place = cell ? { side: cell.dataset.side as ToolbarSide, line: Number(cell.dataset.line), cell: Number(cell.dataset.cell) } : null;
+        const other = place ? itemAt(layout, place, command) : undefined;
+        drag = { command, left: next.clientX, top: next.clientY, place, swap: other?.command ?? null, remove: !!under?.closest("[data-command-list]") && layout.items.some(current => current.command === command) };
+      },
+      end(last) {
+        const result = drag;
+        drag = null;
+        if (!result) return;
+        if (!last) status = "The drag is cancelled.";
+        else if (result.remove) remove(command);
+        else if (result.place) drop(command, result.place);
+      },
+    });
   }
   async function itemKey(event: KeyboardEvent, current: ToolbarTrialItem) {
     if (!editing) return;
@@ -156,19 +139,9 @@
     handle.onpointerup = handle.onpointercancel = () => { handle.onpointermove = handle.onpointerup = handle.onpointercancel = null; if (layout !== before) history = [...history.slice(-49), before]; };
   }
 
-  function choosePreset(name: string) {
-    if (!presets[name]) return;
-    if (apply(presets[name], `The set "${name}" is shown.`)) { selected = null; presetName = name in ownPresets ? name : ""; }
-  }
-  function savePreset() {
-    const name = presetName.trim();
-    ownPresets = { ...ownPresets, [name]: layout };
-    status = `The set "${name}" is saved until you reload the page.`;
-  }
-  function removePreset() {
-    const { [currentPreset]: _removed, ...rest } = ownPresets;
-    status = `The set "${currentPreset}" is removed. The toolbars stay as they are.`;
-    ownPresets = rest;
+  function changePresets(next: ToolbarTrialLayout, list: NamedPreset<ToolbarTrialLayout>[]) {
+    if (list !== presets) { status = list.length < presets.length ? "The set is removed. The toolbars stay as they are." : "The set is saved until you reload the page."; presets = list; return; }
+    if (apply(next, "The chosen set is shown.")) selected = null;
   }
 </script>
 
@@ -202,10 +175,7 @@
   <div class="page-bar">
     <UiCheckButton label="Customize" checked={editing} onChange={next => { editing = next; status = next ? "Drag a button, or select one and change it in the form." : "The buttons work now. Press one."; }} />
     <UiButton disabled={!history.length} onclick={undo}>Undo</UiButton>
-    <div class="preset"><UiDropdown label="Toolbar set" value={currentPreset} placeholder="Own changes" options={Object.keys(presets).map(name => ({ value: name, label: name }))} onChange={choosePreset} /></div>
-    <div class="preset"><UiTextInput aria-label="Name of the new set" placeholder="Name of the new set" maxlength={40} value={presetName} oninput={(event: Event) => presetName = inputText(event)} /></div>
-    <UiButton disabled={!presetName.trim() || sameName} title={sameName ? "This name belongs to a built-in set. Use another name." : undefined} onclick={savePreset}>Save set</UiButton>
-    <UiButton disabled={!(currentPreset in ownPresets)} onclick={removePreset}>Remove set</UiButton>
+    <div class="preset"><UiPresetPicker current={layout} {builtIn} {presets} onChange={changePresets} /></div>
     <div class="themes"><UiSegmentedControl label="Theme" value={palette} options={themes} onChange={next => palette = next} /></div>
   </div>
   <p class="status" role="status">{status}</p>
@@ -225,9 +195,7 @@
       <section class="card form">
         <h2>{item ? caption(item) : "Button"}</h2>
         {#if item}
-          <label><span>Caption</span><UiTextInput aria-label="Caption" placeholder={commands[item.command]!.label} maxlength={40} value={item.caption ?? ""} onchange={(event: Event) => edit({ caption: inputText(event).trim() || undefined })} /></label>
-          <label><span>Tooltip</span><UiTextInput aria-label="Tooltip" placeholder={caption(item)} maxlength={200} value={item.tooltip ?? ""} onchange={(event: Event) => edit({ tooltip: inputText(event).trim() || undefined })} /></label>
-          <div class="field"><span>Look</span><UiSegmentedControl label="Look" fillWidth value={item.look ?? "default"} options={[{ value: "default", label: "As toolbar" }, ...lookOptions]} onChange={next => edit({ look: next === "default" ? undefined : next as ToolbarLook })} /></div>
+          <UiCommandAppearance value={{ label: item.caption, tooltip: item.tooltip, display: item.look }} fallbackLabel={commands[item.command]!.label} onChange={change => edit("label" in change ? { caption: change.label } : "tooltip" in change ? { tooltip: change.tooltip } : { look: change.display })} />
           <div class="field"><span>Size</span><UiSegmentedControl label="Size" fillWidth value={item.large && layout.lines[item.place.side] === 2 ? "large" : "normal"} options={[{ value: "normal", label: "One line" }, { value: "large", label: "Two lines", disabled: !canBeLarge(layout, item) }]} onChange={next => edit({ large: next === "large" || undefined })} /></div>
           <div class="field"><span>Icon</span><div class="icons">
             {#each Object.entries(commands) as [name, command]}<UiButton variant="icon" filled active={(item.icon ?? item.command) === name} label={command.label} title={command.label} onclick={() => edit({ icon: name === item.command ? undefined : name })}><UiIcon path={command.path} size={16} /></UiButton>{/each}
@@ -243,7 +211,7 @@
       </section>
       <section class="card">
         <h2>Toolbars</h2>
-        <div class="field"><span>Look of all buttons</span><UiSegmentedControl label="Look of all buttons" fillWidth value={layout.look} options={lookOptions} onChange={next => apply({ ...layout, look: next }, "The look of the toolbars is changed.")} /></div>
+        <div class="field"><span>Look of all buttons</span><UiCommandDisplay required value={layout.look} onChange={next => apply({ ...layout, look: next ?? "icons" }, "The look of the toolbars is changed.")} /></div>
         {#each toolbarSides as side}
           <div class="side"><UiCheckButton label={sideLabels[side]} checked={layout.shown[side]} onChange={next => apply({ ...layout, shown: { ...layout.shown, [side]: next } }, `${sideLabels[side]} toolbar is ${next ? "shown" : "hidden"}.`)} />
             <UiSegmentedControl label={`Lines of the ${sideLabels[side].toLowerCase()} toolbar`} disabled={!layout.shown[side]} value={String(layout.lines[side])} options={[{ value: "1", label: "1 line" }, { value: "2", label: "2 lines" }]} onChange={next => apply(setLines(layout, side, next === "2" ? 2 : 1), `${sideLabels[side]} toolbar has ${next === "2" ? "2 lines" : "1 line"}.`)} /></div>
@@ -259,8 +227,8 @@
 
 <style>
   .toolbar-page { --trial-button: 28px; display: grid; gap: 8px; padding: 12px; border-radius: var(--karatala-radius-popup, 6px); color: var(--karatala-color-text); background: var(--karatala-color-background); font: var(--ui-font-normal)/1.35 var(--ui-font-family); }
-  .page-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .preset { width: 170px; }
+  .page-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+  .preset { flex: 0 1 520px; min-width: 0; }
   .themes { margin-inline-start: auto; }
   .status, .hint { margin: 0; color: var(--karatala-color-muted); }
   .status { min-height: 1.35em; }
@@ -294,8 +262,8 @@
   .form { height: 366px; }
   .commands { height: 150px; grid-template-rows: auto minmax(0, 1fr); }
   .commands.is-remove { background: color-mix(in srgb, var(--karatala-color-danger) 25%, var(--karatala-color-surface)); }
-  .form label, .field { display: grid; gap: 3px; min-width: 0; }
-  .form label > span, .field > span { color: var(--karatala-color-muted); font-size: var(--ui-font-small); }
+  .field { display: grid; gap: 3px; min-width: 0; }
+  .field > span { color: var(--karatala-color-muted); font-size: var(--ui-font-small); }
   .icons { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; }
   .actions, .side { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .command-list { display: flex; flex-wrap: wrap; align-content: start; gap: 5px; overflow: auto; padding-top: 2px; }

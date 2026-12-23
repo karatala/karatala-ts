@@ -315,7 +315,7 @@
     "name": "UiTextInput",
     "family": "layout",
     "importPath": "@karatala/ui-rachana/UiTextInput.svelte",
-    "props": "let { value = $bindable(\"\"), input = $bindable(), type = \"text\", path, class: className = \"\", ...attributes }: Omit<HTMLInputAttributes, \"value\" | \"class\" | \"type\"> & { value?: string; input?: HTMLInputElement; type?: \"text\" | \"search\" | \"email\" | \"password\" | \"url\" | \"time\"; path?: string; class?: string } = $props()",
+    "props": "let { value = $bindable(\"\"), input = $bindable(), ...props }: ComponentProps<typeof SharedTextInput> = $props()",
     "source": "packages/ui-rachana/src/UiTextInput.svelte",
     "usage": "<UiTextInput aria-label=\"Sample text\" bind:value={text} {disabled} /><UiTextInput aria-label=\"Text with a leading icon\" path={uiIcons.star} bind:value={text} {disabled} /><UiTextInput aria-label=\"Schedule time\" type=\"time\" value=\"22:30\" {disabled} />"
   },
@@ -428,6 +428,26 @@
     "props": "let { label, accessibleLabel, sorted, onSort, onResize, width = null, minimum = 40, resizeFromStart = false, onReset, onAutoSize }: { label: string; accessibleLabel?: string; sorted?: \"ascending\" | \"descending\"; onSort(): void; onResize?(width: number): void; width?: number | null; minimum?: number; resizeFromStart?: boolean; onReset?(): void; onAutoSize?(): void } = $props()",
     "source": "packages/ui/src/UiColumnHeader.svelte",
     "usage": "<UiDataTable role=\"table\" aria-label=\"Sample records\" style={\"--table-columns:\"+width+\"px 70px;--table-min-width:220px\"}><div class=\"ui-table-header\" role=\"row\"><UiColumnHeader label=\"Name\" sorted={ascending?\"ascending\":\"descending\"} {width} onSort={()=>ascending=!ascending} onResize={next=>width=next} onReset={()=>width=180} /><UiColumnHeader label=\"Size\" onSort={()=>status=\"Sort by size\"} /></div>{#each [{name:\"Alpha.txt\",size:10},{name:\"Beta.txt\",size:20}] as row,idx}<UiTableRow active={idx===1} selected={idx===0}><span role=\"cell\">{row.name}</span><span role=\"cell\">{row.size}</span></UiTableRow>{/each}</UiDataTable>"
+  },
+  {
+    "id": "komandir/UiCommandAppearance",
+    "variant": "komandir",
+    "name": "UiCommandAppearance",
+    "family": "layout",
+    "importPath": "@karatala/ui/UiCommandAppearance.svelte",
+    "props": "let { value, fallbackLabel, showLabel = true, showDisplay = true, requiredDisplay = false, arrowKeys = true, icon, onChange }: { value: Appearance; fallbackLabel: string; showLabel?: boolean; showDisplay?: boolean; requiredDisplay?: boolean; arrowKeys?: boolean; icon?: Snippet; onChange(change: Appearance): void } = $props()",
+    "source": "packages/ui/src/UiCommandAppearance.svelte",
+    "usage": "<div style=\"display:grid;gap:8px;width:300px;max-width:100%\"><UiCommandAppearance value={appearance} fallbackLabel=\"Copy\" onChange={change=>{appearance={...appearance,...change};status=JSON.stringify(appearance);}} /></div>"
+  },
+  {
+    "id": "komandir/UiCommandDisplay",
+    "variant": "komandir",
+    "name": "UiCommandDisplay",
+    "family": "layout",
+    "importPath": "@karatala/ui/UiCommandDisplay.svelte",
+    "props": "let { value, required = false, disabled = false, arrowKeys = true, onChange }: { value?: CommandDisplay; required?: boolean; disabled?: boolean; arrowKeys?: boolean; onChange(value?: CommandDisplay): void } = $props()",
+    "source": "packages/ui/src/UiCommandDisplay.svelte",
+    "usage": "<UiCommandDisplay value={appearance.display} onChange={display=>{appearance={...appearance,display};status=\"Format: \"+(display??\"default\");}} /><UiCommandDisplay required value={appearance.display} onChange={display=>appearance={...appearance,display}} />"
   },
   {
     "id": "komandir/UiConfirmPopover",
@@ -620,6 +640,16 @@
     "usage": "<div style=\"width:240px;max-width:100%\"><UiPathLabel value=\"/Documents/Projects/Archive/Long folder/recording.wav\" /></div>"
   },
   {
+    "id": "komandir/UiPresetPicker",
+    "variant": "komandir",
+    "name": "UiPresetPicker",
+    "family": "layout",
+    "importPath": "@karatala/ui/UiPresetPicker.svelte",
+    "props": "let { current, builtIn, presets, limit = 32, onChange }: { current: Layout; builtIn: readonly NamedPreset<Layout>[]; presets: NamedPreset<Layout>[]; limit?: number; onChange(layout: Layout, presets: NamedPreset<Layout>[]): void } = $props()",
+    "source": "packages/ui/src/UiPresetPicker.svelte",
+    "usage": "<div style=\"display:grid;gap:8px;width:520px;max-width:100%\"><UiCommandDisplay required value={presetLayout.display} onChange={display=>presetLayout={display:display??\"icons\"}} /><UiPresetPicker current={presetLayout} builtIn={[{name:\"Icons only\",layout:{display:\"icons\" as CommandDisplay}}]} {presets} onChange={(next,list)=>{presetLayout=next;presets=list;status=list.length+\" own presets\";}} /></div>"
+  },
+  {
     "id": "komandir/UiResizeHandle",
     "variant": "komandir",
     "name": "UiResizeHandle",
@@ -738,6 +768,16 @@
     "props": "let { value = $bindable(\"\"), label, loadEngine, language = \"plaintext\", theme = \"vs-dark\", readOnly = false, disabled = false, rows = 4, fill = false, maxLength, placeholder = \"\", class: className = \"\", oninput, onfocus, onerror }: {\n    value?: string; label: string; loadEngine: () => Promise<typeof Monaco>; language?: string; theme?: string; readOnly?: boolean; disabled?: boolean; rows?: number; fill?: boolean; maxLength?: number; placeholder?: string; class?: string;\n    oninput?: (value: string) => void; onfocus?: () => void; onerror?: (error: unknown) => void;\n  } = $props()",
     "source": "packages/ui/src/UiTextEditor.svelte",
     "usage": "<div class=\"preview-tools\"><UiButton disabled={editorReadOnly} onclick={()=>textEditor?.applyEdit((source,selection)=>{const content=source.slice(selection.start,selection.end)||\"text\";return{start:selection.start,end:selection.end,text:`**${content}**`,selectionStart:selection.start+2,selectionEnd:selection.start+2+content.length};})}>Bold selection</UiButton><UiCheckButton label=\"Read only\" checked={editorReadOnly} onChange={next=>editorReadOnly=next} /></div><div style=\"width:100%;height:320px\"><UiTextEditor bind:this={textEditor} label=\"Example document\" language=\"markdown\" bind:value={editorText} readOnly={editorReadOnly} loadEngine={loadEditor} fill oninput={value=>status=`${value.length} characters`} onerror={()=>status=\"Cannot start the local editor\"} /></div>"
+  },
+  {
+    "id": "komandir/UiTextInput",
+    "variant": "komandir",
+    "name": "UiTextInput",
+    "family": "layout",
+    "importPath": "@karatala/ui/UiTextInput.svelte",
+    "props": "let { value = $bindable(\"\"), input = $bindable(), type = \"text\", path, class: className = \"\", ...attributes }: Omit<HTMLInputAttributes, \"value\" | \"class\" | \"type\"> & { value?: string; input?: HTMLInputElement; type?: \"text\" | \"search\" | \"email\" | \"password\" | \"url\" | \"time\"; path?: string; class?: string } = $props()",
+    "source": "packages/ui/src/UiTextInput.svelte",
+    "usage": "<div style=\"width:240px;max-width:100%\"><UiTextInput aria-label=\"File name\" placeholder=\"For example report.txt\" oninput={(event: Event)=>status=\"Text: \"+(event.currentTarget as HTMLInputElement).value} /></div>"
   },
   {
     "id": "komandir/UiTooltip",
