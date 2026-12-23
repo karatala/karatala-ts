@@ -22,6 +22,7 @@
     "./dom-input/pointer-focus": "./src/dom-input/pointer-focus.ts",
     "./dom-input/hover-input": "./src/dom-input/hover-input.ts",
     "./dom-input/context-menu": "./src/dom-input/context-menu.ts",
+    "./toolbar-cells": "./src/toolbar-cells/index.ts",
     "./browser-files": "./src/browser-files/index.ts",
     "./offline-shell": "./src/offline-shell/index.ts",
     "./app-data-folder": "./src/app-data-folder/index.ts",
