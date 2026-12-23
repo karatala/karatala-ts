@@ -118,4 +118,4 @@ KoMandir (file-manager/toolbar.ts, FileManagerToolbarEditor) has a two-row ribbo
 - ✅ Shared placement rule without UI: @karatala/karatala-ts/toolbar-cells (2026-12-23), used by the KoMandir ribbon and the Rachana custom toolbars. The saved layouts stay different on purpose: KoMandir has categories and menus, Rachana has rows, groups and floating toolbars.
 - ✅ Shared parts of the customize window (2026-12-23): UiCommandAppearance, UiCommandDisplay and UiPresetPicker in @karatala/ui, trackPointerDrag in karatala-ts dom-input. The windows themselves stay in the applications, because KoMandir edits in Settings and Rachana in its own movable window.
 - ✅ KoMandir is connected and keeps its two-row ribbon (2026-12-23).
-- [ ] Connect the form, the named sets and the drag in Rachana.
+- ✅ Rachana uses the same form, named sets and drag in its customize window (2026-12-23). Its buttons got an own tooltip text, and Escape stops a drag without closing the window.
