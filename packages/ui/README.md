@@ -16,7 +16,7 @@ UiColorPicker retains its public props, RGB/OKLCH logic and explicit Apply/Cance
 
 ## Shared select presentation
 
-UiDropdown uses the selected Rachana field and compact menu-row presentation from select-presentation.css. The same CSS and private outlined chevron are consumed by Rachana UiSelect without loading controls.css. Existing selection, keyboard, pointer and overlay code stays separate. Prepared control corners read --karatala-radius-* with native fallbacks; ../ui-theme/README.md lists the separate presets. The chevron is fixed bundled geometry, while other UiIcon controls keep the host icon service.
+UiDropdown uses the selected Rachana field and compact menu-row presentation from select-presentation.css. Rachana UiSelect is a thin wrapper of it. UiDropdown does not load controls.css: an application that needs the common field and button classes imports @karatala/ui/controls.css itself. Prepared control corners read --karatala-radius-* with native fallbacks; ../ui-theme/README.md lists the separate presets. The chevron is fixed bundled geometry, while other UiIcon controls keep the host icon service.
 
 ## Optional color preview and movement
 

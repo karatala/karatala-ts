@@ -1,4 +1,4 @@
-/* Rachana select presentation shared by the two selection implementations. */
+/* The look of UiDropdown. It has no document-wide rules. */
 :root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger[role="combobox"] {
   box-sizing: border-box;
   display: flex;
@@ -37,8 +37,7 @@
   overflow: auto;
   overscroll-behavior: contain;
 }
-:root .karatala-select-menu .ui-combo-items { gap: 0; }
-:root .karatala-select-menu.is-toolbar { --select-field: var(--karatala-color-neutral); }
+:root :is(.karatala-select-menu, .karatala-select-trigger).is-toolbar { --select-field: var(--karatala-color-neutral); }
 :root .karatala-select-menu .karatala-select-option.karatala-select-option.karatala-select-option {
   box-sizing: border-box;
   display: flex;
@@ -62,17 +61,14 @@
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-:root .karatala-select-menu .karatala-select-option:is(.is-current, [data-highlighted]):not(:disabled, [data-disabled]) {
+:root .karatala-select-menu .karatala-select-option[data-highlighted]:not([data-disabled]) {
   color: var(--select-on-active, var(--karatala-color-on-accent));
   background: var(--select-active, var(--karatala-color-accent));
 }
-:root .karatala-select-menu .karatala-select-option:not(.is-current, [data-highlighted]):is(.is-selected, :focus-visible):not(:disabled, [data-disabled]) {
-  color: var(--select-hover-text, var(--karatala-color-on-neutral));
-  background: var(--select-hover, var(--karatala-color-neutral-hover));
-}
-:root .karatala-select-menu .karatala-select-option:is(:disabled, [data-disabled]) { opacity: .42; cursor: not-allowed; }
+:root .karatala-select-menu .karatala-select-option[data-disabled] { opacity: .42; cursor: not-allowed; }
 :root .karatala-select-menu .karatala-select-option > span:first-child { flex: 1; }
-:root .karatala-select-menu .karatala-select-option:not(.is-current, [data-highlighted]):hover:where([data-ui-hover="true"] *):not(:disabled, [data-disabled]) {
+:root .karatala-select-menu .karatala-select-option:not([data-highlighted]):hover:where([data-ui-hover="true"] *):not([data-disabled]) {
   color: var(--select-hover-text, var(--karatala-color-on-neutral));
   background: var(--select-hover, var(--karatala-color-neutral-hover));
 }
+.ui-dropdown-options { z-index: 2100; min-width: var(--ui-dropdown-anchor-width); max-width: var(--ui-dropdown-available-width); max-height: min(320px, var(--ui-dropdown-available-height)); }

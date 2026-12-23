@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import UiComboButton from "./UiComboButton.svelte";
-  import "@karatala/ui/select-presentation.css";
+  import UiDropdown from "@karatala/ui/UiDropdown.svelte";
+
+  // A thin wrapper over the shared UiDropdown. It keeps the Rachana form: <option> children, bind:value of any simple type and the native change event.
   let { label, value = $bindable(), disabled = false, toolbar = false, class: className = "", onchange, children }: {
     label: string;
     value: string | number | boolean;
@@ -27,13 +28,11 @@
   }
 </script>
 
-<span class={`ui-select ${className}`} class:is-disabled={disabled} class:is-toolbar={toolbar}>
-  <UiComboButton class="ui-select-control" {label} value={String(value ?? "")} {options} {disabled} {toolbar} menuStyle="list" triggerRole="combobox" onchange={choose} />
+<span class={`ui-select ${className}`} class:is-disabled={disabled} data-hold-action>
+  <UiDropdown {label} value={String(value ?? "")} placeholder={String(value ?? "")} {options} {disabled} {toolbar} portalTarget=".app-shell" onChange={choose} />
   <select bind:this={select} bind:value {disabled} {onchange} use:optionSource aria-label={label} aria-hidden="true" tabindex="-1" hidden style="display: none">{@render children()}</select>
 </span>
 
 <style>
   .ui-select { display: grid; width: 100%; min-width: 0; color: var(--karatala-color-text); }
-  .ui-select :global(.ui-combo-button) { min-width: 0; width: 100%; }
-  .ui-select.is-toolbar { --select-field: var(--karatala-color-neutral); }
 </style>

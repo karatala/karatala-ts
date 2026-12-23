@@ -48,9 +48,9 @@
 {/snippet}
 
 {#if path}
-  <svg class={`app-icon ${className}`} viewBox={pathOptions?.viewBox ?? "0 0 24 24"} fill="currentColor" focusable="false" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} style:--app-icon-size={size ? `${size}px` : undefined}><path d={path} fill-rule={pathOptions?.fillRule}></path></svg>
+  <svg class={`app-icon is-plain ${className}`} viewBox={pathOptions?.viewBox ?? "0 0 24 24"} fill="currentColor" focusable="false" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} style:--app-icon-size={size ? `${size}px` : undefined}><path d={path} fill-rule={pathOptions?.fillRule}></path></svg>
 {:else if src}
-  <span class={`app-icon svg-icon ${className}`} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} style:--app-icon-size={size ? `${size}px` : undefined} style:--app-icon-image={`url("${src}")`}></span>
+  <span class={`app-icon is-plain svg-icon ${className}`} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} style:--app-icon-size={size ? `${size}px` : undefined} style:--app-icon-image={`url("${src}")`}></span>
 {:else if nativeImage}
   {@const nativeSource = nativeImage}
   <span class={`app-icon application-icon ${className}`} class:loaded={loadedApplicationUrl === nativeSource} style:--app-icon-size={size ? `${size}px` : undefined} aria-hidden="true">
@@ -65,7 +65,11 @@
 {/if}
 
 <style>
-  .app-icon {
+  /* A plain icon (path or src) has only base rules without weight, so any rule of a page can set its size. */
+  :global(:where(.app-icon.is-plain)) { display: inline-block; flex: 0 0 auto; width: var(--app-icon-size, 16px); height: var(--app-icon-size, 16px); color: inherit; vertical-align: middle; pointer-events: none; }
+  /* A path wider than high uses the free width of its button. is-fixed keeps a square box, for an icon that stands alone. */
+  :global(:where(svg.app-icon.is-plain:not(.is-fixed))) { width: auto; min-width: var(--app-icon-size, 16px); }
+  .app-icon:where(:not(.is-plain)) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -77,7 +81,7 @@
     vertical-align: middle;
     pointer-events: none;
   }
-  .app-icon:not(.svg-icon):not(.theme-icon) {
+  .app-icon:where(:not(.is-plain)):not(.svg-icon):not(.theme-icon) {
     width: auto;
     min-width: var(--app-icon-size, 16px);
   }

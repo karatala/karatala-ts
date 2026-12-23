@@ -25,7 +25,6 @@
     path,
     loop = false,
     toolbar = false,
-    triggerRole,
     disabled = false,
     class: className = "",
     onchange,
@@ -47,7 +46,6 @@
     path?: string;
     loop?: boolean;
     toolbar?: boolean;
-    triggerRole?: "combobox";
     disabled?: boolean;
     class?: string;
     onchange: (value: string) => void;
@@ -97,7 +95,7 @@
     const layout = chooseComboMenuLayout(triggerBounds, { left: leftEdge, top: topEdge, right: rightEdge, bottom: bottomEdge }, options.length, cell.width * scale, gap, padding, cell.height * scale);
     const fixedColumns = columns ?? (rows ? Math.ceil(options.length / rows) : undefined);
     menuColumns = menuStyle === "list" ? 1 : fixedColumns ? Math.max(1, Math.min(options.length, Math.round(fixedColumns))) : layout.columns;
-    const menuWidth = triggerRole === "combobox" ? triggerBounds.width / scale : menuStyle === "list" ? Math.min(280, Math.max(180, triggerBounds.width / scale, ...options.map(option => Math.min(36, option.label.length) * 6 + 54))) : menuColumns * cell.width + (menuColumns - 1) * 4 + 12;
+    const menuWidth = menuStyle === "list" ? Math.min(280, Math.max(180, triggerBounds.width / scale, ...options.map(option => Math.min(36, option.label.length) * 6 + 54))) : menuColumns * cell.width + (menuColumns - 1) * 4 + 12;
     menu.style.setProperty("--combo-item-size", `${itemSize}px`);
     menu.style.setProperty("--combo-columns", String(menuColumns));
     menu.style.width = `${menuWidth}px`;
@@ -252,7 +250,6 @@
       use:portal
       class={`ui-combo-options is-${direction}`}
       class:is-list={menuStyle === "list"}
-      class:karatala-select-menu={triggerRole === "combobox"}
       class:is-toolbar={toolbar}
       data-ui-tooltip-detail={tooltipDetail}
       data-ui-shortcut={shortcut}
@@ -267,7 +264,6 @@
           <button
             type="button"
             class="ui-combo-option"
-            class:karatala-select-option={triggerRole === "combobox"}
             class:is-selected={selected === option.value}
             class:is-current={value === option.value}
             data-combo-value={option.value}
@@ -295,8 +291,7 @@
     <span class="ui-combo-caption">{caption}</span>
   {/if}
   <UiButton
-    class={`ui-combo-trigger ${triggerRole === "combobox" ? "karatala-select-trigger" : ""} ${pressed ? "is-pressed" : ""}`}
-    role={triggerRole}
+    class={`ui-combo-trigger ${pressed ? "is-pressed" : ""}`}
     {toolbar}
     variant={!wheel && !caption && (currentOption?.iconUrl || currentOption?.path) ? "icon" : "text"}
     {label}
@@ -341,8 +336,6 @@
         <span class="ui-combo-value">{centerText ?? currentOption?.label ?? value}</span>
       {/if}
       <span class="ui-combo-chevron" aria-hidden="true"><DropdownChevron /></span>
-    {:else if triggerRole === "combobox"}
-      <DropdownChevron />
     {:else if !wheel}
       <span class="ui-combo-chevron" aria-hidden="true"><DropdownChevron /></span>
     {:else if wheel}

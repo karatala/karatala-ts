@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import { installHoverInput } from "@karatala/karatala-ts/dom-input";
   import "@karatala/ui-theme/komandir.css";
+  import "@karatala/ui/controls.css";
   import { provideKomandirUiHost } from "@karatala/ui/host.ts";
   import UiTextInput from "@karatala/ui-rachana/UiTextInput.svelte";
   import UiTextArea from "@karatala/ui-rachana/UiTextArea.svelte";

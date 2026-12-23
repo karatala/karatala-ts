@@ -1,25 +1,13 @@
 <script lang="ts">
-  import { useRachanaUiHost } from "./host";
-  const host = useRachanaUiHost();
+  import SharedIcon from "@karatala/ui/UiIcon.svelte";
+
+  // A thin wrapper over the shared UiIcon with the Rachana default size. Without a path it draws an empty icon and does not ask the host for a named one.
   let { path, src, size = 20, label, class: className = "" }: { path?: string; src?: string; size?: number; label?: string; class?: string } = $props();
-  const options = $derived(path ? host.iconPathOptions?.(path) : undefined);
 </script>
 
-{#if src}
-  <span class={`ui-raster-icon ${className}`} style:width={`${size}px`} style:height={`${size}px`} style:--icon-url={`url("${src}")`} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}></span>
-{:else}
-  <svg class={className} width={size} height={size} viewBox={options?.viewBox ?? "0 0 24 24"} fill="currentColor" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} focusable="false">
-    <path d={path ?? ""} fill-rule={options?.fillRule}></path>
-  </svg>
-{/if}
+<SharedIcon {src} path={src ? undefined : path || "M0 0"} {size} {label} class={`${src ? "ui-raster-icon" : "is-fixed"} ${className}`} />
 
 <style>
-  .ui-raster-icon {
-    display: inline-block;
-    flex: 0 0 auto;
-    background: currentColor;
-    -webkit-mask: var(--icon-url) center / contain no-repeat;
-    mask: var(--icon-url) center / contain no-repeat;
-    pointer-events: none;
-  }
+  /* The size prop of an image icon wins over the icon size of its button or wheel: the note images have their own free space inside. */
+  :global(.app-icon.ui-raster-icon) { width: var(--app-icon-size) !important; height: var(--app-icon-size) !important; }
 </style>

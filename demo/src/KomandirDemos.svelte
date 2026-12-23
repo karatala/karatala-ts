@@ -1,4 +1,5 @@
 <script lang="ts">
+  import "@karatala/ui/controls.css";
   import { onMount } from "svelte";
   import { provideKomandirUiHost } from "@karatala/ui/host.ts";
   import { provideIconPickerHost } from "@karatala/ui/icon-picker-host.ts";

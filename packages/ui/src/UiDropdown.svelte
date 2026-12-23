@@ -6,15 +6,18 @@
   import Portal from "./internal/Portal.svelte";
   import { registerOverlay } from "./overlay-focus.ts";
   import { popupContains } from "./portal.ts";
-  import "./controls.css";
   import "./select-presentation.css";
 
-  let { label, value, options, disabled = false, placeholder = "", onChange }: {
+  let { label, value, options, disabled = false, placeholder = "", toolbar = false, portalTarget = "body", onChange }: {
     label: string;
     value: Value | "";
     options: readonly { value: Value; label: string; disabled?: boolean }[];
     disabled?: boolean;
     placeholder?: string;
+    /** The field and the list use the button surface instead of the field surface. */
+    toolbar?: boolean;
+    /** The element that receives the open list. */
+    portalTarget?: string;
     onChange(value: Value): void;
   } = $props();
   const dropdownId = $props.id();
@@ -37,6 +40,7 @@
     pointerOpened = false;
     if (!pointer || !trigger) return;
     const button = trigger;
+    const document = button.ownerDocument;
     const origin = pointerOrigin;
     cancelAnimationFrame(focusFrame);
     focusFrame = requestAnimationFrame(() => {
@@ -109,7 +113,7 @@
     }
   }
   function scrollActive(): void {
-    const option = document.getElementById(`${dropdownId}-option-${activeIndex}`);
+    const option = listbox?.ownerDocument.getElementById(`${dropdownId}-option-${activeIndex}`);
     if (!listbox || !option) return;
     if (option.offsetTop < listbox.scrollTop) listbox.scrollTop = option.offsetTop;
     else if (option.offsetTop + option.offsetHeight > listbox.scrollTop + listbox.clientHeight) listbox.scrollTop = option.offsetTop + option.offsetHeight - listbox.clientHeight;
@@ -123,17 +127,24 @@
     if (!expanded || !listbox || !trigger) return;
     const surface = listbox;
     const button = trigger;
+    const document = button.ownerDocument;
+    const window = document.defaultView ?? globalThis.window;
     const place = () => {
       if (!button.isConnected) { close(); return; }
       const scale = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
       const viewport = window.visualViewport;
       const boundary = button.closest<HTMLElement>('[role="dialog"]')?.getBoundingClientRect();
       const leftEdge = Math.max(viewport?.offsetLeft ?? 0, boundary?.left ?? 0) + 6;
-      const topEdge = Math.max(viewport?.offsetTop ?? 0, boundary?.top ?? 0) + 6;
-      const rightEdge = Math.min((viewport?.offsetLeft ?? 0) + (viewport?.width ?? innerWidth), boundary?.right ?? Infinity) - 6;
-      const bottomEdge = Math.min((viewport?.offsetTop ?? 0) + (viewport?.height ?? innerHeight), boundary?.bottom ?? Infinity) - 6;
+      let topEdge = Math.max(viewport?.offsetTop ?? 0, boundary?.top ?? 0) + 6;
+      const rightEdge = Math.min((viewport?.offsetLeft ?? 0) + (viewport?.width ?? window.innerWidth), boundary?.right ?? Infinity) - 6;
+      let bottomEdge = Math.min((viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight), boundary?.bottom ?? Infinity) - 6;
       const bounds = button.getBoundingClientRect();
       const gap = 3 * scale;
+      // The list stays inside its window. A window without enough room for the list does not limit it.
+      if (Math.max(bottomEdge - bounds.bottom, bounds.top - topEdge) - gap < Math.min(options.length * 26 + 6, 320) * scale) {
+        topEdge = (viewport?.offsetTop ?? 0) + 6;
+        bottomEdge = (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight) - 6;
+      }
       const below = Math.max(0, bottomEdge - bounds.bottom - gap);
       const above = Math.max(0, bounds.top - gap - topEdge);
       surface.style.setProperty("--ui-dropdown-anchor-width", `${Math.min(bounds.width, Math.max(0, rightEdge - leftEdge)) / scale}px`);
@@ -141,8 +152,14 @@
       surface.style.setProperty("--ui-dropdown-available-height", `${Math.max(below, above) / scale}px`);
       const menu = surface.getBoundingClientRect();
       const openAbove = menu.height > below && above > below;
-      surface.style.left = `${Math.max(leftEdge, Math.min(bounds.left, rightEdge - menu.width)) / scale}px`;
-      surface.style.top = `${Math.max(topEdge, Math.min(openAbove ? bounds.top - gap - menu.height : bounds.bottom + gap, bottomEdge - menu.height)) / scale}px`;
+      const left = Math.max(leftEdge, Math.min(bounds.left, rightEdge - menu.width));
+      const top = Math.max(topEdge, Math.min(openAbove ? bounds.top - gap - menu.height : bounds.bottom + gap, bottomEdge - menu.height));
+      surface.style.left = `${left / scale}px`;
+      surface.style.top = `${top / scale}px`;
+      // A page can move the zero point of fixed elements, for example with scrollbar-gutter on both sides.
+      const placed = surface.getBoundingClientRect();
+      if (Math.abs(placed.left - left) > 0.5) surface.style.left = `${(2 * left - placed.left) / scale}px`;
+      if (Math.abs(placed.top - top) > 0.5) surface.style.top = `${(2 * top - placed.top) / scale}px`;
       surface.style.visibility = "visible";
     };
     const unregister = registerOverlay(surface, () => close(pointerOpened));
@@ -179,7 +196,7 @@
 </script>
 
 <UiButton variant="unstyled"
-  class="ui-dropdown karatala-select-trigger"
+  class={`ui-dropdown karatala-select-trigger ${toolbar ? "is-toolbar" : ""}`}
   role="combobox"
   aria-label={label}
   aria-haspopup="listbox"
@@ -188,7 +205,7 @@
   aria-activedescendant={expanded && activeIndex >= 0 ? `${dropdownId}-option-${activeIndex}` : undefined}
   data-state={expanded ? "open" : "closed"}
   disabled={disabled || !options.length}
-  onpointerdown={() => { if (!expanded) pointerOrigin = document.activeElement instanceof HTMLElement ? document.activeElement : null; }}
+  onpointerdown={event => { if (!expanded) { const active = event.currentTarget.ownerDocument.activeElement; pointerOrigin = active instanceof HTMLElement ? active : null; } }}
   onclick={event => { trigger = event.currentTarget; if (expanded) close(event.detail > 0); else show(false, event.detail > 0); }}
   onpointerup={() => { releasingPointer = true; requestAnimationFrame(() => requestAnimationFrame(() => releasingPointer = false)); }}
   onfocus={event => trigger = event.currentTarget}
@@ -202,15 +219,17 @@
 </UiButton>
 
 {#if expanded}
-  <Portal to="body">
+  <Portal to={portalTarget}>
     <div
       id={`${dropdownId}-options`}
       bind:this={listbox}
       class="ui-dropdown-options karatala-select-menu"
+      class:is-toolbar={toolbar}
       role="listbox"
       aria-label={label}
       tabindex="-1"
       data-ui-overlay=""
+      data-application-menu=""
       style="position:fixed;visibility:hidden"
       onpointerdown={event => event.preventDefault()}>
       {#each options as option, idx (option.value)}
@@ -219,6 +238,7 @@
           role="option"
           class="karatala-select-option"
           tabindex="-1"
+          data-value={option.value}
           aria-selected={option.value === value}
           aria-disabled={option.disabled || undefined}
           data-highlighted={activeIndex === idx ? "" : undefined}
