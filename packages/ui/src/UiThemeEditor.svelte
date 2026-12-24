@@ -12,7 +12,7 @@
   import { themeChanged } from "./theme-selection.ts";
 
   // The theme editor of every application, in its own window over the application. A change shows in the application at once: onPreview shows colors that are not chosen yet, onPreview(null) shows the active theme again, onChange stores the active theme.
-  let { selection, modes, paletteOf, modeFor, list, groups = THEME_TOKEN_GROUPS, colorsOf = ownThemeTokens, russian = false, stateKey, framed = true, canExport = true, onPreview, onChange, onClose }: {
+  let { selection, modes, paletteOf, modeFor, list, groups = THEME_TOKEN_GROUPS, colorsOf = ownThemeTokens, russian = false, stateKey, framed = true, canExport = true, onExport, onPreview, onChange, onClose }: {
     selection: AppThemeSelection<Mode>;
     modes: readonly { value: Mode; label: string }[];
     /** The theme that a mode shows now, also for Auto. */
@@ -28,6 +28,8 @@
     framed?: boolean;
     /** False where the application cannot save a downloaded file, for example in an Android web view. */
     canExport?: boolean;
+    /** Saves the copy where the user chooses and returns the file name, or null after Cancel. Without it the browser downloads the file. */
+    onExport?(fileName: string, text: string): Promise<string | null>;
     onPreview(selection: AppThemeSelection<Mode> | null): void;
     onChange(selection: AppThemeSelection<Mode>): void;
     onClose?(): void;
@@ -109,9 +111,17 @@
     });
   }
   function exportFile(): void {
-    const link = document.createElement("a"), address = URL.createObjectURL(new Blob([formatThemeFile({ base, colors: selection.colors })], { type: "text/plain" }));
+    const fileName = `${own?.name ?? translate("My theme", "Моя тема")}.ini`, text = formatThemeFile({ base, colors: selection.colors });
+    if (onExport) {
+      void run(async () => {
+        const savedName = await onExport(fileName, text);
+        return savedName === null ? "" : translate(`The copy is saved: ${savedName}`, `Копия сохранена: ${savedName}`);
+      });
+      return;
+    }
+    const link = document.createElement("a"), address = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
     link.href = address;
-    link.download = `${own?.name ?? translate("My theme", "Моя тема")}.ini`;
+    link.download = fileName;
     link.click();
     setTimeout(() => URL.revokeObjectURL(address), 60_000);
   }

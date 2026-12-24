@@ -62,6 +62,22 @@ test("changed colors are saved as a theme file, restored and deleted", async () 
   expect(box.previews.at(-1)).toBeNull();
 });
 
+test("a copy is saved through the application, and Cancel or a failure is not reported as saved", async () => {
+  const exported: string[] = [], results: (() => string | null)[] = [() => "Night copy.ini", () => null, () => { throw new Error("The folder is read-only."); }];
+  const box = { selection: { mode: "dark", colors: { accent: "#112233" } } as { mode: string; colors: Record<string, string>; name?: string }, list: createThemeList(memoryFolder().folder), previews: [] as unknown[], onExport: async (fileName: string, text: string) => { exported.push(fileName, text); return results.shift()!(); } };
+  const component = mount(Fixture, { target: window.document.body as never, props: { state: box } });
+  await settle();
+  const status = () => window.document.querySelector(".ui-theme-editor-status")!.textContent!.trim();
+  await press("Save a copy…");
+  expect(exported[0]).toBe("My theme.ini"); expect(exported[1]).toContain("accent=#112233");
+  expect(status()).toContain("The copy is saved: Night copy.ini");
+  await press("Save a copy…");
+  expect(status()).not.toContain("The copy is saved");
+  await press("Save a copy…");
+  expect(status()).toContain("The folder is read-only.");
+  await unmount(component);
+});
+
 test("a file with a used name is added under a new name, and another letter case replaces the file", async () => {
   const { values, folder } = memoryFolder();
   const list = createThemeList(folder);
