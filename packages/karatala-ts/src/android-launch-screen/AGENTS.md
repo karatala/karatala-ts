@@ -6,7 +6,7 @@
 
 ## Ownership
 
-- `prepare.ts` has `applyAndroidLaunchScreen`. It changes the generated `styles.xml`: the Capacitor logo picture (stretched on white) becomes a plain black Theme.SplashScreen background with the application icon in the middle. Applications call it in their native preparation after `cap add` or `cap sync`, and own which icon resource to pass.
+- `prepare.ts` has `applyAndroidLaunchScreen`. It changes the generated `styles.xml`: the Capacitor logo picture (stretched on white) becomes a plain black Theme.SplashScreen background with a transparent icon, so the screen is empty. The system crops any launcher icon to a circle, which cuts many logos badly. Applications call it in their native preparation after `cap add` or `cap sync`; they may pass another icon resource.
 
 ## Local Contracts
 

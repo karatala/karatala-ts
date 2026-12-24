@@ -6,7 +6,7 @@ import { applyAndroidLaunchScreen } from "../../src/android-launch-screen/prepar
 
 const template = '<resources>\n    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">\n        <item name="android:background">@drawable/splash</item>\n    </style>\n</resources>\n';
 
-test("the Capacitor logo background becomes black with the application icon, once", async () => {
+test("the Capacitor logo background becomes an empty black screen, once", async () => {
   const root = await mkdtemp(join(tmpdir(), "launch-screen-"));
   await mkdir(join(root, "app/src/main/res/values"), { recursive: true });
   const path = join(root, "app/src/main/res/values/styles.xml");
@@ -15,7 +15,7 @@ test("the Capacitor logo background becomes black with the application icon, onc
   const changed = await readFile(path, "utf8");
   expect(changed).not.toContain("@drawable/splash");
   expect(changed).toContain('windowSplashScreenBackground">#000000');
-  expect(changed).toContain('windowSplashScreenAnimatedIcon">@mipmap/ic_launcher<');
+  expect(changed).toContain('windowSplashScreenAnimatedIcon">@android:color/transparent<');
   expect(await applyAndroidLaunchScreen(root)).toBe(false);
   expect(await readFile(path, "utf8")).toBe(changed);
 });

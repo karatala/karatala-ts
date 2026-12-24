@@ -1,6 +1,6 @@
 # Android launch screen
 
-The Capacitor Android template shows its own logo, stretched on a white screen, while the application starts. `applyAndroidLaunchScreen` replaces it with a black screen and the application icon.
+The Capacitor Android template shows its own logo, stretched on a white screen, while the application starts. `applyAndroidLaunchScreen` replaces it with an empty black screen. The icon is transparent because the system crops an icon to a circle.
 
 ```ts
 import { applyAndroidLaunchScreen } from "@karatala/karatala-ts/android-launch-screen/prepare";

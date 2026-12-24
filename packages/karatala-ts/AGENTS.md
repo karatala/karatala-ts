@@ -27,7 +27,7 @@
 - `src/format/AGENTS.md`: size and duration text.
 - `src/atomic-write/AGENTS.md`: safe replacement of one file.
 - `src/zip/AGENTS.md`: checked ZIP reader and writer with caller limits and path rule.
-- `src/android-launch-screen/AGENTS.md`: black start screen with the application icon for Capacitor Android (Node preparation only).
+- `src/android-launch-screen/AGENTS.md`: empty black start screen for Capacitor Android (Node preparation only).
 - `src/app-data-folder/AGENTS.md`: data folder chosen by the person: marker, verified writes, Move, Merge, Back up, settings.json and the Android and iOS source templates.
 - `src/encryption/AGENTS.md`: password-based encryption of application data with Web Crypto only; key file, recovery key and data formats.
 - `src/process/AGENTS.md`: helper programs with hidden console, limits and process tree stop.
