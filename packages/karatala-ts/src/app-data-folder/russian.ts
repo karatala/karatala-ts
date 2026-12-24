@@ -3,6 +3,7 @@ const russian: Record<string, string> = {
   "App data folder": "Папка данных приложения",
   "The current data folder is unavailable. Select it again or open the separate profile inside the app.": "Текущая папка данных недоступна. Выберите её снова или откройте отдельный профиль внутри приложения.",
   "Choose an external folder": "Выбрать внешнюю папку",
+  "An external folder makes backup and synchronization easier, and keeps your projects safe if the app is removed by mistake.": "Внешняя папка упрощает резервное копирование и синхронизацию и сохраняет проекты, если приложение случайно удалить.",
   "Use internal storage": "Хранить внутри приложения",
   "This folder already has saved data. Open it or start with new data.": "В этой папке уже есть сохранённые данные. Откройте их или начните с новых данных.",
   "Start with new data": "Начать с новых данных",

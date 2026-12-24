@@ -5,7 +5,7 @@
   import { useLanguage } from "./host";
   import UiModalDialog from "./UiModalDialog.svelte";
 
-  let { configured = false, error = "", profiles = [], reason, translate: translateLabel, formatTime = value => new Date(value).toLocaleString(), notice, class: className = "", onchoose }: {
+  let { configured = false, error = "", profiles = [], reason = "An external folder makes backup and synchronization easier, and keeps your projects safe if the app is removed by mistake.", translate: translateLabel, formatTime = value => new Date(value).toLocaleString(), notice, class: className = "", onchoose }: {
     /** A folder was chosen before, but it cannot be opened now. */
     configured?: boolean;
     error?: string;
@@ -29,7 +29,7 @@
     {#if configured}
       <p>{translate("The current data folder is unavailable. Select it again or open the separate profile inside the app.")}</p>
     {/if}
-    <p><strong>{reason}</strong></p>
+    <p><strong>{translate(reason)}</strong></p>
   {/if}
   {#if error}
     {#if notice}{@render notice(translate(error))}{:else}<p class="ui-inline-message" role="alert">{translate(error)}</p>{/if}
