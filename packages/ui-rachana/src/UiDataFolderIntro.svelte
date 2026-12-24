@@ -11,8 +11,8 @@
     error?: string;
     /** Saved data found in the chosen folder. The person opens one or starts with new data. */
     profiles?: FoundProfile[];
-    /** One translated sentence that says why an external folder is useful in this application. */
-    reason: string;
+    /** One sentence that says why an external folder is useful. It goes through translate. The default text is common to all applications. */
+    reason?: string;
     translate?: (text: string, values?: Record<string, string>) => string;
     formatTime?: (value: number) => string;
     /** Application presenter for the error text. The default is an inline message. */
