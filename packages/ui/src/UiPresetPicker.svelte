@@ -38,10 +38,12 @@
     onChange(current, nameIndex < 0 ? [...presets, preset] : presets.map((existing, idx) => idx === nameIndex ? preset : existing));
   }
   function remove(): void {
-    if (ownSelected < 0) return;
+    // The selection changes with preferred, when another preset has the same layout.
+    const removed = ownSelected;
+    if (removed < 0) return;
     name = "";
     preferred = "";
-    onChange(current, presets.filter((_, idx) => idx !== ownSelected));
+    onChange(current, presets.filter((_, idx) => idx !== removed));
   }
 </script>
 

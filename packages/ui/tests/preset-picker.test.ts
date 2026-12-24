@@ -50,6 +50,17 @@ test("a layout is saved, updated and removed by name; built-in names and a full 
   await unmount(component as never);
 });
 
+test("a preset with the same layout as another one can be removed", async () => {
+  const box = { layout: { items: ["copy"] }, presets: [] as { name: string; layout: { items: string[] } }[], changes: [] as unknown[] };
+  const component = mount(Fixture, { target: window.document.body as never, props: { state: box } });
+  await settle();
+  await type(inputs()[0]!, "Same"); await press("Save preset");
+  expect(box.presets.map(preset => preset.name)).toEqual(["Same"]);
+  await press("Remove preset");
+  expect(box.presets).toEqual([]);
+  await unmount(component);
+});
+
 test("the button form sends only the changed field, and an empty text returns the standard value", async () => {
   const box = { layout: { items: ["copy"] }, presets: [], changes: [] as unknown[] };
   const component = mount(Fixture, { target: window.document.body as never, props: { state: box } });
