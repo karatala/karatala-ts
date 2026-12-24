@@ -29,7 +29,8 @@
     "./offline-shell": "./src/offline-shell/index.ts",
     "./app-data-folder": "./src/app-data-folder/index.ts",
     "./app-data-folder/node": "./src/app-data-folder/node.ts",
-    "./app-data-folder/prepare": "./src/app-data-folder/prepare.ts"
+    "./app-data-folder/prepare": "./src/app-data-folder/prepare.ts",
+    "./android-launch-screen/prepare": "./src/android-launch-screen/prepare.ts"
   },
   "scripts": {
     "test": "bun test ./tests",
