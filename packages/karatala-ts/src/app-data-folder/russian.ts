@@ -41,6 +41,7 @@ const russian: Record<string, string> = {
   "Cannot copy an invalid profile file. Select the folders again.": "Не удалось скопировать файл профиля. Выберите папки снова.",
   "Cannot create a new profile folder. Select a writable folder and try again.": "Не удалось создать новую папку профиля. Выберите папку с разрешением на запись и попробуйте снова.",
   "Cannot create a profile file. Choose a writable local folder.": "Не удалось создать файл профиля. Выберите папку с разрешением на запись.",
+  "Cannot create a profile file. The folder provider refused every file name. Choose another local folder and try again.": "Не удалось создать файл профиля: поставщик папки отклонил все имена файлов. Выберите другую локальную папку и попробуйте снова.",
   "Cannot create a profile folder. Choose a writable local folder.": "Не удалось создать папку профиля. Выберите папку с разрешением на запись.",
   "Cannot create internal storage. Free some space and try again.": "Не удалось создать внутреннее хранилище. Освободите место и попробуйте снова.",
   "Cannot create the folder for old file copies.": "Не удалось создать папку для старых копий файлов.",

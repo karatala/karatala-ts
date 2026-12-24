@@ -459,8 +459,16 @@ public final class ProfileStorage {
         for (Document entry : entries) for (String prefix : new String[] { name + ".__ID__-old-", name + ".__ID__-write-" }) if (entry.name.startsWith(prefix)) {
             try { sequence = Math.max(sequence, Long.parseLong(entry.name.substring(prefix.length())) + 1); } catch (NumberFormatException ignored) { }
         }
-        Uri candidate = this.create(parent, name + ".__ID__-write-" + sequence, false);
-        if (candidate == null) throw new Exception("Cannot create a profile file. Choose a writable local folder.");
+        // A folder provider that keeps a media index can refuse a name that an earlier file left in its index (UNIQUE constraint failed: files._data), although the folder listing does not show it. Try the next numbers before reporting a failure.
+        Uri candidate = null;
+        RuntimeException refused = null;
+        for (int attempt = 0; attempt < 8 && candidate == null; attempt++) {
+            try { candidate = this.create(parent, name + ".__ID__-write-" + sequence, false); }
+            catch (RuntimeException failure) { refused = failure; }
+            if (candidate == null) sequence++;
+        }
+        if (candidate == null && refused != null) android.util.Log.w("__APP__", "The folder provider refused a new file name in " + name, refused);
+        if (candidate == null) throw new Exception("Cannot create a profile file. The folder provider refused every file name. Choose another local folder and try again.");
         ParcelFileDescriptor descriptor = this.descriptor(candidate, true);
         if (descriptor == null) throw new Exception("Cannot write the profile file. Restore access to the selected folder.");
         try (ParcelFileDescriptor.AutoCloseOutputStream output = new ParcelFileDescriptor.AutoCloseOutputStream(descriptor)) { output.write(bytes); output.flush(); sync(output); }
