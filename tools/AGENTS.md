@@ -8,7 +8,7 @@
 
 - repo-sync.ts owns the cross-platform Git check, start, handoff and dependency-update commands. docs/REPOSITORY_SYNC.md owns setup, credentials and operating limits. Consumers own their portable VS Code workspaces and task paths.
 
-- android/android-java.ts selects a JDK for the Android build (JDK 21, or 22 to 24). It is the same file as scripts/android-java.ts in Rachana and Shravanam. android/android-deploy.ts owns the debug deployment steps that both applications share: find ADB, require one ready device, select Java, pin the Gradle daemon, run the application build, install with adb install -r and explain a signing mismatch. The application passes its folder, its two names and its build step; it owns application IDs, signing, the build commands and the package script.
+- android/android-java.ts selects a JDK for the Android build (JDK 21, or 22 to 24). It is the same file as scripts/android-java.ts in Rachana and Shravanam. android/android-deploy.ts owns the debug deployment steps that both applications share: find ADB, select Java, pin the Gradle daemon, run the application build, install with adb install -r on all ready devices and explain a signing mismatch. It does not build when android/source-fingerprint.ts gives the same result as at the last build: it installs the last APK again. The record is beside the APK. Files that Git ignores, such as node_modules, do not count; --rebuild builds again. The application passes its folder, its two names and its build step; it owns application IDs, signing, the build commands and the package script.
 
 - project-setup.ts owns the one-command setup of an application clone: it initializes missing submodules at the recorded commits, moves a clean submodule forward to a newer recorded commit, keeps and reports a submodule that has local commits or changed files, then runs bun install --frozen-lockfile --force with the options that the application passes. Each application keeps an equal copy (scripts/setup.ts, package script setup, VS Code task "<Application>: Setup"), because the shared repository is not present before the first run. Change this file first, then copy it to the applications.
 
@@ -24,7 +24,7 @@
 - Handoff publishes active tracked dependency branches before application branches. Preflight divergence across all copies before any push. Check submodule publication and retain Git's recursive push check. Report dirty files and changed pins as an incomplete handoff, even when committed work was published. Other local branches are not automatically published.
 - Keep action errors actionable and retain raw Git details only as terminal diagnostics. Serialize button runs with a private registry lock. A preview does not push or change checkout files.
 
-- The Android tools change only the environment of their child processes. They never uninstall an application, clear its data or select a device by themselves when several are ready.
+- The Android tools change only the environment of their child processes. They never uninstall an application or clear its data. They install on all ready devices, or only on ANDROID_SERIAL; a failure on one device does not stop the others.
 
 ## Verification
 
