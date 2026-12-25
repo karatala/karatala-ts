@@ -14,6 +14,8 @@
 
 - check-hover-styles.ts finds :hover rules that also work after a touch, in source CSS, startup HTML and compiled Svelte styles (moved from the Rachana test, user request 2026-12-23). An application runs it from its folder: bun vendor/shared/tools/check-hover-styles.ts src index.html. An application rule uses :hover:where([data-ui-hover="true"] *). A rule of a shared package uses :hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), because KoMandir does not track the mouse. In a scoped Svelte style the part inside :where() is in :global(). bun run check:hover checks the shared packages and the tool. A failure must not stop an application build; it only prints a warning.
 
+- line-limits.ts warns when a known large source file grows (user request 2026-12-25, after a split file in Rachana grew back unnoticed). It reads line-limits.json, an object that maps a file path to its recorded line count; a path is relative to the folder that has line-limits.json. That folder is the current folder, or the first argument. A larger file gives a warning, a file that is at least 10 percent smaller gives a note, a file that does not exist gives a message. The exit code is 0 unless --strict is given and a file grew. --update writes the current counts and keeps the order. Each application keeps an equal copy (scripts/line-limits.ts, package script lines, VS Code task "<Application>: Check (file sizes)") and its own line-limits.json. No check, test or build script runs it. Change this file first, then copy it to the applications.
+
 ## Local Contracts
 
 - Register local project paths in the user's private config directory. Discover initialized karatala GitHub submodules recursively; inspect every physical checkout, including repeated clones of the same repository. Do not change third-party checkouts.
@@ -29,6 +31,7 @@
 - tests/android-deploy.test.ts runs a sample application script with simulated ADB, Java and build processes under the ignored tmp directory and removes its fixtures. It builds and installs nothing. No type check covers tools/android, because this repository does not install Bun type definitions.
 
 - tests/project-setup.test.ts uses local disposable Git repositories under the ignored tmp directory and runs the script with --submodules-only, so it installs nothing. It passed 3 checks on Windows. Linux and macOS are not checked yet.
+- tests/line-limits.test.ts writes sample files under the ignored tmp directory and removes them. bun test tools/tests/line-limits.test.ts passed 5 checks on Windows.
 - tests/repo-sync.test.ts uses local disposable Git repositories and no GitHub credentials. Keep generated fixtures under the ignored tmp directory. Run these checks only when authorized.
 - bun run test:repo-sync passed 10 checks with 31 assertions on Windows. The active-branch publication check rejects a branch tracking a differently named remote branch. A real read-only Check covered the three registered applications and their six karatala dependency checkouts. macOS and actual user-started GitHub publication remain separate acceptance checks.
 
