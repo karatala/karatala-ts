@@ -71,6 +71,7 @@ const russian: Record<string, string> = {
   "Cannot remember internal storage. Free some space and try again.": "Не удалось сохранить выбор внутреннего хранилища. Освободите место и попробуйте снова.",
   "Cannot remember the selected folder. Reopen {app} and select the same folder again.": "Не удалось запомнить папку. Откройте {app} снова и выберите ту же папку.",
   "Cannot remove an old file copy.": "Не удалось удалить старую копию файла.",
+  "Cannot move an old file copy into the folder for old copies.": "Не удалось перенести старую копию файла в папку старых копий.",
   "Cannot save application settings. Free some storage space or restore access to the selected profile folder, then reopen {app}.": "Не удалось сохранить настройки. Освободите место или верните доступ к папке профиля и откройте {app} снова.",
   "Cannot save application settings. Free some storage space or restore access to the selected profile folder, then try again.": "Не удалось сохранить настройки. Освободите место или верните доступ к папке профиля и повторите.",
   "Cannot save outside the selected profile folder. Restore a local copy without symbolic links.": "Нельзя записать файл вне папки профиля. Восстановите обычную копию без символических ссылок.",

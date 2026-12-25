@@ -19,6 +19,13 @@ test("native sources have the application names and no open placeholders", async
   const android = await renderNativeProfile("android", options);
   expect(android["ProfileStorage.java"]).toContain("boolean perDevice = true;");
   expect(android["NativeProfilePlugin.java"]).toContain("EXTRA_LOCAL_ONLY, false");
+  expect(android["ProfileStorage.java"]).toContain('String oldFolderName = "";');
+});
+
+test("an old folder name goes into the Android source and a path is refused", async () => {
+  const android = await renderNativeProfile("android", { ...options, oldFolder: ".old" });
+  expect(android["ProfileStorage.java"]).toContain('String oldFolderName = ".old";');
+  await expect(renderNativeProfile("android", { ...options, oldFolder: "old/copies" })).rejects.toThrow("Cannot use 'old/copies' as the folder for old copies");
 });
 
 test("Android sources go into the folder of their package and wrong names are refused", async () => {

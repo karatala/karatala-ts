@@ -34,6 +34,9 @@ public final class ProfileStorage {
     private static final boolean perDevice = __PER_DEVICE__;
     // Old copies beyond the newest ones go into a subfolder (true) or are removed (false).
     private static final boolean keepAllOldCopies = __KEEP_ALL_OLD_COPIES__;
+    // With a name, for example ".old", a replaced file moves into this one folder in the profile root, with the same relative path and the
+    // time in its name. Then no old copy stays beside the file, and keepAllOldCopies is not used.
+    private static final String oldFolderName = "__OLD_FOLDER__";
     private static final boolean localOnly = __LOCAL_ONLY__;
     private static ProfileStorage active;
     // File reads run in parallel. All writes, renames and folder creation run one at a time on the writer thread,
@@ -473,9 +476,18 @@ public final class ProfileStorage {
         if (descriptor == null) throw new Exception("Cannot write the profile file. Restore access to the selected folder.");
         try (ParcelFileDescriptor.AutoCloseOutputStream output = new ParcelFileDescriptor.AutoCloseOutputStream(descriptor)) { output.write(bytes); output.flush(); sync(output); }
         if (!Arrays.equals(this.readDocument(candidate), bytes)) throw new Exception("Cannot verify the saved profile file. Free some space and try again.");
-        if (current != null && this.rename(current.uri, name + ".__ID__-old-" + sequence) == null) throw new Exception("This folder cannot replace files safely. Select a writable local folder.");
+        Uri previous = current == null ? null : this.rename(current.uri, name + ".__ID__-old-" + sequence);
+        if (current != null && previous == null) throw new Exception("This folder cannot replace files safely. Select a writable local folder.");
         Uri saved = this.rename(candidate, name);
         if (saved == null || !Arrays.equals(this.readDocument(saved), bytes)) throw new Exception("Cannot finish saving the profile file. Keep this folder and reopen __APP__ to retry.");
+        if (!oldFolderName.isEmpty()) {
+            // The old copy stayed beside the file until the new file was complete, so an interrupted write can still read it.
+            if (previous != null) {
+                try { this.moveToOldFolder(parts, parts.length - 1, parent, previous, name, System.currentTimeMillis()); }
+                catch (Exception error) { android.util.Log.w("__APP__", "Cannot move the old copy of " + name + " into " + oldFolderName, error); }
+            }
+            return;
+        }
         // The copy made from the replaced file is the newest old copy, so keep one more from the earlier list.
         try { this.archiveOldCopies(parent, entries, name, current != null ? keptOldCopies - 1 : keptOldCopies); }
         catch (Exception error) { android.util.Log.w("__APP__", "Cannot move old copies of " + name + " into " + archiveName, error); }
@@ -549,6 +561,128 @@ public final class ProfileStorage {
             catch (Exception error) { android.util.Log.w("__APP__", "Cannot move old copies of " + name + " into " + archiveName, error); }
         }
         for (Document entry : entries) if (entry.directory && !entry.name.equals(archiveName) && !entry.name.equals("revisions")) this.archiveAllOldCopies(entry.uri, depth + 1, counts);
+    }
+
+    // The time in the names of the files in the old folder, for example project.rcn.2026-12-25_10-34-42 or project.rcn.2026-12-25_10-34-42-2.
+    private static final String stampFormat = "yyyy-MM-dd_HH-mm-ss";
+    private static final Pattern stamped = Pattern.compile(".+\\.([0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2})(-[0-9]+)?");
+    private static String stamp(long time) { return new java.text.SimpleDateFormat(stampFormat, java.util.Locale.ROOT).format(new java.util.Date(time)); }
+    private long modified(Document entry) throws Exception {
+        if (this.isInternal()) return this.localFile(entry.uri).lastModified();
+        try (Cursor cursor = this.resolver.query(entry.uri, new String[] { DocumentsContract.Document.COLUMN_LAST_MODIFIED }, null, null, null)) {
+            return cursor != null && cursor.moveToFirst() && !cursor.isNull(0) ? cursor.getLong(0) : System.currentTimeMillis();
+        }
+    }
+    private boolean delete(Uri uri) throws Exception {
+        return this.isInternal() ? this.localFile(uri).delete() : DocumentsContract.deleteDocument(this.resolver, uri);
+    }
+    /** Moves one replaced file from parent into the old folder, under the first count parts of its path, as name.time. */
+    private void moveToOldFolder(String[] parts, int count, Uri parent, Uri source, String name, long time) throws Exception {
+        String[] target = new String[count + 1];
+        target[0] = oldFolderName;
+        System.arraycopy(parts, 0, target, 1, count);
+        Uri folder = this.directory(target, target.length, true);
+        Set<String> taken = new HashSet<>();
+        for (Document entry : this.children(folder)) taken.add(entry.name);
+        String base = name + "." + stamp(time), free = base;
+        for (int idx = 2; taken.contains(free); idx++) free = base + "-" + idx;
+        if (this.isInternal()) {
+            File destination = this.localFile(Uri.fromFile(new File(this.localFile(folder), free)));
+            if (!this.localFile(source).renameTo(destination)) throw new Exception("Cannot move an old file copy into the folder for old copies.");
+            return;
+        }
+        Uri moved = null;
+        try { moved = DocumentsContract.moveDocument(this.resolver, source, parent, folder); }
+        catch (RuntimeException | java.io.FileNotFoundException unsupported) { android.util.Log.w("__APP__", "The folder provider cannot move " + name + ", copying it", unsupported); }
+        if (moved != null) {
+            if (this.rename(moved, free) == null) android.util.Log.w("__APP__", "Cannot add the time to the old copy of " + name);
+            return;
+        }
+        // Some folder providers cannot move files. Then copy the bytes, check them and remove the source.
+        byte[] bytes = this.readDocument(source);
+        Uri copy = this.create(folder, free, false);
+        if (copy == null) throw new Exception("Cannot move an old file copy into the folder for old copies.");
+        ParcelFileDescriptor descriptor = this.descriptor(copy, true);
+        if (descriptor == null) throw new Exception("Cannot move an old file copy into the folder for old copies.");
+        try (ParcelFileDescriptor.AutoCloseOutputStream output = new ParcelFileDescriptor.AutoCloseOutputStream(descriptor)) { output.write(bytes); output.flush(); sync(output); }
+        if (!Arrays.equals(this.readDocument(copy), bytes) || !this.delete(source)) throw new Exception("Cannot move an old file copy into the folder for old copies.");
+    }
+    /**
+     * One-time move of the old copies that earlier versions kept beside the files (name.__ID__-old-N) and in .__ID__-old subfolders into
+     * the old folder. The newest copy of a missing file stays, because it is the current data after an interrupted write. Skips revisions/.
+     * A file that cannot move stays in place with a warning. Returns the number of checked folders and moved files.
+     */
+    long[] moveOldCopiesToOldFolder() throws Exception {
+        long[] counts = new long[2];
+        if (!oldFolderName.isEmpty()) this.moveOldCopiesToOldFolder(this.root, new ArrayList<>(), counts);
+        return counts;
+    }
+    private void moveOldCopiesToOldFolder(Uri folder, List<String> path, long[] counts) throws Exception {
+        if (path.size() > 16) return;
+        List<Document> entries = this.children(folder);
+        counts[0]++;
+        String[] parts = path.toArray(new String[0]);
+        java.util.Map<String, Long> newest = new java.util.HashMap<>();
+        for (Document entry : entries) {
+            java.util.regex.Matcher match = oldCopy.matcher(entry.name);
+            if (!entry.directory && match.matches()) newest.merge(match.group(1), Long.parseLong(match.group(2)), Math::max);
+        }
+        for (Document entry : entries) {
+            java.util.regex.Matcher match = oldCopy.matcher(entry.name);
+            if (entry.directory || !match.matches()) continue;
+            String name = match.group(1);
+            if (find(entries, name) == null && newest.get(name) == Long.parseLong(match.group(2))) continue;
+            try { this.moveToOldFolder(parts, parts.length, folder, entry.uri, name, this.modified(entry)); counts[1]++; }
+            catch (Exception error) { android.util.Log.w("__APP__", "Cannot move " + entry.name + " into " + oldFolderName, error); }
+        }
+        for (Document entry : entries) if (entry.directory && entry.name.equals(archiveName)) {
+            try {
+                for (Document copy : this.children(entry.uri)) {
+                    if (copy.directory) continue;
+                    java.util.regex.Matcher match = oldCopy.matcher(copy.name);
+                    try { this.moveToOldFolder(parts, parts.length, entry.uri, copy.uri, match.matches() ? match.group(1) : copy.name, this.modified(copy)); counts[1]++; }
+                    catch (Exception error) { android.util.Log.w("__APP__", "Cannot move " + copy.name + " into " + oldFolderName, error); }
+                }
+                if (this.children(entry.uri).isEmpty() && !this.delete(entry.uri)) android.util.Log.w("__APP__", "Cannot remove the empty folder " + archiveName);
+            } catch (Exception error) { android.util.Log.w("__APP__", "Cannot empty the folder " + archiveName, error); }
+        }
+        for (Document entry : entries) {
+            if (!entry.directory || entry.name.equals(archiveName) || entry.name.equals("revisions") || path.isEmpty() && entry.name.equals(oldFolderName)) continue;
+            List<String> child = new ArrayList<>(path);
+            child.add(entry.name);
+            this.moveOldCopiesToOldFolder(entry.uri, child, counts);
+        }
+    }
+    /**
+     * Removes the files in the old folder that are older than maxAgeMs, by the time in their name or, without it, by the file time.
+     * Then removes the empty folders inside it. Returns the number of checked and removed files. Run it on the writer thread, so that a
+     * write does not move a file into a folder that this removes.
+     */
+    long[] cleanOldFolder(long maxAgeMs) throws Exception {
+        long[] counts = new long[2];
+        if (oldFolderName.isEmpty()) return counts;
+        Document folder = this.child(this.root, oldFolderName);
+        if (folder == null || !folder.directory) return counts;
+        try { this.cleanOldFolder(folder.uri, System.currentTimeMillis() - maxAgeMs, 0, counts); }
+        finally { this.folders.keySet().removeIf(key -> key.equals(oldFolderName) || key.startsWith(oldFolderName + "/")); }
+        return counts;
+    }
+    private boolean cleanOldFolder(Uri folder, long cutoff, int depth, long[] counts) throws Exception {
+        boolean empty = true;
+        java.text.SimpleDateFormat format = new java.text.SimpleDateFormat(stampFormat, java.util.Locale.ROOT);
+        for (Document entry : this.children(folder)) {
+            if (entry.directory) {
+                if (depth < 32 && this.cleanOldFolder(entry.uri, cutoff, depth + 1, counts) && this.delete(entry.uri)) continue;
+                empty = false;
+                continue;
+            }
+            counts[0]++;
+            java.util.regex.Matcher match = stamped.matcher(entry.name);
+            java.util.Date time = match.matches() ? format.parse(match.group(1), new java.text.ParsePosition(0)) : null;
+            if ((time != null ? time.getTime() : this.modified(entry)) < cutoff && this.delete(entry.uri)) { counts[1]++; continue; }
+            empty = false;
+        }
+        return empty;
     }
     public List<String> directories(String path) throws Exception {
         String[] parts = this.parts(path);

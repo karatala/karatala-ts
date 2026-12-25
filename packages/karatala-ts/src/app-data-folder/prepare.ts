@@ -20,6 +20,12 @@ export interface NativeProfileOptions {
   perDevice?: boolean;
   /** Keep all old copies in a subfolder (default), or only the newest two. Android only. */
   keepAllOldCopies?: boolean;
+  /**
+   * One folder in the profile root for replaced files, for example ".old". A replaced file goes there with the same relative path and
+   * the time in its name, for example .old/projects/My song/project.rcn.2026-12-25_10-34-42, and no old copy stays beside the file.
+   * Empty (default) keeps the old copies beside the files. Android only.
+   */
+  oldFolder?: string;
 }
 
 const folder = fileURLToPath(new URL("./native/", import.meta.url));
@@ -29,12 +35,14 @@ const files = { android: ["ProfileStorage.java", "NativeProfilePlugin.java", "Na
 export async function renderNativeProfile(platform: keyof typeof files, options: NativeProfileOptions): Promise<Record<string, string>> {
   if (!/^[A-Za-z][A-Za-z0-9]*$/.test(options.appName) || !/^[a-z][a-z0-9]*$/.test(options.appId) || !/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(options.packageName) || !/^[a-z][a-z0-9._-]*$/.test(options.settingPrefix)) throw new Error(`Cannot prepare the profile code for '${options.appName}'. Use names such as appName "Rachana", appId "rachana", packageName "org.rachana.editor" and settingPrefix "rachana.".`);
   for (const root of options.transferRoots) if (!/^[A-Za-z0-9._-]+$/.test(root)) throw new Error(`Cannot transfer '${root}'. Use the name of a root file or folder, for example "projects".`);
+  if (options.oldFolder && !/^\.?[A-Za-z0-9_-]+$/.test(options.oldFolder)) throw new Error(`Cannot use '${options.oldFolder}' as the folder for old copies. Use one folder name of letters, digits, '-' or '_', with an optional dot in front, for example ".old".`);
   if (/["\r\n]/.test(options.metadataPattern)) throw new Error("Cannot use this metadata pattern. Use one line without quotation marks, for example \"projects/[^/]+/entry\\.json\".");
   const values: Record<string, string> = {
     PACKAGE: options.packageName, APP: options.appName, ID: options.appId, SETTING_PREFIX: options.settingPrefix,
     TRANSFER_ROOTS: ["settings.json", "settings.json.backup", ...options.transferRoots].map(root => JSON.stringify(root)).join(", "),
     METADATA: options.metadataPattern.replaceAll("\\", "\\\\"),
     LOCAL_ONLY: String(options.localOnly ?? true), PER_DEVICE: String(options.perDevice ?? false), KEEP_ALL_OLD_COPIES: String(options.keepAllOldCopies ?? true),
+    OLD_FOLDER: options.oldFolder ?? "",
   };
   const result: Record<string, string> = {};
   for (const name of files[platform]) result[name] = (await readFile(join(folder, platform, name), "utf8")).replaceAll("\r\n", "\n").replace(/__([A-Z]+(?:_[A-Z]+)*)__/g, (match, key: string) => values[key] ?? match);
