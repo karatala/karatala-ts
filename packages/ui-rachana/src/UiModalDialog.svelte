@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { untrack, type Snippet } from "svelte";
+  import { flushSync, untrack, type Snippet } from "svelte";
   import { portal } from "./portal";
   import { hasEscapePriorityOwner } from "./menu-keyboard";
   import type { WindowGeometry } from "./host";
@@ -7,7 +7,7 @@
   import UiButton from "@karatala/ui/UiButton.svelte";
   import { uiIcons } from "./icons";
   import { useWindowLayouts } from "./host";
-  import { fitDialogGeometry, logicalDialogWorkarea, type DialogWorkarea } from "./dialog-layout";
+  import { fitDialogGeometry, logicalDialogWorkarea, wantedDialogGeometry, type DialogWorkarea } from "./dialog-layout";
 
   let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, titleAlign = "center", modal = true, stretchContent = false, translate: translateLabel, class: className = "" }: {
     title: string;
@@ -37,6 +37,10 @@
   let coordinateSpace = $state<HTMLElement | null>(null);
   let workarea = $state<DialogWorkarea | null>(null);
   let previousContentLimit = Infinity;
+  /** The geometry before a small viewport limits it, for example above the on-screen keyboard. The window returns to it later. */
+  let wanted: Geometry | null = null;
+  /** The height of the workarea when the window opened with too little room for its content. In a higher one it takes its first place again. */
+  let shortArea = Infinity;
   let gesture = $state.raw<{ pointerId: number; startX: number; startY: number; geometry: Geometry; scale: number; resize: boolean } | null>(null);
   const geometryStyle = $derived(`${workarea ? `--dialog-viewport-width:${Math.max(1, workarea.width - workarea.inset * 2)}px;--dialog-viewport-height:${Math.max(1, workarea.height - workarea.inset * 2)}px;` : ""}${geometry ? `left:${geometry.x}px;top:${geometry.y}px;right:auto;bottom:auto;transform:none;width:${geometry.width}px;height:${geometry.height}px` : ""}`);
 
@@ -137,8 +141,20 @@
     const chromeHeight = windowChromeHeight();
     return fitDialogGeometry(next, area, { minimumWidth, maximumWidth, chromeHeight, contentHeight: contentHeightLimit(chromeHeight), portraitInitial: initial && portraitDock() });
   }
+  /** The first place of a window without a saved one. */
+  function place() {
+    wanted = geometry = fit(measure(), true);
+    const { y, height, inset } = workarea!;
+    shortArea = geometry.height < contentHeightLimit() - 1 && geometry.y + geometry.height >= y + height - inset - 1 ? height : Infinity;
+  }
   function save() {
-    if (panel) layouts?.save(storageKey(), measure());
+    if (panel) layouts?.save(storageKey(), wanted ?? measure());
+  }
+  /** Keeps the geometry that the person chose. A move does not change the wanted size. */
+  function choose(next: Geometry, resized: boolean) {
+    wanted = resized || !wanted ? next : { ...wanted, x: next.x, y: next.y };
+    shortArea = Infinity;
+    layouts?.save(storageKey(), wanted);
   }
   function startGesture(event: PointerEvent, resize = false) {
     if (event.button !== 0 || !panel || gesture) return;
@@ -158,10 +174,11 @@
   }
   function endGesture(event: PointerEvent) {
     if (gesture?.pointerId !== event.pointerId) return;
+    const resized = gesture.resize;
     gesture = null;
     const handle = event.currentTarget as HTMLElement;
     if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
-    if (geometry) { geometry = fit(geometry); layouts?.save(storageKey(), geometry); }
+    if (geometry) { geometry = fit(geometry); choose(geometry, resized); }
     handle.blur();
   }
   function moveWithKeys(event: KeyboardEvent, resize = false) {
@@ -172,24 +189,24 @@
     const deltaX = event.key === "ArrowLeft" ? -16 : event.key === "ArrowRight" ? 16 : 0;
     const deltaY = event.key === "ArrowUp" ? -16 : event.key === "ArrowDown" ? 16 : 0;
     geometry = fit(resize ? { ...next, width: Math.max(240, next.width + deltaX), height: Math.max(160, next.height + deltaY) } : { ...next, x: next.x + deltaX, y: next.y + deltaY });
-    layouts?.save(storageKey(), geometry);
+    choose(geometry, resize);
   }
   $effect(() => {
     if (!panel) return;
     const observedPanel = panel;
     const observedContent = content;
     const contentCanStretch = stretchContent;
-    previousContentLimit = Infinity;
+    previousContentLimit = shortArea = Infinity;
     const saved = untrack(() => layouts?.read(storageKey()));
     if (saved) geometry = fit(saved);
-    const frame = requestAnimationFrame(() => { if (panel && !gesture) geometry = fit(saved ?? measure(), !saved); });
+    const frame = requestAnimationFrame(() => { if (panel && !gesture) { if (saved) geometry = fit(saved); else place(); } });
     const resize = () => {
       if (gesture || !panel) return;
-      const next = { ...(layouts?.read(storageKey()) ?? measure()) };
+      if (viewportArea().height > shortArea + 1) { geometry = null; flushSync(); place(); }
       const limit = contentCanStretch ? Infinity : contentHeightLimit();
-      if (Number.isFinite(previousContentLimit) && Math.abs(measure().height - previousContentLimit) <= 1) next.height = limit;
+      wanted = wantedDialogGeometry(layouts?.read(storageKey()) ?? wanted ?? measure(), previousContentLimit, limit);
       previousContentLimit = limit;
-      geometry = fit(next);
+      geometry = fit(wanted);
     };
     const observer = new ResizeObserver(resize);
     const observe = () => {

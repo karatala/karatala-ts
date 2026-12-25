@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { fitDialogGeometry, logicalDialogWorkarea } from "../src/dialog-layout";
+import { fitDialogGeometry, logicalDialogWorkarea, wantedDialogGeometry } from "../src/dialog-layout";
 
 const limits = { minimumWidth: 360, maximumWidth: Infinity, chromeHeight: 70, contentHeight: Infinity, portraitInitial: false };
 test("zoomed portrait dialogs cap inherited minimums and keep twelve physical pixels on every edge", () => {
@@ -34,4 +34,27 @@ test("desktop content limits, custom maximum width and saved positions keep thei
   const area = logicalDialogWorkarea({ left: 0, top: 0, width: 1200, height: 800 }, 1);
   const fitted = fitDialogGeometry({ x: 40, y: 60, width: 560, height: 680 }, area, { ...limits, maximumWidth: 440, contentHeight: 180 });
   expect(fitted).toEqual({ x: 40, y: 60, width: 440, height: 180 });
+});
+
+test("a window returns to its size and place after the keyboard closes", () => {
+  const open = logicalDialogWorkarea({ left: 0, top: 0, width: 768, height: 1024 }, 1.5), keyboard = logicalDialogWorkarea({ left: 0, top: 0, width: 768, height: 420 }, 1.5), first = { x: 60, y: 200, width: 400, height: 330 };
+  let wanted = first, fitted = first, previous = 330;
+  const resize = (area: typeof open, content: number) => { wanted = wantedDialogGeometry(wanted, previous, content); previous = content; fitted = fitDialogGeometry(wanted, area, { ...limits, contentHeight: content }); };
+  // Each change of the window calls the calculation again, so it runs more than one time for each viewport.
+  for (let round = 0; round < 3; round++) resize(keyboard, 330);
+  expect(fitted.height * 1.5).toBe(396);
+  for (let round = 0; round < 3; round++) resize(open, 330);
+  expect(fitted).toEqual(first);
+  // Content that grows above the keyboard is complete after the keyboard closes.
+  resize(keyboard, 400); resize(open, 400);
+  expect(fitted.height).toBe(400);
+  resize(open, 250);
+  expect(fitted.height).toBe(250);
+});
+
+test("a height that the person chose stays when the content changes", () => {
+  const chosen = { x: 40, y: 60, width: 400, height: 200 };
+  expect(wantedDialogGeometry(chosen, 330, 500)).toEqual(chosen);
+  expect(wantedDialogGeometry(chosen, Infinity, 180).height).toBe(180);
+  expect(wantedDialogGeometry(chosen, Infinity, Infinity)).toEqual(chosen);
 });

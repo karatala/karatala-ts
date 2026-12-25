@@ -16,5 +16,6 @@ Shared non-UI logic for karatala applications. One dependency, one import path p
 | `@karatala/karatala-ts/dom-input` | [Pointer focus, hover owner, native context menu suppression](src/dom-input/README.md) |
 | `@karatala/karatala-ts/browser-files` | [Browser picker and drop capture](src/browser-files/README.md) |
 | `@karatala/karatala-ts/offline-shell` | [Shell worker generators](src/offline-shell/README.md) |
+| `@karatala/karatala-ts/control-surface` | [Core for hardware control surfaces: Surface and Zone readers, runtime](src/control-surface/README.md) |
 
 License: [LICENSE](LICENSE) (GPL v3).
