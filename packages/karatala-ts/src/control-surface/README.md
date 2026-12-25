@@ -17,6 +17,8 @@ runtime.pressWidget("Play", false);
 runtime.refresh();
 // The state for an on-screen picture: lights, colors, values, labels, active Zones and modifiers.
 const view = runtime.view();
+// The same state joined with the OSKLayout cells of the Surface. UiControlSurface.svelte of @karatala/ui draws it.
+const screen = buildControlSurfaceScreen(surface, view);
 runtime.dispose();
 ```
 
