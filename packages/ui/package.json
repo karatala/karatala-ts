@@ -89,7 +89,8 @@
     "./icon-picker-host.ts": "./src/icon-picker-host.ts",
     "./icon-theme-search.ts": "./src/icon-theme-search.ts",
     "./color-picker-core.svelte": "./src/internal/ColorPickerCore.svelte",
-    "./UiTextEditor.svelte": "./src/UiTextEditor.svelte"
+    "./UiTextEditor.svelte": "./src/UiTextEditor.svelte",
+    "./UiControlSurface.svelte": "./src/UiControlSurface.svelte"
   },
   "scripts": {
     "test": "bun test ./tests/application-icon.test.ts && bun --conditions=browser test --isolate --path-ignore-patterns=\"**/application-icon.test.ts\" ./tests",

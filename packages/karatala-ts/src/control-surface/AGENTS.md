@@ -15,6 +15,7 @@
 - `surface-color.ts` owns the color calibration formula and the `#RRGGBB` reader.
 - `zone-document.ts` reads one Zone: the header (`Role`, `Target`, `BankTarget`), `IncludedZones`, `ZoneLayers`, `On <Event>` blocks and bindings `[Modifier]+(Gesture)+Widget Action params Key=Value`. Gestures: Press, Release, Tap, Hold, LongHold, DoublePress, Increase, Decrease. An expression that ends with a modifier, for example `[Nudge] SendMIDIMessage "90 3c 7f"`, belongs to the button that declares this modifier.
 - `runtime.ts` owns `ControlSurfaceRuntime`: one Surface with one Zone or a set of Zones, MIDI message to widget event, modifiers, gestures with timers, active Zones, host calls and feedback without repeated messages. It also owns input without the device (`pressWidget`, `turnWidget`, `setWidgetValue`, `touchWidget`) and `view()`, the state of all widgets for an on-screen picture.
+- `screen.ts` owns the data of the on-screen picture: `buildControlSurfaceScreen` joins the `OSKLayout` cells of a Surface with the runtime view and gives each cell its kind (button, fader, rotary or spacer) and widget state. It returns null for a Surface without `OSKLayout`. `UiControlSurface.svelte` of `@karatala/ui` draws this data.
 
 ## Local Contracts
 
