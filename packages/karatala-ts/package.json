@@ -25,6 +25,7 @@
     "./dom-input/pointer-drag": "./src/dom-input/pointer-drag.ts",
     "./dom-input/context-menu": "./src/dom-input/context-menu.ts",
     "./toolbar-cells": "./src/toolbar-cells/index.ts",
+    "./control-surface": "./src/control-surface/index.ts",
     "./browser-files": "./src/browser-files/index.ts",
     "./offline-shell": "./src/offline-shell/index.ts",
     "./app-data-folder": "./src/app-data-folder/index.ts",

@@ -37,5 +37,6 @@
 - `src/preferences/AGENTS.md`: typed settings with check, default and subscription.
 - `src/dom-input/AGENTS.md`: pointer focus, hover owner and native context menu suppression.
 - `src/toolbar-cells/AGENTS.md`: placement of toolbar items in cells.
+- `src/control-surface/AGENTS.md`: core for hardware control surfaces: format 2 Surface and Zone readers, host interface and runtime.
 - `src/browser-files/AGENTS.md`: browser picker and drop capture.
 - `src/offline-shell/AGENTS.md`: production and development shell worker generation.
