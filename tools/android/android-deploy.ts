@@ -9,6 +9,8 @@ const usage = "bun run android:deploy [--alongside] [--rebuild]\nThe APK is inst
 export interface AndroidBuild {
   /** True when the debug copy is installed beside the released application. */
   alongside: boolean;
+  /** True when --rebuild is given: do not use the results of an earlier build. */
+  rebuild: boolean;
   /** The environment of the build, with JAVA_HOME, PATH and ANDROID_HOME set. */
   env: NodeJS.ProcessEnv;
   java: { home: string; version: string; major: number };
@@ -92,7 +94,7 @@ export async function deployAndroid(options: AndroidDeployOptions, alongside: bo
     // The Gradle wrapper expands GRADLE_OPTS inside its Java call. Quotes keep Windows path characters literal. Other systems get the property as an argument.
     if (windows) env.GRADLE_OPTS = `${env.GRADLE_OPTS || ""} "-Dorg.gradle.java.home=${java.home}"`;
     const gradle = windows ? [env.ComSpec || env.COMSPEC || "cmd.exe", "/d", "/c", "gradlew.bat"] : ["sh", "./gradlew", `-Dorg.gradle.java.home=${java.home}`];
-    const built = await options.build({ alongside, env, java, gradle, run: async (args, cwd) => (await run(args, cwd)).code });
+    const built = await options.build({ alongside, rebuild, env, java, gradle, run: async (args, cwd) => (await run(args, cwd)).code });
     if (built === false || typeof built === "number" && built !== 0) throw new Error("Android debug build failed. Fix the error above and run the command again.");
     if (!await Bun.file(apk).exists()) throw new Error(`APK not found at '${apk}'. Check the Gradle build output above.`);
   }

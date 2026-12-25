@@ -7,7 +7,7 @@ function git(folder: string, args: string[]): string[] | null {
 }
 
 /**
- * Identifies the current sources: the commit, the changed files and the new files of the project and of all its initialized submodules, plus local .env files.
+ * Identifies the current sources: the commit, the changed files and the new files of the project and of all its initialized submodules, the latest tag and local .env files.
  * Files that Git ignores, such as node_modules, are not included. Returns null when Git cannot read the project, so the caller must build.
  */
 export function sourceFingerprint(root: string): string | null {
@@ -33,6 +33,8 @@ export function sourceFingerprint(root: string): string | null {
   }
 
   if (!addRepository(root)) return null;
+  // Applications show the latest tag as their version. A project without tags gives no value.
+  hash.update(`\0tag ${git(root, ["describe", "--tags", "--abbrev=0"])?.[0] ?? ""}`);
   for (const name of [".env", ".env.local", ".env.production", ".env.production.local"]) addFile(root, name);
   return hash.digest("hex");
 }
