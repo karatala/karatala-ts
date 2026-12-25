@@ -5,6 +5,11 @@ export function logicalDialogWorkarea(viewport: { left: number; top: number; wid
   return { x: (viewport.left - origin.x) / scale, y: (viewport.top - origin.y) / scale, width: viewport.width / scale, height: viewport.height / scale, inset: 12 / scale };
 }
 
+/** The geometry that the window wants without the limits of the workarea. A window as tall as its content follows the content. */
+export function wantedDialogGeometry(next: WindowGeometry, previousContentLimit: number, contentLimit: number): WindowGeometry {
+  return { ...next, height: next.height >= previousContentLimit - 1 ? contentLimit : Math.min(next.height, contentLimit) };
+}
+
 export function fitDialogGeometry(next: WindowGeometry, area: DialogWorkarea, limits: { minimumWidth: number; maximumWidth: number; chromeHeight: number; contentHeight: number; portraitInitial: boolean }): WindowGeometry {
   const maximumWidth = Math.max(1, Math.min(area.width - area.inset * 2, limits.maximumWidth));
   const width = Math.min(Math.max(limits.minimumWidth, next.width), maximumWidth);
