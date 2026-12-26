@@ -10,10 +10,13 @@ export function wantedDialogGeometry(next: WindowGeometry, previousContentLimit:
   return { ...next, height: next.height >= previousContentLimit - 1 ? contentLimit : Math.min(next.height, contentLimit) };
 }
 
-export function fitDialogGeometry(next: WindowGeometry, area: DialogWorkarea, limits: { minimumWidth: number; maximumWidth: number; chromeHeight: number; contentHeight: number; portraitInitial: boolean }): WindowGeometry {
+/** `fullHeight`: the first place of a window on a narrow portrait screen takes the full height of the workarea, not its lower half. */
+export function fitDialogGeometry(next: WindowGeometry, area: DialogWorkarea, limits: { minimumWidth: number; maximumWidth: number; chromeHeight: number; contentHeight: number; portraitInitial: boolean; fullHeight?: boolean }): WindowGeometry {
   const maximumWidth = Math.max(1, Math.min(area.width - area.inset * 2, limits.maximumWidth));
   const width = Math.min(Math.max(limits.minimumWidth, next.width), maximumWidth);
-  const top = area.y + (limits.portraitInitial ? area.height / 2 : area.inset);
-  const height = Math.min(Math.max(next.height, limits.chromeHeight), limits.contentHeight, Math.max(1, area.y + area.height - top - area.inset));
+  const full = limits.portraitInitial && !!limits.fullHeight;
+  const top = area.y + (limits.portraitInitial && !full ? area.height / 2 : area.inset);
+  const room = Math.max(1, area.y + area.height - top - area.inset);
+  const height = full ? room : Math.min(Math.max(next.height, limits.chromeHeight), limits.contentHeight, room);
   return { width, height, x: Math.max(area.x + area.inset, Math.min(next.x, area.x + area.width - width - area.inset)), y: Math.max(top, Math.min(next.y, area.y + area.height - height - area.inset)) };
 }

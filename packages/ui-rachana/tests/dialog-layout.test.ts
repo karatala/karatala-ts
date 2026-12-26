@@ -58,3 +58,15 @@ test("a height that the person chose stays when the content changes", () => {
   expect(wantedDialogGeometry(chosen, Infinity, 180).height).toBe(180);
   expect(wantedDialogGeometry(chosen, Infinity, Infinity)).toEqual(chosen);
 });
+
+test("a full-height window opens on a narrow portrait screen at the full height, other windows on the lower half", () => {
+  const area = logicalDialogWorkarea({ left: 0, top: 0, width: 360, height: 800 }, 1.5);
+  const half = fitDialogGeometry({ x: 0, y: 0, width: 300, height: 400 }, area, { ...limits, contentHeight: 2000, portraitInitial: true });
+  expect(half.y).toBeCloseTo(area.height / 2);
+  const full = fitDialogGeometry({ x: 0, y: 0, width: 300, height: 100 }, area, { ...limits, contentHeight: 200, portraitInitial: true, fullHeight: true });
+  expect(full.y).toBeCloseTo(area.inset);
+  expect(full.height).toBeCloseTo(area.height - area.inset * 2);
+  // After the first place the saved or chosen geometry wins.
+  const later = fitDialogGeometry({ x: 0, y: 300, width: 300, height: 150 }, area, { ...limits, contentHeight: 2000, portraitInitial: false, fullHeight: true });
+  expect(later).toMatchObject({ y: 300, height: 150 });
+});

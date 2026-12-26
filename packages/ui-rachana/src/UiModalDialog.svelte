@@ -9,7 +9,7 @@
   import { useWindowLayouts } from "./host";
   import { fitDialogGeometry, logicalDialogWorkarea, wantedDialogGeometry, type DialogWorkarea } from "./dialog-layout";
 
-  let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, titleAlign = "center", modal = true, stretchContent = false, translate: translateLabel, class: className = "" }: {
+  let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, titleAlign = "center", modal = true, stretchContent = false, fullHeight = false, translate: translateLabel, class: className = "" }: {
     title: string;
     layoutKey: string;
     onclose?: () => void;
@@ -23,6 +23,8 @@
     titleAlign?: "start" | "center";
     modal?: boolean;
     stretchContent?: boolean;
+    /** On a narrow portrait screen the window opens at the full height, not on the lower half. A saved place and size still win. */
+    fullHeight?: boolean;
     class?: string;
   } = $props();
   type Geometry = WindowGeometry;
@@ -139,7 +141,7 @@
     const minimumWidth = Number.parseFloat(styles?.getPropertyValue("--dialog-min-width") ?? "") || 0;
     const maximumWidth = Number.parseFloat(styles?.maxWidth ?? "") || Infinity;
     const chromeHeight = windowChromeHeight();
-    return fitDialogGeometry(next, area, { minimumWidth, maximumWidth, chromeHeight, contentHeight: contentHeightLimit(chromeHeight), portraitInitial: initial && portraitDock() });
+    return fitDialogGeometry(next, area, { minimumWidth, maximumWidth, chromeHeight, contentHeight: contentHeightLimit(chromeHeight), portraitInitial: initial && portraitDock(), fullHeight });
   }
   /** The first place of a window without a saved one. */
   function place() {
