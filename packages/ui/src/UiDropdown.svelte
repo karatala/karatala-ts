@@ -63,6 +63,8 @@
     const option = options[idx];
     if (!option || option.disabled) return;
     close(pointer);
+    // Opt-in: with data-ui-combo-skip-same-value on the document root, choosing the current value again changes nothing.
+    if (option.value === value && document.documentElement.hasAttribute("data-ui-combo-skip-same-value")) return;
     onChange(option.value);
   }
   function navigate(event: KeyboardEvent): void {

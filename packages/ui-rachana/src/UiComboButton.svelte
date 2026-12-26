@@ -27,6 +27,7 @@
     toolbar = false,
     disabled = false,
     class: className = "",
+    action = false,
     onchange,
   }: {
     label: string;
@@ -48,8 +49,15 @@
     toolbar?: boolean;
     disabled?: boolean;
     class?: string;
+    /** An action menu: every choice runs, also the one equal to value. Used only with the data-ui-combo-skip-same-value opt-in. */
+    action?: boolean;
     onchange: (value: string) => void;
   } = $props();
+  // Opt-in: with data-ui-combo-skip-same-value on the document root, choosing the current value again changes nothing.
+  function choose(next: string) {
+    if (!action && next === value && container?.ownerDocument.documentElement.hasAttribute("data-ui-combo-skip-same-value")) return;
+    onchange(next);
+  }
   const componentId = $props.id();
   const menuId = `${componentId}-options`;
   let container: HTMLDivElement;
@@ -196,7 +204,7 @@
     if (target.hasPointerCapture(event.pointerId)) target.releasePointerCapture(event.pointerId);
     if (nextValue !== null || moved || wasOpen) close();
     else if (!open) openFromTrigger();
-    if (nextValue !== null) onchange(nextValue);
+    if (nextValue !== null) choose(nextValue);
   }
 
   function pointerCancel(event: PointerEvent) {
@@ -272,7 +280,7 @@
             disabled={option.disabled}
             data-ui-tooltip={option.label}
             tabindex={!option.disabled && (value === option.value || (!currentOption || currentOption.disabled) && option === options.find(entry => !entry.disabled)) ? 0 : -1}
-            onclick={(event) => { close(); onchange(option.value); if (event.detail > 0) (event.currentTarget as HTMLButtonElement).blur(); else container.querySelector<HTMLButtonElement>("button")?.focus(); }}>
+            onclick={(event) => { close(); choose(option.value); if (event.detail > 0) (event.currentTarget as HTMLButtonElement).blur(); else container.querySelector<HTMLButtonElement>("button")?.focus(); }}>
             <span class="ui-combo-option-content">
               {#if option.iconUrl || option.path}
                 <span class="ui-combo-option-icon" aria-hidden="true">
