@@ -28,7 +28,12 @@
 }
 
 .ui-tab:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :focus-within) {
-  background-image: linear-gradient(to bottom, var(--karatala-color-neutral-hover), transparent);
+  background-image: linear-gradient(to bottom, color-mix(in srgb, currentColor 14%, transparent), transparent);
+}
+
+/* A pale accent strip marks the tab under the pointer; the accented tab keeps its full strip. */
+.ui-tab:not(.accented):is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :focus-within)::before {
+  border-top-color: color-mix(in srgb, var(--karatala-color-accent) 45%, transparent);
 }
 
 .ui-tab > button {
@@ -71,20 +76,44 @@
   white-space: nowrap;
 }
 
-/* An optional close icon button appears only while the tab is hovered or focused. */
+/* An optional close icon button appears only while the tab is hovered or focused. It has the text color and becomes a small danger square under the pointer. */
 .ui-tab > .ui-icon-button {
-  width: 21px;
-  min-width: 21px;
-  height: 21px;
-  min-height: 21px;
+  width: 15px;
+  min-width: 15px;
+  height: 15px;
+  min-height: 15px;
+  margin: 0 4px 0 2px;
   padding: 0;
-  color: var(--karatala-color-danger);
+  border-radius: min(3px, var(--ui-corner-radius, 6px));
+  color: inherit;
   background: transparent;
   opacity: 0;
 }
 
+.ui-tab > .ui-icon-button:disabled {
+  opacity: 0;
+}
+
+.ui-tab > .ui-icon-button.ui-icon-button.ui-icon-button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) {
+  color: var(--karatala-color-on-danger);
+  background: var(--karatala-color-danger);
+  filter: none;
+}
+
 .ui-tab:is(:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *), :focus-within) > .ui-icon-button:not(:disabled) {
   opacity: 1;
+}
+
+/* A touch screen has no hover: the close button is always visible and large enough for a finger. */
+@media (hover: none) {
+  .ui-tab > .ui-icon-button:not(:disabled) {
+    width: 21px;
+    min-width: 21px;
+    height: 21px;
+    min-height: 21px;
+    margin: 0;
+    opacity: 1;
+  }
 }
 
 /* Tab row placed directly above a .ui-tab-content-header. It overlaps the header edge by 3 px, so the selected tab covers the edge below it. */
