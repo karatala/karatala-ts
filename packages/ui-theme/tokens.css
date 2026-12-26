@@ -16,6 +16,8 @@
 :root[data-karatala-tokens] .ui-tool-grid .ui-button:not(.ui-close-button, .ui-switch, .is-primary, .is-danger, .ui-help-button, :disabled, .ui-wheel-button *, .is-opposite *):is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"]) { color: var(--karatala-color-on-accent) !important; background: var(--karatala-color-accent) !important; }
 :root[data-karatala-tokens] .ui-tool-grid .ui-button:not(.ui-close-button, .ui-switch, .is-primary, .is-danger, .ui-help-button, :disabled, .ui-wheel-button *, .is-opposite *):is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"]):hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *) { background: var(--karatala-color-accent-hover) !important; }
 :root[data-karatala-tokens] .ui-tool-grid .ui-button:not(.ui-close-button, .ui-switch, .is-primary, .is-danger, .ui-help-button, :disabled, .ui-wheel-button *, .is-opposite *):is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"]):active { background: var(--karatala-color-accent-pressed) !important; }
+/* A segment group of two opposite choices that is itself the tool grid has the flat accent fill, not the rocker gradient, so it takes the text color of that fill. */
+:root[data-karatala-tokens] .ui-segmented-control.ui-tool-grid.is-opposite > .ui-button:is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"]):not(:disabled) { color: var(--karatala-color-on-accent) !important; }
 
 /* The buttons of a joined group inherit the group color, so a disabled one needs its own. */
 :root[data-karatala-tokens] .ui-compact-action-group .ui-button:disabled { color: var(--karatala-color-on-disabled) !important; }

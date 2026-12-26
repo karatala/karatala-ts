@@ -29,14 +29,14 @@
 :root[data-karatala-theme="rachana"][data-karatala-buttons] :is(.ui-compact-action-group, .ui-wheel-button.is-wheel .ui-combo-trigger):not(.ui-tool-grid *) { color: var(--karatala-color-on-neutral); background: var(--karatala-color-neutral); }
 :root[data-karatala-theme="rachana"][data-karatala-buttons] :is(.ui-compact-action-group, .ui-wheel-button.is-wheel .ui-combo-trigger) :is(*, .ui-button.ui-button.ui-button) { color: inherit; }
 
-/* Every enabled button uses one text color, the reviewed button text, also on colored fills (primary, selected segments, checked check buttons and danger). The button fill is chosen to contrast with that text. Primary uses the same accent fill as a checked switch. */
+/* The text of a button always comes from the pair of its fill: on-accent on the accent fill (primary, selected segments, checked check buttons) and on-danger on the danger fill. In a light theme on-neutral is dark and is hard to read there. Primary uses the same accent fill as a checked switch. */
 :root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:is([data-tone="primary"], .is-primary):not(:disabled, .is-plain *, .ui-button-ghost),
 :root[data-karatala-buttons] .ui-segmented-control .ui-button.ui-button.ui-button.ui-button:is([aria-pressed="true"], [aria-checked="true"], [aria-current="page"]):not(:disabled, .is-plain *, .ui-button-ghost) {
-  color: var(--karatala-color-on-neutral);
+  color: var(--karatala-color-on-accent);
   background: var(--karatala-color-accent);
 }
 :root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:is([data-tone="danger"], .is-danger):not(:disabled, .is-plain *, .ui-button-ghost) {
-  color: var(--karatala-color-on-neutral);
+  color: var(--karatala-color-on-danger);
   /* Danger uses the same red as the close cross in popups. */
   background: var(--karatala-color-danger);
 }
@@ -45,12 +45,12 @@
   background: var(--karatala-color-neutral);
 }
 /* A checked or mixed check button uses the accent fill, as in Rachana, in every palette. */
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button.ui-check-button:is([aria-pressed="true"], [aria-pressed="mixed"]):not(:disabled) { color: var(--karatala-color-on-neutral); background: var(--karatala-color-accent); }
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button.ui-check-button:is([aria-pressed="true"], [aria-pressed="mixed"]):not(:disabled) { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
 /* A disabled check button is muted in every state: a checked or mixed mark becomes a square in the disabled text color with the glyph in the disabled fill, so it is not brighter than the disabled unchecked marks around it. */
 :root[data-karatala-buttons][data-karatala-buttons][data-karatala-buttons] .ui-check-button:not(.is-table-check) .ui-check-mark.checked:is(:disabled *) { color: var(--karatala-color-disabled); background: var(--karatala-color-on-disabled); }
 
-/* An ordinary filled button that is pressed has the same text color and accent fill as every other button. */
-:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:is(.is-filled[aria-pressed="true"], .ui-segmented-button[aria-current="page"]):not(:disabled, .is-plain *, .ui-tool-grid *) { color: var(--karatala-color-on-neutral); background: var(--karatala-color-accent); }
+/* An ordinary filled button that is pressed has the same accent fill and its text color. */
+:root[data-karatala-buttons] .ui-button.ui-button.ui-button.ui-button:is(.is-filled[aria-pressed="true"], .ui-segmented-button[aria-current="page"]):not(:disabled, .is-plain *, .ui-tool-grid *) { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent); }
 
 /* A disabled number field looks like a disabled dropdown: one disabled fill under the whole field, with no separate fill on the step buttons. */
 :root[data-karatala-buttons] .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) { color: var(--karatala-color-on-disabled); background: var(--karatala-color-disabled); }

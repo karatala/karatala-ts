@@ -80,7 +80,7 @@
 }
 
 .color-picker-form .ui-button.ui-button.ui-button[data-tone="primary"] {
-  color: var(--karatala-color-on-neutral);
+  color: var(--karatala-color-on-accent);
   background: var(--karatala-color-accent);
   font-weight: var(--ui-weight-strong);
 }
