@@ -284,6 +284,11 @@
     updateSelection(event);
   }
 
+  // Opt-in: with data-ui-combo-skip-same-value on the document root, choosing the current value again changes nothing.
+  function choose(next: string) {
+    if (next === value && container?.ownerDocument.documentElement.hasAttribute("data-ui-combo-skip-same-value")) return;
+    onchange(next);
+  }
   function runAction(action: RailAction, keyboard = false) {
     if (action === "favorite") actions?.toggleFavorite();
     else {
@@ -361,7 +366,7 @@
     if (fromMenu && !moved) return;
     if (nextValue !== null || moved || wasOpen) close();
     else if (!open) openFromTrigger();
-    if (nextValue !== null) onchange(nextValue);
+    if (nextValue !== null) choose(nextValue);
   }
 
   function pointerCancel(event: PointerEvent) {
@@ -482,7 +487,7 @@
               role="option"
               aria-selected={value === option.value}
               tabindex={value === option.value || (currentIndex < 0 && option === options[0]) ? 0 : -1}
-              onclick={(event) => { if (disabled) return; close(); onchange(option.value); if (event.detail > 0) (event.currentTarget as HTMLButtonElement).blur(); else container.querySelector<HTMLButtonElement>("button")?.focus(); }}>
+              onclick={(event) => { if (disabled) return; close(); choose(option.value); if (event.detail > 0) (event.currentTarget as HTMLButtonElement).blur(); else container.querySelector<HTMLButtonElement>("button")?.focus(); }}>
               <span class="ui-combo-option-content">
                 {#if option.iconUrl || option.path}
                   <span class="ui-combo-option-icon" aria-hidden="true">
