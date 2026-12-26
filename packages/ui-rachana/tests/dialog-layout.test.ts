@@ -59,14 +59,22 @@ test("a height that the person chose stays when the content changes", () => {
   expect(wantedDialogGeometry(chosen, Infinity, Infinity)).toEqual(chosen);
 });
 
-test("a full-height window opens on a narrow portrait screen at the full height, other windows on the lower half", () => {
+test("a window with portraitHeight stays as tall as its content up to that part of a narrow portrait screen", () => {
   const area = logicalDialogWorkarea({ left: 0, top: 0, width: 360, height: 800 }, 1.5);
   const half = fitDialogGeometry({ x: 0, y: 0, width: 300, height: 400 }, area, { ...limits, contentHeight: 2000, portraitInitial: true });
   expect(half.y).toBeCloseTo(area.height / 2);
-  const full = fitDialogGeometry({ x: 0, y: 0, width: 300, height: 100 }, area, { ...limits, contentHeight: 200, portraitInitial: true, fullHeight: true });
-  expect(full.y).toBeCloseTo(area.inset);
-  expect(full.height).toBeCloseTo(area.height - area.inset * 2);
-  // After the first place the saved or chosen geometry wins.
-  const later = fitDialogGeometry({ x: 0, y: 300, width: 300, height: 150 }, area, { ...limits, contentHeight: 2000, portraitInitial: false, fullHeight: true });
-  expect(later).toMatchObject({ y: 300, height: 150 });
+  const cap = area.height * 0.85 - area.inset;
+  const tall = fitDialogGeometry({ x: 0, y: 0, width: 300, height: 2000 }, area, { ...limits, contentHeight: 2000, portraitInitial: true, portraitHeight: 0.85 });
+  expect(tall.height).toBeCloseTo(cap);
+  expect(tall.y + tall.height).toBeCloseTo(area.height - area.inset);
+  expect(tall.y).toBeGreaterThan(area.inset * 2);
+  const short = fitDialogGeometry({ x: 0, y: 0, width: 300, height: 2000 }, area, { ...limits, contentHeight: 180, portraitInitial: true, portraitHeight: 0.85 });
+  expect(short.height).toBe(180);
+  expect(short.y).toBeCloseTo(tall.y);
+  const docked = fitDialogGeometry({ x: 0, y: tall.y, width: 300, height: 2000 }, area, { ...limits, contentHeight: 180, portraitInitial: false, portraitHeight: 0.85, portraitBottom: true });
+  expect(docked.y + docked.height).toBeCloseTo(area.height - area.inset);
+  expect(docked.height).toBe(180);
+  // After the first place the saved or chosen geometry wins, but the cap stays.
+  const later = fitDialogGeometry({ x: 0, y: 10, width: 300, height: 150 }, area, { ...limits, contentHeight: 2000, portraitInitial: false, portraitHeight: 0.85 });
+  expect(later).toMatchObject({ y: 10, height: 150 });
 });

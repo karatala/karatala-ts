@@ -9,7 +9,7 @@
   import { useWindowLayouts } from "./host";
   import { fitDialogGeometry, logicalDialogWorkarea, wantedDialogGeometry, type DialogWorkarea } from "./dialog-layout";
 
-  let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, titleAlign = "center", modal = true, stretchContent = false, fullHeight = false, translate: translateLabel, class: className = "" }: {
+  let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, titleAlign = "center", modal = true, stretchContent = false, portraitHeight, translate: translateLabel, class: className = "" }: {
     title: string;
     layoutKey: string;
     onclose?: () => void;
@@ -23,8 +23,8 @@
     titleAlign?: "start" | "center";
     modal?: boolean;
     stretchContent?: boolean;
-    /** On a narrow portrait screen the window opens at the full height, not on the lower half. A saved place and size still win. */
-    fullHeight?: boolean;
+    /** On a narrow portrait screen: the largest part of the screen height that the window takes, for example 0.85. The window stays as tall as its content up to that part. Without it the window first opens on the lower half. */
+    portraitHeight?: number;
     class?: string;
   } = $props();
   type Geometry = WindowGeometry;
@@ -43,6 +43,8 @@
   let wanted: Geometry | null = null;
   /** The height of the workarea when the window opened with too little room for its content. In a higher one it takes its first place again. */
   let shortArea = Infinity;
+  /** The person moved or resized the window in this opening. */
+  let moved = false;
   let gesture = $state.raw<{ pointerId: number; startX: number; startY: number; geometry: Geometry; scale: number; resize: boolean } | null>(null);
   const geometryStyle = $derived(`${workarea ? `--dialog-viewport-width:${Math.max(1, workarea.width - workarea.inset * 2)}px;--dialog-viewport-height:${Math.max(1, workarea.height - workarea.inset * 2)}px;` : ""}${geometry ? `left:${geometry.x}px;top:${geometry.y}px;right:auto;bottom:auto;transform:none;width:${geometry.width}px;height:${geometry.height}px` : ""}`);
 
@@ -132,7 +134,11 @@
     return Math.ceil(padding + gaps + (header?.getBoundingClientRect().height ?? 0) / screenScale + (footer?.getBoundingClientRect().height ?? 0) / screenScale);
   }
   function contentHeightLimit(chromeHeight = windowChromeHeight()) {
-    return stretchContent || !content ? Infinity : chromeHeight + content.scrollHeight;
+    if (stretchContent || !content) return Infinity;
+    // A part marked data-dialog-scroll scrolls inside the content: its hidden rows still count, so the window can grow to show them.
+    let hidden = 0;
+    for (const part of content.querySelectorAll<HTMLElement>("[data-dialog-scroll]")) hidden += Math.max(0, part.scrollHeight - part.clientHeight);
+    return chromeHeight + content.scrollHeight + hidden;
   }
   function fit(next: Geometry, initial = false): Geometry {
     const area = viewportArea();
@@ -141,7 +147,7 @@
     const minimumWidth = Number.parseFloat(styles?.getPropertyValue("--dialog-min-width") ?? "") || 0;
     const maximumWidth = Number.parseFloat(styles?.maxWidth ?? "") || Infinity;
     const chromeHeight = windowChromeHeight();
-    return fitDialogGeometry(next, area, { minimumWidth, maximumWidth, chromeHeight, contentHeight: contentHeightLimit(chromeHeight), portraitInitial: initial && portraitDock(), fullHeight });
+    return fitDialogGeometry(next, area, { minimumWidth, maximumWidth, chromeHeight, contentHeight: contentHeightLimit(chromeHeight), portraitInitial: initial && portraitDock(), portraitHeight: portraitDock() ? portraitHeight : undefined, portraitBottom: !!portraitHeight && portraitDock() && !moved });
   }
   /** The first place of a window without a saved one. */
   function place() {
@@ -154,6 +160,7 @@
   }
   /** Keeps the geometry that the person chose. A move does not change the wanted size. */
   function choose(next: Geometry, resized: boolean) {
+    moved = true;
     wanted = resized || !wanted ? next : { ...wanted, x: next.x, y: next.y };
     shortArea = Infinity;
     layouts?.save(storageKey(), wanted);
