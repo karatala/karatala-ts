@@ -52,6 +52,11 @@
     const siblings = modal ? [...node.parentElement!.children].filter((element): element is HTMLElement => element instanceof HTMLElement && element !== node).map(element => ({ element, inert: element.inert })) : [];
     for (const sibling of siblings) sibling.element.inert = true;
     const topWindow = () => [...document.querySelectorAll("[data-ui-window]")].at(-1) === node;
+    // Opt-in: with data-ui-escape-focused-window on the document root, Escape closes only the window that has focus. Without focus in a window, the top window closes as before.
+    const escapeWindow = () => {
+      const focused = document.documentElement.hasAttribute("data-ui-escape-focused-window") && document.activeElement instanceof Element ? document.activeElement.closest("[data-ui-window]") : null;
+      return focused ? focused === node : topWindow();
+    };
     const focusable = () => [...node.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), a[href], [tabindex="0"]')].filter(element => !element.closest("[inert]") && element.getClientRects().length > 0);
     const frame = requestAnimationFrame(() => {
       if (!modal || !topWindow()) return;
@@ -63,7 +68,7 @@
     });
     const keyDown = (event: KeyboardEvent) => {
       // Other keys pass at once: the checks below search the whole document.
-      if (event.key !== "Escape" && !(modal && event.key === "Tab") || event.defaultPrevented || !topWindow()) return;
+      if (event.key !== "Escape" && !(modal && event.key === "Tab") || event.defaultPrevented || !(event.key === "Escape" ? escapeWindow() : topWindow())) return;
       const keyOwners = '[data-ui-popup], [role="menu"], [role="listbox"], [role="dialog"], [data-shortcut-recording], [data-favorite-layout-editor]';
       if ([...node.ownerDocument.querySelectorAll<HTMLElement>("[data-application-menu]")].some(menu => {
         if (menu.closest("[inert]") || !menu.getClientRects().length) return false;
