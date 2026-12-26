@@ -63,6 +63,8 @@
     "./row-sweep.ts": "./src/row-sweep.ts",
     "./UiRowSweepHandle.svelte": "./src/UiRowSweepHandle.svelte",
     "./swipe-tabs.ts": "./src/swipe-tabs.ts",
+    "./UiFilterSegments.svelte": "./src/UiFilterSegments.svelte",
+    "./filter-segments.ts": "./src/filter-segments.ts",
     "./UiSegmentedButton.svelte": "./src/UiSegmentedButton.svelte",
     "./UiSegmentedControl.svelte": "./src/UiSegmentedControl.svelte",
     "./UiSegmentedGroup.svelte": "./src/UiSegmentedGroup.svelte",
