@@ -2,6 +2,7 @@
   import type { Snippet } from "svelte";
   import type { HTMLButtonAttributes } from "svelte/elements";
   import "./button.css";
+  import "./sizes.css";
   import UiIcon from "./UiIcon.svelte";
   import { releasePointerFocus } from "@karatala/karatala-ts/dom-input";
   import { hasButtonSurface } from "./button-surface.ts";
@@ -11,7 +12,8 @@
     title?: string;
     path?: string;
     iconUrl?: string;
-    size?: number;
+    /** A number gives an exact height in pixels; a name uses a step of sizes.css. */
+    size?: number | "small" | "medium" | "large";
     width?: number;
     iconSize?: number;
     text?: string;
@@ -61,7 +63,8 @@
   // Inside a joined group the group gives every button a surface, so an icon-only button is filled there too.
   const inSurface = hasButtonSurface();
   const hasFill = $derived(variant === "unstyled" || variant === "row" ? false : filled ?? (tone !== "close" && (inSurface || hasCaption || tone !== "default")));
-  const classes = $derived(variant === "row" ? `ui-row-button is-row ${className}` : `${variant === "unstyled" ? "" : "ui-button"} is-${variant} is-${tone} is-${shape} ${variant === "icon" ? "ui-icon-button" : ""} ${!hasFill ? "ui-button-ghost" : ""} ${tone === "close" ? "ui-close-button" : ""} ${hasFill ? "is-filled" : ""} ${flat ? "ui-button-flat is-flat" : ""} ${className}`);
+  const named = $derived(typeof size === "string" ? `ui-size-${size}` : "");
+  const classes = $derived(variant === "row" ? `ui-row-button is-row ${named} ${className}` : `${variant === "unstyled" ? "" : "ui-button"} is-${variant} is-${tone} is-${shape} ${variant === "icon" ? "ui-icon-button" : ""} ${!hasFill ? "ui-button-ghost" : ""} ${tone === "close" ? "ui-close-button" : ""} ${hasFill ? "is-filled" : ""} ${flat ? "ui-button-flat is-flat" : ""} ${named} ${className}`);
   const controlSize = $derived(typeof size === "number" && Number.isFinite(size) ? Math.max(20, Math.min(64, size)) : undefined);
   const glyphSize = $derived(typeof iconSize === "number" && Number.isFinite(iconSize) ? Math.max(12, Math.min(48, iconSize)) : undefined);
   const controlWidth = $derived(typeof width === "number" && Number.isFinite(width) ? Math.max(variant === "icon" ? controlSize ?? 26 : 20, Math.min(640, width)) : controlSize);
@@ -74,7 +77,7 @@
 
 <button {...buttonProps} style={dimensions} {type} class={classes} {disabled} aria-label={label ?? buttonProps["aria-label"]} aria-pressed={active ?? buttonProps["aria-pressed"]} data-toolbar-item={toolbar || undefined} data-ui-tooltip={tooltip} data-tone={tone === "default" ? undefined : tone} {onclick} onpointerup={pointerUp}>
   {#if iconUrl || path}
-    <UiIcon {path} src={iconUrl} size={glyphSize ?? (iconUrl ? 26 : variant === "icon" ? 16 : 18)} />
+    <UiIcon {path} src={iconUrl} size={glyphSize ?? (named ? undefined : iconUrl ? 26 : variant === "icon" ? 16 : 18)} />
   {/if}
   {#if text}<span>{text}</span>{/if}
   {#if children}{@render children()}{/if}

@@ -6,6 +6,7 @@
   "license": "GPL-3.0-only",
   "exports": {
     "./UiButton.svelte": "./src/UiButton.svelte",
+    "./sizes.css": "./src/sizes.css",
     "./UiCheckButton.svelte": "./src/UiCheckButton.svelte",
     "./UiLoading.svelte": "./src/UiLoading.svelte",
     "./UiResizeHandle.svelte": "./src/UiResizeHandle.svelte",

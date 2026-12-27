@@ -8,7 +8,7 @@
   import UiSegmentedButton from "./UiSegmentedButton.svelte";
   import { swipeTabs } from "./swipe-tabs.ts";
 
-  let { label, options, value, clearValue, disabled = false, toolbar = false, compact = false, flat = false, vertical = false, columns, fillWidth = false, labelMode, current, swipe = false, returnOnReselect = false, split = true, hover = "lift", arrowKeys = true, scrollable = true, onChange }: {
+  let { label, options, value, clearValue, disabled = false, toolbar = false, compact = false, flat = false, vertical = false, columns, fillWidth = false, labelMode, current, swipe = false, returnOnReselect = false, split = true, hover = "lift", arrowKeys = true, scrollable = true, size, onChange }: {
     label: string;
     options: readonly SegmentOption<Value>[];
     value: Value | null;
@@ -32,6 +32,8 @@
     arrowKeys?: boolean;
     /** true scrolls the segments sideways when the place is too narrow. */
     scrollable?: boolean;
+    /** A named control size of sizes.css: the height and the icon size follow it. */
+    size?: "small" | "medium" | "large";
     onChange: (value: Value) => void;
   } = $props();
   let previousValue: Value | null = null;
@@ -73,7 +75,7 @@
 <!-- Segments are tabs: tool kind (light surface, no glow, accent when active). -->
 <div
   use:swipeTabs={swipeOptions}
-  class="ui-segmented-control ui-tool-grid"
+  class={`ui-segmented-control ui-tool-grid ${size ? `ui-size-${size}` : ""}`}
   class:has-swipe={!!swipeOptions}
   class:is-compact={compact}
   class:is-opposite={compact && visibleOptions.length === 2}

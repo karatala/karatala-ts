@@ -9,7 +9,7 @@
   import { popupContains } from "./portal.ts";
   import "./select-presentation.css";
 
-  let { label, value, options, disabled = false, placeholder = "", toolbar = false, portalTarget = "body", onChange }: {
+  let { label, value, options, disabled = false, placeholder = "", toolbar = false, portalTarget = "body", size, onChange }: {
     label: string;
     value: Value | "";
     /** Opt-in: `short` is the text of the closed field for this option (the list shows `label`); `color` is a CSS color for the closed field and a mark beside the option in the list. */
@@ -20,6 +20,8 @@
     toolbar?: boolean;
     /** The element that receives the open list. */
     portalTarget?: string;
+    /** A named control size of sizes.css: the height and the icon size follow it. */
+    size?: "small" | "medium" | "large";
     onChange(value: Value): void;
   } = $props();
   const dropdownId = $props.id();
@@ -200,7 +202,7 @@
 </script>
 
 <UiButton variant="unstyled"
-  class={`ui-dropdown karatala-select-trigger ${toolbar ? "is-toolbar" : ""} ${selected?.color ? "has-color" : ""}`}
+  class={`ui-dropdown karatala-select-trigger ${toolbar ? "is-toolbar" : ""} ${selected?.color ? "has-color" : ""} ${size ? `ui-size-${size}` : ""}`}
   style={selected?.color ? `--ui-dropdown-color: ${selected.color}` : undefined}
   role="combobox"
   aria-label={label}

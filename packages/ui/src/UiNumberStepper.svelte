@@ -7,8 +7,8 @@
   import { controlNumber, stepDecimalPlaces } from "./control-number.ts";
   import { useKomandirUiHost } from "./host";
   type Field = Pick<HTMLInputAttributes, "required" | "readonly" | "oninput" | "onchange"> & { "data-dialog-autofocus"?: boolean };
-  let { value = $bindable(), min, max, label, step = 1, largeStep, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field, translate }: {
-    value?: number; min?: number; max?: number; label: string; step?: number; largeStep?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field; /** Host translation; defaults to the KoMandir UI host. */ translate?: (text: string, values?: Record<string, string | number>) => string;
+  let { value = $bindable(), min, max, label, step = 1, largeStep, editable = true, allowFractionalInput = false, decimalPlaces, disabled = false, placeholder, suffix, normalize, onchange, field, translate, size }: {
+    value?: number; min?: number; max?: number; label: string; step?: number; largeStep?: number; editable?: boolean; allowFractionalInput?: boolean; decimalPlaces?: number; disabled?: boolean; placeholder?: string; suffix?: string | ((value: number) => string); normalize?: (value: number, previous: number) => number; onchange?: (value: number) => void; field?: Field; /** Host translation; defaults to the KoMandir UI host. */ translate?: (text: string, values?: Record<string, string | number>) => string; /** A named control size of sizes.css: the height and the icon size follow it. */ size?: "small" | "medium" | "large";
   } = $props();
   const host = useKomandirUiHost();
   const message = $derived(translate ?? host.message);
@@ -164,7 +164,7 @@
   {/if}
 {/snippet}
 
-<div bind:this={control} class="ui-number-stepper" class:is-form-field={!!field} role="group" aria-label={label}>
+<div bind:this={control} class={`ui-number-stepper ${size ? `ui-size-${size}` : ""}`} class:is-form-field={!!field} role="group" aria-label={label}>
   <UiButton tabindex={-1} class="ui-number-step" aria-label={message("Decrease {value1}", { value1: label })} disabled={locked || displayed <= lower} onclick={() => stepValue(-1)}>−</UiButton>
   {#if field || editable && !mobile}
     <div class="stepper-center">
@@ -181,13 +181,13 @@
 </div>
 
 <style>
-  .ui-number-stepper { position: relative; display: inline-flex; align-items: center; min-width: 108px; max-width: 100%; height: 26px; background: var(--karatala-color-field); border-radius: var(--karatala-radius-field, 4px); overflow: hidden; }
+  .ui-number-stepper { position: relative; display: inline-flex; align-items: center; min-width: 108px; max-width: 100%; height: var(--ui-tab-button-height, 26px); background: var(--karatala-color-field); border-radius: var(--karatala-radius-field, 4px); overflow: hidden; }
   /* One focus line for the whole control, the same 2 px edge-color line as a focused text field, while the field or a step button has keyboard focus. */
   .ui-number-stepper:has(:focus-visible)::after { position: absolute; inset: 0; z-index: 2; box-sizing: border-box; border-bottom: 2px solid var(--karatala-color-edge); border-radius: inherit; content: ""; pointer-events: none; }
   .ui-number-stepper.is-form-field { min-width: min(100%, 84px); }
   .ui-number-stepper input { box-sizing: border-box; border: 0; border-bottom: 2px solid transparent; outline: none; }
   .ui-number-stepper input:focus-visible { outline: none; }
-  :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step) { flex: 0 0 26px; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 2px; color: var(--karatala-color-text); font: inherit; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none; }
+  :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step) { flex: 0 0 var(--ui-tab-button-height, 26px); width: var(--ui-tab-button-height, 26px); min-width: var(--ui-tab-button-height, 26px); height: var(--ui-tab-button-height, 26px); min-height: var(--ui-tab-button-height, 26px); padding: 2px; color: var(--karatala-color-text); font: inherit; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none; }
   :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:disabled) { opacity: .4; }
   /* A disabled stepper also fades its value and unit, like its step buttons. */
   .ui-number-stepper:has(.ui-number-stepper-input:disabled, .stepper-value[aria-disabled="true"]) > :global(:not(.ui-number-step)) { opacity: .4; }
@@ -196,12 +196,12 @@
   :global(.ui-number-stepper .ui-button.ui-button.ui-button.ui-number-step:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled)) { text-shadow: 0 0 4px color-mix(in srgb, currentColor 80%, transparent); }
   :global(:root .ui-number-stepper.ui-number-stepper.ui-number-stepper input.ui-number-stepper-input.ui-number-stepper-input.ui-number-stepper-input) { box-shadow: none; box-sizing: border-box; flex: 1 1 36px; width: 36px; min-width: 0; height: 26px; min-height: 0; margin: 0; padding: 2px; text-align: center; font-variant-numeric: tabular-nums; color: var(--karatala-color-text); appearance: textfield; background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
   :global(:root .ui-number-stepper.ui-number-stepper.ui-number-stepper input.ui-number-stepper-input.ui-number-stepper-input.ui-number-stepper-input:focus-visible) { outline: none; border-bottom-color: transparent; }
-  .stepper-center { position: relative; display: flex; flex: 1 1 56px; min-width: 0; height: 26px; }
+  .stepper-center { position: relative; display: flex; flex: 1 1 56px; min-width: 0; height: var(--ui-tab-button-height, 26px); }
   .stepper-arrow { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--karatala-color-muted); font-size: 8px; line-height: 1; }
   .is-left { left: 3px; }
   .is-right { right: 3px; }
   input, .stepper-value { touch-action: none; cursor: ew-resize; user-select: none; }
-  .stepper-value { display: flex; box-sizing: border-box; align-items: center; flex: 1 1 56px; min-width: 0; height: 26px; padding: 0 0 0 2px; color: var(--karatala-color-text); font-variant-numeric: tabular-nums; }
+  .stepper-value { display: flex; box-sizing: border-box; align-items: center; flex: 1 1 56px; min-width: 0; height: var(--ui-tab-button-height, 26px); padding: 0 0 0 2px; color: var(--karatala-color-text); font-variant-numeric: tabular-nums; }
   .stepper-value:focus-visible { outline: none; }
   .stepper-value-text { flex: 1; min-width: 0; text-align: center; }
   .stepper-suffix { display: flex; flex: 0 0 auto; align-items: center; padding-right: 5px; }

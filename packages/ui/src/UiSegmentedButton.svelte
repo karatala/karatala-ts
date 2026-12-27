@@ -23,7 +23,7 @@
   aria-current={current && active ? current : undefined}
   variant={iconOnly ? "icon" : "text"}
   class={`ui-segmented-button ${iconOnly && !fillWidth ? "is-square" : ""} ${fillWidth ? "is-fill-width" : ""} ${className}`}>
-  {#if named}<UiIcon name={named} size={16} />{#if visibleText}<span>{visibleText}</span>{/if}{/if}
+  {#if named}<UiIcon name={named} />{#if visibleText}<span>{visibleText}</span>{/if}{/if}
 </UiButton>
 
 <style>

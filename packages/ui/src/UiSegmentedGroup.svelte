@@ -2,14 +2,14 @@
   import type { Snippet } from "svelte";
   import { provideButtonSurface } from "./button-surface.ts";
   /** scrollable: the group can be narrower than its buttons and scrolls sideways. hover: "lift" raises a hovered segment like a button; "color" only changes its surface. */
-  let { label, children, appearance = "default", gap, split, hover = "lift", scrollable = false, class: className = "" }: { label: string; children: Snippet; appearance?: "default" | "plain" | "primary"; gap?: number; /** true cuts the background between the segments, false joins them. */ split?: boolean; hover?: "lift" | "color"; scrollable?: boolean; class?: string } = $props();
+  let { label, children, appearance = "default", gap, split, hover = "lift", scrollable = false, size, class: className = "" }: { label: string; children: Snippet; appearance?: "default" | "plain" | "primary"; gap?: number; /** true cuts the background between the segments, false joins them. */ split?: boolean; hover?: "lift" | "color"; scrollable?: boolean; /** A named control size of sizes.css: the height and the icon size follow it. */ size?: "small" | "medium" | "large"; class?: string } = $props();
   // The group draws one surface for its buttons (not plain), so UiButton fills icon-only buttons inside it.
   // svelte-ignore state_referenced_locally
   provideButtonSurface(appearance !== "plain");
 </script>
 
 <!-- A default group holds separate actions, so its buttons rise like keys; inside a tool container (palette, toolbar) they follow the tool kind. -->
-<div class={`ui-segmented-control ui-segmented-group ${appearance === "default" ? "" : "is-" + appearance} ${hover === "color" ? "is-hover-color" : ""} ${split === undefined ? "" : split ? "is-split" : "is-joined"} ${scrollable ? "is-scrollable" : ""} ${className}`} role="group" aria-label={label} style:gap={gap === undefined ? undefined : `${gap}px`}>
+<div class={`ui-segmented-control ui-segmented-group ${appearance === "default" ? "" : "is-" + appearance} ${hover === "color" ? "is-hover-color" : ""} ${split === undefined ? "" : split ? "is-split" : "is-joined"} ${scrollable ? "is-scrollable" : ""} ${size ? `ui-size-${size}` : ""} ${className}`} role="group" aria-label={label} style:gap={gap === undefined ? undefined : `${gap}px`}>
   {@render children()}
 </div>
 
