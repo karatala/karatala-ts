@@ -16,6 +16,8 @@
 
 - line-limits.ts warns when a known large source file grows (user request 2026-12-25, after a split file in Rachana grew back unnoticed). It reads line-limits.json, an object that maps a file path to its recorded line count; a path is relative to the folder that has line-limits.json. That folder is the current folder, or the first argument. A larger file gives a warning, a file that is at least 10 percent smaller gives a note, a file that does not exist gives a message. The exit code is 0 unless --strict is given and a file grew. --update writes the current counts and keeps the order. Each application keeps an equal copy (scripts/line-limits.ts, package script lines, VS Code task "<Application>: Check (file sizes)") and its own line-limits.json. No check, test or build script runs it. Change this file first, then copy it to the applications.
 
+- app-icons.ts makes the application, tray and status icons of an application from its original SVG files (user request 2026-12-27). app-icons.json in the application selects the sources and outputs; docs/APP_ICONS.md owns its format. The tool also has functions for Android, iOS and macOS icons, which native build scripts import. The application supplies sharp; this repository does not install it. The tool never writes an SVG.
+
 ## Local Contracts
 
 - Register local project paths in the user's private config directory. Discover initialized karatala GitHub submodules recursively; inspect every physical checkout, including repeated clones of the same repository. Do not change third-party checkouts.
@@ -32,6 +34,7 @@
 
 - tests/project-setup.test.ts uses local disposable Git repositories under the ignored tmp directory and runs the script with --submodules-only, so it installs nothing. It passed 3 checks on Windows. Linux and macOS are not checked yet.
 - tests/line-limits.test.ts writes sample files under the ignored tmp directory and removes them. bun test tools/tests/line-limits.test.ts passed 5 checks on Windows.
+- tests/app-icons.test.ts draws sample SVG files under the ignored tmp directory and removes them. It needs sharp from the application that contains this checkout. It passed 6 checks on Linux. The Android resources are not checked on a device.
 - tests/repo-sync.test.ts uses local disposable Git repositories and no GitHub credentials. Keep generated fixtures under the ignored tmp directory. Run these checks only when authorized.
 - bun run test:repo-sync passed 10 checks with 31 assertions on Windows. The active-branch publication check rejects a branch tracking a differently named remote branch. A real read-only Check covered the three registered applications and their six karatala dependency checkouts. macOS and actual user-started GitHub publication remain separate acceptance checks.
 
