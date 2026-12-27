@@ -11,7 +11,8 @@
   let { label, value, options, disabled = false, placeholder = "", toolbar = false, portalTarget = "body", onChange }: {
     label: string;
     value: Value | "";
-    options: readonly { value: Value; label: string; disabled?: boolean }[];
+    /** Opt-in: `short` is the text of the closed field for this option (the list shows `label`); `color` is a CSS color for the closed field and a mark beside the option in the list. */
+    options: readonly { value: Value; label: string; disabled?: boolean; short?: string; color?: string }[];
     disabled?: boolean;
     placeholder?: string;
     /** The field and the list use the button surface instead of the field surface. */
@@ -198,7 +199,8 @@
 </script>
 
 <UiButton variant="unstyled"
-  class={`ui-dropdown karatala-select-trigger ${toolbar ? "is-toolbar" : ""}`}
+  class={`ui-dropdown karatala-select-trigger ${toolbar ? "is-toolbar" : ""} ${selected?.color ? "has-color" : ""}`}
+  style={selected?.color ? `--ui-dropdown-color: ${selected.color}` : undefined}
   role="combobox"
   aria-label={label}
   aria-haspopup="listbox"
@@ -216,7 +218,7 @@
     if (!(event.relatedTarget instanceof Node) || !popupContains(listbox, event.relatedTarget)) close();
   }}
   onkeydown={navigate}>
-  <span>{selected?.label ?? placeholder}</span>
+  <span>{selected?.short ?? selected?.label ?? placeholder}</span>
   <DropdownChevron />
 </UiButton>
 
@@ -249,6 +251,7 @@
           onpointermove={event => { if (event.pointerType === "mouse" && !option.disabled) activeIndex = idx; }}
           onclick={event => choose(idx, event.detail > 0)}
           onkeydown={navigate}>
+          {#if option.color}<span class="ui-dropdown-color-mark" style={`background: ${option.color}`} aria-hidden="true"></span>{/if}
           <span>{option.label}</span>
           {#if option.value === value}
             <UiCheckGlyph />

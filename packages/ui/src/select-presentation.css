@@ -71,4 +71,10 @@
   color: var(--select-hover-text, var(--karatala-color-on-neutral));
   background: var(--select-hover, var(--karatala-color-neutral-hover));
 }
+/* Opt-in option colors: the closed field shows the color of its option with dark text; the list shows a mark beside each colored option. */
+:root button.karatala-select-trigger.karatala-select-trigger.karatala-select-trigger.has-color[role="combobox"] { color: #111; background: var(--ui-dropdown-color); font-weight: 600; }
+:root .karatala-select-menu .karatala-select-option > span.ui-dropdown-color-mark.ui-dropdown-color-mark { flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; }
+:root .karatala-select-menu .karatala-select-option:has(> .ui-dropdown-color-mark) { white-space: nowrap; overflow-wrap: normal; }
+:root .karatala-select-menu:has(.ui-dropdown-color-mark) { min-width: max(var(--ui-dropdown-anchor-width), max-content); }
+:root .karatala-select-menu .karatala-select-option > .ui-dropdown-color-mark + span { flex: 1; }
 .ui-dropdown-options { z-index: 2100; min-width: var(--ui-dropdown-anchor-width); max-width: var(--ui-dropdown-available-width); max-height: min(320px, var(--ui-dropdown-available-height)); }
