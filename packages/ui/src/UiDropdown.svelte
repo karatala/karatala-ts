@@ -5,6 +5,7 @@
   import DropdownChevron from "./internal/DropdownChevron.svelte";
   import Portal from "./internal/Portal.svelte";
   import { registerOverlay } from "./overlay-focus.ts";
+  import { popupMotion } from "./internal/popup-motion.ts";
   import { popupContains } from "./portal.ts";
   import "./select-presentation.css";
 
@@ -228,6 +229,7 @@
       id={`${dropdownId}-options`}
       bind:this={listbox}
       class="ui-dropdown-options karatala-select-menu"
+      use:popupMotion
       class:is-toolbar={toolbar}
       role="listbox"
       aria-label={label}

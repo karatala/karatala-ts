@@ -2,6 +2,7 @@
   import { onMount, type Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import { registerOverlay, returnFocus } from "../overlay-focus.ts";
+  import { popupMotion } from "./popup-motion.ts";
 
   interface Props extends Pick<HTMLAttributes<HTMLDivElement>, "class" | "style" | "tabindex" | "aria-label" | "aria-labelledby" | "aria-busy" | "onpointerdown" | "oncontextmenu" | "onkeydown"> {
     id?: string;
@@ -23,6 +24,6 @@
   });
 </script>
 
-<div {...attributes} bind:this={content} role="dialog" tabindex={attributes.tabindex ?? -1}>
+<div {...attributes} bind:this={content} role="dialog" tabindex={attributes.tabindex ?? -1} use:popupMotion>
   {@render children()}
 </div>

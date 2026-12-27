@@ -9,6 +9,7 @@
 - ColorPickerCore uses the public UiSegmentedControl.svelte and UiButton.svelte of the parent folder. Both load no document-wide controls.css.
 - ColorPickerCore owns the original KoMandir color draft, canvas, RGB/OKLCH controls (shared UiNumberStepper fields) and Apply/Cancel. Its required trigger/popup snippets adapt the host shell; it is not a standalone catalog control.
 - DropdownChevron supplies the bundled KoMandir outlined chevron to both select implementations. It has no host, document stylesheet or standalone catalog page.
+- popup-motion.ts (2026-12-27) owns the 200 ms opacity fade of Popover (UiMiniPopup, UiContextMenu, UiConfirmPopover) and the UiDropdown list. Hiding fades an inert copy without ids in the nearest connected parent, so the real popup leaves the overlay stack, Escape order and focus return at once. Reduced motion, or a page without matchMedia or element animations (the DOM tests), shows no motion.
 - popup-drag.ts owns optional heading movement with pointer capture, keyboard arrows, zoom conversion and viewport bounds. It does not own popup placement, persistence or dismissal. Wrappers select it explicitly; cleanup releases capture, observers and listeners.
 
 ## Local Contracts
