@@ -12,5 +12,5 @@
 .ui-switch:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled, [aria-checked="true"]) .ui-switch-track { background: color-mix(in srgb, var(--karatala-color-muted) 55%, var(--karatala-color-neutral)); }
 .ui-switch[aria-checked="true"]:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) .ui-switch-track { background: color-mix(in srgb, var(--karatala-color-accent) 80%, #fff); }
 .ui-switch:disabled { opacity: .4; cursor: not-allowed; }
-.ui-switch.compact { width: auto; min-height: 24px; padding: 2px; }
+.ui-switch.compact { width: auto; min-height: var(--ui-switch-height, 24px); padding: 2px; }
 @media (prefers-reduced-motion: reduce) { .ui-switch-track, .ui-switch-track > span { transition: none; } }

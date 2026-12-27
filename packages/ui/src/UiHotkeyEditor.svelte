@@ -114,7 +114,7 @@
 </div>
 
 <style>
-  .ui-shortcut-editor { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  .ui-shortcut-editor { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--ui-control-gap, 6px); min-width: 0; }
   .shortcut-binding, .shortcut-chord { display: inline-flex; align-items: center; gap: 2px; }
   /* Each shortcut sits on its own flat chip so two shortcuts never read as one. The bottom padding leaves room for the 4 px key edge. In edit mode the remove cross is inside the chip. */
   .shortcut-binding { position: relative; isolation: isolate; gap: 3px; padding: 0 4px 6px; }

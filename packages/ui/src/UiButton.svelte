@@ -23,6 +23,8 @@
     filled?: boolean;
     /** Turns off the key behavior on hover: the button does not rise and shows no lower edge. */
     flat?: boolean;
+    /** An invisible touch zone of sizes.css around the button, up to 40 px. */
+    touchTarget?: boolean;
     /** row: a list row, file row or timeline clip without a button look (no rise, no glow); its own class sets size and colors. */
     variant?: "control" | "icon" | "text" | "unstyled" | "row";
     tone?: "default" | "primary" | "danger" | "close";
@@ -47,6 +49,7 @@
     toolbar = false,
     filled,
     flat = false,
+    touchTarget = false,
     variant = "control",
     tone = "default",
     shape = "rounded",
@@ -64,7 +67,7 @@
   const inSurface = hasButtonSurface();
   const hasFill = $derived(variant === "unstyled" || variant === "row" ? false : filled ?? (tone !== "close" && (inSurface || hasCaption || tone !== "default")));
   const named = $derived(typeof size === "string" ? `ui-size-${size}` : "");
-  const classes = $derived(variant === "row" ? `ui-row-button is-row ${named} ${className}` : `${variant === "unstyled" ? "" : "ui-button"} is-${variant} is-${tone} is-${shape} ${variant === "icon" ? "ui-icon-button" : ""} ${!hasFill ? "ui-button-ghost" : ""} ${tone === "close" ? "ui-close-button" : ""} ${hasFill ? "is-filled" : ""} ${flat ? "ui-button-flat is-flat" : ""} ${named} ${className}`);
+  const classes = $derived(variant === "row" ? `ui-row-button is-row ${named} ${className}` : `${variant === "unstyled" ? "" : "ui-button"} is-${variant} is-${tone} is-${shape} ${variant === "icon" ? "ui-icon-button" : ""} ${!hasFill ? "ui-button-ghost" : ""} ${tone === "close" ? "ui-close-button" : ""} ${hasFill ? "is-filled" : ""} ${flat ? "ui-button-flat is-flat" : ""} ${touchTarget ? "ui-touch-target" : ""} ${named} ${className}`);
   const controlSize = $derived(typeof size === "number" && Number.isFinite(size) ? Math.max(20, Math.min(64, size)) : undefined);
   const glyphSize = $derived(typeof iconSize === "number" && Number.isFinite(iconSize) ? Math.max(12, Math.min(48, iconSize)) : undefined);
   const controlWidth = $derived(typeof width === "number" && Number.isFinite(width) ? Math.max(variant === "icon" ? controlSize ?? 26 : 20, Math.min(640, width)) : controlSize);

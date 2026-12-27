@@ -9,3 +9,7 @@
 .ui-row-button.ui-size-small { min-height: var(--karatala-control-small, 22px); }
 .ui-row-button.ui-size-medium { min-height: var(--karatala-row-single, 28px); }
 .ui-row-button.ui-size-large { min-height: var(--karatala-row-double, 44px); }
+/* Touch zone: an invisible zone around a small or medium button that a finger can hit, up to --ui-touch-size (40 px). It is on for one button with touchTarget, or for every small and medium named button under an element with data-ui-touch-targets (an application sets it on the root only for touch input). The zone grows by at most --ui-touch-room (4 px, half of the usual 8 px gap) on each side, so the zones of neighbours with the usual gap do not overlap; a container with more room can set a larger value. Segments in one group touch each other, so they get no zone at the sides. */
+:where(.ui-button.ui-touch-target, [data-ui-touch-targets] .ui-button:is(.ui-size-small, .ui-size-medium)) { position: relative; }
+.ui-button.ui-button:is(.ui-touch-target, [data-ui-touch-targets] .ui-size-small, [data-ui-touch-targets] .ui-size-medium)::before { content: ""; position: absolute; inset-block: min(0px, max(calc((100% - var(--ui-touch-size, 40px)) / 2), calc(-1 * var(--ui-touch-room, 4px)))); inset-inline: min(0px, max(calc((100% - var(--ui-touch-size, 40px)) / 2), calc(-1 * var(--ui-touch-room-inline, var(--ui-touch-room, 4px))))); }
+:is(.ui-segmented-control, .ui-segmented-group) { --ui-touch-room-inline: 0px; }

@@ -7,9 +7,9 @@
   min-width: 26px;
   height: 26px;
   font: inherit;
-  gap: 5px;
+  gap: var(--ui-button-gap, 5px);
   min-height: 26px;
-  padding: 3px 8px;
+  padding: var(--ui-button-padding, 3px 8px);
   border: 0;
   border-radius: var(--karatala-radius-control, var(--ui-corner-radius, 6px));
   color: var(--karatala-color-text);
@@ -122,7 +122,7 @@
 .is-opposite.is-vertical > :is(.ui-button, .command-item):nth-child(1 of .ui-button, .command-item) { --rocker-direction: to bottom; --rocker-edge: inset 0 3px 0 var(--karatala-color-accent); }
 .is-opposite.is-vertical > :is(.ui-button, .command-item):nth-last-child(1 of .ui-button, .command-item) { --rocker-direction: to top; --rocker-edge: inset 0 -3px 0 var(--karatala-color-accent); }
 /* Row: a list row, file row or timeline clip that acts on click (UiButton variant="row"). It has no button look: no rise, no glow and no fixed height. The base has zero specificity, so the row's own class sets its size and colors. */
-:where(.ui-row-button) { display: flex; box-sizing: border-box; align-items: center; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: var(--karatala-radius-control, 4px); font: inherit; color: inherit; text-align: start; background: transparent; cursor: pointer; }
+:where(.ui-row-button) { display: flex; box-sizing: border-box; align-items: center; gap: var(--ui-control-gap, 6px); min-width: 0; margin: 0; padding: 0; border: 0; border-radius: var(--karatala-radius-control, 4px); font: inherit; color: inherit; text-align: start; background: transparent; cursor: pointer; }
 :where(.ui-row-button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled)) { background: color-mix(in srgb, var(--karatala-color-text) 7%, transparent); }
 :where(.ui-row-button:is([aria-pressed="true"], [aria-selected="true"], [aria-current="true"])) { background: color-mix(in srgb, var(--karatala-color-accent) 18%, transparent); }
 .ui-row-button:focus-visible { outline: none; box-shadow: inset 0 -2px 0 var(--karatala-color-edge); }

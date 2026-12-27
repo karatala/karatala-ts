@@ -34,6 +34,6 @@
 <style>
   .ui-zoom-select { display: inline-flex; min-width: 0; }
   .ui-zoom-select > :global(.ui-segmented-group) { flex: 1; min-width: 0; }
-  .ui-zoom-select :global(.scale-trigger.ui-button) { width: 100%; min-width: 0; height: var(--ui-tab-button-height, 26px); min-height: var(--ui-tab-button-height, 26px); padding: 3px 6px; gap: 4px; font-variant-numeric: tabular-nums; }
+  .ui-zoom-select :global(.scale-trigger.ui-button) { width: 100%; min-width: 0; height: var(--ui-tab-button-height, 26px); min-height: var(--ui-tab-button-height, 26px); padding: 3px var(--ui-button-padding-inline, 6px); gap: 4px; font-variant-numeric: tabular-nums; }
   .scale-presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 </style>

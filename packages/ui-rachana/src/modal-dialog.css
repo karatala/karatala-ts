@@ -37,7 +37,7 @@
 .modal-dialog h3 { margin: 14px 0 6px; font-size: 14px; }
 .modal-dialog p { margin: 8px 0; }
 .modal-dialog a { color: var(--karatala-color-focus); text-decoration: underline; }
-.modal-dialog .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 28px; height: 28px; padding: 3px 8px; color: var(--karatala-color-muted); background: transparent; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
+.modal-dialog .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-button-gap, 5px); min-width: var(--ui-button-height, 28px); height: var(--ui-button-height, 28px); padding: var(--ui-button-padding, 3px 8px); color: var(--karatala-color-muted); background: transparent; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
 .modal-dialog .ui-button.is-rounded { border-radius: var(--karatala-radius-control, 5px); }
 .modal-dialog .ui-button.is-circle { border-radius: 50%; }
 .modal-dialog .ui-button:not(.is-filled):hover:where([data-ui-hover="true"] *):not(:disabled), .modal-dialog .ui-button:not(.is-filled):focus-visible, .modal-dialog .ui-button:not(.is-filled)[aria-pressed="true"] { color: var(--karatala-color-focus); background: transparent; outline: 0; text-shadow: var(--ui-hover-glow); }

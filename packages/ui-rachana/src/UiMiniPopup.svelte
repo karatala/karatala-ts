@@ -90,18 +90,18 @@
   /* Rachana popup look: menu colors and font, its own z-index and shadow, the content layout rules below. */
   :global(.ui-mini-popup.shell-menu), :global([data-appearance] .ui-mini-popup.shell-menu) { z-index: 120; gap: var(--popup-gap, 6px); padding: var(--popup-inset, 8px); color: var(--karatala-color-text); background: var(--karatala-color-popup); border-radius: var(--karatala-radius-popup, 6px); box-shadow: 0 8px 28px rgb(0 0 0 / 45%); font: 12px/1.45 Tahoma, "Segoe UI", sans-serif; }
   :global(.ui-mini-popup.shell-menu > :is(h2, h3)) { margin: 0; font-size: 12px; font-weight: 600; line-height: 16px; }
-  :global(.ui-mini-popup.shell-menu .ui-field-row) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: center; gap: 6px 12px; min-width: 0; }
+  :global(.ui-mini-popup.shell-menu .ui-field-row) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: center; gap: var(--ui-control-gap, 6px) 12px; min-width: 0; }
   :global(.ui-mini-popup.shell-menu .ui-field-row > span) { min-width: 0; white-space: normal; }
-  :global(.ui-mini-popup.shell-menu .ui-control-row) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  :global(.ui-mini-popup.shell-menu .ui-control-row) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-control-gap, 6px); min-width: 0; }
   :global(.ui-mini-popup.shell-menu .ui-control-row > .ui-zoom-select) { flex: 1 1 68px; }
-  :global(.ui-mini-popup.shell-menu .ui-control-grid) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 6px; min-width: 0; }
+  :global(.ui-mini-popup.shell-menu .ui-control-grid) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--ui-control-gap, 6px); min-width: 0; }
   :global(.ui-mini-popup.shell-menu .ui-control-grid > *) { min-width: 0; width: 100%; }
-  :global(.ui-mini-popup.shell-menu .ui-field) { display: grid; align-items: center; gap: 6px; min-width: 0; }
+  :global(.ui-mini-popup.shell-menu .ui-field) { display: grid; align-items: center; gap: var(--ui-control-gap, 6px); min-width: 0; }
   :global(.ui-mini-popup.shell-menu .ui-field-caption) { font-size: inherit; line-height: inherit; }
   :global(.ui-mini-popup.shell-menu .ui-segmented-control) { min-width: 0; max-width: 100%; }
   :global(.ui-mini-popup.shell-menu > .ui-segmented-control), :global(.ui-mini-popup.shell-menu .ui-field > .ui-segmented-control) { display: flex; width: 100%; }
   :global(.ui-mini-popup.shell-menu :is(.ui-field-row, .ui-field:not(.is-stacked)) .ui-segmented-control) { flex-wrap: wrap; justify-content: flex-end; }
-  :global(.ui-mini-popup.shell-menu .ui-segmented-control .ui-button.is-text) { min-width: 0; min-height: var(--ui-tab-button-height, 26px); height: auto; padding: 2px 6px; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+  :global(.ui-mini-popup.shell-menu .ui-segmented-control .ui-button.is-text) { min-width: 0; min-height: var(--ui-tab-button-height, 26px); height: auto; padding: 2px var(--ui-button-padding-inline, 6px); white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
   :global(.ui-mini-popup.shell-menu .ui-wide-segments .ui-segmented-control .ui-button.is-text) { min-width: var(--ui-tab-button-height, 26px); white-space: nowrap; }
   :global(.ui-mini-popup.shell-menu :is(.ui-field-row, .ui-field:not(.is-stacked)) .ui-segmented-control.is-compact .ui-button) { min-width: 24px; min-height: 24px; height: auto; padding: 2px 5px; font-size: 11px; }
   :global(.ui-mini-popup.shell-menu .ui-control-row .ui-segmented-control .ui-button.is-icon) { box-sizing: border-box; flex: 0 0 var(--ui-tab-button-height, 26px); width: var(--ui-tab-button-height, 26px); min-width: var(--ui-tab-button-height, 26px); height: var(--ui-tab-button-height, 26px); padding: 3px; }

@@ -4,12 +4,12 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 5px;
+  gap: var(--ui-button-gap, 5px);
   width: 100%;
   min-width: 0;
   height: var(--ui-tab-button-height, 26px);
   min-height: var(--ui-tab-button-height, 26px);
-  padding: 3px 7px;
+  padding: var(--ui-field-padding, 3px 7px);
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: var(--karatala-radius-field, var(--select-radius-field, 4px));

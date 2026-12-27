@@ -1,5 +1,5 @@
 /* UiButton in the Rachana look, and the settings-control size. */
-[data-appearance="rachana-dark"] .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 28px; height: 28px; padding: 3px 8px; color: var(--karatala-color-muted); background: transparent; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
+[data-appearance="rachana-dark"] .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--ui-button-gap, 5px); min-width: var(--ui-button-height, 28px); height: var(--ui-button-height, 28px); padding: var(--ui-button-padding, 3px 8px); color: var(--karatala-color-muted); background: transparent; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
 [data-appearance="rachana-dark"] .ui-button :is(svg, .ui-raster-icon) { display: block; flex: 0 0 auto; fill: currentColor; }
 [data-appearance="rachana-dark"] .ui-button.is-circle { width: 32px; min-width: 32px; height: 32px; padding: 0; }
 [data-appearance="rachana-dark"] .ui-button.is-icon { padding: 3px; }
@@ -24,10 +24,10 @@
 [data-appearance="rachana-dark"] .ui-button.is-circle { border-radius: 50%; }
 [data-appearance="rachana-dark"] .settings-control.ui-button, .modal-dialog .settings-control.ui-button {
   display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
-  min-width: 24px; height: 24px; padding: 2px 7px; gap: 3px;
+  min-width: var(--ui-settings-control-height, 24px); height: var(--ui-settings-control-height, 24px); padding: 2px 7px; gap: 3px;
   color: #f5f5fb; background: var(--settings-control, var(--ui-segment-surface, var(--karatala-color-neutral))); border: none; border-radius: 5px; text-shadow: none; box-shadow: none;
 }
-.settings-control.ui-button.is-icon { width: 24px; min-width: 24px; padding: 3px; }
+.settings-control.ui-button.is-icon { width: var(--ui-settings-control-height, 24px); min-width: var(--ui-settings-control-height, 24px); padding: 3px; }
 [data-appearance="rachana-dark"] .settings-control.ui-button:hover:where([data-ui-hover="true"] *):not(:disabled), .modal-dialog .settings-control.ui-button:hover:where([data-ui-hover="true"] *):not(:disabled), .settings-control.ui-button:focus-visible { color: var(--karatala-color-on-neutral); background: var(--ui-segment-hover, var(--karatala-color-neutral-hover)); text-shadow: none; }
 [data-appearance="rachana-dark"] .settings-control.ui-button:is([aria-pressed="true"], .is-primary), .modal-dialog .settings-control.ui-button:is([aria-pressed="true"], .is-primary) { color: #fff; background: var(--settings-accent, var(--karatala-color-accent)); text-shadow: none; }
 .settings-control.ui-button:disabled { opacity: .45; }
