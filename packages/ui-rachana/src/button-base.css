@@ -18,8 +18,9 @@
 [data-appearance="rachana-dark"] .ui-button.is-primary:not(.is-filled):hover:where([data-ui-hover="true"] *):not(:disabled), [data-appearance="rachana-dark"] .ui-button.is-primary[aria-pressed="true"] { color: var(--karatala-color-on-accent); background: var(--karatala-color-accent-hover); }
 [data-appearance="rachana-dark"] .ui-button.is-danger { color: var(--karatala-color-on-accent); background: var(--karatala-color-danger); }
 [data-appearance="rachana-dark"] .ui-button.is-close { overflow: hidden; color: var(--karatala-color-danger); background: var(--ui-segment-surface, var(--karatala-color-neutral)); }
-[data-appearance="rachana-dark"] .ui-button.is-close:is(:hover:where([data-ui-hover="true"] *), :focus-visible):not(:disabled) { color: var(--karatala-color-danger); background: var(--ui-segment-surface, var(--karatala-color-neutral)); }
-[data-appearance="rachana-dark"] .ui-button.is-close:is(:hover:where([data-ui-hover="true"] *), :focus-visible):not(:disabled) svg { filter: drop-shadow(0 0 calc(7px * var(--ui-glow-strength)) currentColor); }
+/* Hover shows only one thing: a close button with a surface (a text close or a filled close) gets a lighter surface and no glow; a close cross without a surface keeps no background and its icon glows. */
+[data-appearance="rachana-dark"] .ui-button.is-close:is(.is-filled, :not(.ui-icon-button)):is(:hover:where([data-ui-hover="true"] *), :focus-visible):not(:disabled) { color: var(--karatala-color-danger); background: var(--karatala-color-neutral-hover); }
+[data-appearance="rachana-dark"] .ui-button.is-close.ui-icon-button:not(.is-filled):is(:hover:where([data-ui-hover="true"] *), :focus-visible):not(:disabled) svg { filter: drop-shadow(0 0 calc(7px * var(--ui-glow-strength)) currentColor); }
 [data-appearance="rachana-dark"] .ui-button.is-rounded { border-radius: var(--karatala-radius-control, 5px); }
 [data-appearance="rachana-dark"] .ui-button.is-circle { border-radius: 50%; }
 [data-appearance="rachana-dark"] .settings-control.ui-button, .modal-dialog .settings-control.ui-button {
