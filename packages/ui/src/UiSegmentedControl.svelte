@@ -121,11 +121,11 @@
   /* split cuts the background between the segments with a 1 px gap; split={false} joins them. Without the prop the container keeps its own gap. */
   .ui-segmented-control.ui-segmented-control.is-split { gap: 1px; background: transparent; }
   .ui-segmented-control.ui-segmented-control.is-joined { gap: 0; }
-  /* hover="color": the hovered segment keeps its place and only changes its surface (Shravanam). The default "lift" uses the shared button rise with its edge. */
-  :global(.ui-segmented-control.is-hover-color .ui-button.ui-button.ui-button:not(:disabled)) { transform: none; translate: none; box-shadow: none; }
+  /* hover="color": the hovered segment keeps its place and only changes its surface (Shravanam): no rise, edge or glow. The doubled classes win over the rise of tabs that are not compact and over the glow of ghost icon buttons. The default "lift" uses the shared button rise with its edge. */
+  :global(.ui-segmented-control.ui-segmented-control.is-hover-color .ui-button.ui-button.ui-button.ui-button.ui-button.ui-button:not(:disabled)) { transform: none; translate: none; box-shadow: none; filter: none; }
   :global(.ui-segmented-control.is-hover-color .ui-button.ui-button.ui-button:not(:disabled, :focus-visible)::after) { content: none; }
   /* A segment that does not move must show hover by its surface, also when it is selected. The inset fill lies over any segment color, so no theme rule can hide it. */
-  :global(.ui-segmented-control.is-hover-color:not(.is-plain) .ui-button.ui-button.ui-button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled)) { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 16%, transparent); }
+  :global(.ui-segmented-control.ui-segmented-control.is-hover-color:not(.is-plain) .ui-button.ui-button.ui-button.ui-button.ui-button.ui-button:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled)) { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 16%, transparent); }
   /* Tabs that are not compact each have their own fill and corners, so the control has no surface: it would only show as a light ring at the rounded corners. */
   .ui-segmented-control.ui-segmented-control:not(.is-compact) { background: transparent; }
   .ui-segmented-control.ui-segmented-control:not(.is-compact, .is-scrollable) { overflow: visible; }

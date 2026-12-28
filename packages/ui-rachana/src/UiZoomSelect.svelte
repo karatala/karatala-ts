@@ -5,13 +5,14 @@
   import UiMiniPopup from "./UiMiniPopup.svelte";
   import UiNumberStepper from "./UiNumberStepper.svelte";
   import { controlNumber } from "./control-number";
-  let { label, value, path, values, decimalPlaces = 0, limittovalues = false, disabled = false, onchange }: { label: string; value: number; path?: string; values?: readonly number[]; decimalPlaces?: number; limittovalues?: boolean; disabled?: boolean; onchange: (value: number) => void } = $props();
+  let { label, value, path, values, decimalPlaces = 0, limittovalues = false, disabled = false, hover, onchange }: { label: string; value: number; path?: string; values?: readonly number[]; decimalPlaces?: number; limittovalues?: boolean; disabled?: boolean; hover?: "lift" | "color"; onchange: (value: number) => void } = $props();
   let open = $state(false);
   const presets = $derived(values ?? [25, 50, 75, 100, 150, 200, 300, 400]);
 </script>
 
 <div class="ui-zoom-select">
-  <UiSegmentedGroup {label}>
+  <!-- hover: passed to the group ("color" keeps the trigger in place, as the other segments of an application that chose it); without it the trigger rises as before. -->
+  <UiSegmentedGroup {label} {hover}>
     <UiMiniPopup bind:open width={210} align="end">
       {#snippet trigger(attributes)}
         <UiButton {...attributes} class="scale-trigger" {label} {disabled}>
