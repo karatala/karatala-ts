@@ -37,6 +37,7 @@
     ongesturecancel,
     cancelRegion,
     oncancelarmed,
+    travel = 116,
   }: {
     label: string;
     title?: string;
@@ -51,6 +52,8 @@
     dial?: boolean;
     /** The direction of the drag and of the scale: to the right or up increases the value. Movement across it changes nothing. */
     orientation?: "horizontal" | "vertical";
+    /** The drag distance in pixels for the full range. Give the drawn track length to make the value follow the pointer exactly. */
+    travel?: number;
     center?: number;
     class?: string;
     sections?: readonly ControlColorSection[];
@@ -140,7 +143,7 @@
     const pixels = orientation === "vertical" ? -deltaY : deltaX;
     if (!session.engaged && Math.abs(pixels) <= session.threshold) return;
     session.engaged = true;
-    change(session.startValue + (pixels / 116) * (max - min));
+    change(session.startValue + (pixels / Math.max(1, travel)) * (max - min));
   }
   function release(event: PointerEvent) {
     if (!session || session.pointerId !== event.pointerId) return;
