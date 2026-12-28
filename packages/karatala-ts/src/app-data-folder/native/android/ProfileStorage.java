@@ -482,7 +482,11 @@ public final class ProfileStorage {
         if (saved == null || !Arrays.equals(this.readDocument(saved), bytes)) throw new Exception("Cannot finish saving the profile file. Keep this folder and reopen __APP__ to retry.");
         if (!oldFolderName.isEmpty()) {
             // The old copy stayed beside the file until the new file was complete, so an interrupted write can still read it.
-            if (previous != null) {
+            // Settings change often and keep their previous version in settings.json.backup, so they need no dated copies.
+            if (previous != null && (path.equals("settings.json") || path.equals("settings.json.backup"))) {
+                try { this.delete(previous); }
+                catch (Exception error) { android.util.Log.w("__APP__", "Cannot remove the old copy of " + name, error); }
+            } else if (previous != null) {
                 try { this.moveToOldFolder(parts, parts.length - 1, parent, previous, name, System.currentTimeMillis()); }
                 catch (Exception error) { android.util.Log.w("__APP__", "Cannot move the old copy of " + name + " into " + oldFolderName, error); }
             }
