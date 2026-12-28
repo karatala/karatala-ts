@@ -345,6 +345,7 @@
 <svelte:window onkeydowncapture={cancelKey} onpointerdowncapture={cancelOutside} onblur={cancel} onresize={cancelPrecision} onscrollcapture={cancelPrecision} />
 
 <span class="position-control">
+<!-- step stands before value: the browser rounds the first value to the step that is set at that moment. -->
 <input
   bind:this={input}
   class="position-slider"
@@ -352,9 +353,9 @@
   type="range"
   {min}
   {max}
+  {step}
   value={draft ?? value}
   {disabled}
-  {step}
   aria-label={label}
   aria-haspopup={precision ? "dialog" : undefined}
   aria-controls={precisionOpen ? popupId : undefined}
