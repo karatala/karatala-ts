@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import android.provider.DocumentsContract;
 import android.provider.Settings;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -413,6 +414,36 @@ public final class ProfileStorage {
             return output.toByteArray();
         }
     }
+    // The bytes of a write, opened again for each pass. A large file is copied and compared in small blocks, so it is never complete in memory.
+    private interface Content { InputStream open() throws Exception; }
+    private static int fill(InputStream input, byte[] buffer) throws Exception {
+        int total = 0;
+        while (total < buffer.length) {
+            int count = input.read(buffer, total, buffer.length - total);
+            if (count < 0) break;
+            total += count;
+        }
+        return total;
+    }
+    private boolean matches(Uri uri, Content content) throws Exception {
+        try (InputStream saved = this.input(uri); InputStream expected = content.open()) {
+            byte[] savedBlock = new byte[65536], expectedBlock = new byte[65536];
+            while (true) {
+                int count = fill(saved, savedBlock);
+                if (count != fill(expected, expectedBlock) || !java.nio.ByteBuffer.wrap(savedBlock, 0, count).equals(java.nio.ByteBuffer.wrap(expectedBlock, 0, count))) return false;
+                if (count < savedBlock.length) return true;
+            }
+        }
+    }
+    private static void copy(Content content, ParcelFileDescriptor descriptor) throws Exception {
+        try (ParcelFileDescriptor.AutoCloseOutputStream output = new ParcelFileDescriptor.AutoCloseOutputStream(descriptor); InputStream input = content.open()) {
+            byte[] block = new byte[65536];
+            int count;
+            while ((count = input.read(block)) != -1) output.write(block, 0, count);
+            output.flush();
+            sync(output);
+        }
+    }
     private Document readable(Uri parent, String name) throws Exception {
         List<Document> entries = this.children(parent);
         Document current = find(entries, name);
@@ -436,6 +467,33 @@ public final class ProfileStorage {
             return this.readDocument(file.uri);
         });
     }
+    /** One part of a file and the size of the complete file. */
+    public static final class Part {
+        public final byte[] bytes;
+        public final long size;
+        Part(byte[] bytes, long size) { this.bytes = bytes; this.size = size; }
+    }
+    /** Reads up to length bytes from offset, or returns null when the file is missing. The last part is shorter. */
+    public Part readPart(String path, long offset, int length) throws Exception {
+        if (offset < 0 || length < 1) throw new Exception("Invalid profile file range.");
+        String[] parts = this.parts(path);
+        return this.withFolderCache(() -> {
+            Uri parent = this.directory(parts, parts.length - 1, false);
+            Document file = parent == null ? null : this.readable(parent, parts[parts.length - 1]);
+            if (file == null) return null;
+            if (file.directory) throw new Exception("A profile file has been replaced by a folder. Restore the original file and try again.");
+            ParcelFileDescriptor descriptor = this.descriptor(file.uri, false);
+            if (descriptor == null) throw new Exception("Cannot read a profile file. Restore access to its folder and try again.");
+            try (ParcelFileDescriptor.AutoCloseInputStream input = new ParcelFileDescriptor.AutoCloseInputStream(descriptor)) {
+                long size = input.getChannel().size();
+                if (offset > size) throw new Exception("The profile file changed while it was read. Try again.");
+                byte[] bytes = new byte[(int) Math.min(length, size - offset)];
+                input.getChannel().position(offset);
+                if (fill(input, bytes) != bytes.length) throw new Exception("The profile file changed while it was read. Try again.");
+                return new Part(bytes, size);
+            }
+        });
+    }
     public boolean has(String path) throws Exception {
         String[] parts = this.parts(path);
         return this.withFolderCache(() -> {
@@ -444,11 +502,14 @@ public final class ProfileStorage {
             return file != null && !file.directory;
         });
     }
-    public void write(String path, byte[] bytes) throws Exception {
-        try { this.writeFile(path, bytes); }
+    public void write(String path, byte[] bytes) throws Exception { this.write(path, bytes.length, () -> new ByteArrayInputStream(bytes)); }
+    /** Writes the bytes of a private file of the application with the same checks, without loading the complete file. */
+    public void write(String path, File source) throws Exception { this.write(path, source.length(), () -> new FileInputStream(source)); }
+    private void write(String path, long size, Content content) throws Exception {
+        try { this.writeFile(path, size, content); }
         catch (Exception error) { this.folders.clear(); throw error; }
     }
-    private void writeFile(String path, byte[] bytes) throws Exception {
+    private void writeFile(String path, long size, Content content) throws Exception {
         String[] parts = this.parts(path);
         Uri parent = this.directory(parts, parts.length - 1, true);
         String name = parts[parts.length - 1];
@@ -457,7 +518,7 @@ public final class ProfileStorage {
         Document current = find(entries, name);
         if (current != null && current.directory) throw new Exception("A profile file has been replaced by a folder. Restore the original file and try again.");
         // Read the current file for comparison only when its size is the same or unknown.
-        if (!markerName.equals(path) && current != null && (current.size < 0 || current.size == bytes.length) && Arrays.equals(this.readDocument(current.uri), bytes)) return;
+        if (!markerName.equals(path) && current != null && (current.size < 0 || current.size == size) && this.matches(current.uri, content)) return;
         long sequence = 1;
         for (Document entry : entries) for (String prefix : new String[] { name + ".__ID__-old-", name + ".__ID__-write-" }) if (entry.name.startsWith(prefix)) {
             try { sequence = Math.max(sequence, Long.parseLong(entry.name.substring(prefix.length())) + 1); } catch (NumberFormatException ignored) { }
@@ -474,12 +535,12 @@ public final class ProfileStorage {
         if (candidate == null) throw new Exception("Cannot create a profile file. The folder provider refused every file name. Choose another local folder and try again.");
         ParcelFileDescriptor descriptor = this.descriptor(candidate, true);
         if (descriptor == null) throw new Exception("Cannot write the profile file. Restore access to the selected folder.");
-        try (ParcelFileDescriptor.AutoCloseOutputStream output = new ParcelFileDescriptor.AutoCloseOutputStream(descriptor)) { output.write(bytes); output.flush(); sync(output); }
-        if (!Arrays.equals(this.readDocument(candidate), bytes)) throw new Exception("Cannot verify the saved profile file. Free some space and try again.");
+        copy(content, descriptor);
+        if (!this.matches(candidate, content)) throw new Exception("Cannot verify the saved profile file. Free some space and try again.");
         Uri previous = current == null ? null : this.rename(current.uri, name + ".__ID__-old-" + sequence);
         if (current != null && previous == null) throw new Exception("This folder cannot replace files safely. Select a writable local folder.");
         Uri saved = this.rename(candidate, name);
-        if (saved == null || !Arrays.equals(this.readDocument(saved), bytes)) throw new Exception("Cannot finish saving the profile file. Keep this folder and reopen __APP__ to retry.");
+        if (saved == null || !this.matches(saved, content)) throw new Exception("Cannot finish saving the profile file. Keep this folder and reopen __APP__ to retry.");
         if (!oldFolderName.isEmpty()) {
             // The old copy stayed beside the file until the new file was complete, so an interrupted write can still read it.
             // Settings change often and keep their previous version in settings.json.backup, so they need no dated copies.
@@ -603,13 +664,13 @@ public final class ProfileStorage {
             return;
         }
         // Some folder providers cannot move files. Then copy the bytes, check them and remove the source.
-        byte[] bytes = this.readDocument(source);
+        Content content = () -> this.input(source);
         Uri copy = this.create(folder, free, false);
         if (copy == null) throw new Exception("Cannot move an old file copy into the folder for old copies.");
         ParcelFileDescriptor descriptor = this.descriptor(copy, true);
         if (descriptor == null) throw new Exception("Cannot move an old file copy into the folder for old copies.");
-        try (ParcelFileDescriptor.AutoCloseOutputStream output = new ParcelFileDescriptor.AutoCloseOutputStream(descriptor)) { output.write(bytes); output.flush(); sync(output); }
-        if (!Arrays.equals(this.readDocument(copy), bytes) || !this.delete(source)) throw new Exception("Cannot move an old file copy into the folder for old copies.");
+        copy(content, descriptor);
+        if (!this.matches(copy, content) || !this.delete(source)) throw new Exception("Cannot move an old file copy into the folder for old copies.");
     }
     /**
      * One-time move of the old copies that earlier versions kept beside the files (name.__ID__-old-N) and in .__ID__-old subfolders into

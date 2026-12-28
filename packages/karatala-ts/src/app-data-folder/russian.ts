@@ -88,6 +88,8 @@ const russian: Record<string, string> = {
   "Choose where to store your {app} profile.": "Выберите, где хранить профиль {app}.",
   "Finish the open folder selector and try again.": "Завершите выбор папки в открытом окне и повторите попытку.",
   "Invalid profile file name. Restart {app} and try again.": "Неверное имя файла профиля. Откройте {app} снова и повторите.",
+  "Invalid profile file range.": "Неверная часть файла профиля.",
+  "The profile file changed while it was read. Try again.": "Файл профиля изменился во время чтения. Повторите.",
   "Invalid settings values. Restart {app} and try again.": "Неверные значения настроек. Откройте {app} снова и повторите.",
   "Restore access to the original profile folder and reopen {app}.": "Верните доступ к исходной папке профиля и откройте {app} снова.",
   "Restore access to the profile folder by selecting it again.": "Верните доступ к папке профиля: выберите её снова.",
