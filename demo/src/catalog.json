@@ -830,6 +830,16 @@
     "usage": "<UiButton {disabled} onclick={launch}>Open window</UiButton>{#if open}<UiWindowDialog title=\"Memory window\" initialSize={{width:480,height:300}} onClose={close} onFocusReturn={focusReturn}>{#snippet titleButtons()}<UiHelpButton message=\"Help inside the window. Escape closes help first.\" />{/snippet}<div class=\"demo-window-content\"><label>Name<input aria-label=\"Window name\" value=\"Sample\" /></label><UiColorPicker label=\"Window color\" value={color} onChange={next=>color=next} /><div class=\"window-actions\"><UiButton onclick={()=>{status=\"Saved\";close();}}>Save</UiButton><UiButton onclick={close}>Cancel</UiButton></div></div></UiWindowDialog>{/if}"
   },
   {
+    "id": "komandir/UiWindowIcon",
+    "variant": "komandir",
+    "name": "UiWindowIcon",
+    "family": "windows",
+    "importPath": "@karatala/ui/UiWindowIcon.svelte",
+    "props": "let { name, size = 22 }: { name: keyof typeof paths; size?: number } = $props()",
+    "source": "packages/ui/src/UiWindowIcon.svelte",
+    "usage": "<UiWindowIcon name=\"minimize\" /><UiWindowIcon name=\"maximize\" /><UiWindowIcon name=\"restore\" /><UiWindowIcon name=\"close\" />"
+  },
+  {
     "id": "komandir/UiWindowTitleBar",
     "variant": "komandir",
     "name": "UiWindowTitleBar",

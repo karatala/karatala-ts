@@ -86,6 +86,7 @@
     "./tooltip-titles.ts": "./src/tooltip-titles.ts",
     "./UiTooltip.svelte": "./src/UiTooltip.svelte",
     "./UiWindowDialog.svelte": "./src/UiWindowDialog.svelte",
+    "./UiWindowIcon.svelte": "./src/UiWindowIcon.svelte",
     "./UiWindowTitleBar.svelte": "./src/UiWindowTitleBar.svelte",
     "./icon-references.ts": "./src/icon-references.ts",
     "./UiIconPicker.svelte": "./src/UiIconPicker.svelte",

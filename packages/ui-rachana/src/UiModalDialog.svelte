@@ -5,7 +5,7 @@
   import type { WindowGeometry } from "./host";
   import { useLanguage } from "./host";
   import UiButton from "@karatala/ui/UiButton.svelte";
-  import { uiIcons } from "./icons";
+  import UiWindowIcon from "@karatala/ui/UiWindowIcon.svelte";
   import { useWindowLayouts } from "./host";
   import { fitDialogGeometry, logicalDialogWorkarea, wantedDialogGeometry, type DialogWorkarea } from "./dialog-layout";
 
@@ -273,7 +273,7 @@
     <div class="dialog-title-end">
       {@render titleEnd?.()}
       {#if onclose}
-        <UiButton class="modal-close" variant="icon" tone="close" filled={false} label={translate("Close")} path={uiIcons.close} onclick={close} />
+        <UiButton class="modal-close" variant="icon" tone="close" filled={false} label={translate("Close")} onclick={close}><UiWindowIcon name="close" /></UiButton>
       {/if}
     </div>
   </div>

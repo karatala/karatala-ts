@@ -7,6 +7,7 @@
   import { containModalTab, registerOverlay, returnFocus } from "./overlay-focus.ts";
   import UiButton from "./UiButton.svelte";
   import UiIcon from "./UiIcon.svelte";
+  import UiWindowIcon from "./UiWindowIcon.svelte";
   import UiWindowTitleBar from "./UiWindowTitleBar.svelte";
 
   let { title, titleContent, titleActions, titleButtons, stateKey, initialSize, autoHeight = false, layer = 0, nonModal = false, blocked = false, closeDisabled = false, topmost = true, toolbarEditing = false, children, onClose, onOpenWindow, onFocusReturn, onActivate, onMoveEnd }: { title: string; titleContent?: Snippet; titleActions?: Snippet; titleButtons?: Snippet; stateKey?: string; initialSize?: { width: number; height?: number }; autoHeight?: boolean; layer?: number; nonModal?: boolean; blocked?: boolean; closeDisabled?: boolean; topmost?: boolean; toolbarEditing?: boolean; children: Snippet; onClose(): void; onOpenWindow?(): void; onFocusReturn?(): void; onActivate?(): void; onMoveEnd?(event: PointerEvent): void } = $props();
@@ -169,11 +170,11 @@
       {/if}
       {#if !compact}
         <UiButton variant="icon" filled={false} label={message(maximized ? "Restore window size" : "Maximize")} aria-pressed={maximized} onclick={toggleMaximized}>
-          <UiIcon name={maximized ? "window.restore" : "window.maximize"} />
+          <UiWindowIcon name={maximized ? "restore" : "maximize"} />
         </UiButton>
       {/if}
       <UiButton variant="icon" filled={false} class="ui-close-button" label={message("Close")} disabled={closeDisabled} onclick={close}>
-        <UiIcon name="sharedControls.remove" />
+        <UiWindowIcon name="close" />
       </UiButton>
   </UiWindowTitleBar>
     <div class="window-content" data-window-content tabindex="-1" bind:this={body}>
