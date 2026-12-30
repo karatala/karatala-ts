@@ -7,7 +7,7 @@
   import UiButton from "@karatala/ui/UiButton.svelte";
   import UiWindowIcon from "@karatala/ui/UiWindowIcon.svelte";
   import { useWindowLayouts } from "./host";
-  import { fitDialogGeometry, logicalDialogWorkarea, wantedDialogGeometry, type DialogWorkarea } from "./dialog-layout";
+  import { fieldTopGeometry, fieldTopWidth, fitDialogGeometry, logicalDialogWorkarea, wantedDialogGeometry, type DialogWorkarea } from "./dialog-layout";
 
   let { title, layoutKey, onclose, children, actions, titleStart, titleEnd, showTitle = true, titleAlign = "center", modal = true, stretchContent = false, portraitHeight, translate: translateLabel, class: className = "" }: {
     title: string;
@@ -145,9 +145,24 @@
     for (const part of content.querySelectorAll<HTMLElement>("[data-dialog-scroll]")) hidden += Math.max(0, part.scrollHeight - part.clientHeight);
     return chromeHeight + content.scrollHeight + hidden;
   }
+  const fieldSelector = "input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=color], [type=file], :disabled, [readonly]), textarea:not(:disabled, [readonly]), [contenteditable=\"true\"], [contenteditable=\"\"]";
+  /** Opt-in of the application: on a narrow screen a window with a text field stands at the top (fieldTopGeometry), so the keyboard never covers it. Without the attribute nothing changes. */
+  function fieldTop(area: DialogWorkarea) {
+    return document.documentElement.hasAttribute("data-ui-field-popups-top") && area.width * scale() < fieldTopWidth && !!content?.querySelector(fieldSelector);
+  }
+  /** The safe area that the application gives in --ui-safe-top, measured by a hidden probe, because the value can be a calc() of env(). */
+  function safeTop() {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;width:0;height:var(--ui-safe-top, 0px)";
+    document.body.append(probe);
+    const height = probe.getBoundingClientRect().height;
+    probe.remove();
+    return height / scale();
+  }
   function fit(next: Geometry, initial = false): Geometry {
     const area = viewportArea();
     workarea = area;
+    if (fieldTop(area)) return fieldTopGeometry(area, safeTop(), stretchContent ? Infinity : contentHeightLimit());
     const styles = panel ? getComputedStyle(panel) : null;
     const minimumWidth = Number.parseFloat(styles?.getPropertyValue("--dialog-min-width") ?? "") || 0;
     const maximumWidth = Number.parseFloat(styles?.maxWidth ?? "") || Infinity;

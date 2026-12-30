@@ -14,26 +14,26 @@
     compact?: boolean;
     dense?: boolean;
     fill?: boolean;
-    /** table: only the mark, without a button surface, for a table cell. */
-    appearance?: "button" | "table";
+    /** table: only the mark, without a button surface, for a table cell. mark (2026-12-29, opt-in): the same bare mark in a list row, at the normal mark size and with the full touch zone of the check button. */
+    appearance?: "button" | "table" | "mark";
     onChange(checked: boolean, event: MouseEvent): void;
   } & Omit<ComponentProps<typeof UiButton>, "active" | "children" | "label" | "onclick" | "text">;
   let { checked, mixed = false, label, text = label, title, path, compact = true, dense = false, fill = false, appearance = "button", disabled = false, class: className = "", onChange, ...buttonProps }: Props = $props();
-  const table = $derived(appearance === "table");
-  const iconOnly = $derived(!table && !text && !path);
+  const table = $derived(appearance === "table"), bare = $derived(appearance !== "button");
+  const iconOnly = $derived(!bare && !text && !path);
 </script>
 
 <UiButton
   {...buttonProps}
-  class={`ui-check-button ${compact ? "is-compact-check" : ""} ${dense ? "is-dense-check" : ""} ${fill && !iconOnly ? "is-fill-check" : ""} ${iconOnly ? "is-icon-only-check" : ""} ${table ? "is-table-check" : ""} ${className}`}
+  class={`ui-check-button ${compact ? "is-compact-check" : ""} ${dense ? "is-dense-check" : ""} ${fill && !iconOnly ? "is-fill-check" : ""} ${iconOnly ? "is-icon-only-check" : ""} ${table ? "is-table-check" : ""} ${appearance === "mark" ? "is-mark-check" : ""} ${className}`}
   {label}
   {title}
   {disabled}
   {text}
-  variant={table ? "icon" : buttonProps.variant}
-  role={table ? "checkbox" : buttonProps.role}
-  aria-checked={table ? mixed ? "mixed" : checked : buttonProps["aria-checked"]}
-  active={table ? undefined : mixed ? "mixed" : checked}
+  variant={bare ? "icon" : buttonProps.variant}
+  role={bare ? "checkbox" : buttonProps.role}
+  aria-checked={bare ? mixed ? "mixed" : checked : buttonProps["aria-checked"]}
+  active={bare ? undefined : mixed ? "mixed" : checked}
   onclick={event => onChange(!checked, event)}>
   <CheckMark {checked} {mixed} size={table ? 14 : dense ? 16 : 18} />
   {#if path}<span class="ui-check-icon" aria-hidden="true"><UiIcon {path} size={16} /></span>{/if}
@@ -53,10 +53,13 @@
   :global(.ui-check-button.ui-button.ui-button.ui-button.is-fill-check.is-compact-check) { display: flex; }
   :global(.ui-check-button.ui-button.ui-button.ui-button.is-icon-only-check) { display: inline-grid; grid-template-columns: var(--check-mark); place-content: center; place-items: center; width: var(--check-height); min-width: var(--check-height); height: var(--check-height); padding: 0; }
   /* Off: a dim square in the button text color. On or mixed: a white square with an accent glyph on the accent fill. buttons.css owns the button colors. */
-  :global(.ui-check-button.ui-button.ui-button.ui-button:not(.is-table-check) .ui-check-mark:not(.checked)) { color: inherit; background: color-mix(in srgb, currentColor 45%, transparent); }
-  :global(.ui-check-button.ui-button.ui-button.ui-button:not(.is-table-check) .ui-check-mark.checked) { color: var(--karatala-color-accent); background: white; }
+  :global(.ui-check-button.ui-button.ui-button.ui-button:not(.is-table-check, .is-mark-check) .ui-check-mark:not(.checked)) { color: inherit; background: color-mix(in srgb, currentColor 45%, transparent); }
+  :global(.ui-check-button.ui-button.ui-button.ui-button:not(.is-table-check, .is-mark-check) .ui-check-mark.checked) { color: var(--karatala-color-accent); background: white; }
   /* Table cells: no button surface around the mark in any state; the mark alone carries contrast. */
   :global(.ui-check-button.ui-button.ui-button.ui-button.is-table-check) { display: inline-grid; grid-template-columns: none; place-items: center; width: 22px; min-width: 22px; height: 22px; min-height: 0; padding: 0; background: transparent; }
-  :global(.ui-check-button.ui-button.is-table-check .ui-check-mark.checked) { color: var(--karatala-color-on-accent); }
+  /* A bare mark in a list row: one square, no button surface, the same zone as an icon-only check button. */
+  :global(.ui-check-button.ui-button.ui-button.ui-button.is-mark-check) { display: inline-grid; grid-template-columns: none; place-items: center; width: var(--check-height); min-width: var(--check-height); height: var(--check-height); min-height: 0; padding: 0; background: transparent; box-shadow: none; }
+  :global(.ui-check-button.ui-button.is-table-check .ui-check-mark.checked), :global(.ui-check-button.ui-button.is-mark-check .ui-check-mark.checked) { color: var(--karatala-color-on-accent); }
+  :global(.ui-check-button.ui-button.is-mark-check:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) .ui-check-mark:not(.checked)) { background: color-mix(in srgb, var(--karatala-color-text) 75%, var(--karatala-color-field)); }
   :global(.ui-check-button.ui-button.is-table-check:hover:where(:root:not([data-ui-hover]) *, [data-ui-hover="true"] *):not(:disabled) .ui-check-mark:not(.checked)) { background: color-mix(in srgb, var(--karatala-color-text) 75%, var(--karatala-color-field)); }
 </style>

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { fitDialogGeometry, logicalDialogWorkarea, wantedDialogGeometry } from "../src/dialog-layout";
+import { fieldTopGeometry, fitDialogGeometry, logicalDialogWorkarea, wantedDialogGeometry } from "../src/dialog-layout";
 
 const limits = { minimumWidth: 360, maximumWidth: Infinity, chromeHeight: 70, contentHeight: Infinity, portraitInitial: false };
 test("zoomed portrait dialogs cap inherited minimums and keep twelve physical pixels on every edge", () => {
@@ -77,4 +77,15 @@ test("a window with portraitHeight stays as tall as its content up to that part 
   // After the first place the saved or chosen geometry wins, but the cap stays.
   const later = fitDialogGeometry({ x: 0, y: 10, width: 300, height: 150 }, area, { ...limits, contentHeight: 2000, portraitInitial: false, portraitHeight: 0.85 });
   expect(later).toMatchObject({ y: 10, height: 150 });
+});
+
+test("a window with a text field stands at the top under the safe area, in the full width, and above the keyboard", () => {
+  const area = logicalDialogWorkarea({ left: 0, top: 0, width: 375, height: 812 }, 1);
+  // A short window takes the height of its content under a 24 px safe area.
+  expect(fieldTopGeometry(area, 24, 200)).toEqual({ x: 12, y: 36, width: 351, height: 200 });
+  // With the keyboard the visible part is smaller: the window is not higher than the room above it.
+  const keyboard = logicalDialogWorkarea({ left: 0, top: 0, width: 375, height: 420 }, 1);
+  expect(fieldTopGeometry(keyboard, 24, 900).height).toBe(420 - 12 - 36);
+  // At 150 percent the gutters stay twelve physical pixels.
+  expect(fieldTopGeometry(logicalDialogWorkarea({ left: 0, top: 0, width: 375, height: 812 }, 1.5), 0, 100)).toEqual({ x: 8, y: 8, width: 234, height: 100 });
 });
