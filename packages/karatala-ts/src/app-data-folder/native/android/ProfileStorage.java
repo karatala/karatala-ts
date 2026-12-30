@@ -38,6 +38,8 @@ public final class ProfileStorage {
     // With a name, for example ".old", a replaced file moves into this one folder in the profile root, with the same relative path and the
     // time in its name. Then no old copy stays beside the file, and keepAllOldCopies is not used.
     private static final String oldFolderName = "__OLD_FOLDER__";
+    // Settings keep their previous version in settings.json.backup, and the other names keep their own earlier versions, so they need no dated copies.
+    private static final Set<String> noOldCopies = new HashSet<>(Arrays.asList(__NO_OLD_COPIES__));
     private static final boolean localOnly = __LOCAL_ONLY__;
     private static ProfileStorage active;
     // File reads run in parallel. All writes, renames and folder creation run one at a time on the writer thread,
@@ -543,8 +545,7 @@ public final class ProfileStorage {
         if (saved == null || !this.matches(saved, content)) throw new Exception("Cannot finish saving the profile file. Keep this folder and reopen __APP__ to retry.");
         if (!oldFolderName.isEmpty()) {
             // The old copy stayed beside the file until the new file was complete, so an interrupted write can still read it.
-            // Settings change often and keep their previous version in settings.json.backup, so they need no dated copies.
-            if (previous != null && (path.equals("settings.json") || path.equals("settings.json.backup"))) {
+            if (previous != null && noOldCopies.contains(parts[0])) {
                 try { this.delete(previous); }
                 catch (Exception error) { android.util.Log.w("__APP__", "Cannot remove the old copy of " + name, error); }
             } else if (previous != null) {
