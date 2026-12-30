@@ -23,8 +23,8 @@ function main(args: string[]): number {
   const listPath = join(folder, "line-limits.json");
   if (!existsSync(listPath)) { console.error(`"${listPath}" does not exist. Create it with one entry for each large file, for example: ${example}`); return 2; }
 
-  let limits: Record<string, unknown>;
-  try { limits = JSON.parse(readFileSync(listPath, "utf8")); } catch { limits = []; }
+  let limits: Record<string, unknown> | null;
+  try { limits = JSON.parse(readFileSync(listPath, "utf8")); } catch { limits = null; }
   if (typeof limits !== "object" || limits === null || Array.isArray(limits)) { console.error(`"${listPath}" is not a JSON object. Write one entry for each large file, for example: ${example}`); return 2; }
 
   const current: Record<string, unknown> = {};
