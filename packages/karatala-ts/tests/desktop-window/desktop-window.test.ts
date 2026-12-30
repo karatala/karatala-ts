@@ -61,6 +61,18 @@ test("maximized and minimized windows keep the normal bounds", () => {
   expect(saved).toHaveLength(2);
 });
 
+test("a window that becomes maximized does not lose its normal bounds", async () => {
+  const window = new FakeWindow();
+  const saved: WindowBounds[] = [];
+  const tracker = trackWindowBounds(window, state => { saved.push(state); }, () => {}, 5);
+  window.place = bounds(-8, -8, 3440, 1410);
+  tracker.remember();
+  window.maximized = true;
+  tracker.remember();
+  await Bun.sleep(30);
+  expect(saved).toEqual([bounds(100, 50, 900, 700, true)]);
+});
+
 test("many moves give one save, and a failed save runs again", async () => {
   const window = new FakeWindow();
   const saved: WindowBounds[] = [];

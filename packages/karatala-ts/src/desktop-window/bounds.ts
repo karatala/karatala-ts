@@ -52,22 +52,23 @@ export function trackWindowBounds(window: BoundsWindow, save: (bounds: WindowBou
   let normal = read();
   let savedKey = "";
   let timer: ReturnType<typeof setTimeout> | undefined;
+  const store = async (): Promise<void> => {
+    if (window.isDisposed()) return;
+    const minimized = window.isMinimized();
+    const maximized = minimized ? normal.maximized : window.isMaximized();
+    normal = minimized || maximized ? { ...normal, maximized } : read();
+    const bounds = normal;
+    const key = JSON.stringify(bounds);
+    if (key === savedKey) return;
+    savedKey = key;
+    try { await save(bounds); } catch (error) { if (savedKey === key) savedKey = ""; onError(error); }
+  };
   return {
     remember(immediate = false) {
       clearTimeout(timer);
-      if (window.isDisposed()) return;
-      const minimized = window.isMinimized();
-      const maximized = minimized ? normal.maximized : window.isMaximized();
-      normal = minimized || maximized ? { ...normal, maximized } : read();
-      const bounds = normal;
-      const key = JSON.stringify(bounds);
-      if (key === savedKey) return;
-      const write = async () => {
-        savedKey = key;
-        try { await save(bounds); } catch (error) { if (savedKey === key) savedKey = ""; onError(error); }
-      };
-      if (immediate) void write();
-      else timer = setTimeout(() => void write(), delay);
+      // Windows moves a window to its maximized place before isMaximized() is true, so the state is read only after the pause.
+      if (immediate) void store();
+      else timer = setTimeout(() => void store(), delay);
     },
   };
 }

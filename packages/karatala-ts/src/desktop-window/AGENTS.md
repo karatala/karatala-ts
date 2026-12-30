@@ -15,7 +15,7 @@
 
 - The module does not import `@webviewjs/webview`. Each file declares the small part of the native interface that it uses, so an application can use its own version.
 - Native callbacks run while the native event pump holds Application. Call application code that can use a window or WebView only after `setImmediate`. `onReceived` is the only exception and is for the log.
-- Bounds are physical pixels. A minimized or maximized window keeps its last normal bounds.
+- Bounds are physical pixels. A minimized or maximized window keeps its last normal bounds. Read the window state after the pause, not in the move event: the event can come before the window reports that it is maximized.
 - A new drag, a leave or a drop cancels the result of an older path check.
 - Do not add application modes, commands or flags for one application here.
 
