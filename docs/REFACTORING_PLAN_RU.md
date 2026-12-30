@@ -35,7 +35,7 @@
 - [ ] KoMandir сам переходит на общий `file-dialog` (сейчас `src/windows/file-dialog.ts` и его тесты остаются; ответ помощника меняется с `path` на `paths`).
 - [ ] ✅ KoMandir подключён (`src/web/AppTextMenu.svelte`), остались Rachana и Shravanam. `UiTextEditMenu` подключить в корень окон трёх приложений (открывать на `contextmenu` над текстом), затем `suppressNativeContextMenu` закрывает и системное меню текстовых полей. Добавить в каталоги ключи `Cut`, `Copy`, `Paste`, `Select all`, `Edit text` и сообщение о буфере обмена (в KoMandir ✅). Проверить вставку в WebView2 вручную.
 - [ ] Shravanam: перевести около 1000 вызовов `text(en, ru)` на каталоги `localization`. Не начато: большинство этих файлов сейчас с чужими незакоммиченными правками.
-- [ ] `@karatala/karatala-ts/desktop-window` не начат: нужно сравнить три хоста окна (`desktop-host.ts`, Rachana `desktop/main.ts`, Shravanam `desktop/main.js`, `window-state.js`, `tray.js`) и выбрать общий API; подключить можно только после доставки.
+- [ ] ✅ `@karatala/karatala-ts/desktop-window` содержит размеры и положение окна, значок в трее и приём файлов из других программ; KoMandir подключён. Остались Rachana (`desktop/main-window-state.ts`, `desktop/tray.ts`) и Shravanam (`desktop/window-state.js`, `desktop/tray.js`): их формат сохранённых размеров другой, подключать отдельно.
 
 ### Правая кнопка: места без меню (2026-12-17)
 

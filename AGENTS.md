@@ -7,7 +7,7 @@
 ## Ownership
 
 - Each package owns its implementation, contract, provenance and checks. Applications own commands, data, persistence, permissions and activation policy.
-- `packages/karatala-ts/AGENTS.md` owns all shared non-UI logic as one package, `@karatala/karatala-ts`, with one import path per module: date-format, format, atomic-write, zip, encryption, app-data-folder, process, system-open, file-dialog, localization, preferences, dom-input (M01 and the native context menu policy), browser-files and offline-shell. Web updates are shelved on the branch `shelved/web-updates`. New non-UI logic becomes a module there, not a new package. Applications own stored settings and their fields.
+- `packages/karatala-ts/AGENTS.md` owns all shared non-UI logic as one package, `@karatala/karatala-ts`, with one import path per module: date-format, format, atomic-write, zip, encryption, app-data-folder, process, system-open, file-dialog, desktop-window, localization, preferences, dom-input (M01 and the native context menu policy), browser-files and offline-shell. Web updates are shelved on the branch `shelved/web-updates`. New non-UI logic becomes a module there, not a new package. Applications own stored settings and their fields.
 - `packages/ui-theme/AGENTS.md` owns the button color rules and the control sizes; the colors are in app-theme. docs/UI_GUIDE.md owns common usage rules; application catalogs retain product approval. All shared presentation reads the --karatala-color-* tokens. UiSelect and UiDropdown share the selected Rachana presentation and KoMandir chevron.
 - `packages/ui-rachana/AGENTS.md` and `packages/ui/AGENTS.md` own the preserved UI variants from each application. Extract ready components with their dependency closure; compare variants only when choosing a common replacement or changing behavior.
 - `packages/ui-bootstrap/AGENTS.md` owns the independent static/DOM loading and emergency UI. Applications load its inline connection before their framework graph and own fatal-error policy and platform callbacks.
@@ -39,7 +39,7 @@
 ## Child DOX Index
 
 - `tools/AGENTS.md`: cross-platform Git synchronization, local registry and isolated checks; icons from SVG files; Android JDK selection and debug deployment for application scripts.
-- `packages/karatala-ts/AGENTS.md`: shared non-UI modules (date-format, format, atomic-write, zip, encryption, app-data-folder, process, system-open, file-dialog, localization, preferences, dom-input, browser-files, offline-shell) and their tests.
+- `packages/karatala-ts/AGENTS.md`: shared non-UI modules (date-format, format, atomic-write, zip, encryption, app-data-folder, process, system-open, file-dialog, desktop-window, localization, preferences, dom-input, browser-files, offline-shell) and their tests.
 - `packages/ui-theme/AGENTS.md`: button color rules, corner sizes and the token list.
 - `packages/ui-rachana/AGENTS.md`: preserved Rachana component variants.
 - `packages/ui/AGENTS.md`: preserved KoMandir component variants and overlay cluster.

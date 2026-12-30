@@ -33,6 +33,7 @@
 - `src/process/AGENTS.md`: helper programs with hidden console, limits and process tree stop.
 - `src/system-open/AGENTS.md`: open files, folders and links with the system association; reveal in the file manager.
 - `src/file-dialog/AGENTS.md`: system folder and file chooser without PowerShell; Windows part needs Bun.
+- `src/desktop-window/AGENTS.md`: window bounds, tray icon and file drags from other programs on @webviewjs/webview.
 - `src/localization/AGENTS.md`: English-text keys, placeholders, catalog loading and language choice.
 - `src/preferences/AGENTS.md`: typed settings with check, default and subscription.
 - `src/dom-input/AGENTS.md`: pointer focus, hover owner and native context menu suppression.

@@ -13,6 +13,7 @@
     "./encryption": "./src/encryption/index.ts",
     "./process": "./src/process/index.ts",
     "./system-open": "./src/system-open/index.ts",
+    "./desktop-window": "./src/desktop-window/index.ts",
     "./file-dialog": "./src/file-dialog/index.ts",
     "./file-dialog/windows": "./src/file-dialog/windows.ts",
     "./localization": "./src/localization/index.ts",

@@ -1,0 +1,35 @@
+# Desktop window
+
+Common parts of a desktop window on `@webviewjs/webview`. Use only the parts that the application needs.
+
+Position and size:
+
+```ts
+import { restoreWindowBounds, trackWindowBounds } from "@karatala/karatala-ts/desktop-window";
+
+if (saved) restoreWindowBounds(window, saved);
+const bounds = trackWindowBounds(window, state => saveState(state), error => console.error(error));
+window.on("move", () => bounds.remember());
+window.on("resize", () => bounds.remember());
+if (saved?.maximized) window.setMaximized(true);
+// Before the window closes or hides:
+bounds.remember(true);
+```
+
+Tray icon:
+
+```ts
+import { createTray } from "@karatala/karatala-ts/desktop-window";
+
+const tray = createTray({ application, icon: png, tooltip: "My program", items: [{ id: "tray-open", label: "Open", run: showWindow }, "separator", { id: "tray-exit", label: "Exit", run: exit }], onClick: showWindow, onError: error => console.error(error) });
+```
+
+Files from other programs (create the WebView with `nativeFileDrop: true`):
+
+```ts
+import { receiveFileDrags } from "@karatala/karatala-ts/desktop-window";
+
+receiveFileDrags({ webview, window, inspect: checkPaths, modifiers: readKeys, onHover: sendHover, onDrop: sendDrop, onError: (stage, error) => console.error(stage, error) });
+```
+
+Source: KoMandir `folder-sync/src/desktop-host.ts` and `folder-sync/src/desktop-tray.ts`. License: [LICENSE](../../LICENSE).
