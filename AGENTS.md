@@ -29,9 +29,12 @@
 ## Work Guidance
 
 - Read the nearest contract before editing. Update ownership and source records when behavior changes.
-- Before editing, fetch this repository and initialized karatala submodules. Inspect branches, upstreams, incoming/outgoing commits and local changes. Fast-forward only clean task branches. Preserve application pins unless dependency adoption is in scope. Do not automatically stash, rebase, reset or switch branches. Before handoff, report local changes and unpublished dependency commits. Never push unless explicitly requested.
+- Before editing, fetch this repository and initialized karatala submodules. Inspect branches, upstreams, incoming/outgoing commits and local changes. Fast-forward only clean task branches. Preserve application pins unless dependency adoption is in scope. Do not automatically stash, rebase, reset or switch branches. Before handoff, report local changes and unpublished dependency commits.
 - Use simple English. Do not hard-wrap prose or use em dashes.
-- Commit completed requested changes locally. Never push. Run installation, tests, builds and deployment only when requested.
+- Commit completed requested changes locally. Run installation, builds and deployment only when requested.
+- The user permits automatic publication of this repository (2026-12-30). After you commit a completed change on dev, run bun tools/repo-sync.ts publish without another question. From an application, use the path of its copy, for example bun vendor/shared/tools/repo-sync.ts publish. The command fetches, merges origin/dev, pushes and tries again when another project was first. Do not rebase commits: an application can already pin them. Never force push.
+- Before publication, run the focused tests of the changed module when it has them. A documentation change needs no tests. Commit a new look or new behavior only after the user approves it. Publish bug fixes at once. The command sends all commits on dev, so keep unfinished work uncommitted. Only one task at a time commits and publishes from one copy.
+- When publish reports a conflict, agree on the result with the project that made the other change. Ask the user only when the choice changes the look or the behavior. Set an application pin only to a commit that is already on origin/dev. This permission does not include the application repositories.
 
 ## Child DOX Index
 

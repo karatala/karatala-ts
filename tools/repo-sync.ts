@@ -173,9 +173,49 @@ export async function synchronize(mode: Mode, projects: Project[], options: Opti
   return failed ? 1 : 0;
 }
 
+// Sends the commits of one library checkout to origin/dev. It merges in the Git object store, so files that another task is editing do not change.
+export async function publish(path: string, log: (message: string) => void = console.log): Promise<number> {
+  const branch = await readGit(path, ["branch", "--show-current"]);
+  if (branch !== "dev") { log(`Cannot publish "${path}" from "${branch || "a detached commit"}". Only the dev branch is published. Example: git switch dev.`); return 1; }
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const fetched = await git(path, ["fetch", "--no-recurse-submodules", "origin", "dev"]);
+    if (fetched.code) { log(`Cannot fetch "${path}". Check the network and the GitHub sign-in, then run publish again.\n${fetched.error}`); return 1; }
+    const local = await readGit(path, ["rev-parse", "HEAD"]);
+    const remote = await readGit(path, ["rev-parse", "refs/remotes/origin/dev"]);
+    let commit = local;
+    if (await ancestor(path, local, remote)) commit = remote;
+    else if (!await ancestor(path, remote, local)) {
+      const merged = await git(path, ["merge-tree", "--write-tree", "--name-only", "--no-messages", local, remote]);
+      if (merged.code === 1) { log(`Nothing was sent. The local commits and origin/dev change the same lines in: ${merged.text.split("\n").slice(1).join(", ")}. Agree on the result with the project that made the other change, merge origin/dev, then run publish again.`); return 1; }
+      if (merged.code) throw new Error(`Cannot merge origin/dev in "${path}". Use Git 2.40 or newer.\n${merged.error}`);
+      commit = await readGit(path, ["commit-tree", merged.text, "-p", local, "-p", remote, "-m", "Merge remote-tracking branch 'origin/dev' into dev"]);
+    }
+    if (commit !== remote) {
+      const pushed = await git(path, ["push", "origin", `${commit}:refs/heads/dev`]);
+      if (pushed.code) {
+        if (/\[(?:remote )?rejected\].*(?:fetch first|non-fast-forward|cannot lock ref)/.test(pushed.error)) continue;
+        log(`Cannot push "${path}". Correct the problem below, then run publish again.\n${pushed.error}`);
+        return 1;
+      }
+      log(`Published ${commit.slice(0, 8)} to origin/dev.`);
+    } else log("No local commits to publish.");
+    if (commit !== local && (await git(path, ["merge", "--ff-only", commit])).code) log(`The files in "${path}" stay at ${local.slice(0, 8)}, because uncommitted files overlap the new commits. Commit those files, then run publish again.`);
+    return 0;
+  }
+  log(`Nothing was sent. Other projects published to origin/dev during all 5 attempts. Run publish again.`);
+  return 1;
+}
+
 export async function main(args: string[]): Promise<number> {
+  if (args[0] === "publish") {
+    if (args.length > 1) throw new Error(`Invalid option "${args[1]}". Publish has no options. Example: bun vendor/shared/tools/repo-sync.ts publish`);
+    const path = await readGit(import.meta.dir, ["rev-parse", "--show-toplevel"]);
+    const origin = (await git(path, ["config", "--get", "remote.origin.url"])).text;
+    if (karatalaRepository(origin) !== "karatala-ts") throw new Error(`Publish sends only karatala-ts, but the origin of "${path}" is "${origin}". Run it from a karatala-ts checkout. Example: bun vendor/shared/tools/repo-sync.ts publish`);
+    return publish(path);
+  }
   const mode = args[0] as Mode;
-  if (!["check", "start", "handoff", "update-deps"].includes(mode)) throw new Error("Choose check, start, handoff or update-deps. Example: bun tools/repo-sync.ts check --root .");
+  if (!["check", "start", "handoff", "update-deps"].includes(mode)) throw new Error("Choose check, start, handoff, update-deps or publish. Example: bun tools/repo-sync.ts check --root .");
   let config = join(homedir(), ".config", "karatala", "repositories.json");
   let root: string | undefined;
   let name: string | undefined;

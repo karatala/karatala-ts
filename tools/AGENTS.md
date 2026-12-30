@@ -6,7 +6,7 @@
 
 ## Ownership
 
-- repo-sync.ts owns the cross-platform Git check, start, handoff and dependency-update commands. docs/REPOSITORY_SYNC.md owns setup, credentials and operating limits. Consumers own their portable VS Code workspaces and task paths.
+- repo-sync.ts owns the cross-platform Git check, start, handoff, dependency-update and publish commands. docs/REPOSITORY_SYNC.md owns setup, credentials and operating limits. Consumers own their portable VS Code workspaces and task paths.
 
 - android/android-java.ts selects a JDK for the Android build (JDK 21, or 22 to 24). It is the same file as scripts/android-java.ts in Rachana and Shravanam. android/android-deploy.ts owns the debug deployment steps that both applications share: find ADB, select Java, pin the Gradle daemon, run the application build, install with adb install -r on all ready devices and explain a signing mismatch. It does not build when android/source-fingerprint.ts gives the same result as at the last build: it installs the last APK again. The record is beside the APK. Files that Git ignores, such as node_modules, do not count; --rebuild builds again. The application passes its folder, its two names and its build step; it owns application IDs, signing, the build commands and the package script.
 
@@ -24,6 +24,7 @@
 - Fetch serially with the normal Git credential helper. Never read or store credentials. Do not change global Git configuration or trust settings.
 - Start fast-forwards clean application branches and advances clean dependency branches only to the application's recorded commit. Dependency updates are explicit and use the configured submodule branch. Never stash, reset, rebase, switch branches, commit or force push.
 - Handoff publishes active tracked dependency branches before application branches. Preflight divergence across all copies before any push. Check submodule publication and retain Git's recursive push check. Report dirty files and changed pins as an incomplete handoff, even when committed work was published. Other local branches are not automatically published.
+- Publish sends the dev branch of the karatala-ts checkout that contains the tool, and no other repository. It merges origin/dev in the Git object store, so uncommitted files of another task do not change. Keep local commit IDs, use an ordinary push, try again after a rejected push and send nothing on a conflict. It does not use the registry or its lock.
 - Keep action errors actionable and retain raw Git details only as terminal diagnostics. Serialize button runs with a private registry lock. A preview does not push or change checkout files.
 
 - The Android tools change only the environment of their child processes. They never uninstall an application or clear its data. They install on all ready devices, or only on ANDROID_SERIAL; a failure on one device does not stop the others.
@@ -36,7 +37,7 @@
 - tests/line-limits.test.ts writes sample files under the ignored tmp directory and removes them. bun test tools/tests/line-limits.test.ts passed 5 checks on Windows.
 - tests/app-icons.test.ts draws sample SVG files under the ignored tmp directory and removes them. It needs sharp from the application that contains this checkout. It passed 6 checks on Linux. The Android resources are not checked on a device.
 - tests/repo-sync.test.ts uses local disposable Git repositories and no GitHub credentials. Keep generated fixtures under the ignored tmp directory. Run these checks only when authorized.
-- bun run test:repo-sync passed 10 checks with 31 assertions on Windows. The active-branch publication check rejects a branch tracking a differently named remote branch. A real read-only Check covered the three registered applications and their six karatala dependency checkouts. macOS and actual user-started GitHub publication remain separate acceptance checks.
+- bun run test:repo-sync passed 14 checks with 44 assertions on Windows. The active-branch publication check rejects a branch tracking a differently named remote branch. A real read-only Check covered the three registered applications and their six karatala dependency checkouts. macOS and actual user-started GitHub publication remain separate acceptance checks.
 
 ## Child DOX Index
 
