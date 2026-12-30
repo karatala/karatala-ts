@@ -11,6 +11,7 @@
 - `src/pointer-drag.ts` follows one pressed pointer for toolbar editing: the movement threshold, Escape and other cancels, and the click after a drag. The application finds the drop target and draws the dragged copy.
 - `src/context-menu.ts` stops the browser or WebView page menu outside editable text and returns its disposer. Applications show their own menus from their own contextmenu handlers.
 - `src/text-edit.ts` owns the TextEditMenu logic: `textEditTarget` keeps the field and its selection when the menu opens, `textEditActions` tells which of Cut, Copy, Paste and Select all are available (never Cut or Copy in password fields, no change in read-only fields), `runTextEdit` runs one action through the asynchronous clipboard and inserts text with `insertText` so the field keeps its undo history. `@karatala/ui/UiTextEditMenu.svelte` shows these actions. Tests: `../../tests/dom-input/text-edit.test.ts`.
+- A number field has no readable selection, so Copy takes its whole value and Cut is not available. An answer of the clipboard that comes after the focus moved to another field is not inserted.
 - `../../tests/dom-input/hover-input.test.ts` preserves the existing Rachana DOM checks. `README.md` records provenance and limitations.
 
 ## Local Contracts

@@ -24,7 +24,8 @@ export function textEditTarget(target: EventTarget | null): TextEditTarget | nul
 }
 
 function selectedText(target: TextEditTarget): string {
-  if (isTextField(target.element)) return target.start === null || target.end === null ? "" : target.element.value.slice(target.start, target.end);
+  // A number field does not tell its selection, so Copy takes the whole value.
+  if (isTextField(target.element)) return target.start === null || target.end === null ? target.element.value : target.element.value.slice(target.start, target.end);
   return target.range?.toString() ?? "";
 }
 
@@ -34,7 +35,8 @@ export function textEditActions(target: TextEditTarget): Record<TextEditAction, 
   const writable = isTextField(element) ? !element.readOnly && !element.disabled : element.isContentEditable;
   const secret = element instanceof HTMLInputElement && element.type === "password";
   const selected = selectedText(target).length > 0;
-  return { cut: writable && selected && !secret, copy: selected && !secret, paste: writable, "select-all": true };
+  const known = !isTextField(element) || target.start !== null;
+  return { cut: writable && selected && known && !secret, copy: selected && !secret, paste: writable, "select-all": true };
 }
 
 function restore(target: TextEditTarget): void {
@@ -49,6 +51,8 @@ function restore(target: TextEditTarget): void {
 /** Inserts text as typing does, so the field keeps its undo history and input events. */
 function insert(target: TextEditTarget, text: string): void {
   const ownerDocument = target.element.ownerDocument;
+  // The clipboard can answer late. Text must not go to another field that the person selected in the meantime.
+  if (ownerDocument.activeElement !== target.element) return;
   if (ownerDocument.execCommand?.("insertText", false, text)) return;
   if (isTextField(target.element)) {
     target.element.setRangeText(text, target.element.selectionStart ?? 0, target.element.selectionEnd ?? 0, "end");

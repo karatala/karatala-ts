@@ -1,4 +1,5 @@
 import "./popup-drag.css";
+import { keepInside, pageZoom, visibleEdges } from "../popup-position.ts";
 
 export function dragPopup(handle: HTMLElement, enabled: boolean) {
   const panel = handle.closest<HTMLElement>(".ui-mini-popup")!;
@@ -9,17 +10,13 @@ export function dragPopup(handle: HTMLElement, enabled: boolean) {
   let offsetTop = 0;
   let gesture: { pointerId: number; clientX: number; clientY: number } | undefined;
   let frame = 0;
-  const scale = () => Number.parseFloat(window.getComputedStyle(document.documentElement).zoom) || 1;
+  const scale = () => pageZoom(document);
   function constrain() {
     panel.style.translate = `${offsetLeft}px ${offsetTop}px`;
-    const viewport = window.visualViewport;
     const bounds = panel.getBoundingClientRect();
-    const left = (viewport?.offsetLeft ?? 0) + 12;
-    const top = (viewport?.offsetTop ?? 0) + 12;
-    const right = left + (viewport?.width ?? window.innerWidth) - 24;
-    const bottom = top + (viewport?.height ?? window.innerHeight) - 24;
-    offsetLeft += (Math.max(left, Math.min(bounds.left, right - bounds.width)) - bounds.left) / scale();
-    offsetTop += (Math.max(top, Math.min(bounds.top, bottom - bounds.height)) - bounds.top) / scale();
+    const position = keepInside(bounds, bounds, visibleEdges(12, window));
+    offsetLeft += (position.left - bounds.left) / scale();
+    offsetTop += (position.top - bounds.top) / scale();
     panel.style.translate = `${offsetLeft}px ${offsetTop}px`;
   }
   function move(horizontal: number, vertical: number) {

@@ -60,6 +60,7 @@
     "./overlay-focus.ts": "./src/overlay-focus.ts",
     "./path-label.ts": "./src/path-label.ts",
     "./UiPathLabel.svelte": "./src/UiPathLabel.svelte",
+    "./popup-position.ts": "./src/popup-position.ts",
     "./portal.ts": "./src/portal.ts",
     "./row-sweep.ts": "./src/row-sweep.ts",
     "./UiRowSweepHandle.svelte": "./src/UiRowSweepHandle.svelte",

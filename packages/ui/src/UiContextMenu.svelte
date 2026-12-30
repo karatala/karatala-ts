@@ -6,6 +6,7 @@
   import Portal from "./internal/Portal.svelte";
   import UiButton from "./UiButton.svelte";
   import { popupContains } from "./portal.ts";
+  import { keepInside, pageZoom, placeBeside, placeSubmenu as submenuPosition, visibleEdges } from "./popup-position.ts";
   import "./context-menu.css";
   import { contextSubmenu, type ContextSubmenuHost, type SubmenuItem } from "./context-submenu.ts";
 
@@ -46,18 +47,9 @@
     const anchor = submenu.anchor.getBoundingClientRect();
     const parent = document.getElementById(menuId)?.parentElement?.getBoundingClientRect();
     if (!parent || !submenu.anchor.isConnected || anchor.bottom <= parent.top || anchor.top >= parent.bottom) { closeSubmenu(); return; }
-    const bounds = submenuElement.getBoundingClientRect();
-    const zoom = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-    const viewport = window.visualViewport;
-    const minLeft = (viewport?.offsetLeft ?? 0) + 4;
-    const minTop = (viewport?.offsetTop ?? 0) + 4;
-    const maxRight = minLeft + (viewport?.width ?? innerWidth) - 8;
-    const maxBottom = minTop + (viewport?.height ?? innerHeight) - 8;
-    const fitsRight = parent.right - 1 + bounds.width <= maxRight;
-    const fitsLeft = parent.left + 1 - bounds.width >= minLeft;
-    const openRight = fitsRight || !fitsLeft && maxRight - parent.right >= parent.left - minLeft;
-    const desired = openRight ? parent.right - 1 : parent.left + 1 - bounds.width;
-    submenuPlacement = { left: Math.max(minLeft, Math.min(desired, maxRight - bounds.width)) / zoom, top: Math.max(minTop, Math.min(anchor.top - 4, maxBottom - bounds.height)) / zoom, overlaps: !fitsLeft && !fitsRight };
+    const zoom = pageZoom();
+    const position = submenuPosition(parent, anchor, submenuElement.getBoundingClientRect(), visibleEdges(4));
+    submenuPlacement = { left: position.left / zoom, top: position.top / zoom, overlaps: position.overlaps };
   }
 
   function closeSubmenu(returnFocus = false): void {
@@ -102,18 +94,11 @@
   function place(): void {
     const bounds = document.getElementById(menuId)?.parentElement?.getBoundingClientRect();
     if (!bounds) return;
-    const origin = anchor?.getBoundingClientRect();
-    const zoom = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-    const viewport = window.visualViewport;
-    const minLeft = (viewport?.offsetLeft ?? 0) + 4;
-    const minTop = (viewport?.offsetTop ?? 0) + 4;
-    const maxRight = minLeft + (viewport?.width ?? innerWidth) - 8;
-    const maxBottom = minTop + (viewport?.height ?? innerHeight) - 8;
-    const below = origin ? origin.bottom + 3 : top;
-    const menuLeft = origin ? align === "end" ? origin.right - bounds.width : origin.left : left;
-    const menuTop = origin && below + bounds.height > maxBottom && origin.top - 3 - bounds.height >= minTop ? origin.top - 3 - bounds.height : below;
-    placedLeft = Math.max(minLeft, Math.min(menuLeft, maxRight - bounds.width)) / zoom;
-    placedTop = Math.max(minTop, Math.min(menuTop, maxBottom - bounds.height)) / zoom;
+    const zoom = pageZoom();
+    const edges = visibleEdges(4);
+    const position = anchor ? placeBeside(anchor.getBoundingClientRect(), bounds, edges, { align, gap: 3 }) : keepInside({ left, top }, bounds, edges);
+    placedLeft = position.left / zoom;
+    placedTop = position.top / zoom;
   }
   function pointerIn(event: PointerEvent, surface: HTMLElement | null | undefined): boolean {
     if (!surface) return false;

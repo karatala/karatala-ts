@@ -7,6 +7,7 @@
   import { registerOverlay } from "./overlay-focus.ts";
   import { popupMotion } from "./internal/popup-motion.ts";
   import { popupContains } from "./portal.ts";
+  import { pageZoom, placeBeside, visibleEdges } from "./popup-position.ts";
   import "./select-presentation.css";
 
   let { label, value, options, disabled = false, placeholder = "", toolbar = false, portalTarget = "body", size, onChange }: {
@@ -137,29 +138,22 @@
     const window = document.defaultView ?? globalThis.window;
     const place = () => {
       if (!button.isConnected) { close(); return; }
-      const scale = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-      const viewport = window.visualViewport;
+      const scale = pageZoom(document);
+      const visible = visibleEdges(6, window);
       const boundary = button.closest<HTMLElement>('[role="dialog"]')?.getBoundingClientRect();
-      const leftEdge = Math.max(viewport?.offsetLeft ?? 0, boundary?.left ?? 0) + 6;
-      let topEdge = Math.max(viewport?.offsetTop ?? 0, boundary?.top ?? 0) + 6;
-      const rightEdge = Math.min((viewport?.offsetLeft ?? 0) + (viewport?.width ?? window.innerWidth), boundary?.right ?? Infinity) - 6;
-      let bottomEdge = Math.min((viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight), boundary?.bottom ?? Infinity) - 6;
+      const edges = boundary ? { left: Math.max(visible.left, boundary.left + 6), top: Math.max(visible.top, boundary.top + 6), right: Math.min(visible.right, boundary.right - 6), bottom: Math.min(visible.bottom, boundary.bottom - 6) } : visible;
       const bounds = button.getBoundingClientRect();
       const gap = 3 * scale;
       // The list stays inside its window. A window without enough room for the list does not limit it.
-      if (Math.max(bottomEdge - bounds.bottom, bounds.top - topEdge) - gap < Math.min(options.length * 26 + 6, 320) * scale) {
-        topEdge = (viewport?.offsetTop ?? 0) + 6;
-        bottomEdge = (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight) - 6;
+      if (Math.max(edges.bottom - bounds.bottom, bounds.top - edges.top) - gap < Math.min(options.length * 26 + 6, 320) * scale) {
+        edges.top = visible.top;
+        edges.bottom = visible.bottom;
       }
-      const below = Math.max(0, bottomEdge - bounds.bottom - gap);
-      const above = Math.max(0, bounds.top - gap - topEdge);
-      surface.style.setProperty("--ui-dropdown-anchor-width", `${Math.min(bounds.width, Math.max(0, rightEdge - leftEdge)) / scale}px`);
-      surface.style.setProperty("--ui-dropdown-available-width", `${Math.max(0, rightEdge - leftEdge) / scale}px`);
-      surface.style.setProperty("--ui-dropdown-available-height", `${Math.max(below, above) / scale}px`);
-      const menu = surface.getBoundingClientRect();
-      const openAbove = menu.height > below && above > below;
-      const left = Math.max(leftEdge, Math.min(bounds.left, rightEdge - menu.width));
-      const top = Math.max(topEdge, Math.min(openAbove ? bounds.top - gap - menu.height : bounds.bottom + gap, bottomEdge - menu.height));
+      const availableWidth = Math.max(0, edges.right - edges.left);
+      surface.style.setProperty("--ui-dropdown-anchor-width", `${Math.min(bounds.width, availableWidth) / scale}px`);
+      surface.style.setProperty("--ui-dropdown-available-width", `${availableWidth / scale}px`);
+      surface.style.setProperty("--ui-dropdown-available-height", `${Math.max(0, edges.bottom - bounds.bottom - gap, bounds.top - gap - edges.top) / scale}px`);
+      const { left, top } = placeBeside(bounds, surface.getBoundingClientRect(), edges, { gap });
       surface.style.left = `${left / scale}px`;
       surface.style.top = `${top / scale}px`;
       // A page can move the zero point of fixed elements, for example with scrollbar-gutter on both sides.

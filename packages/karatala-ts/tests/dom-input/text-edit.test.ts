@@ -53,6 +53,23 @@ test("copy, cut, paste and select all", async () => {
   expect([input.selectionStart, input.selectionEnd]).toEqual([0, 11]);
 });
 
+test("a number field copies its whole value and is never cut", async () => {
+  const board = clipboard();
+  const input = field();
+  input.value = "42";
+  const target = { element: input, start: null, end: null, range: null };
+  expect(textEditActions(target)).toEqual({ cut: false, copy: true, paste: true, "select-all": true });
+  await runTextEdit(target, "copy", board.api);
+  expect(board.state.text).toBe("42");
+});
+
+test("a late clipboard answer does not reach another field", async () => {
+  const first = field();
+  const second = field("text", "other");
+  await runTextEdit(textEditTarget(first)!, "paste", { readText: async () => { second.focus(); return "late"; }, writeText: async () => undefined });
+  expect([first.value, second.value]).toEqual(["hello world", "other"]);
+});
+
 test("a refused clipboard gives a message for the person", async () => {
   const input = field();
   const refused = { readText: async () => { throw new Error("NotAllowedError"); }, writeText: async () => { throw new Error("NotAllowedError"); } };

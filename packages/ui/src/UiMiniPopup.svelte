@@ -7,6 +7,7 @@
   import { onMount, tick, type Snippet } from "svelte";
   import Portal from "./internal/Portal.svelte";
   import { popupContains } from "./portal.ts";
+  import { pageZoom, placeBeside, visibleEdges } from "./popup-position.ts";
   import Popover from "./internal/Popover.svelte";
   import ButtonBody from "./UiButton.svelte";
   import UiWindowIcon from "./UiWindowIcon.svelte";
@@ -81,29 +82,14 @@
     const root = document.getElementById(popupId)!;
     const place = () => {
       if (!trigger?.isConnected) { close("outside"); return; }
-      const scale = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-      const viewport = window.visualViewport;
-      const leftEdge = (viewport?.offsetLeft ?? 0) + viewportPadding;
-      const topEdge = (viewport?.offsetTop ?? 0) + viewportPadding;
-      const rightEdge = leftEdge + (viewport?.width ?? innerWidth) - viewportPadding * 2;
-      const bottomEdge = topEdge + (viewport?.height ?? innerHeight) - viewportPadding * 2;
-      root.style.maxWidth = `${Math.max(0, rightEdge - leftEdge) / scale}px`;
-      root.style.maxHeight = `${Math.max(0, bottomEdge - topEdge) / scale}px`;
+      const scale = pageZoom();
+      const edges = visibleEdges(viewportPadding);
+      root.style.maxWidth = `${Math.max(0, edges.right - edges.left) / scale}px`;
+      root.style.maxHeight = `${Math.max(0, edges.bottom - edges.top) / scale}px`;
       const anchor = anchorPoint ? { left: anchorPoint.x, right: anchorPoint.x, top: anchorPoint.y, bottom: anchorPoint.y } : trigger.getBoundingClientRect();
-      const bounds = root.getBoundingClientRect();
-      const gap = sideOffset * scale;
-      const vertical = side === "top" || side === "bottom";
-      // The popup goes to the other side only when its own side has too little room and the other side has more.
-      const preferredSpace = side === "top" ? anchor.top - topEdge : side === "bottom" ? bottomEdge - anchor.bottom : side === "left" ? anchor.left - leftEdge : rightEdge - anchor.right;
-      const oppositeSpace = side === "top" ? bottomEdge - anchor.bottom : side === "bottom" ? anchor.top - topEdge : side === "left" ? rightEdge - anchor.right : anchor.left - leftEdge;
-      const flip = preferredSpace < (vertical ? bounds.height : bounds.width) + gap && oppositeSpace > preferredSpace;
-      const before = (side === "top" || side === "left") !== flip;
-      const crossLeft = align === "start" ? anchor.left : align === "end" ? anchor.right - bounds.width : (anchor.left + anchor.right - bounds.width) / 2;
-      const crossTop = align === "start" ? anchor.top : align === "end" ? anchor.bottom - bounds.height : (anchor.top + anchor.bottom - bounds.height) / 2;
-      const desiredLeft = vertical ? crossLeft : before ? anchor.left - bounds.width - gap : anchor.right + gap;
-      const desiredTop = vertical ? before ? anchor.top - bounds.height - gap : anchor.bottom + gap : crossTop;
-      left = Math.max(leftEdge, Math.min(desiredLeft, rightEdge - bounds.width)) / scale;
-      top = Math.max(topEdge, Math.min(desiredTop, bottomEdge - bounds.height)) / scale;
+      const position = placeBeside(anchor, root.getBoundingClientRect(), edges, { side, align, gap: sideOffset * scale });
+      left = position.left / scale;
+      top = position.top / scale;
       placed = true;
     };
     const observer = new ResizeObserver(place);

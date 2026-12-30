@@ -3,6 +3,7 @@
   import Popover from "./internal/Popover.svelte";
   import UiButton from "./UiButton.svelte";
   import UiMessageBar from "./UiMessageBar.svelte";
+  import { keepInside, pageZoom, visibleEdges } from "./popup-position.ts";
   import "./confirm-popover.css";
   let { label, message, confirmLabel, cancelLabel, left, top, trigger, pending, error, onConfirm, onClose, onFocusReturn }: { label: string; message: string; confirmLabel: string; cancelLabel: string; left: number; top: number; trigger: HTMLElement | null; pending: boolean; error: string; onConfirm(): void; onClose(): void; onFocusReturn(): void } = $props();
   const contentId = $props.id();
@@ -12,8 +13,10 @@
   function place(): void {
     const bounds = document.getElementById(contentId)?.parentElement?.getBoundingClientRect();
     if (!bounds) return;
-    placedLeft = Math.max(4, Math.min(left, innerWidth - bounds.width - 4));
-    placedTop = Math.max(4, Math.min(top, innerHeight - bounds.height - 4));
+    const zoom = pageZoom();
+    const position = keepInside({ left, top }, bounds, visibleEdges(4));
+    placedLeft = position.left / zoom;
+    placedTop = position.top / zoom;
   }
   onMount(() => {
     const root = document.getElementById(contentId)!;

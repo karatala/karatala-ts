@@ -17,6 +17,7 @@
   import { shortcutSignature, type ShortcutBindings, type ShortcutCommandId, type KeyboardShortcut } from "./shortcut-codec.ts";
   import Popover from "./internal/Popover.svelte";
   import Portal from "./internal/Portal.svelte";
+  import { pageZoom, placeBeside, visibleEdges } from "./popup-position.ts";
   import UiHotkeyEditor from "./UiHotkeyEditor.svelte";
   import UiNotification from "./UiNotification.svelte";
   import { DEFAULT_TOOLTIP_DELAY } from "./tooltip-delay.ts";
@@ -141,50 +142,27 @@
   }
   function place(): void {
     if (!popup || !target?.isConnected) return;
-    const scale = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-    const viewport = window.visualViewport;
-    const leftEdge = (viewport?.offsetLeft ?? 0) + 8;
-    const topEdge = (viewport?.offsetTop ?? 0) + 8;
-    const rightEdge = leftEdge + (viewport?.width ?? window.innerWidth) - 16;
-    const bottomEdge = topEdge + (viewport?.height ?? window.innerHeight) - 16;
+    const scale = pageZoom();
+    const edges = visibleEdges(8);
     popup.style.boxSizing = "border-box";
     popup.style.width = "max-content";
-    popup.style.maxWidth = `${Math.min(command || shortcutId || sections.length ? 420 : content ? 380 : 280, (rightEdge - leftEdge) / scale)}px`;
-    const anchor = target.getBoundingClientRect();
-    let preferredLeft = anchor.left;
-    let preferredTop: number;
-    let bounds: DOMRect;
-    if (holdPoint) {
-      // A touch hold keeps the hint clear of the finger: above the press, or below it when there is more room there.
-      const aboveEdge = Math.min(anchor.top - 12, holdPoint.y - 56);
-      const belowEdge = Math.max(anchor.bottom + 12, holdPoint.y + 64);
-      const aboveSpace = Math.max(0, aboveEdge - topEdge);
-      const belowSpace = Math.max(0, bottomEdge - belowEdge);
-      popup.style.maxHeight = `${Math.max(aboveSpace, belowSpace) / scale}px`;
-      bounds = popup.getBoundingClientRect();
-      const useAbove = aboveSpace >= bounds.height || aboveSpace >= belowSpace;
-      popup.style.maxHeight = `${(useAbove ? aboveSpace : belowSpace) / scale}px`;
-      bounds = popup.getBoundingClientRect();
-      preferredTop = useAbove ? aboveEdge - bounds.height : belowEdge;
-      preferredLeft = holdPoint.x - bounds.width / 2;
-    }
-    else {
-      const gap = touchGap || 6;
-      const above = Math.max(0, anchor.top - gap - topEdge);
-      const below = Math.max(0, bottomEdge - anchor.bottom - gap);
-      popup.style.maxHeight = `${(touchGap || sections.length ? Math.max(above, below) : bottomEdge - topEdge) / scale}px`;
-      // A touch button hint waits until there is room outside the pressed control.
-      popup.style.visibility = touchGap && Math.max(above, below) < 24 ? "hidden" : "";
-      bounds = popup.getBoundingClientRect();
-      if (touchGap) preferredLeft = anchor.left + (anchor.width - bounds.width) / 2;
-      const placeAbove = touchGap ? above >= bounds.height || above >= below : sections.length ? bounds.height > below && above >= below : anchor.bottom + gap + bounds.height > bottomEdge;
-      preferredTop = placeAbove ? anchor.top - bounds.height - gap : anchor.bottom + gap;
-    }
+    popup.style.maxWidth = `${Math.min(command || shortcutId || sections.length ? 420 : content ? 380 : 280, (edges.right - edges.left) / scale)}px`;
+    const box = target.getBoundingClientRect();
+    // A touch hold keeps the hint clear of the finger: above the press, or below it when there is more room there.
+    const anchor = holdPoint ? { left: holdPoint.x, right: holdPoint.x, top: Math.min(box.top - 12, holdPoint.y - 56), bottom: Math.max(box.bottom + 12, holdPoint.y + 64) } : box;
+    const gap = holdPoint ? 0 : touchGap || 6;
+    const room = Math.max(0, anchor.top - gap - edges.top, edges.bottom - anchor.bottom - gap);
+    const clear = Boolean(holdPoint || touchGap);
+    popup.style.maxHeight = `${(clear || sections.length ? room : edges.bottom - edges.top) / scale}px`;
+    // A touch button hint waits until there is room outside the pressed control.
+    if (!holdPoint) popup.style.visibility = touchGap && room < 24 ? "hidden" : "";
+    const bounds = popup.getBoundingClientRect();
+    const position = placeBeside(anchor, bounds, edges, clear ? { side: "top", align: "center", gap } : { gap });
     // The fixed containing block can be offset under root zoom, so positions are relative to the measured origin.
     const originLeft = bounds.left - left * scale;
     const originTop = bounds.top - top * scale;
-    left = (Math.max(leftEdge, Math.min(preferredLeft, rightEdge - bounds.width)) - originLeft) / scale;
-    top = (Math.max(topEdge, Math.min(preferredTop, bottomEdge - bounds.height)) - originTop) / scale;
+    left = (position.left - originLeft) / scale;
+    top = (position.top - originTop) / scale;
   }
   function expandedPopup(element: Element): boolean {
     return !!element.closest('[aria-expanded="true"][aria-haspopup]:not([aria-haspopup="false"]), [role="combobox"][aria-expanded="true"]');
