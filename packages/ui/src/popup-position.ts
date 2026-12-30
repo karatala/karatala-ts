@@ -10,12 +10,24 @@ export function pageZoom(ownerDocument: Document = document): number {
   return Number.parseFloat((ownerDocument.defaultView ?? window).getComputedStyle(ownerDocument.documentElement).zoom) || 1;
 }
 
-/** The visible part of the window (without the screen keyboard and the parts hidden by a pinch zoom), less a free margin. */
+/** The height in viewport pixels under the status bar of a phone, which the application gives in --ui-safe-top. A hidden probe measures it, because the value can be a calc() of env(). */
+export function safeTop(ownerDocument: Document | undefined): number {
+  const view = ownerDocument?.defaultView;
+  if (!ownerDocument?.body || !view?.getComputedStyle(ownerDocument.documentElement).getPropertyValue("--ui-safe-top")) return 0;
+  const probe = ownerDocument.createElement("div");
+  probe.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;width:0;height:var(--ui-safe-top, 0px)";
+  ownerDocument.body.append(probe);
+  const height = probe.getBoundingClientRect().height;
+  probe.remove();
+  return height;
+}
+
+/** The visible part of the window (without the status bar, the screen keyboard and the parts hidden by a pinch zoom), less a free margin. */
 export function visibleEdges(margin: number, ownerWindow: Window = window): PopupEdges {
   const viewport = ownerWindow.visualViewport;
   const left = (viewport?.offsetLeft ?? 0) + margin;
-  const top = (viewport?.offsetTop ?? 0) + margin;
-  return { left, top, right: left + (viewport?.width ?? ownerWindow.innerWidth) - margin * 2, bottom: top + (viewport?.height ?? ownerWindow.innerHeight) - margin * 2 };
+  const start = viewport?.offsetTop ?? 0;
+  return { left, top: Math.max(start, safeTop(ownerWindow.document)) + margin, right: left + (viewport?.width ?? ownerWindow.innerWidth) - margin * 2, bottom: start + (viewport?.height ?? ownerWindow.innerHeight) - margin };
 }
 
 /** Moves a popup inside the edges. A popup larger than the space keeps its left and top edges visible. */

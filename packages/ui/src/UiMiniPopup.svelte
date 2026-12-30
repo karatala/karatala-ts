@@ -94,14 +94,7 @@
       // A popup with a text field on a narrow screen of an application that asks for it: at the top, in the full width, as high as its content and not higher than the room above the keyboard; it scrolls inside.
       const visibleWidth = Math.max(0, edges.right - edges.left) / scale;
       if (document.documentElement.hasAttribute("data-ui-field-popups-top") && visibleWidth + viewportPadding * 2 / scale < narrowWidth && root.querySelector(fieldSelector)) {
-        // The application gives the safe area in --ui-safe-top; a hidden probe measures it, because the value can be a calc() of env().
-        const probe = document.createElement("div");
-        probe.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;width:0;height:var(--ui-safe-top, 0px)";
-        document.body.append(probe);
-        const safeTop = probe.getBoundingClientRect().height / scale;
-        probe.remove();
-        topWidth = visibleWidth; left = edges.left / scale; top = edges.top / scale + safeTop;
-        root.style.maxHeight = `${Math.max(0, (edges.bottom - edges.top) / scale - safeTop)}px`;
+        topWidth = visibleWidth; left = edges.left / scale; top = edges.top / scale;
         placed = true;
         return;
       }

@@ -5,6 +5,7 @@
   import { alignPrecisionOverlay, closestPrecisionMark, insidePrecisionCancel, placePrecisionOverlay, positionAtPointer, positionAtRangePress, precisePositionAtPointer, precisionHoldDelay, precisionMarkPositions, precisionMoveThreshold, precisionWindow, rangePointerTrack, snapPosition, timeRulerTicks, type PositionPrecision, type PositionWindow } from "./position-precision";
   import { portal } from "./portal";
   import UiButton from "@karatala/ui/UiButton.svelte";
+  import { visibleEdges } from "@karatala/ui/popup-position.ts";
   import UiIcon from "./UiIcon.svelte";
   import { useLanguage } from "./host";
 
@@ -93,11 +94,9 @@
   function inRegion(event: PointerEvent, element: HTMLElement | null) { return !!element && insidePrecisionCancel(event.clientX, event.clientY, element.getBoundingClientRect()); }
   function placePreview() {
     if (!input || !previewPanel || !precision || draft === null) return;
-    const root = input.ownerDocument.documentElement, viewport = window.visualViewport;
+    const root = input.ownerDocument.documentElement, edges = visibleEdges(8);
     const zoom = Number.parseFloat(getComputedStyle(root).zoom) || 1, rootBounds = root.getBoundingClientRect();
-    const viewportLeft = viewport?.offsetLeft ?? 0, viewportTop = viewport?.offsetTop ?? 0;
-    const viewportRight = viewportLeft + (viewport?.width ?? window.innerWidth);
-    const limits = { left: Math.max(viewportLeft, rootBounds.left) + 8, right: Math.min(viewportRight, rootBounds.right > rootBounds.left ? rootBounds.right : viewportRight) - 8, top: viewportTop + 8, bottom: viewportTop + (viewport?.height ?? window.innerHeight) - 8 };
+    const limits = { ...edges, left: Math.max(edges.left, rootBounds.left + 8), right: rootBounds.right > rootBounds.left ? Math.min(edges.right, rootBounds.right - 8) : edges.right };
     const anchor = input.getBoundingClientRect(), maxWidth = Math.max(0, limits.right - limits.left);
     previewPanel.style.maxWidth = `${maxWidth / zoom}px`;
     previewPanel.style.maxHeight = `${Math.max(0, limits.bottom - limits.top) / zoom}px`;

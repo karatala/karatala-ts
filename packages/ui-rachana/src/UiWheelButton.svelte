@@ -1,6 +1,7 @@
 <script lang="ts">
   import { flushSync, onDestroy, onMount } from "svelte";
   import UiButton from "@karatala/ui/UiButton.svelte";
+  import { visibleEdges } from "@karatala/ui/popup-position.ts";
   import { portal as mountPortal } from "./portal";
   import UiIcon from "./UiIcon.svelte";
   import { chooseComboMenuLayout, measureComboMenuItems } from "./combo-menu-layout";
@@ -118,15 +119,11 @@
     tooltipDetail = container.closest("[data-ui-tooltip-detail]")?.getAttribute("data-ui-tooltip-detail") ?? undefined;
     shortcut = container.closest("[data-ui-shortcut]")?.getAttribute("data-ui-shortcut") ?? undefined;
     flushSync(() => { gridMenu = grid; open = true; selected = value; });
-    const viewport = window.visualViewport;
     const scale = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-    const leftEdge = (viewport?.offsetLeft ?? 0) + 8;
-    const topEdge = (viewport?.offsetTop ?? 0) + 8;
-    const viewportWidth = viewport?.width ?? window.innerWidth;
-    const viewportHeight = viewport?.height ?? window.innerHeight;
+    const { left: leftEdge, top: topEdge, right: rightEdge, bottom: bottomEdge } = visibleEdges(8);
     const triggerBounds = container.getBoundingClientRect();
-    const availableWidth = Math.max(0, viewportWidth - 16) / scale;
-    const availableHeight = Math.max(0, viewportHeight - 16) / scale;
+    const availableWidth = Math.max(0, rightEdge - leftEdge) / scale;
+    const availableHeight = Math.max(0, bottomEdge - topEdge) / scale;
     rowHeight = Math.min(Number.parseFloat(getComputedStyle(menu).getPropertyValue("--combo-item-size")) || 36, availableHeight);
     const actionSize = Math.max(1, Math.min(rowHeight, (availableHeight - 8) / 3));
     panel.style.setProperty("--wheel-action-size", `${actionSize}px`);
@@ -134,8 +131,6 @@
     const railWidth = actions ? actionSize + 4 : 0;
     const valueWidth = Math.max(1, availableWidth - railWidth);
     if (gridMenu) {
-      const rightEdge = leftEdge + viewportWidth - 16;
-      const bottomEdge = topEdge + viewportHeight - 16;
       const itemSize = rowHeight;
       const cell = measureComboMenuItems(menu, itemSize, valueWidth);
       const layout = chooseComboMenuLayout(triggerBounds, { left: leftEdge, top: topEdge, right: rightEdge, bottom: bottomEdge }, options.length, cell.width * scale, 4 * scale, 6 * scale, cell.height * scale);
@@ -173,10 +168,9 @@
       menu.scrollTop = 0;
       centerSelection(Math.max(0, currentIndex));
       const bounds = panel.getBoundingClientRect();
-      const rightEdge = leftEdge + viewportWidth - 16;
       const above = triggerBounds.top - 6 - bounds.height;
       menuLeft = Math.max(leftEdge, Math.min((triggerBounds.left + triggerBounds.right - bounds.width) / 2, rightEdge - bounds.width)) / scale;
-      menuTop = (above >= topEdge ? above : Math.min(triggerBounds.bottom + 6, topEdge + viewportHeight - 16 - bounds.height)) / scale;
+      menuTop = (above >= topEdge ? above : Math.min(triggerBounds.bottom + 6, bottomEdge - bounds.height)) / scale;
       flushSync();
       return;
     }
@@ -194,10 +188,9 @@
     menu.scrollLeft = 0;
     centerSelection(Math.max(0, currentIndex));
     const bounds = panel.getBoundingClientRect();
-    const rightEdge = leftEdge + viewportWidth - 16;
     const preferredLeft = triggerBounds.right + 6 + bounds.width <= rightEdge ? triggerBounds.right + 6 : triggerBounds.left - 6 - bounds.width;
     menuLeft = Math.max(leftEdge, Math.min(preferredLeft, rightEdge - bounds.width)) / scale;
-    menuTop = Math.max(topEdge, Math.min(triggerBounds.top + triggerBounds.height / 2 - bounds.height / 2, topEdge + viewportHeight - 16 - bounds.height)) / scale;
+    menuTop = Math.max(topEdge, Math.min(triggerBounds.top + triggerBounds.height / 2 - bounds.height / 2, bottomEdge - bounds.height)) / scale;
     flushSync();
   }
 

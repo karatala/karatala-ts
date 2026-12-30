@@ -1,6 +1,7 @@
 <script lang="ts">
   import { flushSync, onDestroy, onMount } from "svelte";
   import UiButton from "@karatala/ui/UiButton.svelte";
+  import { visibleEdges } from "@karatala/ui/popup-position.ts";
   import { portal as mountPortal } from "./portal";
   import UiIcon from "./UiIcon.svelte";
   import UiCheckGlyph from "@karatala/ui/UiCheckGlyph.svelte";
@@ -85,15 +86,10 @@
     tooltipDetail = container.closest("[data-ui-tooltip-detail]")?.getAttribute("data-ui-tooltip-detail") ?? undefined;
     shortcut = container.closest("[data-ui-shortcut]")?.getAttribute("data-ui-shortcut") ?? undefined;
     flushSync(() => { open = true; selected = value; });
-    const viewport = window.visualViewport;
     const scale = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-    const leftEdge = (viewport?.offsetLeft ?? 0) + 8;
-    const topEdge = (viewport?.offsetTop ?? 0) + 8;
-    const viewportWidth = viewport?.width ?? window.innerWidth;
-    const viewportHeight = viewport?.height ?? window.innerHeight;
+    const { left: leftEdge, top: topEdge, right: rightEdge, bottom: bottomEdge } = visibleEdges(8);
+    const viewportWidth = rightEdge - leftEdge + 16;
     const triggerBounds = container.getBoundingClientRect();
-    const rightEdge = leftEdge + viewportWidth - 16;
-    const bottomEdge = topEdge + viewportHeight - 16;
     if (menuStyle === "list") menu.style.font = getComputedStyle(container).font;
     const requestedSize = menuStyle === "list" ? Number.parseFloat(getComputedStyle(container).getPropertyValue("--ui-tab-button-height")) || 26 : Number.parseFloat(getComputedStyle(menu).getPropertyValue("--combo-item-size")) || 36;
     const itemSize = Math.min(requestedSize, Math.max(1, (viewportWidth - 28) / scale));

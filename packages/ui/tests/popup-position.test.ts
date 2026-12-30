@@ -9,6 +9,11 @@ describe("visible edges", () => {
   test("use the whole window without a visual viewport", () => {
     expect(visibleEdges(4, { innerWidth: 800, innerHeight: 600, visualViewport: null } as Window)).toEqual({ left: 4, top: 4, right: 796, bottom: 596 });
   });
+  test("start under the status bar that the application gives in --ui-safe-top, and keep the bottom edge", () => {
+    const probe = { style: {}, getBoundingClientRect: () => ({ height: 42 }), remove() {} };
+    const ownerDocument = { body: { append() {} }, documentElement: {}, createElement: () => probe, defaultView: { getComputedStyle: () => ({ getPropertyValue: () => "28px" }) } };
+    expect(visibleEdges(8, { innerWidth: 393, innerHeight: 800, visualViewport: null, document: ownerDocument } as unknown as Window)).toEqual({ left: 8, top: 50, right: 385, bottom: 792 });
+  });
   test("follow the visual viewport, for example above a screen keyboard", () => {
     expect(visibleEdges(10, { innerWidth: 800, innerHeight: 600, visualViewport: { offsetLeft: 20, offsetTop: 30, width: 400, height: 300 } } as Window)).toEqual({ left: 30, top: 40, right: 410, bottom: 320 });
   });
