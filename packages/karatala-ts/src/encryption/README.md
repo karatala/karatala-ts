@@ -22,7 +22,7 @@ await file.stream().pipeThrough(createEncryptionStream(dataKey, "media/track-7.o
 
 ## How it works
 
-- One random 256-bit **data key** encrypts all data. It never leaves the runtime: the application gets a `CryptoKey` that cannot be exported.
+- One random 256-bit **data key** encrypts all data. It never leaves the runtime: the application gets a `CryptoKey` that cannot be exported. The one exception is `openWithPasswordForDevice`, for an application that keeps the key in the protected storage of the operating system.
 - The **key file** (key envelope) holds the data key two times: locked by the password and locked by a random **recovery key**. The key file has no secret that is readable without one of them, so it can be stored beside the data and in copies.
 - `changePassword` and `resetPassword` (for a forgotten password, with the recovery key) make a new key file. The data key stays the same, so no data is written again. An old copy of the key file still opens with the old password. If the old password is known to another person, the application must also make a new data key and encrypt all data again; the module has no function for that.
 - The password is normalized with Unicode NFKC before use, so the same password typed on different keyboards gives the same key (for example the one character `ﬁ` and the two characters `fi`). An empty password is refused. The module does not judge password strength.
@@ -38,6 +38,8 @@ await file.stream().pipeThrough(createEncryptionStream(dataKey, "media/track-7.o
 | --- | --- |
 | `createKeyEnvelope(password, { iterations? })` | `{ envelope, recoveryKey, dataKey }` |
 | `openWithPassword(envelope, password)` | data key |
+| `openWithPasswordForDevice(envelope, password)` | `{ dataKey, raw }`; `raw` is the 32 bytes of the key, only for the protected storage of the operating system |
+| `importDataKey(raw)` | data key from these bytes |
 | `openWithRecoveryKey(envelope, recoveryKey)` | data key |
 | `changePassword(envelope, currentPassword, newPassword, { iterations? })` | new envelope |
 | `resetPassword(envelope, recoveryKey, newPassword, { iterations? })` | new envelope |

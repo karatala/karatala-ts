@@ -63,6 +63,12 @@ function startsWith(bytes: Uint8Array, magic: Uint8Array) {
   return bytes.length >= magic.length && magic.every((value, idx) => bytes[idx] === value);
 }
 
+/** Makes the data key from the 32 bytes that `openWithPasswordForDevice` gave and the protected storage of the operating system kept. The caller sets the bytes to zero. */
+export async function importDataKey(raw: Uint8Array): Promise<DataKey> {
+  if (raw.length !== KEY_LENGTH) fail("parameter", `The data key has ${raw.length} bytes. It must have ${KEY_LENGTH} bytes.`);
+  return importAesKey(raw);
+}
+
 function importAesKey(raw: Uint8Array): Promise<CryptoKey> {
   return globalThis.crypto.subtle.importKey("raw", raw as Bytes, "AES-GCM", false, ["encrypt", "decrypt"]);
 }
@@ -209,6 +215,15 @@ export async function createKeyEnvelope(password: string, options: KeyEnvelopeOp
 export async function openWithPassword(envelope: Uint8Array, password: string): Promise<DataKey> {
   const raw = await unwrapWithPassword(envelope, password);
   try { return await importAesKey(raw); } finally { raw.fill(0); }
+}
+
+/**
+ * For "remember on this device": gives the data key and also its 32 bytes, which `importDataKey` opens again without the password.
+ * Put the bytes only in the protected storage of the operating system and set them to zero at once after that. Every other unlock uses `openWithPassword`.
+ */
+export async function openWithPasswordForDevice(envelope: Uint8Array, password: string): Promise<{ dataKey: DataKey; raw: Uint8Array }> {
+  const raw = await unwrapWithPassword(envelope, password);
+  return { dataKey: await importAesKey(raw), raw };
 }
 
 /** Gives the data key. Throws "recovery-key-text" for a typing mistake and "wrong-recovery-key" when the key does not open this key file. */

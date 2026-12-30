@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { createCipheriv, pbkdf2Sync } from "node:crypto";
-import { changePassword, createDecryptionStream, createEncryptionStream, createKeyEnvelope, decryptBytes, decryptChunkedBytes, encryptBytes, encryptChunkedBytes, EncryptionError, formatRecoveryKey, KEY_ENVELOPE_LENGTH, openWithPassword, openWithRecoveryKey, parseRecoveryKey, readEncryptedKind, resetPassword } from "../../src/encryption/index";
+import { changePassword, createDecryptionStream, createEncryptionStream, createKeyEnvelope, decryptBytes, decryptChunkedBytes, encryptBytes, encryptChunkedBytes, EncryptionError, formatRecoveryKey, importDataKey, KEY_ENVELOPE_LENGTH, openWithPassword, openWithPasswordForDevice, openWithRecoveryKey, parseRecoveryKey, readEncryptedKind, resetPassword } from "../../src/encryption/index";
 import vectors from "./vectors.json";
 
 const fast = { iterations: 100_000 };
@@ -94,6 +94,18 @@ describe("key envelope", () => {
       expect(key.extractable).toBe(false);
       expect(await decryptBytes(key, encrypted, "note")).toEqual(sample(100));
     }
+  });
+
+  test("the key for the protected storage of a device opens the same data later without the password", async () => {
+    const { envelope, dataKey } = await session, encrypted = await encryptBytes(dataKey, sample(100), "note");
+    const device = await openWithPasswordForDevice(envelope, "correct horse");
+    expect(device.raw.length).toBe(32);
+    for (const key of [device.dataKey, await importDataKey(device.raw)]) {
+      expect(key.extractable).toBe(false);
+      expect(await decryptBytes(key, encrypted, "note")).toEqual(sample(100));
+    }
+    expect(await codeOf(openWithPasswordForDevice(envelope, "correct horsf"))).toBe("wrong-password");
+    expect(await codeOf(importDataKey(device.raw.slice(1)))).toBe("parameter");
   });
 
   test("two envelopes for one password differ and do not open each other's data", async () => {

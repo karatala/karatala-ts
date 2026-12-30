@@ -49,10 +49,11 @@ let activeDialogs = 0;
 
 /**
  * Windows: runs the chooser in a helper process, because the modal dialog blocks its thread. `helperCommand` starts the application in helper mode,
- * and that entry calls `runFileDialogHelper` from `@karatala/karatala-ts/file-dialog/windows`. The console window stays hidden.
+ * and that entry calls `runFileDialogHelper` from `@karatala/karatala-ts/file-dialog/windows`. The console window stays hidden. `signal` closes the chooser, and the call then fails.
  */
-export async function chooseWithHelper(helperCommand: readonly string[], input: FileDialogRequest, env: NodeJS.ProcessEnv = process.env): Promise<string[]> {
+export async function chooseWithHelper(helperCommand: readonly string[], input: FileDialogRequest, env: NodeJS.ProcessEnv = process.env, signal?: AbortSignal): Promise<string[]> {
   const request = validateFileDialogRequest(input);
+  if (signal?.aborted) throw new Error(failureMessage);
   if (activeDialogs >= 2) throw new Error("Two file choosers are already open. Close one and try again.");
   const [command, ...args] = helperCommand;
   if (!command) throw new Error(failureMessage);
@@ -60,6 +61,7 @@ export async function chooseWithHelper(helperCommand: readonly string[], input: 
   activeDialogs++;
   const stop = (): void => { if (child.exitCode === null) child.kill(); };
   process.once("exit", stop);
+  signal?.addEventListener("abort", stop, { once: true });
   try {
     let response: unknown;
     let status: number | null;
@@ -73,6 +75,7 @@ export async function chooseWithHelper(helperCommand: readonly string[], input: 
     return checkedDialogPaths(response.paths);
   } finally {
     process.removeListener("exit", stop);
+    signal?.removeEventListener("abort", stop);
     stop();
     activeDialogs--;
   }
@@ -81,30 +84,30 @@ export async function chooseWithHelper(helperCommand: readonly string[], input: 
 function appleScriptText(value: string): string { return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`; }
 const lines = (output: string): string[] => output.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
 
-async function picker(command: string, args: string[]): Promise<string[]> {
+async function picker(command: string, args: string[], signal?: AbortSignal): Promise<string[]> {
   // The chooser waits for the person, so it has no short time limit.
-  const result = await runProcess(command, args, { timeoutMs: 24 * 60 * 60 * 1000 });
+  const result = await runProcess(command, args, { timeoutMs: 24 * 60 * 60 * 1000, signal });
   if (result.exitCode === 0) return lines(result.stdout);
   if ((command === "zenity" || command === "kdialog") && (result.exitCode === 1 || result.exitCode === 130) || command === "osascript" && result.stderr.includes("(-128)")) return [];
   throw new Error(`${failureMessage} ${result.stderr.trim().slice(0, 500)}`.trim());
 }
 
-/** macOS and Linux: osascript, then zenity or kdialog. Returns an empty list when the person cancels. */
-export async function chooseWithSystemTool(input: FileDialogRequest, platform: string = process.platform): Promise<string[]> {
+/** macOS and Linux: osascript, then zenity or kdialog. Returns an empty list when the person cancels. `signal` closes the chooser, and the call then fails. */
+export async function chooseWithSystemTool(input: FileDialogRequest, platform: string = process.platform, signal?: AbortSignal): Promise<string[]> {
   const request = validateFileDialogRequest(input);
   const filters = request.filters ?? [];
   const folder = request.kind === "folder";
   if (platform === "darwin") {
     const prompt = appleScriptText(request.title);
-    if (folder) return picker("osascript", ["-e", `POSIX path of (choose folder with prompt ${prompt})`]);
+    if (folder) return picker("osascript", ["-e", `POSIX path of (choose folder with prompt ${prompt})`], signal);
     const types = filters.flatMap(filter => filter.extensions).filter(extension => extension !== "*");
     const script = `set chosen to choose file with prompt ${prompt}${types.length ? ` of type {${types.map(appleScriptText).join(", ")}}` : ""}${request.multiple ? " with multiple selections allowed" : ""}\nset output to ""\nif class of chosen is list then\nrepeat with item_ref in chosen\nset output to output & POSIX path of item_ref & linefeed\nend repeat\nelse\nset output to POSIX path of chosen\nend if\nreturn output`;
-    return picker("osascript", ["-e", script]);
+    return picker("osascript", ["-e", script], signal);
   }
   const patterns = filters.map(filter => filter.extensions.map(extension => extension === "*" ? "*" : `*.${extension}`).join(" ")).join(" ");
-  try { return await picker("zenity", ["--file-selection", ...(folder ? ["--directory"] : patterns ? [`--file-filter=${patterns}`] : []), ...(request.multiple ? ["--multiple", "--separator=\n"] : []), `--title=${request.title}`]); }
+  try { return await picker("zenity", ["--file-selection", ...(folder ? ["--directory"] : patterns ? [`--file-filter=${patterns}`] : []), ...(request.multiple ? ["--multiple", "--separator=\n"] : []), `--title=${request.title}`], signal); }
   catch (error) {
     if (!(error instanceof ProcessError) || error.code !== "spawn-failed") throw error;
-    return picker("kdialog", folder ? ["--getexistingdirectory", request.initialPath || ".", "--title", request.title] : ["--getopenfilename", request.initialPath || ".", patterns, ...(request.multiple ? ["--multiple", "--separate-output"] : []), "--title", request.title]);
+    return picker("kdialog", folder ? ["--getexistingdirectory", request.initialPath || ".", "--title", request.title] : ["--getopenfilename", request.initialPath || ".", patterns, ...(request.multiple ? ["--multiple", "--separate-output"] : []), "--title", request.title], signal);
   }
 }

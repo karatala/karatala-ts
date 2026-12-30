@@ -24,6 +24,8 @@ import { createTray } from "@karatala/karatala-ts/desktop-window";
 const tray = createTray({ application, icon: png, tooltip: "My program", items: [{ id: "tray-open", label: "Open", run: showWindow }, "separator", { id: "tray-exit", label: "Exit", run: exit }], onClick: showWindow, onError: error => console.error(error) });
 ```
 
+Without `onClick` a left click also shows the menu. An item with `enabled: false` is gray. `tray.setItems` and `tray.setTooltip` change the icon later, and `tray.available()` tells if it is still there.
+
 Files from other programs (create the WebView with `nativeFileDrop: true`):
 
 ```ts

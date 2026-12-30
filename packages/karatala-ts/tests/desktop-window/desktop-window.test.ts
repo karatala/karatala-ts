@@ -93,7 +93,9 @@ test("many moves give one save, and a failed save runs again", async () => {
 class FakeTray extends EventEmitter {
   public menu: unknown;
   public disposed = false;
+  public tooltip = "";
   public setMenu(menu: unknown): void { this.menu = menu; }
+  public setTooltip(tooltip: string): void { this.tooltip = tooltip; }
   public isDisposed(): boolean { return this.disposed; }
   public dispose(): void { this.disposed = true; }
 }
@@ -132,6 +134,22 @@ test("a new tray menu replaces the actions, and closing drops a waiting action",
   await nextTurn();
   expect(calls).toEqual(["next"]);
   expect(native.disposed).toBe(true);
+});
+
+test("a tray item can be gray, the tooltip changes, and closing removes the menu listener", async () => {
+  const { application, native, calls, tray } = openTray();
+  tray.setItems([{ id: "next", label: "Next", enabled: false, run: () => calls.push("next") }]);
+  tray.setTooltip("New");
+  expect(native.menu).toEqual({ items: [{ id: "next", label: "Next", enabled: false }] });
+  expect(native.tooltip).toBe("New");
+  application.emit("custom-menu-click", { customMenuEvent: { id: "next" } });
+  await nextTurn();
+  expect(calls).toEqual([]);
+  expect(tray.available()).toBe(true);
+  tray.close();
+  tray.close();
+  expect(tray.available()).toBe(false);
+  expect(application.listenerCount("custom-menu-click")).toBe(0);
 });
 
 function openDrag(inspect: (paths: string[] | undefined) => Promise<string[]>) {

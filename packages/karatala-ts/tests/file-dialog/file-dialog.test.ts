@@ -124,6 +124,14 @@ test("helper process protocol returns paths and helper errors", async () => {
   await expect(chooseWithHelper([process.execPath, "-e", `await Bun.stdin.text(); console.log(JSON.stringify({ error: "Helper said no." })); process.exit(1)`], { kind: "file", title: "" })).rejects.toThrow("Helper said no.");
 });
 
+test("a signal closes the helper process", async () => {
+  const abort = new AbortController();
+  const choosing = chooseWithHelper([process.execPath, "-e", "await new Promise(resolve => setTimeout(resolve, 20000))"], { kind: "file", title: "" }, process.env, abort.signal);
+  setTimeout(() => abort.abort(), 50);
+  await expect(choosing).rejects.toThrow("Could not open the system file chooser");
+  await expect(chooseWithHelper([process.execPath, "-e", ""], { kind: "file", title: "" }, process.env, abort.signal)).rejects.toThrow("Could not open the system file chooser");
+}, 5000);
+
 describe.skipIf(process.platform !== "win32")("native Explorer chooser", () => {
   test("prepares and releases real COM dialogs without showing them", async () => {
     const { prepareWindowsFileDialog } = await import("../../src/file-dialog/windows");

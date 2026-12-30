@@ -13,7 +13,7 @@
 ## Local Contracts
 
 - The Windows chooser runs in a helper process because the modal dialog blocks its thread. The helper console is hidden. At most two choosers are open.
-- The result is always a list of absolute paths. Cancel gives an empty list.
+- The result is always a list of absolute paths. Cancel gives an empty list. An `AbortSignal` closes the chooser, for example when the application ends; the call then fails.
 - Filter extensions have no dot or wildcard, for example `sf2`. "All files" is added after the filters.
 
 ## Verification
