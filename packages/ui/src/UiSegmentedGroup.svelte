@@ -1,15 +1,15 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { provideButtonSurface } from "./button-surface.ts";
-  /** scrollable: the group can be narrower than its buttons and scrolls sideways. hover: "lift" raises a hovered segment like a button; "color" only changes its surface. indicator: "line" (opt-in, with appearance="plain") marks the chosen segment with a 2 px accent line at its bottom, as a simple tab row. */
-  let { label, children, appearance = "default", gap, split, hover = "lift", scrollable = false, indicator, size, class: className = "" }: { label: string; children: Snippet; appearance?: "default" | "plain" | "primary"; gap?: number; /** true cuts the background between the segments, false joins them. */ split?: boolean; hover?: "lift" | "color"; scrollable?: boolean; indicator?: "line"; /** A named control size of sizes.css: the height and the icon size follow it. */ size?: "small" | "medium" | "large"; class?: string } = $props();
+  /** scrollable: the group can be narrower than its buttons and scrolls sideways. hover: "lift" raises a hovered segment like a button; "color" only changes its surface. indicator: "line" (opt-in, with appearance="plain") marks the chosen segment with a 2 px accent line at its bottom, as a simple tab row. shape: "pill" (opt-in) is a rounded group on its own surface with flat segments; even (with pill) gives every segment the same cell width and moves the content of the two edge cells to their optical center; see AGENTS.md. */
+  let { label, children, appearance = "default", gap, split, hover = "lift", scrollable = false, indicator, shape, even = false, size, class: className = "" }: { label: string; children: Snippet; appearance?: "default" | "plain" | "primary"; gap?: number; /** true cuts the background between the segments, false joins them. */ split?: boolean; hover?: "lift" | "color"; scrollable?: boolean; indicator?: "line"; shape?: "pill"; even?: boolean; /** A named control size of sizes.css: the height and the icon size follow it. */ size?: "small" | "medium" | "large"; class?: string } = $props();
   // The group draws one surface for its buttons (not plain), so UiButton fills icon-only buttons inside it.
   // svelte-ignore state_referenced_locally
   provideButtonSurface(appearance !== "plain");
 </script>
 
 <!-- A default group holds separate actions, so its buttons rise like keys; inside a tool container (palette, toolbar) they follow the tool kind. -->
-<div class={`ui-segmented-control ui-segmented-group ${appearance === "default" ? "" : "is-" + appearance} ${hover === "color" ? "is-hover-color" : ""} ${split === undefined ? "" : split ? "is-split" : "is-joined"} ${scrollable ? "is-scrollable" : ""} ${indicator === "line" ? "is-indicator-line" : ""} ${size ? `ui-size-${size}` : ""} ${className}`} role="group" aria-label={label} style:gap={gap === undefined ? undefined : `${gap}px`}>
+<div class={`ui-segmented-control ui-segmented-group ${appearance === "default" ? "" : "is-" + appearance} ${hover === "color" ? "is-hover-color" : ""} ${split === undefined ? "" : split ? "is-split" : "is-joined"} ${scrollable ? "is-scrollable" : ""} ${indicator === "line" ? "is-indicator-line" : ""} ${shape === "pill" ? "is-pill" : ""} ${shape === "pill" && even ? "is-even" : ""} ${size ? `ui-size-${size}` : ""} ${className}`} role="group" aria-label={label} style:gap={gap === undefined ? undefined : `${gap}px`}>
   {@render children()}
 </div>
 
@@ -42,5 +42,23 @@
   /* The group does not clip raised segments, so the outer segments carry the group corners themselves. Plain groups have no surface and keep square segments. */
   .ui-segmented-group:not(.is-plain) > :global(:is(.ui-button, .ui-text-input, .ui-segmented-control):first-child) { border-start-start-radius: var(--karatala-radius-control, 4px) !important; border-end-start-radius: var(--karatala-radius-control, 4px) !important; }
   .ui-segmented-group:not(.is-plain) > :global(:is(.ui-button, .ui-text-input, .ui-segmented-control):last-child) { border-start-end-radius: var(--karatala-radius-control, 4px) !important; border-end-end-radius: var(--karatala-radius-control, 4px) !important; }
+  /*
+   * shape="pill" (opt-in, Shravanam player 2026-12-29): the group has its own rounded surface and inner padding, and its segments are flat on it, with icons at full strength. A pressed segment keeps the shared accent fill with on-accent text, at the full group height; at the group edge it has the group rounding, inside its corners stay square.
+   * Variables: --ui-segment-pill-radius (999px), --ui-segment-pill-surface (the field color), --ui-segment-pill-padding (0 4px), --ui-segment-pill-gap (0), --ui-segment-pill-height (the height of the segments; unset keeps their size). A wrapper with the class ui-segment-part (an anchor around a button) is a segment too. Circle buttons keep their shape and size. Groups without the prop do not change.
+   */
+  .ui-segmented-group.ui-segmented-group.ui-segmented-group.is-pill { --ui-segment-text: var(--karatala-color-text); align-items: center; gap: var(--ui-segment-pill-gap, 0px); padding: var(--ui-segment-pill-padding, 0 4px); border-radius: var(--ui-segment-pill-radius, 999px); background: var(--ui-segment-pill-surface, var(--karatala-color-field)); }
+  .ui-segmented-group.is-pill > :global(.ui-segment-part) { display: flex; }
+  .ui-segmented-group.is-pill > :global(:is(.ui-button, .ui-segment-part) .ui-button), .ui-segmented-group.is-pill > :global(.ui-button) { box-shadow: none; }
+  .ui-segmented-group.is-pill :global(.ui-button.ui-button.ui-button.ui-button:not(.is-circle)) { height: var(--ui-segment-pill-height, var(--ui-tab-button-height)) !important; min-height: var(--ui-segment-pill-height, var(--ui-tab-button-height)) !important; }
+  .ui-segmented-group.is-pill :global(.ui-button.ui-button.ui-button:not([aria-pressed="true"], .is-primary)) { background: transparent !important; color: var(--karatala-color-text) !important; }
+  .ui-segmented-group.is-pill :global(.ui-button:not(.is-primary) svg) { opacity: 1; }
+  .ui-segmented-group.is-pill > :global(:is(.ui-button:not(.is-circle), .ui-segment-part):first-child), .ui-segmented-group.is-pill > :global(.ui-segment-part:first-child .ui-button) { border-start-start-radius: var(--ui-segment-pill-radius, 999px) !important; border-end-start-radius: var(--ui-segment-pill-radius, 999px) !important; }
+  .ui-segmented-group.is-pill > :global(:is(.ui-button:not(.is-circle), .ui-segment-part):last-child), .ui-segmented-group.is-pill > :global(.ui-segment-part:last-child .ui-button) { border-start-end-radius: var(--ui-segment-pill-radius, 999px) !important; border-end-end-radius: var(--ui-segment-pill-radius, 999px) !important; }
+  .ui-segmented-group.is-pill :global(.ui-button.ui-button.is-circle) { border-radius: 50% !important; }
+  /* even: equal cells without gaps; the rounded edge takes visible room, so the content of an edge cell moves a little toward the group middle. */
+  .ui-segmented-group.ui-segmented-group.is-pill.is-even { gap: 0; padding: 0; }
+  .ui-segmented-group.is-pill.is-even > :global(.ui-button.ui-button.ui-button:not(.is-circle)), .ui-segmented-group.is-pill.is-even > :global(.ui-segment-part .ui-button.ui-button.ui-button) { box-sizing: border-box; width: var(--ui-segment-pill-cell, 40px) !important; min-width: var(--ui-segment-pill-cell, 40px) !important; max-width: none !important; padding-inline: 0 !important; justify-content: center; }
+  .ui-segmented-group.is-pill.is-even > :global(.ui-button.ui-button.ui-button.ui-button:first-child), .ui-segmented-group.is-pill.is-even > :global(.ui-segment-part:first-child .ui-button.ui-button.ui-button.ui-button) { padding-inline-start: var(--ui-segment-pill-edge-shift, 4px) !important; }
+  .ui-segmented-group.is-pill.is-even > :global(.ui-button.ui-button.ui-button.ui-button:last-child), .ui-segmented-group.is-pill.is-even > :global(.ui-segment-part:last-child .ui-button.ui-button.ui-button.ui-button) { padding-inline-end: var(--ui-segment-pill-edge-shift, 4px) !important; }
   .ui-segmented-group :global(.ui-button.is-icon:not(.is-fill-width)) { box-sizing: border-box; flex: 0 0 auto !important; width: var(--ui-tab-button-height, 26px); min-width: var(--ui-tab-button-height, 26px); max-width: var(--ui-tab-button-height, 26px); padding: 3px; }
 </style>

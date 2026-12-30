@@ -25,6 +25,10 @@ test("native sources have the application names and no open placeholders", async
 test("an old folder name goes into the Android source and a path is refused", async () => {
   const android = await renderNativeProfile("android", { ...options, oldFolder: ".old" });
   expect(android["ProfileStorage.java"]).toContain('String oldFolderName = ".old";');
+  expect(android["ProfileStorage.java"]).toContain('noOldCopies = new HashSet<>(Arrays.asList("settings.json", "settings.json.backup"));');
+  const skipped = await renderNativeProfile("android", { ...options, transferRoots: ["drafts"], oldFolder: ".old", noOldCopies: ["drafts"] });
+  expect(skipped["ProfileStorage.java"]).toContain('Arrays.asList("settings.json", "settings.json.backup", "drafts")');
+  await expect(renderNativeProfile("android", { ...options, noOldCopies: ["draft"] })).rejects.toThrow("Cannot skip old copies of 'draft'");
   await expect(renderNativeProfile("android", { ...options, oldFolder: "old/copies" })).rejects.toThrow("Cannot use 'old/copies' as the folder for old copies");
 });
 

@@ -6,6 +6,16 @@ export function logicalDialogWorkarea(viewport: { left: number; top: number; wid
 }
 
 /** The geometry that the window wants without the limits of the workarea. A window as tall as its content follows the content. */
+/**
+ * A window with a text field on a narrow screen, when the application opts in (data-ui-field-popups-top on the root element): at the top of the workarea under the safe area,
+ * in the full width between the gutters, as high as its content and not higher than the visible part above the on-screen keyboard; its content scrolls inside.
+ */
+export const fieldTopWidth = 600;
+export function fieldTopGeometry(area: DialogWorkarea, safeTop: number, contentHeight: number): WindowGeometry {
+  const top = area.y + safeTop + area.inset, room = Math.max(1, area.y + area.height - area.inset - top);
+  return { x: area.x + area.inset, y: top, width: Math.max(1, area.width - area.inset * 2), height: Math.min(room, contentHeight) };
+}
+
 export function wantedDialogGeometry(next: WindowGeometry, previousContentLimit: number, contentLimit: number): WindowGeometry {
   return { ...next, height: next.height >= previousContentLimit - 1 ? contentLimit : Math.min(next.height, contentLimit) };
 }

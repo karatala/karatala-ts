@@ -26,6 +26,8 @@ export interface NativeProfileOptions {
    * Empty (default) keeps the old copies beside the files. Android only.
    */
   oldFolder?: string;
+  /** Root folders whose replaced files are removed after a verified write instead of moved to oldFolder, for example automatic drafts that keep their own revisions. */
+  noOldCopies?: readonly string[];
 }
 
 const folder = fileURLToPath(new URL("./native/", import.meta.url));
@@ -36,6 +38,7 @@ export async function renderNativeProfile(platform: keyof typeof files, options:
   if (!/^[A-Za-z][A-Za-z0-9]*$/.test(options.appName) || !/^[a-z][a-z0-9]*$/.test(options.appId) || !/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(options.packageName) || !/^[a-z][a-z0-9._-]*$/.test(options.settingPrefix)) throw new Error(`Cannot prepare the profile code for '${options.appName}'. Use names such as appName "Rachana", appId "rachana", packageName "org.rachana.editor" and settingPrefix "rachana.".`);
   for (const root of options.transferRoots) if (!/^[A-Za-z0-9._-]+$/.test(root)) throw new Error(`Cannot transfer '${root}'. Use the name of a root file or folder, for example "projects".`);
   if (options.oldFolder && !/^\.?[A-Za-z0-9_-]+$/.test(options.oldFolder)) throw new Error(`Cannot use '${options.oldFolder}' as the folder for old copies. Use one folder name of letters, digits, '-' or '_', with an optional dot in front, for example ".old".`);
+  for (const root of options.noOldCopies ?? []) if (!options.transferRoots.includes(root)) throw new Error(`Cannot skip old copies of '${root}'. Use one of the names in transferRoots, for example "drafts".`);
   if (/["\r\n]/.test(options.metadataPattern)) throw new Error("Cannot use this metadata pattern. Use one line without quotation marks, for example \"projects/[^/]+/entry\\.json\".");
   const values: Record<string, string> = {
     PACKAGE: options.packageName, APP: options.appName, ID: options.appId, SETTING_PREFIX: options.settingPrefix,
@@ -43,6 +46,7 @@ export async function renderNativeProfile(platform: keyof typeof files, options:
     METADATA: options.metadataPattern.replaceAll("\\", "\\\\"),
     LOCAL_ONLY: String(options.localOnly ?? true), PER_DEVICE: String(options.perDevice ?? false), KEEP_ALL_OLD_COPIES: String(options.keepAllOldCopies ?? true),
     OLD_FOLDER: options.oldFolder ?? "",
+    NO_OLD_COPIES: ["settings.json", "settings.json.backup", ...options.noOldCopies ?? []].map(root => JSON.stringify(root)).join(", "),
   };
   const result: Record<string, string> = {};
   for (const name of files[platform]) result[name] = (await readFile(join(folder, platform, name), "utf8")).replaceAll("\r\n", "\n").replace(/__([A-Z]+(?:_[A-Z]+)*)__/g, (match, key: string) => values[key] ?? match);

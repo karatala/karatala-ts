@@ -60,7 +60,12 @@
   let left = $state(0);
   let top = $state(0);
   let placed = $state(false);
+  /** The width of a popup with a text field that opens at the top of a narrow screen, else null. */
+  let topWidth = $state<number | null>(null);
   let restoreFocus = true;
+  /** Opt-in of the application (data-ui-field-popups-top on the root element): on a narrow screen a popup with a text field opens at the top, under the safe area, in the full width, so the keyboard never covers it. */
+  const fieldSelector = "input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=color], [type=file], :disabled, [readonly]), textarea:not(:disabled, [readonly]), [contenteditable=\"true\"], [contenteditable=\"\"]";
+  const narrowWidth = 600;
 
   function close(reason: MiniPopupCloseReason): boolean { return !pending && onClose(reason) !== false; }
   function escape(): boolean | void {
@@ -86,6 +91,21 @@
       const edges = visibleEdges(viewportPadding);
       root.style.maxWidth = `${Math.max(0, edges.right - edges.left) / scale}px`;
       root.style.maxHeight = `${Math.max(0, edges.bottom - edges.top) / scale}px`;
+      // A popup with a text field on a narrow screen of an application that asks for it: at the top, in the full width, as high as its content and not higher than the room above the keyboard; it scrolls inside.
+      const visibleWidth = Math.max(0, edges.right - edges.left) / scale;
+      if (document.documentElement.hasAttribute("data-ui-field-popups-top") && visibleWidth + viewportPadding * 2 / scale < narrowWidth && root.querySelector(fieldSelector)) {
+        // The application gives the safe area in --ui-safe-top; a hidden probe measures it, because the value can be a calc() of env().
+        const probe = document.createElement("div");
+        probe.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;width:0;height:var(--ui-safe-top, 0px)";
+        document.body.append(probe);
+        const safeTop = probe.getBoundingClientRect().height / scale;
+        probe.remove();
+        topWidth = visibleWidth; left = edges.left / scale; top = edges.top / scale + safeTop;
+        root.style.maxHeight = `${Math.max(0, (edges.bottom - edges.top) / scale - safeTop)}px`;
+        placed = true;
+        return;
+      }
+      topWidth = null;
       const anchor = anchorPoint ? { left: anchorPoint.x, right: anchorPoint.x, top: anchorPoint.y, bottom: anchorPoint.y } : trigger.getBoundingClientRect();
       const position = placeBeside(anchor, root.getBoundingClientRect(), edges, { side, align, gap: sideOffset * scale });
       left = position.left / scale;
@@ -144,7 +164,7 @@
     autoFocus={false}
     data-application-menu=""
     data-ui-popup=""
-    style={`left:${left}px;top:${top}px;visibility:${placed ? "visible" : "hidden"}${width === undefined ? "" : `;width:${width}px`}`}
+    style={`left:${left}px;top:${top}px;visibility:${placed ? "visible" : "hidden"}${topWidth !== null ? `;width:${topWidth}px` : width === undefined ? "" : `;width:${width}px`}`}
     onkeydown={keyDown}
     onClose={escape}
     onFocusReturn={() => { if (restoreFocus && document.activeElement === document.body) onFocusReturn(); }}>
