@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import { useKomandirUiHost } from "./host";
   const { message } = useKomandirUiHost();
   import { runTextEdit, textEditActions, type TextEditAction, type TextEditTarget } from "@karatala/karatala-ts/dom-input";
@@ -14,8 +15,11 @@
     /** Receives a message for the person when the clipboard is refused. */
     onError?(text: string): void;
   }
-  let { target, left, top, onClose, onError }: Props = $props();
-  const available = $derived(textEditActions(target));
+  let { target: openedTarget, left, top, onClose, onError }: Props = $props();
+  // The application can clear its menu state in onClose, but the action and the focus return run after it.
+  const target = untrack(() => openedTarget);
+  const reportError = untrack(() => onError);
+  const available = textEditActions(target);
   const items: { action: TextEditAction; label: string }[] = [
     { action: "cut", label: "Cut" },
     { action: "copy", label: "Copy" },
@@ -25,7 +29,7 @@
 
   function run(action: TextEditAction): void {
     onClose();
-    runTextEdit(target, action).catch(error => onError?.(error instanceof Error ? message(error.message) : String(error)));
+    runTextEdit(target, action).catch(error => reportError?.(error instanceof Error ? message(error.message) : String(error)));
   }
 </script>
 
