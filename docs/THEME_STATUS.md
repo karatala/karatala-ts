@@ -15,13 +15,13 @@ Owner: karatala-ts owns the CSS alias contract and memory examples. Application 
 - ✅ Shared demo/package type checks pass with zero errors and warnings. /guide contains all 68 generated component links.
 - ✅ Browser checks cover real dark/light and Shravanam colors, retained text/selection, Rachana fill editing versus KoMandir confirmed ColorPicker editing, and document-to-popup color inheritance. Invalid hex input gives a concrete recovery example; the reserved 48 px status area leaves the following content at the same position. Returning from Shravanam colors restores Rachana values.
 - [ ] Browser automation reports MutationObserver.observe diagnostics during iframe inspection. A controlled page error listener still reports no page errors. The source of the automation log is not confirmed; do not change a component on that evidence. Standalone controls and the checked actions work. Native and full automated acceptance remain separate.
-- [ ] Connect optional aliases to application roots after delivery and review. This iteration keeps existing application palettes and component implementations.
+- ✅ KoMandir is connected to the common color roles (KoMandir 84c84d8e).
 
 ## Decisions to view before changing components
 
-- [ ] KoMandir couples accent/focus and uses workbench background for primary text. Decide whether independent focus/on-accent values are needed only after viewing /themes.
+- ✅ Closed: KoMandir uses the common roles of app-theme (KoMandir ec8488d1); text on accent buttons has its own paired color (8698fc7).
 - ✅ Corrected the initial popup/control mapping after checking real shells: KoMandir MiniPopup uses workbench-surface; controls and Dropdown lists use workbench-raised. The popup alias now describes the MiniPopup shell. This corrects the role map without changing those controls.
-- [ ] A common application palette generator and saved schema are not selected. Demo review presets do not define application theme storage or migrate saved themes.
+- ✅ The common palettes and the saved theme format are in app-theme. Own themes are INI files (KoMandir b1ac0828).
 - [ ] Native WebView, touch/pen, custom high-contrast palettes, screen-reader and multiwindow acceptance remain application work.
 
 ## Popup and menu corrections, 2026-11-27
@@ -38,7 +38,7 @@ Owner: karatala-ts owns the CSS alias contract and memory examples. Application 
 - ✅ Added popup-field as the thirteenth color role. Popup fields mix the popup surface with text at 24%; popup components map it locally to the existing field token and restate the field alias without a cycle. Window fields derive the same mix from their actual shell. Existing application palette values are retained.
 - ✅ Both picker variants use the selected KoMandir editor. One body scroller owns the wheel and fields; heading and actions stay outside it. Pointer opening starts at the form without scrolling down to Hex. Keyboard opening focuses Hex. The wheel shrinks for short viewports and rows keep their natural height inside the scroller. Invalid-color help has reserved space.
 - ✅ Browser checks covered distinct popup field colors across the six palette choices, bottom-only text/Hex focus, Apply, Cancel, invalid Hex and RGB keyboard selection. At 360 x 320 the KoMandir popup is 296 px high, its outer shell does not scroll, rows do not overlap and its actions remain visible at y=300. Rachana nested Escape closes the picker first, retains the parent and restores the keyboard trigger; the next Escape closes the parent. These are browser checks, not touch/native acceptance.
-- [ ] Publish and connect these control changes before application acceptance. The optional root color-alias connection remains a separate step.
+- ✅ Published and connected (KoMandir 6648d511, 84c84d8e).
 
 ## Color unification trial, 2026-11-28
 
@@ -48,7 +48,7 @@ Owner: karatala-ts owns the CSS alias contract and memory examples. Application 
 - ✅ Text fields use the closed Dropdown surface, including popup fields. KoMandir uses the prepared UiTextInput with local color inputs. Literal palette values keep the popup-field override free of token cycles.
 - ✅ Rachana previews use darker disabled filled buttons. Checked boxes have a white surface and an accent mark. Unchecked boxes follow the caption color and hide the mark.
 - ✅ Demo type checks passed with zero errors and warnings. Browser checks covered Commander, Dark, Light, Rachana default/light and Shravanam colors; matching primary/segment and field/Dropdown colors; checked/unchecked marks; menu highlight; keyboard focus; mouse hover; and popup fields. Color editor wheel controls keep absolute positioning, and Cancel retains the original accent.
-- [ ] Review the live trial before moving selected colors or state rules into package styles or application palettes. Native, touch and application acceptance remain separate.
+- ✅ Closed: the /themes trial was removed on 2026-12-23. The selected rules are in app-theme and ui-theme.
 
 ## Corner roles and select presentation, 2026-11-28
 
@@ -58,8 +58,8 @@ Owner: karatala-ts owns the CSS alias contract and memory examples. Application 
 - ✅ Shared demo type checks passed with zero errors and warnings after refreshing the local file dependency without install scripts.
 - ✅ Browser checks loaded all six initial palettes with matching field/Dropdown colors and no horizontal overflow. Rachana fields and selects resolve to 4 px corners; KoMandir resolves to 6 px. Both triggers are 26 px high and use the same outlined SVG. Both menus use 26 px rows, 3 px by 7 px padding and 2 px row corners. Keyboard selection, Escape and a standalone Rachana popup field were checked. Direct comment pages have no nested frames.
 - ✅ Both ordinary component pages also open, publish a selected value and disable the trigger without the optional theme adapter. Their native 4 px and 6 px field fallbacks remain distinct.
-- [ ] The user reports that Annotate starts but cannot select a control in the embedded examples. Direct Open for comments pages remove the iframe boundary for that action. Confirm annotation there; the page change does not prove that the browser annotation tool is fixed.
-- [ ] Review the six examples, then publish the shared commit and update consumers as a separate delivery step. Application pins remain unchanged.
+- ✅ Closed: the embedded /themes examples were removed on 2026-12-23. Earlier report: Annotate starts but cannot select a control in the embedded examples. Direct Open for comments pages remove the iframe boundary for that action. Confirm annotation there; the page change does not prove that the browser annotation tool is fixed.
+- ✅ Closed: the six examples were removed on 2026-12-23, and the shared controls are published and connected.
 
 ## Live palette experiment controls, 2026-11-28
 
@@ -74,7 +74,7 @@ Owner: karatala-ts owns the CSS alias contract and memory examples. Application 
 - [ ] Confirm actual screen-pixel selection manually. Browser automation did not retain the native sampling mode long enough to select a pixel. This does not prove native WebView support.
 - ✅ Audited existing Rachana focus lines. Shared f0e3996 introduced the reserved transparent bottom border and colored focus line. Rachana 6a4f7b63 pinned that version and updated dialogs.css/interface-theme.css on 2026-11-27. These changes predate the later theme experiments. This iteration does not change application pins or revert that earlier integration.
 - ✅ Final demo type checks passed with zero errors and warnings. The generated catalog retains 69 public component pages and includes the new optional props. Browser logs reported no page errors during the checked actions.
-- [ ] Review experimental colors, corners and behavior before application adoption. Browser examples do not prove native, touch or full accessibility acceptance.
+- ✅ Closed with the /themes page on 2026-12-23. The application colors come from app-theme.
 
 ## KoMandir macOS 15 palette trial, 2026-11-28
 
@@ -82,18 +82,18 @@ Owner: karatala-ts owns the CSS alias contract and memory examples. Application 
 - ✅ The values are an approximation for review, not captured AppKit values. Apple defines [semantic macOS color roles](https://developer.apple.com/design/human-interface-guidelines/color#macOS); native colors can depend on materials, desktop tinting and accessibility settings. No native material rendering is added here.
 - ✅ The overrides stay in demo/src/theme-preview.ts and theme-review.css. palettes.json remains the source snapshot for ordinary component pages. Commander, Rachana and application pins are unchanged. No shared component style or application palette is changed.
 - ✅ Demo type checks passed with zero errors and warnings. Browser checks verified both palettes, fields inside and outside popups, white text on blue primary actions and highlighted menu items, and white checked marks and switch thumbs. Swatch editors show the new resolved colors.
-- [ ] Review the two live samples before selecting colors for an application.
+- ✅ KoMandir uses these macOS 15 colors for its Dark and Light themes (KoMandir 3896e669).
 
 ## Keyboard focus trial, 2026-11-28
 
 - ✅ Found missing visible focus on Rachana primary actions and clipped inner button outlines in UiNumberStepper. Added demo/src/focus-review.css for theme documents and the parent palette editor only. Buttons use a bottom line over their content; accent-filled buttons use the on-accent color so the line stays visible against the fill. Existing Dropdown and native range indicators remain; color-wheel handles keep their 3 px outline.
 - ✅ UiNumberStepper uses one full-width bottom line while its minus button, field or plus button has focus-visible. Inner button and input indicators are suppressed, including stronger native input rules. The line disappears when focus leaves the control. Control dimensions, keyboard actions and Tab stops stay unchanged; no shared component or application style is changed.
 - ✅ Demo type checks passed with zero errors and warnings. Browser checks covered primary actions and the composite line in all six palettes, transitions through all three number-field segments, close buttons, switches, selected segments, popup actions, parent swatches/radius fields and the native color-wheel outline. The extra inner field line in KoMandir is absent.
-- [ ] Review the keyboard-focus trial with Tab and Shift+Tab before application adoption.
+- ✅ The focus styles moved from the trial into the components (a418c45).
 
 ## Selected review colors, 2026-11-29
 
 - ✅ Captured all six live theme editors before source edits or page reload: 72 Text/Fill colors and 36 corner values. A separate raw backup was saved outside the watched demo folder. demo/src/theme-presets.json now owns the exact reviewed values, including separate disabled text/fill and popup colors.
 - ✅ theme-editing.ts applies the preset for an explicit variant/palette on mount and palette changes. Both /themes frames and direct comment pages start from the same values. Further live edits remain local drafts with the existing Apply/Cancel behavior; application palettes and shared control styles are unchanged.
 - ✅ Demo type checks passed with zero errors and warnings. After reloading /themes, all 72 colors and 36 radii matched the live snapshot with no differences. Direct preview palette changes restored the selected values; Cancel after a temporary popup-color preview returned to the saved opening color.
-- [ ] Application adoption of the selected roles, focus states and corner settings remains a separate connection step. Native WebView/touch and actual eyedropper pixel selection still need acceptance.
+- ✅ KoMandir uses the selected roles and focus states (KoMandir 84c84d8e). [ ] Native WebView/touch and actual eyedropper pixel selection still need acceptance.
