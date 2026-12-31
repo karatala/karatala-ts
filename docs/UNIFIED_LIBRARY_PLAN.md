@@ -68,10 +68,10 @@ For each one, first show the user where it is used and what replaces it. Remove 
 
 ## Stage 5 - kept as they are
 
-- [ ] Shared already, no change: ConfirmPopover, WheelButton, IconPicker (better popup than the Rachana track icon picker), SvgIcon, NumberStepper, DataTable, TableRow, RowSweepHandle (used in KoMandir comparison rows and settings lists), StartupScreen.
+- ✅ Shared already, no change: ConfirmPopover, WheelButton, IconPicker (better popup than the Rachana track icon picker), SvgIcon, NumberStepper, DataTable, TableRow, RowSweepHandle (used in KoMandir comparison rows and settings lists), StartupScreen.
 - ✅ ParameterTile: made compact earlier.
-- [ ] Both kept: WindowDialog.
-- [ ] KoMandir version: Dropdown, ColorPicker behavior (C07), table behavior (C05).
+- ✅ Both kept: WindowDialog.
+- ✅ KoMandir version: Dropdown (5fe4221), ColorPicker behavior (C07, f0e3996), table behavior (C05). Tests: 2971f88.
 - [ ] Local to its application: TimelineFlag.
 - [ ] Progress bar from Shravanam: the coarse and fine scrubbing with cancel is already the shared `UiPositionSlider`; it moves into `@karatala/ui` with stage 1.
 

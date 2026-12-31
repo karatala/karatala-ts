@@ -38,6 +38,7 @@
 
 - Distinguish source extraction, application connection and runtime checks. Run install/build/device checks only when requested.
 - From this folder, `bun run test` runs the server-rendered icon test and then the mounted DOM tests, which need --conditions=browser. `bun run check` type-checks the package with the svelte-check copy of the demo. Both scripts need the installed workspace.
+- `tests/shared-controls.test.ts` checks the color picker (Cancel restores the preview, Apply saves once), the hotkey editor (assignment on key release, conflicts in the tooltip), the dropdown (arrows, first letters, focus return) and column resizing by keyboard. `tests/column-layout.test.ts` checks the column width text without a DOM.
 - `tests/window-stack.test.ts` checks stacked UiWindowDialog windows with overlay-focus: Escape closes the window that has the key target, a popup and a pinned tooltip take Escape before it, a blocked window ignores it, and Tab stays in the top modal window.
 - `bun test packages/ui/tests/application-icon.test.ts` checks rendered application icon priority, retained fallback markup and explicit overrides with an in-memory host. Browser checks cover loading/error events. These checks do not read or launch real applications.
 

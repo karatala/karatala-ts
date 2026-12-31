@@ -31,8 +31,8 @@
 Осталось по этим пунктам:
 
 - [ ] Подключение в Rachana и Shravanam после доставки karatala-ts: `desktop/open-folder.ts` → `openFolder`; `desktop/project-folder-picker.ts` и Shravanam `desktop/system-file-picker.js` → `file-dialog` (нужен аргумент вспомогательного режима в точке входа каждого приложения); запуск процессов в Rachana `desktop/*.ts` и Shravanam `desktop/downloads.js`, `transcription.js`, `youtube.js`, `mpv.js` → `process`; `formatBytes` вместо Rachana `SoundfontFolderSettings.svelte:30`, `InstrumentBrowser.svelte:212`; `formatDuration` вместо Rachana `ScorePanel.svelte:462` (`minuteDigits: 1`, вход в мс) и Shravanam `src/playback.ts:106` (`formatTime`, `formatPreciseTime` = `fractionDigits: 1`). После замены старые копии перенести в `.deleted/`.
-- [ ] KoMandir `FileManagerPanel.svelte:635` `formatSize` не заменён: в файле чужие незакоммиченные правки (полка). Заменить на `formatFileSize(size)` после их коммита.
-- [ ] KoMandir сам переходит на общий `file-dialog` (сейчас `src/windows/file-dialog.ts` и его тесты остаются; ответ помощника меняется с `path` на `paths`).
+- ✅ KoMandir `FileManagerPanel.svelte` показывает размер через общий `formatFileSize` (`5f601aa4`).
+- ✅ KoMandir больше не нужен `file-dialog`: он выбирает файлы и папки в своём окне (`4b756f05`).
 - [ ] ✅ KoMandir подключён (`src/web/AppTextMenu.svelte`), остались Rachana и Shravanam. `UiTextEditMenu` подключить в корень окон трёх приложений (открывать на `contextmenu` над текстом), затем `suppressNativeContextMenu` закрывает и системное меню текстовых полей. Добавить в каталоги ключи `Cut`, `Copy`, `Paste`, `Select all`, `Edit text` и сообщение о буфере обмена (в KoMandir ✅). Проверить вставку в WebView2 вручную.
 - [ ] Shravanam: перевести около 1000 вызовов `text(en, ru)` на каталоги `localization`. Не начато: большинство этих файлов сейчас с чужими незакоммиченными правками.
 - [ ] ✅ `@karatala/karatala-ts/desktop-window` содержит размеры и положение окна, значок в трее и приём файлов из других программ; KoMandir подключён. Остались Rachana (`desktop/main-window-state.ts`, `desktop/tray.ts`) и Shravanam (`desktop/window-state.js`, `desktop/tray.js`): их формат сохранённых размеров другой, подключать отдельно.
@@ -63,10 +63,10 @@ Shravanam (`src`):
 ## 1. Что нужно от пользователя сейчас
 
 - [ ] Разрешить `bun install` в трёх приложениях: KoMandir (`folder-sync`, обновление `@webviewjs/webview` до 0.6.0 и новый пакет `date-format`), Rachana и Shravanam (новый пакет `date-format`, новые экспорты `dom-input`). Без этого проверки типов и запуск не пройдут.
-- [ ] Разрешить push ветки `dev` в `karatala/karatala-ts` (коммиты с пакетом `date-format` и этим планом), затем фиксацию новых указателей `vendor/shared` в трёх приложениях. Сейчас указатели изменены только локально и не закоммичены.
+- ✅ Пользователь разрешил автоматическую отправку ветки `dev` в `karatala/karatala-ts` (2026-12-30). Указатель в KoMandir закоммичен.
 - [ ] Проверить вручную в собранных приложениях: перетаскивание файлов из Проводника в KoMandir, правую кнопку в Rachana/Shravanam, отсутствие окон консоли при поиске Everything и при MIDI, иконку `Rachana.exe` на кнопке панели.
-- [ ] Решения по UI из `SHARED-UI-COMPARISON.md` (раздел «Proposals pending user decision» и C03-C07): фокус после указателя, Escape в немодальных окнах, высота коротких форм, ширина меню, навигация по первой букве, нативный или свой выбор цвета.
-- [ ] Просмотреть `/themes` в демо karatala-ts (`bun run demo`, порт 3212) и выбрать роли цветов, фокус и скругления для приложений (`THEME_STATUS.md`).
+- ✅ Решения по UI записаны в `SHARED-UI-COMPARISON.md` (C03-C07 в конце документа): фокус после указателя, Escape в немодальных окнах, высота коротких форм, ширина меню, навигация по первой букве, нативный или свой выбор цвета.
+- ✅ Закрыто: страница `/themes` удалена 2026-12-23, общие цвета находятся в `app-theme` (`THEME_STATUS.md`).
 
 ## 2. Повторяющийся код, который нужно вынести
 
@@ -126,9 +126,9 @@ Shravanam (`src`):
 3. [ ] `@karatala/karatala-ts/process` и `@karatala/karatala-ts/system-open`: ✅ модули с тестами; [ ] подключить Rachana и Shravanam, удалить их копии (после доставки karatala-ts).
 4. [ ] `@karatala/karatala-ts/file-dialog` без PowerShell: ✅ модуль с тестами; [ ] заменить диалоги Rachana и Shravanam.
 5. [ ] `@karatala/karatala-ts/preferences` и `@karatala/karatala-ts/localization`: ✅ модули с тестами; [ ] перевести Shravanam на каталоги.
-6. [ ] `@karatala/karatala-ts/desktop-window`; одна версия `@webviewjs/webview` во всех приложениях.
+6. [ ] `@karatala/karatala-ts/desktop-window`: ✅ модуль с тестами (`1203f45`), KoMandir подключён; [ ] Rachana и Shravanam; [ ] одна версия `@webviewjs/webview` во всех приложениях.
 7. [ ] `TextEditMenu`: ✅ `UiTextEditMenu` и логика правки текста; ✅ подключение в KoMandir; [ ] подключение в Rachana и Shravanam и полный запрет системного меню.
-8. [ ] UI-компоненты и темы по решениям пользователя (C01-C07, `/themes`).
+8. ✅ UI-компоненты и темы по решениям пользователя (C02-C07, общие темы). Подключение остальных приложений ведётся в `UNIFIED_LIBRARY_PLAN.md`.
 9. [ ] Очистка репозиториев (раздел 5) после подтверждения пользователя.
 
 ## 5. Мусор и бинарные файлы (кандидаты, ничего не удалено)
@@ -136,7 +136,7 @@ Shravanam (`src`):
 Отслеживаемые Git файлы (нужно решение пользователя):
 
 - [ ] `folder-sync/libraries/win32-x64/komandir-ntfs-reader.exe` (0,5 МБ) собирается командой `bun run build:ntfs-reader`. Решить: хранить готовый файл или собирать.
-- [ ] `folder-sync/assets/komandir.svg` (6,4 МБ): исходник иконки слишком большой; проверить, нужен ли он в репозитории или достаточно уменьшенной версии.
+- ✅ `folder-sync/assets/komandir.svg` (6,4 МБ) убран: иконка собирается из двух маленьких SVG (KoMandir `458d95ca`).
 - [ ] `native/android/player/src/main/res/raw/shravanam_ytdlp.zip` (2,9 МБ) в Shravanam: проверить, нельзя ли скачивать при сборке.
 - Остальные DLL в `folder-sync/libraries` и `sonivox.sf2`, `Bravura.svg` в Rachana нужны во время работы, их оставить.
 
