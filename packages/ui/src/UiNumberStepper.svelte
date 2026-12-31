@@ -1,6 +1,6 @@
 <!-- The shared number field for KoMandir, Rachana and the color picker. It is the only place that may render a native number input; use it instead of input type=number. -->
 <script lang="ts">
-  import { onMount, onDestroy } from "svelte";
+  import { onMount, onDestroy, tick } from "svelte";
   import type { HTMLInputAttributes } from "svelte/elements";
   import UiButton from "./UiButton.svelte";
   import { hasEscapePriorityOwner } from "./escape-priority.ts";
@@ -26,12 +26,15 @@
   const displayed = $derived(draft ?? value ?? NaN);
   const precision = $derived(decimalPlaces ?? (allowFractionalInput ? 2 : stepDecimalPlaces(step)));
   const displayedText = $derived(field && decimalPlaces === undefined ? Number.isFinite(displayed) ? String(displayed) : "" : controlNumber(displayed, precision));
+  const shownText = $derived(draft !== null || placeholder === undefined || field ? displayedText : "");
   const lower = $derived(min ?? -Infinity);
   const upper = $derived(max ?? Infinity);
   const locked = $derived(disabled || !!field?.readonly);
   const suffixText = $derived(typeof suffix === "function" ? draft !== null || placeholder === undefined ? suffix(displayed) : undefined : suffix);
   let pending: number | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  // The text that Enter already accepted. The browser also sends change for it.
+  let entered: string | undefined;
   function cancel() {
     clearTimeout(timer); timer = undefined; pending = undefined; draft = null;
   }
@@ -76,7 +79,9 @@
       if (hasEscapePriorityOwner(control?.ownerDocument ?? document)) return;
       event.preventDefault(); cancelInteraction(); return;
     }
-    if (!field && input && event.target === input && event.key === "Enter") commitInput(input);
+    // The event continues, so Escape also closes a popup around the field as before.
+    if (!field && input && event.target === input && event.key === "Escape") input.value = shownText;
+    if (!field && input && event.target === input && event.key === "Enter") { commitInput(input); entered = input.value; }
     if (pending === undefined) return;
     if (!control?.contains(event.target as Node) || ["Enter", "Tab"].includes(event.key) || (event.ctrlKey || event.metaKey) && ["z", "y"].includes(event.key.toLowerCase())) publish();
   }
@@ -137,6 +142,7 @@
     return () => { view.removeEventListener("pointerdown", outside, true); view.removeEventListener("keydown", keyDown, true); view.removeEventListener("blur", cancelInteraction); };
   });
   function edit(event: Event & { currentTarget: HTMLInputElement }) {
+    entered = undefined;
     if (field?.oninput) field.oninput(event);
     else if (field && !field.onchange) {
       const number = event.currentTarget.valueAsNumber;
@@ -145,7 +151,8 @@
   }
   function change(event: Event & { currentTarget: HTMLInputElement }) {
     if (field) { field.onchange?.(event); return; }
-    commitInput(event.currentTarget);
+    if (event.currentTarget.value !== entered) commitInput(event.currentTarget);
+    entered = undefined;
   }
   function commitInput(target: HTMLInputElement) {
     const number = target.valueAsNumber;
@@ -153,7 +160,12 @@
     if (target.value === "" && !target.validity.badInput && placeholder === undefined && !onchange) { cancel(); value = undefined; return; }
     const next = Number.isFinite(number) ? Math.max(lower, Math.min(upper, Number((allowFractionalInput ? number : Math.round(number / step) * step).toFixed(6)))) : value ?? NaN;
     target.value = placeholder !== undefined && !Number.isFinite(number) ? "" : controlNumber(next, precision);
-    if (Number.isFinite(number) && (next !== value || placeholder !== undefined)) propose(next);
+    if (Number.isFinite(number) && (next !== value || placeholder !== undefined)) {
+      // Publish at once: the click of the next button must already see the typed number.
+      propose(next, false); publish();
+      const text = target.value;
+      void tick().then(() => { if (target.value === text) target.value = shownText; });
+    }
   }
 </script>
 
@@ -168,7 +180,7 @@
   <UiButton tabindex={-1} class="ui-number-step" aria-label={message("Decrease {value1}", { value1: label })} disabled={locked || displayed <= lower} onclick={() => stepValue(-1)}>−</UiButton>
   {#if field || editable && !mobile}
     <div class="stepper-center">
-      <input bind:this={input} {...field} class="ui-number-stepper-input" data-hold-action type="number" value={draft !== null || placeholder === undefined || field ? displayedText : ""} {placeholder} {disabled} {min} {max} step={allowFractionalInput ? "any" : step} aria-label={label} onpointerdown={dragStart} onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={cancelDrag} onlostpointercapture={cancelDrag} oninput={edit} onchange={change} />
+      <input bind:this={input} {...field} class="ui-number-stepper-input" data-hold-action type="number" value={shownText} {placeholder} {disabled} {min} {max} step={allowFractionalInput ? "any" : step} aria-label={label} onpointerdown={dragStart} onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={cancelDrag} onlostpointercapture={cancelDrag} oninput={edit} onchange={change} />
     </div>
     {@render unit()}
   {:else}
