@@ -17,8 +17,8 @@
   .favorite-slot :global(button.ui-button.is-icon) { display: flex; align-items: center; justify-content: center; width: 24px; min-width: 24px; height: 22px; padding: 0; color: var(--karatala-color-muted); background: transparent; text-shadow: none; }
   .favorite-slot:not(.is-favorite) :global(svg) { fill: none; stroke: currentColor; stroke-width: 1.7; }
   .favorite-slot.is-favorite :global(button.ui-button.ui-button.ui-button.is-icon), .favorite-slot :global(button.ui-button.ui-button.ui-button.is-icon:hover:where([data-ui-hover="true"] *)), .favorite-slot :global(button.ui-button.ui-button.ui-button.is-icon:focus-visible) { color: var(--karatala-color-yellow); background: transparent; }
-  /* A saved favorite is a full bright star. Its glow is a lighter tint of the star: a glow in the gold color itself looked like a muddy brown shadow on light surfaces. The Rachana icon button rule fades icons to .58, so the opacity is set here. */
-  .favorite-slot.is-favorite :global(button.ui-button.ui-button.is-icon svg) { opacity: 1; filter: drop-shadow(0 0 2px color-mix(in srgb, currentColor 45%, white)); }
-  /* The star has no surface: on mouse hover it glows in its own color. */
+  /* A saved favorite is a full bright star without a glow; only the hover glows (user rule 2026-12-31). The Rachana icon button rule fades icons to .58, so the opacity is set here. */
+  .favorite-slot.is-favorite :global(button.ui-button.ui-button.is-icon svg) { opacity: 1; filter: none; }
+  /* The star has no surface: on mouse hover it glows in a lighter tint of its color. A glow in the gold color itself looked like a muddy brown shadow on light surfaces. */
   .favorite-slot :global(button.ui-button.ui-button.ui-button.is-icon:hover:where([data-ui-hover="true"] *)) { filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 60%, white)); }
 </style>

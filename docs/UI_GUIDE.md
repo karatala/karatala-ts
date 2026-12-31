@@ -2,6 +2,25 @@
 
 Owner: karatala-ts owns package contracts, reusable controls and the live catalog. Applications own product approval, commands, data, translation, persistence and platform policy. Rachana's [UI rules and approved catalog](https://github.com/karatala/Komprohit/blob/dev/UI_COMPONENT_LIBRARY_PLAN.md#rachana-ui-rules) and KoMandir's SHARED-UI-COMPARISON.md retain their existing decisions. This guide does not approve unresolved product layouts.
 
+## Glow
+
+User rule of 2026-12-31, for all applications. A glow is only a hover effect, and only of an interactive icon or text (a button, a toggle, a close cross) whose own block has no background. All other glows are mistakes.
+
+| Element | Glow on hover |
+| --- | --- |
+| Icon button or text button without a background | Allowed |
+| Sign or icon inside a field, such as minus and plus of UiNumberStepper | Allowed. The background belongs to the field, the sign has none and glows itself |
+| Anything with a background: a filled button, a circle, a filled check mark, a chosen segment, a switch | Never. Its background gets lighter in the same color family |
+| Segment of a group or pill | Never. The segment is a cell of the group background, so its cell gets lighter |
+| Icon or text that does nothing when pressed | Never |
+| Any element at rest, on, chosen or pressed | Never. Use color or background for a state |
+
+- Ask whose background it is. The page, card, popup or field around an icon is not the background of the icon. The fill of its own block or segment cell is.
+- Keyboard focus is the hover of a keyboard. An icon without a background can use the same glow for it; an element with a background shows a line.
+- Hover shows exactly one mark: a glow or a lighter background, never both.
+- A blurred shadow under a floating panel is depth, not a glow. The startup logo has its own requested glow.
+- A chosen favorite (UiFavoriteButton) is a plain yellow star. It glows only on hover (user decision 2026-12-31).
+
 ## Choose an existing control
 
 The complete prepared list is the explicit exports in [ui](../packages/ui/package.json), [ui-rachana](../packages/ui-rachana/package.json) and [ui-bootstrap](../packages/ui-bootstrap/README.md), with provenance and a live page for each component. Public Svelte controls use the Ui prefix in filenames, exports and component identifiers. Hotkey assignment uses UiHotkeyEditor; hints use UiHotkeyHint. Native HTML names stay unchanged. The generated [catalog](../demo/src/catalog.json) drives /guide, individual pages and family comparisons. Do not maintain a second handwritten full registry.
@@ -84,7 +103,7 @@ Install the adapter on the document root so portals receive the same theme. Use 
 
 Accent, focus and selection are separate tokens with the same names in every theme. Both UiDropdown variants use their native field surface and the shared Rachana presentation, with KoMandir's outlined chevron. Their behavior remains separate. /theme-matrix shows every theme. Notation, playback, track, file-status and syntax colors stay with their applications. Dimensions, opacity and focus policy are not color roles.
 
-A button with a background never glows on hover or while pressed: no outer box-shadow blur, no drop-shadow or text-shadow on its icon or text. Hover changes only the background or text color. Only a button without a surface (ghost icon, text toggle, close cross) may glow. If an application gives a ghost button a fill (for example a chosen tool), it also turns its glow off (filter: none). Hover always shows exactly one mark, a surface change or a glow, never both, in every theme (user rule 2026-12-28): a close cross without a surface glows; a close button with a surface (a text or filled close) gets a lighter surface and no glow. Two rules can add up: a fill from one rule and an icon glow from another, so check the computed hover state of each button kind in each theme, not only single rules. `tools/check-hover-styles.ts` reports a hover or pressed glow in a rule that sets a background or names a button kind with a surface; a requested exception has a `/* glow-allowed: reason */` comment before its selector (user rule 2026-12-28, all projects).
+A hover keeps the color family of a fill: an accent button gets lighter accent and a segment on a colored group gets a lighter group color, never neutral gray. A filled part that is the whole visible body of a control, such as a bare check mark, is a surface too: it gets lighter and does not glow (user rule 2026-12-31). A button with a background never glows on hover or while pressed: no outer box-shadow blur, no drop-shadow or text-shadow on its icon or text. Hover changes only the background or text color. Only a button without a surface (ghost icon, text toggle, close cross) may glow. If an application gives a ghost button a fill (for example a chosen tool), it also turns its glow off (filter: none). Hover always shows exactly one mark, a surface change or a glow, never both, in every theme (user rule 2026-12-28): a close cross without a surface glows; a close button with a surface (a text or filled close) gets a lighter surface and no glow. Two rules can add up: a fill from one rule and an icon glow from another, so check the computed hover state of each button kind in each theme, not only single rules. `tools/check-hover-styles.ts` reports a hover or pressed glow in a rule that sets a background or names a button kind with a surface; a requested exception has a `/* glow-allowed: reason */` comment before its selector (user rule 2026-12-28, all projects).
 
 Corner radii are separate theme settings. Use the documented --karatala-radius-control, -field, -popup, -menu, -option and -mark roles; keep Rachana and KoMandir sizes distinct. Do not add a new feature radius when a prepared control reads the theme setting. Joined edges and functional circles keep their shape. See the [corner settings](../packages/ui-theme/README.md#corner-settings).
 
