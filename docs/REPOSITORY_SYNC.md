@@ -4,9 +4,9 @@ Owner: karatala-ts tools/repo-sync.ts owns the optional Bun command. Application
 
 ## Start on Windows or macOS
 
-Open the project's versioned .code-workspace file and install the recommended seunlanlege.action-buttons extension if needed. The Start and Handoff status-bar buttons run shared process tasks and retain existing global Action Buttons. Karatala: Check and Karatala: Update dependencies are also available through Run Task. No install, build, commit or deployment runs with these commands.
+Open the project's versioned .code-workspace file and install the recommended seunlanlege.action-buttons extension if needed. The Download and Send status-bar buttons run the tasks Git: Download changes and Git: Send commits, and retain existing global Action Buttons. Git: Status and Git: Update shared code are also available through Run Task. docs/PROJECT_LAYOUT.md owns these names. No install, build, commit or deployment runs with these commands.
 
-Each task registers its current Git root in ~/.config/karatala/repositories.json. Run Check once in each project on each computer. Later commands inspect all registered projects, including separate shared checkouts. Paths and account settings stay local; do not copy this registry between operating systems. To remove or move a project, edit its path in that file. A missing project is an error, not a skipped success.
+Each task registers its current Git root in ~/.config/karatala/repositories.json. Run Git: Status once in each project on each computer. Later commands inspect all registered projects, including separate shared checkouts. Paths and account settings stay local; do not copy this registry between operating systems. To remove or move a project, edit its path in that file. A missing project is an error, not a skipped success.
 
 ```sh
 bun vendor/shared/tools/repo-sync.ts check --root . --name Rachana

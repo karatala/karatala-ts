@@ -248,7 +248,7 @@ export async function main(args: string[]): Promise<number> {
       await writeFile(`${config}.${process.pid}.tmp`, JSON.stringify({ projects }, null, 2) + "\n");
       await rename(`${config}.${process.pid}.tmp`, config);
     }
-    if (!projects.length) throw new Error("No projects are registered. Open a project workspace and run Karatala: Check, or use check --root . --name Rachana.");
+    if (!projects.length) throw new Error("No projects are registered. Open a project workspace and run the task Git: Status, or use check --root . --name Rachana.");
     console.log(`Projects: ${config}`);
     return await synchronize(mode, projects, { preview });
   } finally { await lock.close(); await unlink(`${config}.lock`); }

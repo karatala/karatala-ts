@@ -38,6 +38,7 @@
 
 ## Child DOX Index
 
+- `docs/PROJECT_LAYOUT.md`: common task, command and folder names of all applications.
 - `tools/AGENTS.md`: cross-platform Git synchronization, local registry and isolated checks; icons from SVG files; Android JDK selection and debug deployment for application scripts.
 - `packages/karatala-ts/AGENTS.md`: shared non-UI modules (date-format, format, atomic-write, zip, encryption, app-data-folder, process, system-open, file-dialog, desktop-window, localization, preferences, dom-input, browser-files, offline-shell) and their tests.
 - `packages/ui-theme/AGENTS.md`: button color rules, corner sizes and the token list.
