@@ -74,7 +74,7 @@ The root keeps only README, AGENTS, DOX, LICENSE, package.json and tool settings
 
 ## Adoption
 
-- [ ] KoMandir: tasks and setup
+- ✅ KoMandir: tasks and setup
 - [ ] KoMandir: folders
 - [ ] Rachana: tasks and setup
 - [ ] Rachana: folders
