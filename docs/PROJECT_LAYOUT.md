@@ -80,5 +80,5 @@ The root keeps only README, AGENTS, DOX, LICENSE, package.json and tool settings
 - [ ] Rachana: folders
 - [ ] Shravanam: tasks and setup
 - [ ] Shravanam: folders
-- [ ] Haribol: tasks and setup
+- ✅ Haribol: tasks and setup
 - [ ] Haribol: folders
