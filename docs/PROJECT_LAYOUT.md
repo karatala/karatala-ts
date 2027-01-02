@@ -46,11 +46,11 @@ setup.conf has one `key=value` on each line. Lines that start with # are comment
 | bun | The necessary Bun version. A newer installed version is accepted |
 | cmake | The oldest accepted CMake version. Necessary when a part is cmake |
 | node | Optional. Setup warns when an installed Node.js is older |
-| windows | Parts: cmake, cpp, webview |
-| macos | Parts: cmake, cpp. The Xcode command-line tools are always installed |
-| linux | Parts: cmake, cpp, audio, x11, webview, file-dialog, gio |
+| windows | Parts: cmake, cpp, webview, rust |
+| macos | Parts: cmake, cpp, rust. The Xcode command-line tools are always installed |
+| linux | Parts: cmake, cpp, audio, x11, webview, file-dialog, gio, rust |
 
-Git and Bun are always installed. To add a part, for example mpv, Rust or AutoHotkey, change the shared files first, then copy them to the applications.
+Git and Bun are always installed. The part rust installs the stable Rust with rustup; an installed Rust is kept. On Windows and Linux it also needs the part cpp for the linker. To add a part, for example mpv, change the shared files first, then copy them to the applications.
 
 ## Folders
 

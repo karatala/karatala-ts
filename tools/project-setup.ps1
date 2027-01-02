@@ -44,6 +44,14 @@ function Find-Bun {
   return $null
 }
 function Test-Bun { $path = Find-Bun; return [bool]($path -and [version]((& $path --version) -replace "[^0-9.].*$") -ge [version]$bunVersion) }
+function Test-Rust {
+  # A terminal that was open before the installation does not know this folder yet.
+  $folder = Join-Path $(if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE ".cargo" }) "bin"
+  if (-not (Test-Command "cargo") -and (Test-Path -LiteralPath $folder)) { $env:Path = "$folder;$env:Path" }
+  if (-not (Test-Command "cargo")) { return $false }
+  & cargo --version | Out-Null
+  return $LASTEXITCODE -eq 0
+}
 function Test-CMake { return (Test-Command "cmake") -and (& cmake --version | Select-Object -First 1) -match "(\d+\.\d+)" -and [version]$Matches[1] -ge [version]$cmakeVersion }
 function Test-WebView {
   $client = "Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
@@ -70,11 +78,17 @@ function Install-Bun {
   & ([scriptblock]::Create($installer)) -Version $bunVersion | Out-Host
 }
 
+function Install-Rust {
+  if (-not (Test-Command "rustup")) { Install-Package "Rustlang.Rustup"; Update-SessionPath }
+  if (-not (Test-Rust)) { & rustup default stable | Out-Host }
+}
+
 $known = @(
   @{ Name = "Git"; Winget = $true; Link = "https://git-scm.com/download/win"; Test = { Test-Command "git" }; Install = { Install-Package "Git.Git" } }
   @{ Part = "cmake"; Name = "CMake $cmakeVersion or newer"; Winget = $true; Link = "https://cmake.org/download/"; Test = { Test-CMake }; Install = { Install-Package "Kitware.CMake" } }
   @{ Part = "cpp"; Name = "Visual Studio 2022 Build Tools with C++ and the Windows SDK"; Winget = $true; Link = "https://aka.ms/vs/17/release/vs_BuildTools.exe (select Desktop development with C++)"; Test = { [bool](Find-VisualStudio @("-requires", $compiler)) }; Install = { Install-VisualStudio } }
   @{ Part = "webview"; Name = "Microsoft Edge WebView2 Runtime"; Winget = $true; Link = "https://developer.microsoft.com/microsoft-edge/webview2/"; Test = { Test-WebView }; Install = { Install-Package "Microsoft.EdgeWebView2Runtime" } }
+  @{ Part = "rust"; Name = "Rust"; Winget = $true; Link = "https://rustup.rs"; Test = { Test-Rust }; Install = { Install-Rust } }
   @{ Name = "Bun $bunVersion or newer"; Winget = $false; Link = "https://bun.sh"; Test = { Test-Bun }; Install = { Install-Bun } }
 )
 $names = @($known | Where-Object { $_.Part } | ForEach-Object { $_.Part })
@@ -88,7 +102,7 @@ foreach ($part in $parts) {
   if (& $part.Test) { Write-Host "  [ok]      $($part.Name)" } else { Write-Host "  [missing] $($part.Name)"; $missing += $part }
 }
 Write-Host "Project:"
-$submodules = (Test-Command "git") -and (Test-Path -LiteralPath "vendor\shared\package.json") -and -not (& git -c submodule.recurse=false submodule status --recursive | Where-Object { $_ -match "^-" })
+$submodules = (Test-Command "git") -and -not (& git -c submodule.recurse=false submodule status --recursive | Where-Object { $_ -match "^-" })
 $packages = Test-Path -LiteralPath "node_modules"
 Write-Host "  $(if ($submodules) { '[ok]     ' } else { '[missing]' }) submodules"
 Write-Host "  $(if ($packages) { '[ok]     ' } else { '[missing]' }) packages (node_modules)"

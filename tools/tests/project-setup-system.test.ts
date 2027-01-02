@@ -9,13 +9,13 @@ const gitTools = process.platform === "win32" ? resolve(spawnSync("git", ["--exe
 const shell = process.platform === "win32" ? join(gitTools, "sh.exe") : "/bin/sh";
 const systemPath = process.platform === "win32" ? gitTools : "/usr/bin:/bin";
 const unix = test.skipIf(!existsSync(shell));
-const everything = "name=Sample\nbun=1.4.4\ncmake=3.25\nmacos=cmake\nlinux=cmake cpp audio x11 webview file-dialog gio\nwindows=cmake cpp webview\n";
+const everything = "name=Sample\nbun=1.4.4\ncmake=3.25\nmacos=cmake\nlinux=cmake cpp audio x11 webview file-dialog gio\nwindows=cmake cpp webview rust\n";
 const aptLibraries = ["ca-certificates", "libasound2-dev", "libx11-dev", "libwebkit2gtk-4.1-dev", "libgtk-3-dev", "libsoup-3.0-dev", "libxdo-dev"];
 let sequence = 0;
 
 afterAll(() => rmSync(fixtures, { recursive: true, force: true }));
 
-interface Computer { conf?: string; release?: string; system?: string; packages?: string[]; without?: string[]; bun?: string; cmake?: string; aptFails?: boolean }
+interface Computer { conf?: string; release?: string; system?: string; packages?: string[]; without?: string[]; bun?: string; cmake?: string; rust?: boolean; aptFails?: boolean }
 
 function application(conf: string): string {
   const folder = join(fixtures, `case ${sequence++}`);
@@ -44,7 +44,10 @@ function runSetup(options: string[], computer: Computer) {
   add("cmake", `echo "cmake version ${computer.cmake ?? "3.28.3"}"`);
   const bunProgram = (version: string) => `if [ "$1" = --version ]; then echo ${version}; else ${record("bun")}; fi`;
   if (computer.bun) add("bun", bunProgram(computer.bun));
-  add("curl", `${record("curl")}\n: > "$4"`);
+  const cargo = `mkdir -p "$HOME/.cargo/bin"; printf '#!/bin/sh\\necho cargo 1.90.0\\n' > "$HOME/.cargo/bin/cargo"; chmod +x "$HOME/.cargo/bin/cargo"`;
+  if (computer.rust) add("cargo", "echo cargo 1.90.0");
+  writeFileSync(join(folder, "rustup-init"), `echo "rustup-init $*" >> "${journal}"\n${cargo}\n`);
+  add("curl", `${record("curl")}\ncase "$2" in *rustup*) cat "${join(folder, "rustup-init").replaceAll("\\", "/")}" > "$4" ;; *) : > "$4" ;; esac`);
   writeFileSync(join(folder, "new-bun"), `#!/bin/sh\n${bunProgram("1.4.4")}\n`);
   add("bash", `echo "bash $2" >> "${journal}"\nmkdir -p "$HOME/.bun/bin"\ncp "${join(folder, "new-bun").replaceAll("\\", "/")}" "$HOME/.bun/bin/bun"\nchmod +x "$HOME/.bun/bin/bun"`);
   const release = join(folder, "os-release");
@@ -79,6 +82,17 @@ unix("an application gets only the parts that its setup.conf names, also with Wi
   expect(mac.journal).toEqual(["bun run setup"]);
 });
 
+unix("the Rust part is installed once and is found in the home folder", () => {
+  const conf = "name=Sample\nbun=1.4.4\nmacos=rust\nlinux=cpp rust\n";
+  const check = runSetup(["--check"], { conf, system: "Darwin", bun: "99.0.0" });
+  expect(check.code).toBe(1); expect(check.output).toContain("[missing] Rust"); expect(check.journal).toEqual([]);
+  const missing = runSetup([], { conf, packages: aptLibraries, bun: "99.0.0" });
+  expect(missing.code).toBe(0);
+  expect(missing.journal.map(line => line.replace(/ -o .*/, ""))).toEqual(["curl -fsSL https://sh.rustup.rs", "rustup-init -y", "bun run setup"]);
+  const installed = runSetup([], { conf, packages: aptLibraries, bun: "99.0.0", rust: true });
+  expect(installed.code).toBe(0); expect(installed.output).toContain("[ok]      Rust"); expect(installed.journal).toEqual(["bun run setup"]);
+});
+
 unix("a second run installs no system parts and keeps a newer Bun, an older Bun is replaced", () => {
   const newer = runSetup([], { packages: aptLibraries, bun: "99.0.0" });
   expect(newer.code).toBe(0); expect(newer.journal).toEqual(["bun run setup"]);
@@ -109,7 +123,7 @@ unix("setup stops with a fix on an unknown system, old CMake, failed packages, a
 test.skipIf(process.platform !== "win32")("the Windows check lists the named tools and installs nothing", () => {
   const check = (conf: string) => spawnSync("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/setup.ps1", "-Check"], { cwd: application(conf), encoding: "utf8" });
   const all = check(everything);
-  for (const name of ["Git", "CMake", "Visual Studio 2022", "WebView2", "Bun", "submodules", "packages"]) expect(all.stdout).toMatch(new RegExp(`\\[(ok|missing)\\] +.*${name}`));
+  for (const name of ["Git", "CMake", "Visual Studio 2022", "WebView2", "Rust", "Bun", "submodules", "packages"]) expect(all.stdout).toMatch(new RegExp(`\\[(ok|missing)\\] +.*${name}`));
   expect(all.stdout).not.toContain("Installing");
   const small = check("name=Sample\nbun=1.4.4\nwindows=webview\n");
   expect(small.stdout).toContain("WebView2"); expect(small.stdout).not.toContain("CMake");

@@ -38,14 +38,15 @@ system=$(uname -s)
 manager=none
 missing=""
 need_bun=false
+need_rust=false
 need_command_line_tools=false
 
 case "$system" in Linux) parts=$(setting linux) ;; *) parts=$(setting macos) ;; esac
 for part in $parts; do
   case "$system $part" in
     *" cmake") [ -n "$cmake_version" ] || fail "scripts/setup.conf asks for cmake without its version. Add a line such as cmake=3.25 and run setup again." ;;
-    *" cpp"|"Linux audio"|"Linux x11"|"Linux webview"|"Linux file-dialog"|"Linux gio") ;;
-    *) fail "scripts/setup.conf has the part '$part', which setup does not know on this system. Known parts on Linux: cmake, cpp, audio, x11, webview, file-dialog, gio. On macOS: cmake, cpp." ;;
+    *" cpp"|*" rust"|"Linux audio"|"Linux x11"|"Linux webview"|"Linux file-dialog"|"Linux gio") ;;
+    *) fail "scripts/setup.conf has the part '$part', which setup does not know on this system. Known parts on Linux: cmake, cpp, audio, x11, webview, file-dialog, gio, rust. On macOS: cmake, cpp, rust." ;;
   esac
 done
 needs() { case " $parts " in *" $1 "*) ;; *) return 1 ;; esac; }
@@ -96,6 +97,7 @@ describe_linux_parts() {
       webview) printf ', the development packages of WebKitGTK 4.1, GTK 3, libsoup 3 and libxdo' ;;
       file-dialog) printf ', zenity or kdialog' ;;
       gio) printf ', gio (part of GLib)' ;;
+      rust) printf ', Rust from https://rustup.rs' ;;
     esac
   done
 }
@@ -151,10 +153,20 @@ inspect_bun() {
   if at_least "$current" "$bun_version"; then found "Bun $current"; else absent "Bun $bun_version (installed: $current)"; need_bun=true; fi
 }
 
+find_cargo() {
+  if has cargo; then command -v cargo; elif [ -x "${CARGO_HOME:-$HOME/.cargo}/bin/cargo" ]; then printf '%s\n' "${CARGO_HOME:-$HOME/.cargo}/bin/cargo"; fi
+}
+
+inspect_rust() {
+  needs rust || return 0
+  cargo=$(find_cargo)
+  if [ -n "$cargo" ] && current=$("$cargo" --version 2>/dev/null); then found "Rust ($current)"; else absent "Rust"; need_rust=true; fi
+}
+
 inspect_project() {
   project_ready=true
   say "Project:"
-  if has git && ! git -c submodule.recurse=false submodule status --recursive 2>/dev/null | grep -q '^-' && [ -f vendor/shared/package.json ]; then found "submodules"; else absent "submodules"; project_ready=false; fi
+  if has git && submodules=$(git -c submodule.recurse=false submodule status --recursive 2>/dev/null) && ! printf '%s\n' "$submodules" | grep -q '^-'; then found "submodules"; else absent "submodules"; project_ready=false; fi
   if [ -d node_modules ]; then found "packages (node_modules)"; else absent "packages (node_modules)"; project_ready=false; fi
 }
 
@@ -216,18 +228,27 @@ install_bun() {
   [ -x "$bun" ] || fail "Bun was not found in $bun after its installation. Install Bun $bun_version from https://bun.sh and run setup again."
 }
 
+install_rust() {
+  download https://sh.rustup.rs
+  sh "$installer" -y || { rm -f "$installer"; fail "Rust was not installed. Read the message above, check the network and run setup again."; }
+  rm -f "$installer"
+  cargo=$(find_cargo)
+  [ -n "$cargo" ] && "$cargo" --version >/dev/null || fail "Rust was not found in ${CARGO_HOME:-$HOME/.cargo}/bin after its installation. Install it from https://rustup.rs and run setup again."
+}
+
 case "$system" in
   Linux) inspect_linux ;;
   Darwin) inspect_macos ;;
   *) fail "This system ($system) is not known to setup. On Windows run: powershell -ExecutionPolicy Bypass -File scripts/setup.ps1" ;;
 esac
 inspect_bun
+inspect_rust
 inspect_project
 old_cmake="CMake is too old. The build needs CMake $cmake_version or newer. Use a newer system version (Ubuntu 24.04, Linux Mint 22 or Debian 12), or install CMake from https://cmake.org/download/, then run setup again."
 
 if $check_only; then
   check_cmake || fail "$old_cmake"
-  if [ -n "$missing" ] || $need_bun || $need_command_line_tools || ! $project_ready; then say ""; say "Some parts are missing. To install them, run: sh scripts/setup.sh"; exit 1; fi
+  if [ -n "$missing" ] || $need_bun || $need_rust || $need_command_line_tools || ! $project_ready; then say ""; say "Some parts are missing. To install them, run: sh scripts/setup.sh"; exit 1; fi
   say ""; say "Everything is installed."
   exit 0
 fi
@@ -238,6 +259,7 @@ say "Setup will do this:"
 [ "$manager" = pacman ] && [ -n "$missing" ] && say "  - update the complete system, because Arch does not support partial updates; pacman asks before it starts"
 $need_command_line_tools && say "  - install the Xcode command-line tools"
 $need_bun && say "  - install Bun $bun_version in ${BUN_INSTALL:-$HOME/.bun} with the official installer from bun.sh"
+$need_rust && say "  - install the stable Rust in ${CARGO_HOME:-$HOME/.cargo} with the official installer from rustup.rs"
 say "  - download missing submodules and install the locked packages"
 say "The system can ask for your password. Setup does not read or save it."
 say ""
@@ -246,7 +268,9 @@ note_brew=false
 if [ "$system" = Darwin ]; then install_macos; elif [ -n "$missing" ]; then install_linux; fi
 check_cmake || fail "$old_cmake"
 if $need_bun; then install_bun; fi
+if $need_rust; then install_rust; fi
 PATH="$(dirname "$bun"):$PATH"
+if needs rust; then PATH="$(dirname "$cargo"):$PATH"; fi
 export PATH
 "$bun" run setup || fail "The project was not prepared. Follow the message above and run setup again."
 
@@ -254,5 +278,5 @@ say ""
 say "Done. System packages, Bun $("$bun" --version), submodules and project packages are ready."
 if [ -n "$(setting node)" ] && has node && ! at_least "$(node --version | sed 's/^v//')" "$(setting node)"; then say "Note: your Node.js $(node --version) is too old for the build. Install a newer Node.js from https://nodejs.org or remove the old one; the build also works without Node.js."; fi
 if $note_brew; then say "Note: follow the 'Next steps' of Homebrew above, so that the build can find cmake."; fi
-if $need_bun; then say "Close VS Code and all terminals and open them again, so that they find Bun. If 'bun' is still not found, log out and log in."; fi
+if $need_bun || $need_rust; then say "Close VS Code and all terminals and open them again, so that they find the new programs. If 'bun' or 'cargo' is still not found, log out and log in."; fi
 say "Next: run the task $application: Build (desktop) in VS Code."
