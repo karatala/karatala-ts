@@ -2,10 +2,12 @@
 // Usage: bun vendor/shared/tools/app-icons.ts [path of app-icons.json, default: app-icons.json in the current folder]
 // Paths in app-icons.json are relative to the folder that has it. The format is in docs/APP_ICONS.md.
 // The application supplies the sharp package. Native build scripts can import the functions for Android, iOS and macOS icons.
+import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, utimes, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { dirname, extname, join, resolve } from "node:path";
+import { homedir } from "node:os";
+import { basename, dirname, extname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export interface IconSource {
@@ -114,7 +116,8 @@ export async function renderIco(icon: IconSource, sizes: readonly number[] = win
       bitmap[to + 1] = pixels[from + 1];
       bitmap[to + 2] = pixels[from];
       bitmap[to + 3] = pixels[from + 3];
-      if (!pixels[from + 3]) bitmap[40 + size * size * 4 + row * maskRow + (x >> 3)] |= 0x80 >> (x & 7);
+      const mask = 40 + size * size * 4 + row * maskRow + (x >> 3);
+      if (!pixels[from + 3]) bitmap[mask] = bitmap[mask]! | 0x80 >> (x & 7);
     }
     images.push(bitmap);
   }
@@ -124,7 +127,7 @@ export async function renderIco(icon: IconSource, sizes: readonly number[] = win
   let offset = header.length;
   for (const [idx, image] of images.entries()) {
     const entry = 6 + idx * 16;
-    header[entry] = header[entry + 1] = sizes[idx] % 256; // 0 means 256.
+    header[entry] = header[entry + 1] = sizes[idx]! % 256; // 0 means 256.
     header.writeUInt16LE(1, entry + 4);
     header.writeUInt16LE(32, entry + 6);
     header.writeUInt32LE(image.length, entry + 8);
@@ -155,6 +158,51 @@ export async function writeMacIconset(icon: IconSource, directory: string) {
     files.set(join(directory, `icon_${size}x${size}@2x.png`), await renderIcon(icon, size * 2));
   }
   return writeFiles(files);
+}
+
+/** One .icns file for a macOS application. Only macOS has iconutil, so call this in a macOS build. */
+export async function writeMacIcon(icon: IconSource, file: string) {
+  const iconset = `${file.replace(/\.icns$/i, "")}-${process.pid}.iconset`;
+  try {
+    await writeMacIconset(icon, iconset);
+    const { status, stderr, error } = spawnSync("iconutil", ["-c", "icns", iconset, "-o", file], { encoding: "utf8" });
+    if (status !== 0) throw new Error(`Cannot make "${file}". Install the Xcode command-line tools with "xcode-select --install", then build again.`, { cause: error ?? stderr });
+  } finally { await rm(iconset, { recursive: true, force: true }); }
+}
+
+/** Shows a new icon in Finder and the Dock. Call it as the last step of a build, after codesign. macOS keeps the old picture until the date of the .app folder changes, and a build that only replaces files inside it does not change this date. */
+export async function refreshMacApp(bundle: string) {
+  const path = resolve(bundle);
+  const now = new Date();
+  await utimes(path, now, now);
+  const { status, stderr, error } = spawnSync("/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", ["-f", path], { encoding: "utf8" });
+  if (status !== 0) console.warn(`macOS did not read the new icon of "${path}". Move the application to another folder and back to show it. ${error?.message ?? stderr}`);
+}
+
+export interface LinuxDesktopEntry {
+  /** The application ID, for example "org.komandir.app". It is the name of both files. */
+  id: string;
+  name: string;
+  /** The path of the built program. Its file name must be the window class, so the desktop can connect a window with the icon. */
+  executable: string;
+  /** Menu categories, for example ["System", "FileManager"]. */
+  categories: string[];
+  /** The folder of the user's applications. The default is ~/.local/share/applications. */
+  applications?: string;
+}
+
+/** Linux has no icon inside a program. This writes <id>.png next to the program and <id>.desktop in the application menu of the user. */
+export async function writeLinuxDesktopEntry(icon: IconSource, { id, name, executable, categories, applications = join(process.env.XDG_DATA_HOME || join(homedir(), ".local/share"), "applications") }: LinuxDesktopEntry) {
+  const program = resolve(executable);
+  if (/[\r\n]/.test(program)) throw new Error("The program folder has a line break in its name. Move the program to another folder and build again.");
+  const picture = join(dirname(program), `${id}.png`);
+  const entry = join(applications, `${id}.desktop`);
+  // A value has its own escaping. Exec adds quotes with a second escaping inside the value.
+  const value = (text: string) => text.replaceAll("\\", "\\\\");
+  const command = value(`"${program.replace(/[\\"`$]/g, "\\$&")}"`).replaceAll("%", "%%");
+  const text = `[Desktop Entry]\nType=Application\nName=${name}\nExec=${command}\nIcon=${value(picture)}\nStartupWMClass=${basename(program)}\nTerminal=false\nCategories=${categories.map(category => `${category};`).join("")}\n`;
+  await writeFiles(new Map<string, Buffer | string>([[picture, await renderIcon(icon, 512)], [entry, text]]));
+  return { picture, entry };
 }
 
 /** The AppIcon.appiconset folder. iOS icons cannot be transparent. */

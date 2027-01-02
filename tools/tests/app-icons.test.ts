@@ -1,9 +1,9 @@
 import { afterAll, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import sharp from "sharp";
-import { generateIcons, renderIcon, writeAndroidIcons, writeIosIcons } from "../app-icons";
+import { generateIcons, refreshMacApp, renderIcon, writeAndroidIcons, writeIosIcons, writeLinuxDesktopEntry, writeMacIcon } from "../app-icons";
 
 const fixtures = resolve(import.meta.dir, `../../tmp/app-icons-${process.pid}-${Date.now()}`);
 const square = (color: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect id="back" width="100" height="100" fill="${color}"/><circle id="mark" cx="50" cy="50" r="25" fill="#00FF00"/></svg>`;
@@ -95,4 +95,31 @@ test("the command reads app-icons.json from the current folder and explains a mi
   const missing = run(join(folder, ".."));
   expect(missing.status).toBe(1);
   expect(missing.stderr).toContain('Cannot read "app-icons.json"');
+});
+
+test("a Linux program gets a picture and a menu entry with a safe path", async () => {
+  const folder = fixture({});
+  const program = join(folder, "my $app 100%", "KoMandir");
+  const applications = join(folder, "applications");
+  const { picture, entry } = await writeLinuxDesktopEntry({ source: join(folder, "app.svg") }, { id: "org.test.app", name: "Test", executable: program, categories: ["System", "FileManager"], applications });
+  expect((await sharp(readFileSync(picture)).metadata()).width).toBe(512);
+  expect(entry).toBe(join(applications, "org.test.app.desktop"));
+  const lines = readFileSync(entry, "utf8").split("\n");
+  expect(lines).toContain(`Icon=${picture}`);
+  expect(lines).toContain("StartupWMClass=KoMandir");
+  expect(lines).toContain("Categories=System;FileManager;");
+  expect(lines).toContain(`Exec="${join(folder, "my \\\\$app 100%%", "KoMandir")}"`);
+});
+
+test.if(process.platform === "darwin")("a macOS build gets one .icns file and a new date on the .app folder", async () => {
+  const folder = fixture({});
+  const bundle = join(folder, "Test.app");
+  const resources = join(bundle, "Contents/Resources");
+  mkdirSync(resources, { recursive: true });
+  await writeMacIcon({ source: join(folder, "app.svg") }, join(resources, "app.icns"));
+  expect(readdirSync(resources)).toEqual(["app.icns"]);
+  expect(readFileSync(join(resources, "app.icns")).toString("latin1", 0, 4)).toBe("icns");
+  utimesSync(bundle, new Date(0), new Date(0));
+  await refreshMacApp(bundle);
+  expect(Date.now() - statSync(bundle).mtimeMs).toBeLessThan(60_000);
 });

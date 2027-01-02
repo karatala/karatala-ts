@@ -34,6 +34,19 @@ It reads `app-icons.json` in the current folder, or the file given as the argume
 }
 ```
 
+## Names
+
+All applications use the same names:
+
+- `app-icons.json` in the application folder, and the package script `icons`: `bun vendor/shared/tools/app-icons.ts`.
+- `assets/app.svg` is the original drawing. `assets/app-small.svg` is its simpler copy for 16 to 32 pixels, optional.
+- `assets/tray.svg` is the drawing for the notification area, when it is different from the application icon. Add the variant to the name: `tray-dark.svg`, `tray-recording.svg`.
+- A different state has its own short name, for example `assets/disabled.svg`. The key in `app-icons.json` is the file name without `.svg`.
+- Files for a browser are in `public/icons`: `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.ico`, `favicon-32x32.png`, `tray.png` and `tray-16.png`.
+- Build files: `app.icns` in `Contents/Resources` on macOS, `app.ico` on Windows, `<application ID>.png` and `<application ID>.desktop` on Linux.
+
+Icons that the user can select, as in Rachana, stay in `public/icons/variants`.
+
 ## Icon
 
 - `source`: the original SVG. Give a status its own SVG here when it has a different drawing.
@@ -50,4 +63,15 @@ It reads `app-icons.json` in the current folder, or the file given as the argume
 
 Each size is drawn from the SVG again. The tool writes only changed files, and writes nothing when one icon has an error. It never changes an SVG. Convert text in an SVG to paths, because fonts are different on each computer.
 
-Native build scripts can import `renderIcon`, `renderIco`, `writeAndroidIcons`, `writeIosIcons` and `writeMacIconset`. See `scripts/app-icons.ts` in Rachana.
+## Native builds
+
+Build scripts import the functions of `tools/app-icons.ts`. `readIconConfig("app-icons.json")` gives the icon for them.
+
+- macOS: `await writeMacIcon(icon, "<bundle>/Contents/Resources/app.icns")`, write `app.icns` as `CFBundleIconFile`, sign, then `await refreshMacApp(bundle)` as the last step. Without this step Finder and the Dock show the old icon after a new build, because macOS reads the icon again only when the date of the `.app` folder changes.
+- Windows: `await renderIco(icon)` for the icon of the `.exe` file.
+- Linux: `await writeLinuxDesktopEntry(icon, { id: "org.komandir.app", name: "KoMandir", executable, categories: ["System", "FileManager"] })`. A program file on Linux cannot contain an icon. This function puts the picture next to the program and adds the program to the application menu of the user. Run the build again after you move the program.
+- Android and iOS: `writeAndroidIcons` and `writeIosIcons`. See `scripts/app-icons.ts` in Rachana.
+
+While the program runs, `showAppIcon` from `@karatala/karatala-ts/desktop-window` shows the icon in the macOS Dock or on the window. A Linux window has no icon without it. It takes PNG bytes, so an application can give the icon that the user selected.
+
+If a macOS application has a small launcher that starts the main program, only one of the two can have a Dock icon. Call `application.setActivationPolicy(.accessory)` in the launcher, or the Dock shows two icons.

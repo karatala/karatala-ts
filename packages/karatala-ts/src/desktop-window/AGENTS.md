@@ -2,11 +2,12 @@
 
 ## Purpose
 
-- Own the common parts of a desktop window host on `@webviewjs/webview`: window bounds, the tray icon and file drags from other programs.
+- Own the common parts of a desktop window host on `@webviewjs/webview`: window bounds, the application icon, the tray icon and file drags from other programs.
 
 ## Ownership
 
 - `bounds.ts`: restores saved bounds inside an available monitor, and saves the bounds after a move or resize.
+- `app-icon.ts`: the application icon in the macOS Dock or on a Linux or Windows window.
 - `tray.ts`: icon, click and menu in the notification area.
 - `file-drag.ts`: file drags from other programs to one window: order of events, path check, position and keys.
 - Applications own the windows and their lifetime, the storage of bounds, the icon image, menu texts and translations, the decision to hide in the tray, the path rules, the events to the page and the diagnostic log.

@@ -16,6 +16,16 @@ if (saved?.maximized) window.setMaximized(true);
 bounds.remember(true);
 ```
 
+Application icon, for each new window:
+
+```ts
+import { showAppIcon } from "@karatala/karatala-ts/desktop-window";
+
+showAppIcon({ application, window, icon: png });
+```
+
+A program on Linux has no icon without this call. Also write a menu entry in the Linux build, see `docs/APP_ICONS.md` in the shared repository.
+
 Tray icon:
 
 ```ts
